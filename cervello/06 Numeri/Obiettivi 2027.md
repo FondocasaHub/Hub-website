@@ -12,14 +12,14 @@ legge da lì in sola lettura e non li modifica. Il dettaglio per persona non si 
 ## Store
 | Voce | Obiettivo 2027 | Note |
 |---|---|---|
-| Fatturato (provvigioni) | **1.019.000 €** | 969.000 dai collaboratori senza doppio conteggio della Buyer + 50.000 produzione personale Nicola Nigido (DA CONFERMARE) |
-| Fatturato lordo dei budget | 1.060.000 € | La quota "sul team" delle Buyer (35.000 + 56.000) è già nei fatturati dei colleghi |
+| Fatturato (provvigioni) | **1.019.000 €** | 969.000 dai collaboratori senza doppio conteggio della Buyer + 50.000 produzione personale dello Store Manager (DA CONFERMARE) |
+| Fatturato lordo dei budget | 1.060.000 € | La quota "sul team" delle Buyer (91.000) è già nei fatturati dei colleghi |
 | Per trimestre (lordo) | 267.500 · 267.500 · 262.500 · 262.500 € | |
 | Incarichi | **176** | Team Esposito 64, Team Nigido 112 |
 | Vendite | DA CONFERMARE | Non sono nei budget 2027 |
-| Mutui erogati | **3.000.000 €** store | di cui personali: Chiocca 1.000.000, Di Pinto 1.000.000 |
-| Prestiti personali | **100.000 €** store | personali: Chiocca 50.000, Di Pinto 30.000 |
-| Cessioni del quinto | **200.000 €** store | personali: Chiocca 50.000, Di Pinto 30.000 |
+| Mutui erogati | **3.000.000 €** store | di cui 2.000.000 di produzione personale dei consulenti del credito |
+| Prestiti personali | **100.000 €** store | di cui 80.000 di produzione personale |
+| Cessioni del quinto | **200.000 €** store | di cui 80.000 di produzione personale |
 
 ## Per team
 | Team | Fatturato lordo | Senza doppi Buyer | Incarichi |

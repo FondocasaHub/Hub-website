@@ -4,7 +4,7 @@
   "obiettivi_annui": {
     "_fonte": "Area Agenti, tabella budget_collaboratori (one to one del 20/11/2026), letta il 29/11/2026. Dettaglio per persona: si legge sempre dal vivo, non si copia qui.",
     "provvigioni_euro": 1019000,
-    "_provvigioni_nota": "969.000 dai budget dei collaboratori senza doppio conteggio della Buyer (solo quota diretta: Spavone 15.000, Margarido 24.000) + 50.000 produzione personale di Nicola Nigido (calcolatore produttività del 10/11, DA CONFERMARE). Somma lorda dei budget: 1.060.000.",
+    "_provvigioni_nota": "969.000 dai budget dei collaboratori senza doppio conteggio della quota sul team delle Buyer + 50.000 produzione personale dello Store Manager (calcolatore produttività del 10/11, DA CONFERMARE). Somma lorda dei budget: 1.060.000.",
     "provvigioni_per_trimestre_lordo": [
       267500,
       267500,
@@ -60,24 +60,15 @@
     "_nota": "Volumi erogati, non provvigioni",
     "mutui": {
       "store": 3000000,
-      "personale": {
-        "Angela Chiocca": 1000000,
-        "Vincenzo Di Pinto": 1000000
-      }
+      "personale_totale": 2000000
     },
     "prestiti": {
       "store": 100000,
-      "personale": {
-        "Angela Chiocca": 50000,
-        "Vincenzo Di Pinto": 30000
-      }
+      "personale_totale": 80000
     },
     "cessioni_quinto": {
       "store": 200000,
-      "personale": {
-        "Angela Chiocca": 50000,
-        "Vincenzo Di Pinto": 30000
-      }
+      "personale_totale": 80000
     }
   }
 }

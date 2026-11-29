@@ -10,6 +10,9 @@
 //                                     e solare) manda una sola volta.
 //   { "azione": "prova", "data": "AAAA-MM-GG" }   manda tutte le email del giorno SOLO a info@fondocasahub.com,
 //                                     con i destinatari veri scritti in cima: serve a controllare prima di attivare.
+// Invio a blocchi di LOTTO email per esecuzione: con troppe email in una volta la funzione supera il tempo
+// di CPU (29/11/2026, come hub24-newsletter l'8/11). Ogni blocco segna i destinatari in riepilogo_giornata_invii
+// e avvia il successivo; un nuovo tentativo manda solo a chi manca, quindi niente doppioni.
 // Usa i secrets già presenti: BREVO_SMTP_USER / BREVO_SMTP_PASS; SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY sono automatici.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
@@ -19,6 +22,7 @@ const CONOSCENZA = "info@fondocasahub.com";
 const MITTENTE = "FondoCasa Hub - Area Agenti <info@fondocasahub.com>";
 const PAGINA = "https://www.fondocasahub.com/area-agenti/giornata";
 const ORA_INVIO = 21;
+const LOTTO = 2;
 
 // Stessi valori di src/area-agenti/produttivita.js (calcolatore di "La mia giornata").
 const MINIMO_CONTATTI_HUB = 50;
@@ -163,11 +167,16 @@ Deno.serve(async (req) => {
     const prova = body.azione === "prova";
     if (!prova && body.azione !== "invia") return risposta({ errore: "Azione non valida" }, 400);
     const adesso = adessoRoma();
-    const data: string = prova && /^\d{4}-\d{2}-\d{2}$/.test(body.data ?? "") ? body.data : adesso.data;
-    if (!prova && (adesso.ora !== ORA_INVIO || giornoSettimana(data) === 0 || giornoSettimana(data) === 6))
-      return risposta({ ok: true, saltato: `a Roma sono le ${adesso.ora} del ${data}` });
+    const data: string = (prova || body.continua) && /^\d{4}-\d{2}-\d{2}$/.test(body.data ?? "") ? body.data : adesso.data;
+    // I blocchi successivi (continua) possono finire dopo le 21: valgono fino alle 22 dello stesso giorno.
+    const orarioOk = data === adesso.data && (adesso.ora === ORA_INVIO || (body.continua && adesso.ora === ORA_INVIO + 1));
+    if (!prova && (!orarioOk || giornoSettimana(data) === 0 || giornoSettimana(data) === 6))
+      return risposta({ ok: true, saltato: `a Roma sono le ${adesso.ora} del ${adesso.data}` });
 
     const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const { data: registro, error: errReg } = await db.from("riepilogo_giornata_invii").select("user_id").eq("data", data).eq("prova", prova);
+    if (errReg) return risposta({ errore: `Registro non disponibile (eseguire supabase/area-agenti-riepilogo-giornata.sql): ${errReg.message}` }, 500);
+    const giaInviati = new Set((registro ?? []).map((r) => r.user_id));
     const { data: profili, error } = await db.from("profiles").select("id, nome, email, ruolo, team, livello, attivo").eq("attivo", true);
     if (error) throw error;
     const storeManager = (profili ?? []).find((p) => p.livello === "store_manager");
@@ -177,7 +186,10 @@ Deno.serve(async (req) => {
     };
     // Ricevono il riepilogo agenti e manager con un team; lo Store Manager no (la sua produzione è il jolly dello store).
     const collaboratori = (profili ?? []).filter((p) => ["agente", "manager"].includes(p.ruolo) && p.team && p.livello !== "store_manager" && p.email);
-    const ids = collaboratori.map((p) => p.id);
+    const mancanti = collaboratori.filter((p) => !giaInviati.has(p.id));
+    if (!mancanti.length) return risposta({ ok: true, data, prova, inviate: 0, rimanenti: 0 });
+    const blocco = mancanti.slice(0, LOTTO);
+    const ids = blocco.map((p) => p.id);
 
     const inizioMese = `${data.slice(0, 8)}01`;
     const dal = [inizioMese, lunedi(data)].sort()[0];
@@ -194,7 +206,8 @@ Deno.serve(async (req) => {
       },
     });
     const esiti: unknown[] = [];
-    for (const p of collaboratori) {
+    let inviate = 0;
+    for (const p of blocco) {
       const miei = (giorni ?? []).filter((g) => g.user_id === p.id);
       const delGiorno = miei.find((g) => g.data === data);
       const somma = (da: string) => miei.filter((g) => g.data >= da).reduce((s, g) => s + (g.contatti || 0), 0);
@@ -216,13 +229,30 @@ Deno.serve(async (req) => {
           from: MITTENTE, to: prova ? [CONOSCENZA] : to, cc: prova ? undefined : [CONOSCENZA],
           replyTo: manager?.email ?? CONOSCENZA, subject: oggettoMime((prova ? "[PROVA] " : "") + oggetto), ...corpoMime(html),
         });
+        inviate++;
         esiti.push({ nome, to, compilato, ok: true });
       } catch (e) {
-        esiti.push({ nome, to, compilato, ok: false, errore: String((e as Error)?.message ?? e) });
+        const errore = String((e as Error)?.message ?? e).slice(0, 300);
+        console.error("riepilogo-giornata invio fallito:", nome, errore);
+        esiti.push({ nome, to, compilato, ok: false, errore });
       }
+      // Segnato anche se fallisce: un indirizzo che rimbalza non deve far girare la catena all'infinito.
+      const { error: e2 } = await db.from("riepilogo_giornata_invii")
+        .insert({ data, user_id: p.id, prova, esito: (esiti[esiti.length - 1] as any).ok ? "inviata" : "errore" });
+      if (e2) console.error("riepilogo-giornata registro non aggiornato:", nome, e2.message);
     }
-    await smtp.close();
-    return risposta({ ok: true, data, prova, inviate: esiti.filter((e: any) => e.ok).length, esiti });
+    try { await smtp.close(); } catch (_) { /* ignora */ }
+    const rimanenti = mancanti.length - blocco.length;
+    // Blocco successivo: la funzione richiama se stessa in background, solo se questo blocco ha spedito qualcosa.
+    if (rimanenti && inviate) {
+      const url = `${Deno.env.get("SUPABASE_URL") ?? "https://iymxkvrgkhfaqcyxjsyz.supabase.co"}/functions/v1/riepilogo-giornata`;
+      const prossimo = fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ azione: body.azione, data, continua: true }) })
+        .catch((e) => console.error("riepilogo-giornata blocco successivo non avviato:", String(e)));
+      // deno-lint-ignore no-explicit-any
+      const rt = (globalThis as any).EdgeRuntime;
+      if (rt?.waitUntil) rt.waitUntil(prossimo);
+    }
+    return risposta({ ok: true, data, prova, inviate, rimanenti, esiti });
   } catch (e) {
     return risposta({ errore: String((e as Error)?.message ?? e) }, 500);
   }

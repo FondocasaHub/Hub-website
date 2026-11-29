@@ -12,14 +12,14 @@ Aggiornato a fine mese da `_fonti/vendilo/provvigioni.csv` (comando `cruscotto f
 | Provvigioni **incassate** da inizio anno | DATO MANCANTE | Vendilo / Area Agenti → Incassi |
 | Provvigioni **maturate** (preliminare firmato, non incassato) | DATO MANCANTE | Vendilo |
 | Provvigioni **previste** (incarichi attivi × provvigione attesa × probabilità) | DATO MANCANTE | Vendilo |
-| **Obiettivo 2027** | 1.019.000 € | [[Obiettivi 2027]] |
+| **Obiettivo 2027** | 969.000 € | [[Obiettivi 2027]] |
 | Incassate + maturate / obiettivo | — | |
 
 ## Per team
 | Team | Incassato | Obiettivo team | % |
 |---|---|---|---|
-| Team Esposito | | 430.000 € (395.000 senza doppi Buyer) | |
-| Team Nigido | | 630.000 € (574.000 senza doppi Buyer) | |
+| Team Nigido | | 574.000 € | |
+| Team Esposito | | 395.000 € | |
 
 ## Storico mensile
 | Mese | Incassato | Maturato | Previsto |

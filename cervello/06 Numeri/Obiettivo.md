@@ -5,8 +5,8 @@ responsabile: Broker
 ---
 # Obiettivo dell'anno
 
-Obiettivi 2027 dalle one to one (dettaglio in [[Obiettivi 2027]]): **176 incarichi, 1.019.000 € di
-provvigioni** (vendite da confermare). Totali in `_config/parametri.json`.
+Obiettivi 2027 dalle one to one (dettaglio in [[Obiettivi 2027]]): **176 incarichi, 969.000 € di
+provvigioni** e 3.000.000 € di mutui erogati (vendite da confermare). Totali in `_config/parametri.json`.
 
 ## Cosa serve a settimana
 Calcolato da `node _strumenti/obiettivo.mjs` con i tassi di conversione dei parametri:

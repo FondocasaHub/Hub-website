@@ -2,9 +2,9 @@
   "_nota": "Parametri del Cervello. Gli script li leggono da qui: cambiali solo in questo file.",
   "anno": 2027,
   "obiettivi_annui": {
-    "_fonte": "Area Agenti, tabella budget_collaboratori (one to one del 20/11/2026), letta il 29/11/2026. Dettaglio per persona: si legge sempre dal vivo, non si copia qui.",
-    "provvigioni_euro": 1019000,
-    "_provvigioni_nota": "969.000 dai budget dei collaboratori senza doppio conteggio della quota sul team delle Buyer + 50.000 produzione personale dello Store Manager (calcolatore produttività del 10/11, DA CONFERMARE). Somma lorda dei budget: 1.060.000.",
+    "_fonte": "Obiettivo Store 2027 (documento dello Store Manager, pagina 2: tabella per collaboratore) e Area Agenti, tabella budget_collaboratori (one to one del 20/11/2026).",
+    "provvigioni_euro": 969000,
+    "_provvigioni_nota": "Obiettivo Store 2027 confermato dallo Store Manager il 29/11/2026: 969.000 € = Team Nigido 574.000 + Team Esposito 395.000 (quota sul team delle Buyer contata una volta). Somma lorda dei budget individuali: 1.060.000.",
     "provvigioni_per_trimestre_lordo": [
       267500,
       267500,

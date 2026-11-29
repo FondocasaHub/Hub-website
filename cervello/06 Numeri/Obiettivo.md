@@ -5,8 +5,8 @@ responsabile: Broker
 ---
 # Obiettivo dell'anno
 
-Parametri in `_config/parametri.json`: **50 incarichi, 40 vendite, 1.200.000 € di provvigioni**
-(coerente con il piano compensi: circa 410.000 € l'anno per team).
+Obiettivi 2027 dalle one to one (dettaglio in [[Obiettivi 2027]]): **176 incarichi, 1.019.000 € di
+provvigioni** (vendite da confermare). Totali in `_config/parametri.json`.
 
 ## Cosa serve a settimana
 Calcolato da `node _strumenti/obiettivo.mjs` con i tassi di conversione dei parametri:

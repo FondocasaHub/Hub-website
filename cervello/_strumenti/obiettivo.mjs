@@ -57,9 +57,10 @@ const report = [
   "",
   tabella(["", "Obiettivo", "Fatto", "Ritmo a oggi", "Scarto", "Serve a settimana", ""], [
     riga("Incarichi", ob.incarichi, fatto.incarichi),
-    riga("Vendite", ob.vendite, fatto.vendite),
+    ...(ob.vendite ? [riga("Vendite", ob.vendite, fatto.vendite)] : []),
     riga("Provvigioni", ob.provvigioni_euro, fatto.provvigioni, euro),
   ]),
+  ob.vendite ? "" : "\nObiettivo vendite non impostato in `_config/parametri.json`.",
   "",
   "### Attività necessaria per gli incarichi mancanti",
   tabella(["", "Serve a settimana", "Tasso usato", "Tasso reale"], [

@@ -24,7 +24,10 @@ Lavori dentro questo vault Obsidian. Rispondi sempre in italiano, frasi brevi, n
 8. **Non toccare il sito né l'Area Agenti.** Si lavora solo dentro `cervello/`. Mai modificare file fuori da
    questa cartella (`src/`, `api/`, `area-agenti/`, `supabase/`, `public/`, configurazioni del sito), nemmeno
    per portarci testi o dati: i testi per il sito restano note nel vault e li pubblica una persona.
-9. Parametri (obiettivi, tassi di conversione, parole vietate): `_config/parametri.json`.
+9. **Obiettivi 2027**: la fonte è l'Area Agenti (tabelle `budget_collaboratori` e `produttivita_obiettivi`,
+   funzione `obiettivi_collaboratori(anno)`), da leggere **solo in lettura**. Riepilogo in
+   [[06 Numeri/Obiettivi 2027]]; i nomi con i relativi obiettivi non si scrivono nel vault.
+10. Parametri (totali, tassi di conversione, parole vietate): `_config/parametri.json`.
    Competitor: [[_config/competitor]].
 
 ## Comandi

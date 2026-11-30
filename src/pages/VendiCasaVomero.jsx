@@ -1,4 +1,5 @@
 import { HelmetProvider, Helmet } from 'react-helmet-async';
+import RegaloVendo from '../components/RegaloVendo';
 
 const FAQ_VENDI = [
   { q: "Quanto vale il mio appartamento al Vomero?", a: "Dipende soprattutto dalla strada, dal piano e dallo stato dell'immobile. Sul venduto che seguiamo, in via Luca Giordano circa il 70% delle compravendite si chiude intorno a 4.724 €/mq, in piazza Vanvitelli intorno a 4.450, in via Cilea intorno a 3.800. Per una stima riferita al tuo immobile serve un sopralluogo: la valutazione è gratuita." },
@@ -151,6 +152,8 @@ export default function VendiCasaVomeroPage({ navigate, colors }) {
             l'incarico, puoi passare in agenzia o chiamarci al 081 18653202.
           </p>
         </section>
+
+        <div style={{ padding: '0 20px' }}><RegaloVendo pagina="vendi-casa-vomero" /></div>
 
         {/* FAQ visibili — le stesse marcate in FAQPage */}
         <section style={{ background: '#f7f4ee', padding: '80px 20px' }}>

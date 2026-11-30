@@ -340,6 +340,12 @@ export const ARTICLES = [
       <strong>Tel. 081 18653202</strong><br/>
       <strong>WhatsApp</strong> - scrivici direttamente per una risposta veloce</p>
       <p>Siamo qui da 27 anni. Aiutiamo le famiglie napoletane a vendere velocemente, proteggendo i loro diritti ogni passo del cammino.</p>
+      <div style="background:#0A1628;color:#F5EFE4;border-radius:16px;padding:24px;margin:36px 0 8px">
+        <p style="margin:0 0 6px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#C9A15A;font-weight:600">Gratis, su WhatsApp</p>
+        <p style="margin:0 0 8px;font-size:20px;font-weight:700;line-height:1.3;color:#F5EFE4">Vuoi provarci da solo? Ricevi la lista completa per vendere casa a Napoli</p>
+        <p style="margin:0 0 16px;color:#F5EFE4;opacity:.85">Sette cose in ordine, dalla planimetria al rogito: 39 controlli da spuntare e le domande da fare a chi chiama.</p>
+        <a href="/vendo?utm_source=sito&amp;utm_medium=riquadro&amp;utm_campaign=regalo-vendo&amp;utm_content=blog-come-vendere-casa-napoli-guida-completa" style="display:inline-block;background:#C9A15A;color:#0A1628;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none">Ricevi la lista</a>
+      </div>
     `
   },
   {
@@ -760,6 +766,12 @@ export const ARTICLES = [
       <h3>HUB ti aiuta nella documentazione</h3>
       <p>La documentazione è il nostro pane quotidiano. In 27 anni, abbiamo risolto migliaia di irregolarità immobiliari a Napoli. Se hai domande su quali documenti servono per la TUA casa specifica, contattaci per una consulenza gratuita.</p>
       <p>Non sottovalutare questa fase: una vendita veloce parte da una documentazione completa e regolare.</p>
+      <div style="background:#0A1628;color:#F5EFE4;border-radius:16px;padding:24px;margin:36px 0 8px">
+        <p style="margin:0 0 6px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#C9A15A;font-weight:600">Gratis, su WhatsApp</p>
+        <p style="margin:0 0 8px;font-size:20px;font-weight:700;line-height:1.3;color:#F5EFE4">Vuoi provarci da solo? Ricevi la lista completa per vendere casa a Napoli</p>
+        <p style="margin:0 0 16px;color:#F5EFE4;opacity:.85">Sette cose in ordine, dalla planimetria al rogito: 39 controlli da spuntare e le domande da fare a chi chiama.</p>
+        <a href="/vendo?utm_source=sito&amp;utm_medium=riquadro&amp;utm_campaign=regalo-vendo&amp;utm_content=blog-documenti-vendita-immobile-napoli" style="display:inline-block;background:#C9A15A;color:#0A1628;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none">Ricevi la lista</a>
+      </div>
     `
   },
   {
@@ -1060,6 +1072,12 @@ export const ARTICLES = [
 
       <h3>Conclusione</h3>
       <p>La vendita privata può sembrare conveniente sulla carta, ma i rischi e il tempo richiesto spesso superano il risparmio sulla provvigione. Con HUB hai la certezza di un metodo applicato per intero, come da capitolato, e la tranquillità di un servizio professionale.</p>
+      <div style="background:#0A1628;color:#F5EFE4;border-radius:16px;padding:24px;margin:36px 0 8px">
+        <p style="margin:0 0 6px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#C9A15A;font-weight:600">Gratis, su WhatsApp</p>
+        <p style="margin:0 0 8px;font-size:20px;font-weight:700;line-height:1.3;color:#F5EFE4">Vuoi provarci da solo? Ricevi la lista completa per vendere casa a Napoli</p>
+        <p style="margin:0 0 16px;color:#F5EFE4;opacity:.85">Sette cose in ordine, dalla planimetria al rogito: 39 controlli da spuntare e le domande da fare a chi chiama.</p>
+        <a href="/vendo?utm_source=sito&amp;utm_medium=riquadro&amp;utm_campaign=regalo-vendo&amp;utm_content=blog-vendere-casa-senza-agenzia-napoli" style="display:inline-block;background:#C9A15A;color:#0A1628;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none">Ricevi la lista</a>
+      </div>
     `
   }
 ];

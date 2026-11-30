@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
+import RegaloVendo from "./RegaloVendo";
 
 /*
  * Componente di pagina riutilizzabile per le landing "agenzia immobiliare
@@ -439,6 +440,8 @@ export default function QuartiereLandingPage({
       </section>
 
       {/* FORM */}
+      <div style={{ padding: "0 20px" }}><RegaloVendo pagina={`quartiere-${quartiere}`} variante="scuro" /></div>
+
       <section className="q-section q-reveal" id="valutazione">
         <div className="q-eyebrow">Parliamo del tuo immobile</div>
         <h2 className="q-title">Valutazione gratuita<br/>senza impegno.</h2>

@@ -22,6 +22,12 @@ Allow: /
 User-agent: ChatGPT-User
 Allow: /
 
+# Il crawler che alimenta i risultati della ricerca web di ChatGPT
+# (diverso da GPTBot, usato per il training, e da ChatGPT-User, usato
+# quando un utente chiede a ChatGPT di visitare una pagina specifica).
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: ClaudeBot
 Allow: /
 
@@ -32,6 +38,9 @@ User-agent: PerplexityBot
 Allow: /
 
 User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
 Allow: /
 
 # Sitemap

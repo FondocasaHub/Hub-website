@@ -55,6 +55,14 @@
       "destination": "/hub24/index.html"
     },
     {
+      "source": "/vendo",
+      "destination": "/vendo/index.html"
+    },
+    {
+      "source": "/vendo/",
+      "destination": "/vendo/index.html"
+    },
+    {
       "source": "/resta-informato",
       "has": [
         {

@@ -207,3 +207,45 @@ link «Come si usa? Guarda il video».
 2. Chi gestisce l'API di WhatsApp sul numero dello store (081 1865 3202), e con quale fornitore?
 3. Possiamo usare l'API di Vendilo per creare la scheda di un contatto?
 4. Va bene tenere nel repository siti fino a circa 6 MB l'uno?
+
+## 8. Regali e porta dei contatti (dal 30/11/2026)
+Jgio ha deciso che i flussi dei contatti di FC stanno nei vostri sistemi, non sul server di Sensoria (lì restano solo
+le aste). Questa sezione spiega cosa aggiunge la PR «Regali e porta dei contatti».
+
+### 8.1 Cosa c'è
+| Percorso | Cos'è |
+|---|---|
+| `public/vendo/` | **Pagina del regalo VENDO**: chi commenta VENDO sotto i video riceve il link, lascia nome e numero WhatsApp e riceve in chat il PDF «Vendere casa da solo a Napoli: la lista completa». Statica, come `/hub24`. Le prossime CTA con un regalo (AGENZIA, ZERO…) useranno la stessa pagina e lo stesso modulo, con un altro PDF |
+| `supabase/contatti.sql` | Tabella `contatti` e due viste: `contatti_da_chiamare` e `contatti_marketing` |
+| `supabase/functions/contatti/` | **Porta dei contatti**: una funzione sola per regali, moduli dei siti degli immobili (prima FC 7 sul nostro n8n), ManyChat Instagram/Facebook (prima FC 8) e WhatsApp |
+| `supabase/functions/_shared/email.ts` | Gli aiuti email di `hub24-newsletter` (copiati, `hub24-newsletter` non cambia) |
+| `src/components/RegaloVendo.jsx` | Riquadro «Ricevi la lista» in `/vendi-casa-vomero`, nelle 8 pagine dei quartieri e (in HTML) in fondo ai 3 articoli del blog sul vendere |
+
+### 8.2 La divisione in due
+Ogni contatto finisce in una o due liste:
+- **marketing**: ha spuntato il consenso a WhatsApp e/o email. Solo questi ricevono HUB 24, novità e proposte. L'email
+  passa dal doppio opt-in di `hub24-newsletter` (la porta lo iscrive con `origine: "regalo-vendo"`);
+- **da chiamare**: ha chiesto di essere richiamato (casella «Chiamatemi per una valutazione», modulo di un immobile,
+  numero lasciato in chat su ManyChat, risposta SÌ su WhatsApp). L'ufficio riceve un'email «Da chiamare: …».
+
+Chi ha chiesto solo il regalo riceve il regalo e basta: niente email, WhatsApp o chiamate commerciali. Il consenso non è
+mai condizione per avere il regalo.
+
+### 8.3 Cosa ti chiediamo
+1. Esegui `supabase/contatti.sql` nel SQL Editor.
+2. Pubblica la funzione `contatti` con **Verify JWT disattivato** (come `hub24-newsletter`) e aggiungi il secret
+   `CONTATTI_CHIAVE` (te lo passa Jgio: è la chiave che userà ManyChat). Facoltativi: `AVVISI_IMMOBILI` (altre email per i
+   contatti degli immobili, separate da virgola), `WHATSAPP_AUTOMATICO=si` quando ManyChat manderà il PDF da solo.
+3. Unisci la PR: `/vendo` va online. Finché l'API WhatsApp non c'è, l'ufficio riceve un'email per ogni richiesta e manda
+   il PDF a mano quando arriva il messaggio «VENDO + codice» sul WhatsApp dello store.
+4. **Make e Brevo**: la porta manda a Make («Vendi casa» e «Cerca casa») solo chi ha chiesto la valutazione o ha lasciato
+   un contatto su un immobile, con il campo `consenso_marketing`. Le sequenze di email di Brevo devono partire solo con
+   `consenso_marketing = true`. Lo stesso vale per i moduli che ci sono già: oggi nessuno chiede il consenso al
+   marketing (tranne `/cercacasa`), quindi se le sequenze sono accese arrivano email promozionali a chi non l'ha dato.
+   Proponiamo le caselle in una PR a parte («Consensi in ordine»).
+
+### 8.4 Dopo
+- Sensoria cambia l'indirizzo del modulo nei siti degli immobili (generatore) e quello della richiesta esterna di
+  ManyChat: da quel momento FC 7 e FC 8 sul nostro n8n si spengono.
+- WhatsApp: ManyChat chiama la porta con `azione: "verifica"` quando arriva «VENDO 4768» (risponde con il link del PDF),
+  `richiamami` quando la persona risponde SÌ, `stop` quando scrive STOP.

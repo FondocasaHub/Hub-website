@@ -239,7 +239,7 @@ mai condizione per avere il regalo.
    numero come verificato, da chiamare o «STOP». Facoltativi: `AVVISI_IMMOBILI` (altre email per i contatti degli
    immobili, separate da virgola), `WHATSAPP_AUTOMATICO=si` quando ManyChat manderà il PDF da solo.
 3. Unisci la PR: `/vendo` va online. Finché l'API WhatsApp non c'è, l'ufficio riceve un'email per ogni richiesta e manda
-   il PDF a mano quando arriva il messaggio «VENDO + codice» sul WhatsApp dello store.
+   il PDF a mano quando arriva il messaggio «Ciao, mandami la lista per vendere casa.» sul WhatsApp dello store.
 4. **Make e Brevo**: la porta manda a Make («Vendi casa» e «Cerca casa») solo chi ha chiesto la valutazione o ha lasciato
    un contatto su un immobile, con il campo `marketing_consent` (`"Sì"`/`"No"`, come `/contatti`). Le sequenze di email di
    Brevo devono partire solo con `marketing_consent = "Sì"`. Lo stesso vale per i moduli che ci sono già: oggi nessuno chiede il consenso al
@@ -249,5 +249,6 @@ mai condizione per avere il regalo.
 ### 8.4 Dopo
 - Sensoria cambia l'indirizzo del modulo nei siti degli immobili (generatore) e quello della richiesta esterna di
   ManyChat: da quel momento FC 7 e FC 8 sul nostro n8n si spengono.
-- WhatsApp: ManyChat chiama la porta con `azione: "verifica"` quando arriva «VENDO 4768» (risponde con il link del PDF),
+- WhatsApp: ManyChat chiama la porta con `azione: "verifica"` quando arriva «Ciao, mandami la lista…» (abbina il numero
+  al modulo e risponde con il link del PDF),
   `richiamami` quando la persona risponde SÌ, `stop` quando scrive STOP.

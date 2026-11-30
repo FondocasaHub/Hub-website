@@ -156,7 +156,6 @@ h2{font:600 clamp(28px,7vw,42px)/1.08 var(--sans);letter-spacing:-.02em;margin:1
 .passo2 h3{font:400 30px/1.15 var(--serif);font-style:italic;margin:0 0 10px}
 .passo2 ol{margin:0 0 18px;padding-left:20px}
 .passo2 li{padding:3px 0}
-.passo2 .codice{font:600 15px/1 var(--sans);letter-spacing:.08em;background:var(--crema);border-radius:8px;padding:4px 8px}
 .passo2 .dopo{display:none;margin:16px 0 0;font-size:15px}
 .passo2 .dopo.su{display:block}
 .passo2 .dopo a{font-weight:600;text-underline-offset:3px;text-decoration-color:var(--oro)}
@@ -306,7 +305,7 @@ h2{font:600 clamp(28px,7vw,42px)/1.08 var(--sans);letter-spacing:-.02em;margin:1
 (function(){
   /* Il modulo scrive alla porta dei contatti di FC (funzione «contatti» del Supabase di FC, supabase/functions/contatti);
      niente flussi sul server di Sensoria. Anche se l'invio non riesce la persona va avanti: il messaggio WhatsApp con il
-     codice basta all'ufficio per mandare la lista. */
+     numero basta all'ufficio per mandare la lista. */
   var WEBHOOK="https://iymxkvrgkhfaqcyxjsyz.supabase.co/functions/v1/contatti";
   var NUMERO_WA="3908118653202";
   var PDF="lista-vendere-casa-napoli.pdf";
@@ -364,13 +363,12 @@ h2{font:600 clamp(28px,7vw,42px)/1.08 var(--sans);letter-spacing:-.02em;margin:1
       if(window.dataLayer)dataLayer.push({event:'lead_vendo',consenso_whatsapp:cWa,consenso_email:cEmail,valutazione:cVal});
       if(window.gtag)gtag('event','generate_lead',{lead_source:'vendo'});
       if(window.fbq)fbq('track','Lead');
-      var testo='VENDO '+codice+' · Ciao, vorrei la lista per vendere casa.';
+      var testo='Ciao, mandami la lista per vendere casa.';
       var wa='https://wa.me/'+NUMERO_WA+'?text='+encodeURIComponent(testo);
       document.getElementById('box').innerHTML=
         '<div class="passo2"><h3>Ultimo passo, '+esc(nome)+'.</h3>'+
-        '<ol><li>Premi il bottone: si apre WhatsApp con il messaggio già scritto.</li><li>Invialo così com\'è.</li><li>La lista ti arriva in chat, in PDF.</li></ol>'+
+        '<ol><li>Premi il bottone: si apre WhatsApp con il messaggio già scritto.</li><li>Invialo dal numero che hai scritto qui.</li><li>La lista ti arriva in chat, in PDF.</li></ol>'+
         '<a class="btn btn-wa" id="apri-wa" href="'+wa+'" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 1 1 12 21.8zm8.4-18.3A11.8 11.8 0 0 0 1.7 17.8L0 24l6.3-1.7A11.8 11.8 0 0 0 24 11.9c0-3.2-1.2-6.2-3.6-8.4z"/></svg>Apri WhatsApp e invia</a>'+
-        '<p class="informativa" style="margin-top:12px">Nel messaggio c\'è il codice <span class="codice">'+codice+'</span>: collega la chat alla tua richiesta.</p>'+
         '<p class="dopo" id="dopo">WhatsApp non si è aperto? <a href="'+PDF+'" download>Scarica qui la lista</a>.</p>'+
         (prova?'<p class="msg err">Prova: niente è stato inviato (pagina fuori da fondocasahub.com). I dati sono nella console.</p>':'')+'</div>';
       document.getElementById('apri-wa').addEventListener('click',function(){

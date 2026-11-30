@@ -9,8 +9,8 @@
 //          WHATSAPP_AUTOMATICO="si" quando ManyChat manda il PDF da solo (allora niente email «mandate il PDF»).
 //
 // Azioni (POST, JSON oppure form):
-//   richiedi    pagina dei regali (/vendo): nome, numero, caselle → riga + codice per il messaggio «VENDO 4768»
-//   verifica    ManyChat WhatsApp, quando arriva «VENDO 4768»: numero verificato, risponde con il link del PDF   [chiave]
+//   richiedi    pagina dei regali (/vendo): nome, numero, caselle → riga in «contatti»
+//   verifica    ManyChat WhatsApp, quando arriva «Ciao, mandami la lista…»: abbina il numero al modulo, risponde con il PDF [chiave]
 //   richiamami  ManyChat WhatsApp, la persona risponde SÌ a «vuoi che ti chiamiamo?»: diventa da chiamare     [chiave]
 //   stop        ManyChat WhatsApp, la persona scrive STOP: revoca tutto                                       [chiave]
 //   sito        modulo dei siti degli immobili (al posto di FC 7 sul server di Sensoria); senza «azione» basta «immobile»
@@ -32,8 +32,12 @@ const MAKE_VENDITORI = "https://hook.eu1.make.com/7fqc30vc6gfaqi4vgsi9neyrwijpxg
 const MAKE_ACQUIRENTI = "https://hook.eu1.make.com/lkvlgk1e2yr78s3o2nt2l24h2qbt8f56";
 
 // I regali. Per aggiungerne uno: PDF in public/<regalo>/ e una riga qui (e la parola in ManyChat).
-const REGALI: Record<string, { titolo: string; pdf: string; interessi: string[] }> = {
-  vendo: { titolo: "Vendere casa da solo a Napoli: la lista completa", pdf: `${SITO}/vendo/lista-vendere-casa-napoli.pdf`, interessi: ["vendere"] },
+// messaggio = quello che la pagina scrive su WhatsApp; frase = come lo riconosce la porta se ManyChat non dice il regalo.
+const REGALI: Record<string, { titolo: string; pdf: string; interessi: string[]; messaggio: string; frase: RegExp }> = {
+  vendo: {
+    titolo: "Vendere casa da solo a Napoli: la lista completa", pdf: `${SITO}/vendo/lista-vendere-casa-napoli.pdf`, interessi: ["vendere"],
+    messaggio: "Ciao, mandami la lista per vendere casa.", frase: /mandami la lista|lista per vendere/i,
+  },
 };
 
 const cors = {
@@ -157,7 +161,7 @@ Deno.serve(async (req) => {
           }));
         } else if (Deno.env.get("WHATSAPP_AUTOMATICO") !== "si") {
           lavori.push(mandaEmail([NOTIFICHE], `Regalo ${regalo.toUpperCase()}: mandare il PDF su WhatsApp`,
-            avvisoInterno(`Quando arriva su WhatsApp «${regalo.toUpperCase()} ${codice}», rispondete con il PDF`, [
+            avvisoInterno(`Quando ${nome} scrive su WhatsApp «${R.messaggio}» dal ${telefono}, rispondete con il PDF`, [
               ["Nome", nome], ["Cellulare", telefono], ["Marketing", consensi(cWa, cEmail)],
             ], `PDF: <a href="${R.pdf}">${esc(R.titolo)}</a>. Non è da chiamare: ha chiesto solo il regalo.`)));
         }
@@ -200,22 +204,22 @@ Deno.serve(async (req) => {
         return risposta({ ok: true });
       }
 
-      // verifica: «VENDO 4768» → riga del modulo, numero verificato, link del PDF
+      // verifica: arriva «Ciao, mandami la lista…» → si abbina al modulo dal numero (la persona scrive dal numero che ha
+      // lasciato), riga aggiornata, numero verificato, link del PDF. ManyChat manda "regalo" (es. "vendo"); se manca, si
+      // riconosce dalla frase. Un codice di 4 cifre nel messaggio, se c'è, è solo una riserva.
       const msg = testo(body.testo ?? body.messaggio, 300);
-      const m = msg.match(/([A-Za-z]+)\D*(\d{4})?/);
-      const regalo = (testo(body.regalo, 30) || (m?.[1] ?? "")).toLowerCase();
-      const codice = m?.[2] ?? "";
+      const regalo = (testo(body.regalo, 30) || Object.keys(REGALI).find((k) => REGALI[k].frase.test(msg)) || "").toLowerCase();
+      const codice = msg.match(/\b(\d{4})\b/)?.[1] ?? "";
       const R = REGALI[regalo];
       if (!R) return risposta({ ok: true, trovato: false, regalo: null });
       const settimana = new Date(Date.now() - 7 * 86400e3).toISOString();
-      const cerca = async (conNumero: boolean) => {
-        let q = db.from("contatti").select("id, nome, consenso_whatsapp_il, da_chiamare")
-          .eq("fonte", "regalo").eq("regalo", regalo).eq("codice_richiesta", codice).gte("creato_il", settimana);
-        if (conNumero) q = q.eq("telefono", tel);
-        const { data } = await q.order("id", { ascending: false }).limit(1).maybeSingle();
+      const cerca = async (campo: "telefono" | "codice_richiesta", valore: string) => {
+        const { data } = await db.from("contatti").select("id, nome, consenso_whatsapp_il, da_chiamare")
+          .eq("fonte", "regalo").eq("regalo", regalo).eq(campo, valore).gte("creato_il", settimana)
+          .order("id", { ascending: false }).limit(1).maybeSingle();
         return data;
       };
-      const riga = codice ? ((tel ? await cerca(true) : null) ?? await cerca(false)) : null;
+      const riga = (tel ? await cerca("telefono", tel) : null) ?? (codice ? await cerca("codice_richiesta", codice) : null);
       if (riga) {
         await db.from("contatti").update({ telefono_whatsapp: tel || null, whatsapp_verificato_il: ora, regalo_inviato_il: ora }).eq("id", riga.id);
       } else {

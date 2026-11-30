@@ -1,12 +1,12 @@
 // Edge Function "riepilogo-giornata"
-// Ogni sera (lun-ven, 21:00 ora di Roma) manda a ogni collaboratore il riepilogo dei contatti del giorno
+// Ogni sera (lun-ven, 22:00 ora di Roma; fino al 30/11/2026 alle 21) manda a ogni collaboratore il riepilogo dei contatti del giorno
 // presi da "La mia giornata" (produttivita_giorno): al collaboratore, al suo manager di riferimento e,
 // per conoscenza, a info@fondocasahub.com. Chi non ha compilato riceve un sollecito, sempre con il manager in copia.
 // Manager di riferimento: il Team Manager attivo del team; se manca (o se il collaboratore è lui) lo Store Manager.
 //
 // Chiamate:
 //   { "azione": "invia" }             dal cron (supabase/area-agenti-riepilogo-giornata.sql): parte solo se a Roma
-//                                     sono le 21 di un giorno feriale, così il doppio orario del cron (ora legale
+//                                     sono le 22 di un giorno feriale, così il doppio orario del cron (ora legale
 //                                     e solare) manda una sola volta.
 //   { "azione": "prova", "data": "AAAA-MM-GG" }   manda tutte le email del giorno SOLO a info@fondocasahub.com,
 //                                     con i destinatari veri scritti in cima: serve a controllare prima di attivare.
@@ -21,7 +21,7 @@ import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
 const CONOSCENZA = "info@fondocasahub.com";
 const MITTENTE = "FondoCasa Hub - Area Agenti <info@fondocasahub.com>";
 const PAGINA = "https://www.fondocasahub.com/area-agenti/giornata";
-const ORA_INVIO = 21;
+const ORA_INVIO = 22; // scadenza dei dati della giornata: 22:00 (deciso da Nicola il 30/11/2026)
 const LOTTO = 2;
 
 // Stessi valori di src/area-agenti/produttivita.js (calcolatore di "La mia giornata").
@@ -140,7 +140,7 @@ function email(p: { nome: string; data: string; compilato: boolean; oggi: number
   const { nome, data, compilato, oggi, obiettivoGiorno, settimana, giorniSettimana, mese, giorniMese } = p;
   const intro = compilato
     ? `Ecco il riepilogo dei contatti di <strong>${esc(dataLunga(data))}</strong>, dal tuo diario "La mia giornata".`
-    : `<strong style="color:#B3261E">Giornata non compilata.</strong> In "La mia giornata" non risultano dati per <strong>${esc(dataLunga(data))}</strong>. Inseriscili adesso: quello che non è registrato non conta nei numeri della riunione e degli One to One.`;
+    : `<strong style="color:#B3261E">Giornata non compilata.</strong> In "La mia giornata" non risultano dati per <strong>${esc(dataLunga(data))}</strong>. Inseriscili adesso: hai tempo fino a mezzanotte. Se domattina il diario di oggi manca, l'area riservata resta bloccata finché non lo completi, e quello che non è registrato non conta nei numeri della riunione e degli One to One.`;
   const tabella = `<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #E6DFD2;font-size:14px">
 <tr style="background:#0A1628;color:#FCFDFD"><th align="left" style="padding:8px 10px">Contatti</th><th align="right" style="padding:8px 10px">Fatti</th><th align="right" style="padding:8px 10px">Obiettivo</th><th align="right" style="padding:8px 10px">%</th></tr>
 ${riga("Oggi", oggi, obiettivoGiorno, obiettivoGiorno > MINIMO_CONTATTI_HUB ? `obiettivo personale; minimo HUB ${MINIMO_CONTATTI_HUB}` : `minimo HUB ${MINIMO_CONTATTI_HUB} al giorno`)}
@@ -154,7 +154,7 @@ ${riga("Mese (dal 1°)", mese, obiettivoGiorno * giorniMese, `${giorniMese} gior
 ${p.avvisoProva ? `<tr><td style="padding:12px 20px;background:#FFF4D6;font-size:13px">${p.avvisoProva}</td></tr>` : ""}
 <tr><td style="padding:16px 20px;font-size:14px;line-height:1.5">${intro}</td></tr>
 <tr><td style="padding:0 20px 16px">${tabella}</td></tr>
-<tr><td style="padding:0 20px 18px;font-size:13px;line-height:1.5;color:#5B6577">Verde: obiettivo raggiunto · giallo: oltre il 70% · rosso: sotto il 70%.<br><a href="${PAGINA}" style="color:#B08A2E;font-weight:bold">Apri "La mia giornata"</a> per aggiornare i dati (entro le 19:00 di ogni giorno).</td></tr>
+<tr><td style="padding:0 20px 18px;font-size:13px;line-height:1.5;color:#5B6577">Verde: obiettivo raggiunto · giallo: oltre il 70% · rosso: sotto il 70%.<br><a href="${PAGINA}" style="color:#B08A2E;font-weight:bold">Apri "La mia giornata"</a> per aggiornare i dati (entro le 22:00 di ogni giorno).</td></tr>
 <tr><td align="center" style="background:#0A1628;padding:18px 20px 10px"><img src="https://www.fondocasahub.com/images/email/piedino-email.png" width="440" alt="Fondocasa · wunit.it · Henia" style="display:block;width:100%;max-width:440px;height:auto;border:0"></td></tr>
 <tr><td align="center" style="background:#0A1628;padding:4px 20px 16px;font-size:11px;color:#C9CED8">FC Punto Hub Srl · Via Pietro Mascagni 35, Napoli · Email automatica dall'Area Agenti.</td></tr>
 </table></div>`;
@@ -168,7 +168,7 @@ Deno.serve(async (req) => {
     if (!prova && body.azione !== "invia") return risposta({ errore: "Azione non valida" }, 400);
     const adesso = adessoRoma();
     const data: string = (prova || body.continua) && /^\d{4}-\d{2}-\d{2}$/.test(body.data ?? "") ? body.data : adesso.data;
-    // I blocchi successivi (continua) possono finire dopo le 21: valgono fino alle 22 dello stesso giorno.
+    // I blocchi successivi (continua) possono finire dopo le 22: valgono fino alle 23 dello stesso giorno.
     const orarioOk = data === adesso.data && (adesso.ora === ORA_INVIO || (body.continua && adesso.ora === ORA_INVIO + 1));
     if (!prova && (!orarioOk || giornoSettimana(data) === 0 || giornoSettimana(data) === 6))
       return risposta({ ok: true, saltato: `a Roma sono le ${adesso.ora} del ${adesso.data}` });

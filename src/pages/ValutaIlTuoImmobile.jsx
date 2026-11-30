@@ -56,6 +56,7 @@ const EMPTY_FORM = {
   telefono: "",
   email: "",
   privacy: false,
+  marketing: false,
 };
 
 const styles = `
@@ -204,6 +205,7 @@ export default function ValutaIlTuoImmobile() {
           telefono: form.telefono,
           email: form.email,
           privacy: form.privacy,
+          marketing_consent: form.marketing ? "Sì" : "No",
           timestamp: new Date().toISOString(),
         }),
       });
@@ -412,6 +414,10 @@ export default function ValutaIlTuoImmobile() {
                   <div className="v-privacy-row">
                     <input type="checkbox" checked={form.privacy} onChange={(e) => set("privacy")(e.target.checked)} />
                     <span>Acconsento al trattamento dei dati personali ai sensi del GDPR per essere ricontattato da FondoCasa Hub. <a href="/privacy">Privacy Policy</a> *</span>
+                  </div>
+                  <div className="v-privacy-row">
+                    <input type="checkbox" checked={form.marketing} onChange={(e) => set("marketing")(e.target.checked)} />
+                    <span>Voglio ricevere novità e proposte di FCpuntoHUB per email e WhatsApp (facoltativo).</span>
                   </div>
                   {showErrors && !stepValid[4] && <p className="v-error">Compila tutti i campi obbligatori con dati validi e accetta la privacy per inviare.</p>}
                 </>

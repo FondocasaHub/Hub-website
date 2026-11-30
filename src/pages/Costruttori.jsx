@@ -191,7 +191,7 @@ const TICKER_ITEMS = [
 ];
 
 export default function Costruttori() {
-  const [form, setForm] = useState({ nome:"", telefono:"", email:"", cantiere:"", unita:"", zona:"", messaggio:"" });
+  const [form, setForm] = useState({ nome:"", telefono:"", email:"", cantiere:"", unita:"", zona:"", messaggio:"", marketing:false });
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
 
   useEffect(() => {
@@ -223,7 +223,7 @@ export default function Costruttori() {
       await fetch(MAKE_WEBHOOK, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ source: "landing-costruttori", ...form, timestamp: new Date().toISOString() })
+        body: JSON.stringify({ source: "landing-costruttori", ...form, marketing_consent: form.marketing ? "Sì" : "No", timestamp: new Date().toISOString() })
       });
       setStatus("success");
     } catch {
@@ -629,7 +629,11 @@ export default function Costruttori() {
                   <div className="c-field"><label>Zona / Comune</label><input value={form.zona} onChange={set("zona")} placeholder="es. Napoli – Vomero"/></div>
                   <div className="c-field c-form-full"><label>Messaggio (opzionale)</label><textarea value={form.messaggio} onChange={set("messaggio")} placeholder="Raccontaci brevemente il tuo progetto..."/></div>
                 </div>
-                <p className="c-privacy">Inviando il modulo acconsenti al trattamento dei dati personali ai sensi del GDPR. <a href="/privacy">Privacy Policy</a></p>
+                <label className="c-privacy" style={{ display: "flex", gap: 10, alignItems: "flex-start", cursor: "pointer" }}>
+                  <input type="checkbox" checked={form.marketing} onChange={(e) => setForm((f) => ({ ...f, marketing: e.target.checked }))} style={{ marginTop: 2, accentColor: "#C9A84C" }} />
+                  <span>Voglio ricevere novità e proposte di FCpuntoHUB per email e WhatsApp (facoltativo).</span>
+                </label>
+                <p className="c-privacy">Inviando il modulo ci chiedi di ricontattarti: usiamo i tuoi dati solo per questa richiesta. <a href="/privacy">Privacy Policy</a></p>
                 <button className="c-btn-submit" onClick={handleSubmit} disabled={status==="sending"}>
                   {status==="sending" ? "⏳ Invio in corso..." : "→ Richiedi Consulenza Gratuita"}
                 </button>

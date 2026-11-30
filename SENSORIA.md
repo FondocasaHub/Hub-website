@@ -233,9 +233,11 @@ mai condizione per avere il regalo.
 
 ### 8.3 Cosa ti chiediamo
 1. Esegui `supabase/contatti.sql` nel SQL Editor.
-2. Pubblica la funzione `contatti` con **Verify JWT disattivato** (come `hub24-newsletter`) e aggiungi il secret
-   `CONTATTI_CHIAVE` (te lo passa Jgio: è la chiave che userà ManyChat). Facoltativi: `AVVISI_IMMOBILI` (altre email per i
-   contatti degli immobili, separate da virgola), `WHATSAPP_AUTOMATICO=si` quando ManyChat manderà il PDF da solo.
+2. Pubblica la funzione `contatti` con **Verify JWT disattivato** (come `hub24-newsletter`). Per `/vendo` e i siti degli
+   immobili non serve altro. **Più avanti**, quando colleghiamo ManyChat (WhatsApp e parole degli immobili), aggiungi il
+   secret `CONTATTI_CHIAVE`: è la password che ManyChat manda con ogni richiesta, così solo ManyChat può segnare un
+   numero come verificato, da chiamare o «STOP». Facoltativi: `AVVISI_IMMOBILI` (altre email per i contatti degli
+   immobili, separate da virgola), `WHATSAPP_AUTOMATICO=si` quando ManyChat manderà il PDF da solo.
 3. Unisci la PR: `/vendo` va online. Finché l'API WhatsApp non c'è, l'ufficio riceve un'email per ogni richiesta e manda
    il PDF a mano quando arriva il messaggio «VENDO + codice» sul WhatsApp dello store.
 4. **Make e Brevo**: la porta manda a Make («Vendi casa» e «Cerca casa») solo chi ha chiesto la valutazione o ha lasciato

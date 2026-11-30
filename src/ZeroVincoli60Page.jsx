@@ -24,6 +24,7 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
     telefono: '',
     indirizzo: '',
     privacy: false,
+    marketing: false,
   });
   const [formStatus, setFormStatus] = useState('idle'); // idle | loading | success | error
   const [errorMsg, setErrorMsg] = useState('');
@@ -128,6 +129,7 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
         telefono: formData.telefono.trim(),
         indirizzo: formData.indirizzo.trim(),
         categoria: 'Zero-Vincoli-60',
+        marketing_consent: formData.marketing ? 'Sì' : 'No',
       };
       const res = await fetch('https://hook.eu1.make.com/b6m4govnf6kvwdigs3kqdffpjm3asoxv', {
         method: 'POST',
@@ -760,6 +762,19 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
                   <span onClick={() => navigate("privacy")} style={{ color: GOLD, textDecoration: 'underline', cursor: 'pointer' }}>
                     Leggi la privacy policy.
                   </span>
+                </label>
+              </div>
+              <div style={{ marginTop: 12, display: 'flex', alignItems: 'flex-start', gap: 12 }}>
+                <input
+                  type="checkbox"
+                  name="marketing"
+                  id="marketing"
+                  checked={formData.marketing}
+                  onChange={handleChange}
+                  style={{ marginTop: 2, accentColor: GOLD, width: 16, height: 16, cursor: 'pointer', flexShrink: 0 }}
+                />
+                <label htmlFor="marketing" style={{ fontSize: 13, color: '#5a6a7a', lineHeight: 1.55, cursor: 'pointer' }}>
+                  Voglio ricevere novità e proposte di FCpuntoHUB per email e WhatsApp (facoltativo).
                 </label>
               </div>
 

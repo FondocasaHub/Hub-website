@@ -1712,7 +1712,7 @@ export function CominciaQuiPage({ colors }) {
   const [step, setStep] = useState(1);
   const [data, setData] = useState({
     obiettivo: "", tempi: "", zona: "",
-    nome: "", telefono: "", email: "", privacy: false
+    nome: "", telefono: "", email: "", privacy: false, marketing: false
   });
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
@@ -1735,6 +1735,7 @@ export function CominciaQuiPage({ colors }) {
           obiettivo: data.obiettivo,
           tempi: data.tempi,
           zona: data.zona,
+          marketing_consent: data.marketing ? 'Sì' : 'No',
           _subject: 'Lead qualificato HUB Napoli – Comincia Da Qui',
           _replyto: data.email,
         })
@@ -1870,6 +1871,10 @@ export function CominciaQuiPage({ colors }) {
                     <label style={{ display: "flex", gap: 10, fontSize: 12, color: "rgba(10,31,61,0.7)", marginTop: 4 }}>
                       <input type="checkbox" checked={data.privacy} onChange={e => setData({...data, privacy: e.target.checked})} />
                       <span>Acconsento al trattamento dei dati ai sensi del GDPR per essere ricontattato</span>
+                    </label>
+                    <label style={{ display: "flex", gap: 10, fontSize: 12, color: "rgba(10,31,61,0.7)" }}>
+                      <input type="checkbox" checked={data.marketing} onChange={e => setData({...data, marketing: e.target.checked})} />
+                      <span>Voglio ricevere novità e proposte di FCpuntoHUB per email e WhatsApp (facoltativo).</span>
                     </label>
                     <button
                       className="btn-gold"

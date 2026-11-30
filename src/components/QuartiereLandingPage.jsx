@@ -212,7 +212,7 @@ export default function QuartiereLandingPage({
   // in fondo alla pagina: [{ name: "Chiaia", slug: "chiaia" }, ...].
   nearbyAreas = [],
 }) {
-  const [form, setForm] = useState({ nome: "", telefono: "", email: "", indirizzo: "", messaggio: "" });
+  const [form, setForm] = useState({ nome: "", telefono: "", email: "", indirizzo: "", messaggio: "", marketing: false });
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
   const [openFaq, setOpenFaq] = useState(null);
 
@@ -252,6 +252,7 @@ export default function QuartiereLandingPage({
           note: form.messaggio || "—",
           quartiere,
           pagina: `landing-agenzia-immobiliare-${slug}`,
+          marketing_consent: form.marketing ? "Sì" : "No",
           timestamp: new Date().toISOString(),
         }),
       });
@@ -480,7 +481,11 @@ export default function QuartiereLandingPage({
                   <div className="q-field q-form-full"><label>Indirizzo immobile</label><input value={form.indirizzo} onChange={set("indirizzo")} placeholder={`es. Via Esempio 12, ${quartiere}`}/></div>
                   <div className="q-field q-form-full"><label>Messaggio (opzionale)</label><textarea value={form.messaggio} onChange={set("messaggio")} placeholder="Raccontaci brevemente la tua richiesta..."/></div>
                 </div>
-                <p className="q-privacy">Inviando il modulo acconsenti al trattamento dei dati personali ai sensi del GDPR. <a href="/privacy">Privacy Policy</a></p>
+                <label className="q-privacy" style={{ display: "flex", gap: 10, alignItems: "flex-start", cursor: "pointer" }}>
+                  <input type="checkbox" checked={form.marketing} onChange={(e) => setForm((f) => ({ ...f, marketing: e.target.checked }))} style={{ marginTop: 2, accentColor: "#C9A84C" }} />
+                  <span>Voglio ricevere novità e proposte di FCpuntoHUB per email e WhatsApp (facoltativo).</span>
+                </label>
+                <p className="q-privacy">Inviando il modulo ci chiedi di ricontattarti: usiamo i tuoi dati solo per questa richiesta. <a href="/privacy">Privacy Policy</a></p>
                 <button className="q-btn-submit" onClick={handleSubmit} disabled={status==="sending"}>
                   {status==="sending" ? "⏳ Invio in corso..." : "→ Richiedi Valutazione Gratuita"}
                 </button>

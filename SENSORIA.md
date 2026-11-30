@@ -237,7 +237,8 @@ mai condizione per avere il regalo.
    immobili non serve altro. **Più avanti**, quando colleghiamo ManyChat (WhatsApp e parole degli immobili), aggiungi il
    secret `CONTATTI_CHIAVE`: è la password che ManyChat manda con ogni richiesta, così solo ManyChat può segnare un
    numero come verificato, da chiamare o «STOP». Facoltativi: `AVVISI_IMMOBILI` (altre email per i contatti degli
-   immobili, separate da virgola), `WHATSAPP_AUTOMATICO=si` quando ManyChat manderà il PDF da solo.
+   immobili, separate da virgola), `WHATSAPP_AUTOMATICO=si` quando ManyChat manderà il PDF da solo, `BREVO_API_KEY` se volete
+   che lo STOP metta la persona nella lista nera delle email anche in Brevo.
 3. Unisci la PR: `/vendo` va online. Finché l'API WhatsApp non c'è, l'ufficio riceve un'email per ogni richiesta e manda
    il PDF a mano quando arriva il messaggio «Ciao, mandami la lista per vendere casa.» sul WhatsApp dello store.
 4. **Make e Brevo**: la porta manda a Make («Vendi casa» e «Cerca casa») solo chi ha chiesto la valutazione o ha lasciato
@@ -251,4 +252,9 @@ mai condizione per avere il regalo.
   ManyChat: da quel momento FC 7 e FC 8 sul nostro n8n si spengono.
 - WhatsApp: ManyChat chiama la porta con `azione: "verifica"` quando arriva «Ciao, mandami la lista…» (abbina il numero
   al modulo e risponde con il link del PDF),
-  `richiamami` quando la persona risponde SÌ, `stop` quando scrive STOP.
+  `richiamami` quando la persona risponde SÌ, `stop` quando scrive STOP. Lo STOP vale per tutto il marketing di FC: segna
+  la revoca in `contatti`, disiscrive da HUB 24 (email) e toglie i consensi WhatsApp e offerte in `hub24_iscritti`, e con
+  `BREVO_API_KEY` mette l'email nella lista nera di Brevo.
+- Protezioni dei moduli pubblici (`richiedi`, `sito`): limite di 5 invii in 10 minuti per indirizzo, doppioni entro 10
+  minuti, al massimo 3 contatti al giorno dallo stesso telefono sui siti degli immobili, e un modulo che non arriva da un
+  browser (senza Origin) o da un'altra origine si salva come prova, senza email né Make.

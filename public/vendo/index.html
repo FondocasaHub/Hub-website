@@ -279,7 +279,7 @@ h2{font:600 clamp(28px,7vw,42px)/1.08 var(--sans);letter-spacing:-.02em;margin:1
         </div>
 
         <div class="trappola" aria-hidden="true"><label for="sito">Lascia vuoto</label><input id="sito" name="sito" type="text" tabindex="-1" autocomplete="off"></div>
-        <p class="informativa">FC Punto Hub usa nome e numero per mandarti la lista e, solo se hai spuntato le caselle, per le comunicazioni che hai scelto. Ti chiamiamo solo se ce lo chiedi. Puoi cambiare idea quando vuoi scrivendo STOP. <a href="/privacy" target="_blank" rel="noopener">Informativa privacy</a>.</p>
+        <p class="informativa">FC Punto Hub usa nome e numero per mandarti la lista e, solo se hai spuntato le caselle, per le comunicazioni che hai scelto. Ti chiamiamo solo se ce lo chiedi. Puoi cambiare idea quando vuoi: scrivi STOP su WhatsApp e non ti mandiamo più niente, né lì né per email. <a href="/privacy" target="_blank" rel="noopener">Informativa privacy</a>.</p>
         <button class="btn btn-navy" id="invia" type="submit">Mandamela su WhatsApp</button>
         <p class="msg" id="msg" role="alert"></p>
       </form>
@@ -351,9 +351,8 @@ h2{font:600 clamp(28px,7vw,42px)/1.08 var(--sans);letter-spacing:-.02em;margin:1
     if(cEmail&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return errore("Controlla l'email, o togli la spunta.",form.email);
     if(cVal&&!zona)return errore('Scrivi la via o il quartiere della casa, o togli la spunta.',form.zona);
     if(form.sito.value)return; // campo esca: bot
-    var codice=String(Math.floor(1000+Math.random()*9000));
     var dati={
-      regalo:'vendo',codice:codice,nome:nome,telefono:tel,
+      regalo:'vendo',nome:nome,telefono:tel,
       consenso_whatsapp:cWa,consenso_email:cEmail,email:cEmail?email:'',
       valutazione:cVal,zona:cVal?zona:'',versione_testi:VERSIONE_TESTI,
       utm_source:utm.utm_source,utm_medium:utm.utm_medium,utm_campaign:utm.utm_campaign,utm_content:utm.utm_content,utm_term:utm.utm_term,

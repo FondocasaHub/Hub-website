@@ -16,7 +16,6 @@ create table if not exists public.contatti (
   fonte                  text not null check (fonte in ('regalo','sito-immobile','social','whatsapp')),
   canale                 text,                 -- sito, instagram, facebook, whatsapp, tiktok
   regalo                 text,                 -- vendo, agenzia, zero… (pagina dei regali)
-  codice_richiesta       text,                 -- le 4 cifre del messaggio WhatsApp «VENDO 4768»
   immobile               text,                 -- codice SH-NN o slug del sito dell'immobile
   parola                 text,                 -- parola ManyChat (DIAZ, SALIERI…)
   nome                   text,
@@ -28,7 +27,7 @@ create table if not exists public.contatti (
   consenso_whatsapp_il   timestamptz,          -- novità e proposte su WhatsApp
   consenso_email_il      timestamptz,          -- HUB 24 e proposte per email (poi doppio opt-in di hub24-newsletter)
   testo_consensi         text,                 -- versione dei testi mostrati (es. vendo-2026-11-30)
-  revocato_il            timestamptz,          -- ha scritto STOP o chiesto di non ricevere più niente
+  revocato_il            timestamptz,          -- ha scritto STOP: fuori da tutto il marketing (anche HUB 24 e Brevo)
   marketing              boolean generated always as
                            ((consenso_whatsapp_il is not null or consenso_email_il is not null)) stored,
   da_chiamare            boolean not null default false,
@@ -43,7 +42,6 @@ create table if not exists public.contatti (
   prova                  boolean not null default false
 );
 
-create index if not exists contatti_codice_idx on public.contatti (codice_richiesta) where codice_richiesta is not null;
 create index if not exists contatti_telefono_idx on public.contatti (telefono);
 create index if not exists contatti_ip_idx on public.contatti (ip_hash, creato_il);
 

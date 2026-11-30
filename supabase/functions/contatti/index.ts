@@ -1,18 +1,19 @@
 // Edge Function "contatti" — la porta dei contatti di FC (30/11/2026, proposta Sensoria).
 // Pubblica: va deployata con "Verify JWT" DISATTIVATO (la chiamano le pagine pubbliche e ManyChat).
-// Tabella: supabase/contatti.sql (da eseguire prima). Spiegazione per Nico: SENSORIA.md, sezione 6.
+// Tabella: supabase/contatti.sql (da eseguire prima). Spiegazione per Nico: SENSORIA.md, sezione 8.
 //
 // Secrets: BREVO_SMTP_USER / BREVO_SMTP_PASS (già presenti per hub24-newsletter);
 //          CONTATTI_CHIAVE   chiave condivisa con ManyChat (azioni verifica, richiamami, stop, social);
 //          CONTATTI_SALE     facoltativo, per l'impronta dell'IP usata nel limite di invii;
 //          AVVISI_IMMOBILI   facoltativo, email in più (separate da virgola) per i contatti dei siti degli immobili;
-//          WHATSAPP_AUTOMATICO="si" quando ManyChat manda il PDF da solo (allora niente email «mandate il PDF»).
+//          WHATSAPP_AUTOMATICO="si" quando ManyChat manda il PDF da solo (allora niente email «mandate il PDF»);
+//          BREVO_API_KEY     facoltativo: con STOP la persona viene messa nella lista nera delle email anche in Brevo.
 //
 // Azioni (POST, JSON oppure form):
 //   richiedi    pagina dei regali (/vendo): nome, numero, caselle → riga in «contatti»
 //   verifica    ManyChat WhatsApp, quando arriva «Ciao, mandami la lista…»: abbina il numero al modulo, risponde con il PDF [chiave]
 //   richiamami  ManyChat WhatsApp, la persona risponde SÌ a «vuoi che ti chiamiamo?»: diventa da chiamare     [chiave]
-//   stop        ManyChat WhatsApp, la persona scrive STOP: revoca tutto                                       [chiave]
+//   stop        ManyChat WhatsApp, la persona scrive STOP: revoca qui, in HUB 24 (email e WhatsApp) e in Brevo [chiave]
 //   sito        modulo dei siti degli immobili (al posto di FC 7 sul server di Sensoria); senza «azione» basta «immobile»
 //   social      ManyChat Instagram/Facebook, parola di un immobile (al posto di FC 8)                         [chiave]
 //
@@ -20,7 +21,8 @@
 //   marketing   = consenso WhatsApp e/o email: HUB 24, novità e proposte (l'email passa dal doppio opt-in di HUB 24);
 //   da_chiamare = ha CHIESTO di essere richiamato (valutazione, modulo di un immobile, numero lasciato in chat, SÌ).
 // Chi ha chiesto solo il regalo riceve il regalo e basta: niente email, WhatsApp o chiamate commerciali.
-// Prove: nome o stato con «prova», "prova": "si", oppure una pagina fuori da fondocasahub.com → si salva, nessun avviso.
+// Prove: nome o stato con «prova», "prova": "si", una pagina o un'origine fuori da fondocasahub.com, oppure un modulo
+// (richiedi, sito) arrivato senza intestazione Origin, cioè non da un browser → si salva, nessun avviso e niente Make.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 import { esc, avvisoInterno, mandaEmail } from "../_shared/email.ts";
@@ -78,12 +80,13 @@ const chiaveOk = (req: Request, body: Record<string, unknown>) => {
   return !!k && (req.headers.get("x-chiave") === k || body.chiave === k);
 };
 
-const eProva = (req: Request, body: Record<string, unknown>) => {
+const eProva = (req: Request, body: Record<string, unknown>, azione: string) => {
   const origine = req.headers.get("origin") ?? "";
   const pagina = String(body.pagina ?? "");
   return /prova/i.test(String(body.nome ?? "")) || /prova/i.test(String(body.stato ?? "")) || vero(body.prova) ||
     (!!origine && !/(^|\.)fondocasahub\.com$/.test(origine.replace(/^https?:\/\//, ""))) ||
-    (/^https?:\/\//.test(pagina) && !/^https?:\/\/(www\.)?fondocasahub\.com\//.test(pagina));
+    (/^https?:\/\//.test(pagina) && !/^https?:\/\/(www\.)?fondocasahub\.com\//.test(pagina)) ||
+    (["richiedi", "sito"].includes(azione) && !origine); // i moduli veri arrivano sempre da un browser
 };
 
 const utmDa = (b: Record<string, unknown>) => {
@@ -104,7 +107,7 @@ Deno.serve(async (req) => {
     const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
     const ora = new Date().toISOString();
     const dieciMinuti = new Date(Date.now() - 10 * 60e3).toISOString();
-    const prova = eProva(req, body);
+    const prova = eProva(req, body, azione);
     const ip_hash = await impronta(req);
 
     // Più di 5 invii in 10 minuti dallo stesso indirizzo: fermo (solo per i moduli delle pagine).
@@ -116,7 +119,7 @@ Deno.serve(async (req) => {
     };
     // Stesso numero per la stessa cosa entro 10 minuti: è un doppione, non si lavora due volte.
     const doppione = async (campo: string, valore: string, telefono: string) => {
-      const { data } = await db.from("contatti").select("id, codice_richiesta")
+      const { data } = await db.from("contatti").select("id")
         .eq("telefono", telefono).eq(campo, valore).gte("creato_il", dieciMinuti)
         .order("id", { ascending: false }).limit(1).maybeSingle();
       return data;
@@ -136,12 +139,11 @@ Deno.serve(async (req) => {
       if (cEmail && !emailValida(email)) return risposta({ errore: "Controlla l'email" }, 400);
       if (await troppi()) return risposta({ errore: "Troppi invii: riprova tra qualche minuto" }, 429);
       const gia = await doppione("regalo", regalo, telefono);
-      if (gia) return risposta({ ok: true, codice: gia.codice_richiesta, doppione: true });
-      const codice = /^\d{4}$/.test(String(body.codice ?? "")) ? String(body.codice) : String(1000 + Math.floor(Math.random() * 9000));
+      if (gia) return risposta({ ok: true, doppione: true });
       const zona = valutazione ? testo(body.zona, 120) : "";
       const agente = testo(body.agente, 30).toLowerCase();
       const { error } = await db.from("contatti").insert({
-        fonte: "regalo", canale: "sito", regalo, codice_richiesta: codice, nome, telefono, email: email || null, zona: zona || null,
+        fonte: "regalo", canale: "sito", regalo, nome, telefono, email: email || null, zona: zona || null,
         consenso_whatsapp_il: cWa ? ora : null, consenso_email_il: cEmail ? ora : null, testo_consensi: testo(body.versione_testi, 40) || null,
         da_chiamare: valutazione, agente: agente || null, utm: utmDa(body), pagina: testo(body.pagina, 200) || null, ip_hash, prova,
       });
@@ -152,7 +154,6 @@ Deno.serve(async (req) => {
           lavori.push(mandaEmail([NOTIFICHE], `Da chiamare: valutazione gratuita (regalo ${regalo.toUpperCase()})`,
             avvisoInterno("Ha chiesto di essere richiamato per una valutazione", [
               ["Nome", nome], ["Cellulare", telefono], ["Casa", zona], ["Regalo", R.titolo], ["Marketing", consensi(cWa, cEmail)],
-              ["Codice WhatsApp", codice],
             ], "Ha chiesto lui la chiamata: si chiama anche se non ha dato il consenso al marketing.")));
           lavori.push(postaMake(MAKE_VENDITORI, {
             categoria: "Vendi casa", origine: `regalo-${regalo}`, nome, email: email || "—", telefono, indirizzo_immobile: zona || "—",
@@ -177,7 +178,7 @@ Deno.serve(async (req) => {
         }
         await Promise.allSettled(lavori);
       }
-      return risposta({ ok: true, codice, prova });
+      return risposta({ ok: true, prova });
     }
 
     /* ---------- WhatsApp (ManyChat) ---------- */
@@ -186,9 +187,26 @@ Deno.serve(async (req) => {
       const tel = normalizzaTelefono(testo(body.telefono, 30));
 
       if (azione === "stop") {
+        // STOP vale per tutto il marketing di FC (revisione di Nico, 30/11): qui, in HUB 24 e, se c'è la chiave, in Brevo.
         if (!tel) return risposta({ errore: "Manca il numero" }, 400);
-        await db.from("contatti").update({ revocato_il: ora }).or(`telefono.eq.${tel},telefono_whatsapp.eq.${tel}`).is("revocato_il", null);
-        return risposta({ ok: true });
+        const filtro = `telefono.eq.${tel},telefono_whatsapp.eq.${tel}`;
+        const { data: righe } = await db.from("contatti").select("email").or(filtro);
+        await db.from("contatti").update({ revocato_il: ora }).or(filtro).is("revocato_il", null); // i consensi restano come storico
+        const { data: iscritti } = await db.from("hub24_iscritti").select("email").eq("telefono", tel);
+        await db.from("hub24_iscritti").update({ consenso_whatsapp_il: null, consenso_offerte_il: null }).eq("telefono", tel);
+        const email = [...new Set([...(righe ?? []), ...(iscritti ?? [])].map((r) => String(r.email ?? "").toLowerCase()).filter(Boolean))];
+        const chiaveBrevo = Deno.env.get("BREVO_API_KEY");
+        await Promise.allSettled(email.flatMap((e) => [
+          // disiscrizione da HUB 24 con l'azione che la funzione ha già
+          fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/hub24-newsletter`, {
+            method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ azione: "disiscrivi", email: e }),
+          }),
+          // Brevo: lista nera delle email per quel contatto (le sequenze di Make non gli scrivono più)
+          ...(chiaveBrevo ? [fetch(`https://api.brevo.com/v3/contacts/${encodeURIComponent(e)}`, {
+            method: "PUT", headers: { "Content-Type": "application/json", "api-key": chiaveBrevo }, body: JSON.stringify({ emailBlacklisted: true }),
+          })] : []),
+        ]));
+        return risposta({ ok: true, email_disiscritte: email.length, brevo: !!chiaveBrevo });
       }
 
       if (azione === "richiamami") {
@@ -204,26 +222,22 @@ Deno.serve(async (req) => {
         return risposta({ ok: true });
       }
 
-      // verifica: arriva «Ciao, mandami la lista…» → si abbina al modulo dal numero (la persona scrive dal numero che ha
-      // lasciato), riga aggiornata, numero verificato, link del PDF. ManyChat manda "regalo" (es. "vendo"); se manca, si
-      // riconosce dalla frase. Un codice di 4 cifre nel messaggio, se c'è, è solo una riserva.
+      // verifica: arriva «Ciao, mandami la lista…» → si abbina al modulo SOLO dal numero (la persona scrive dal numero che
+      // ha lasciato; niente codici). ManyChat manda "regalo" (es. "vendo"); se manca, si riconosce dalla frase.
+      if (!tel) return risposta({ errore: "Manca il numero" }, 400);
       const msg = testo(body.testo ?? body.messaggio, 300);
       const regalo = (testo(body.regalo, 30) || Object.keys(REGALI).find((k) => REGALI[k].frase.test(msg)) || "").toLowerCase();
-      const codice = msg.match(/\b(\d{4})\b/)?.[1] ?? "";
       const R = REGALI[regalo];
       if (!R) return risposta({ ok: true, trovato: false, regalo: null });
       const settimana = new Date(Date.now() - 7 * 86400e3).toISOString();
-      const cerca = async (campo: "telefono" | "codice_richiesta", valore: string) => {
-        const { data } = await db.from("contatti").select("id, nome, consenso_whatsapp_il, da_chiamare")
-          .eq("fonte", "regalo").eq("regalo", regalo).eq(campo, valore).gte("creato_il", settimana)
-          .order("id", { ascending: false }).limit(1).maybeSingle();
-        return data;
-      };
-      const riga = (tel ? await cerca("telefono", tel) : null) ?? (codice ? await cerca("codice_richiesta", codice) : null);
+      const { data: riga } = await db.from("contatti").select("id, nome, consenso_whatsapp_il, da_chiamare")
+        .eq("fonte", "regalo").eq("regalo", regalo).eq("telefono", tel).gte("creato_il", settimana)
+        .order("id", { ascending: false }).limit(1).maybeSingle();
       if (riga) {
-        await db.from("contatti").update({ telefono_whatsapp: tel || null, whatsapp_verificato_il: ora, regalo_inviato_il: ora }).eq("id", riga.id);
+        await db.from("contatti").update({ telefono_whatsapp: tel, whatsapp_verificato_il: ora, regalo_inviato_il: ora }).eq("id", riga.id);
       } else {
-        await db.from("contatti").insert({ fonte: "whatsapp", canale: "whatsapp", regalo, codice_richiesta: codice || null, nome: testo(body.nome, 80) || null, telefono_whatsapp: tel || null, whatsapp_verificato_il: ora, regalo_inviato_il: ora, prova });
+        // ha scritto senza passare dal modulo (o da un altro numero): il regalo lo riceve, ma senza consensi
+        await db.from("contatti").insert({ fonte: "whatsapp", canale: "whatsapp", regalo, nome: testo(body.nome, 80) || null, telefono_whatsapp: tel, whatsapp_verificato_il: ora, regalo_inviato_il: ora, prova });
       }
       return risposta({
         ok: true, trovato: !!riga, regalo, titolo: R.titolo, pdf: R.pdf, nome: riga?.nome ?? null,
@@ -240,6 +254,10 @@ Deno.serve(async (req) => {
       if (await troppi()) return risposta({ errore: "Troppi invii: riprova tra qualche minuto" }, 429);
       const immobile = testo(body.codice || body.immobile, 80);
       if (await doppione("immobile", immobile, telefono)) return risposta({ ok: true, doppione: true });
+      // Limite per numero (revisione di Nico): più di 3 contatti dallo stesso telefono in 24 ore non si lavorano.
+      const { count: oggi } = await db.from("contatti").select("id", { count: "exact", head: true })
+        .eq("telefono", telefono).eq("fonte", "sito-immobile").gte("creato_il", new Date(Date.now() - 86400e3).toISOString());
+      if ((oggi ?? 0) >= 3) return risposta({ ok: true, limite: true });
       const email = emailValida(testo(body.email, 200)) ? testo(body.email, 200).toLowerCase() : null;
       const risposte: Record<string, string> = {};
       for (const k of ["quando", "vendere", "entro_vendita", "mutuo", "categoria", "temperatura", "compravendita", "titolo_pagina", "stato", "slug"])

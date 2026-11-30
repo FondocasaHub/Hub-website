@@ -121,7 +121,7 @@ grant execute on function public.mio_ruolo(), public.mio_reparto(), public.sono_
 
 -- STRUMENTI INIZIALI --------------------------------------------------
 insert into public.strumenti (nome, url, categoria, descrizione, ordine) values
-  ('Vendilo CRM', 'https://vendilo.agentestrategico.it/login', 'crm', 'Gestione clienti e immobili — inserimento dati ogni giorno alle 19:00', 1),
+  ('Vendilo CRM', 'https://vendilo.agentestrategico.it/login', 'crm', 'Gestione clienti e immobili — inserimento dati ogni giorno entro le 22:00', 1),
   ('euromq', 'https://desk.euromq.it/auth/login', 'produttivita', 'Valutazioni immobiliari in autonomia', 1),
   ('Getrix', 'https://www.getrix.it/', 'produttivita', 'Gestionale annunci e pubblicazione sui portali', 2),
   ('Idealista', 'https://www.idealista.it/', 'produttivita', 'Portale annunci e richieste clienti', 3),

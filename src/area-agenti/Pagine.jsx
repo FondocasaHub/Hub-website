@@ -333,7 +333,7 @@ export function Istruzioni({ strumenti }) {
 export function Crm({ strumenti }) {
   return (
     <>
-      <Intestazione occhiello="CRM" titolo="Vendilo CRM" testo="Ogni contatto, notizia e immobile va inserito in Vendilo. Ogni giorno alle 19:00 aggiorna i dati della giornata." />
+      <Intestazione occhiello="CRM" titolo="Vendilo CRM" testo="Ogni contatto, notizia e immobile va inserito in Vendilo. Ogni giorno entro le 22:00 aggiorna i dati della giornata." />
       {strumenti.map((s) => (
         <section key={s.id} className="aa-card aa-crm">
           <div>

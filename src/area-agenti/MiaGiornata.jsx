@@ -123,7 +123,7 @@ export default function MiaGiornata({ profilo }) {
       <div className="aa-intestazione">
         <p className="aa-occhiello">Produttività</p>
         <h1 className="aa-titolo">La mia giornata</h1>
-        <p className="aa-sottotitolo">Il Modulo Giornaliero Contatti in digitale: compilalo durante la giornata. Vendilo resta il CRM ufficiale, da aggiornare entro le 19:00.</p>
+        <p className="aa-sottotitolo">Il Modulo Giornaliero Contatti in digitale: compilalo durante la giornata. Vendilo resta il CRM ufficiale, da aggiornare entro le 22:00.</p>
       </div>
 
       <PercorsoOggi profilo={profilo} oggi={oggi} aggiornato={storico} />

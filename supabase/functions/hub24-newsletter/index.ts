@@ -326,12 +326,31 @@ ${n.sommario ? `<p style="margin:0 0 12px">${esc(n.sommario)}</p>` : ""}
     if (azione === "disiscrivi") {
       const token = String(body.token ?? "");
       const email = String(body.email ?? "").trim().toLowerCase();
-      let q = db.from("hub24_iscritti").update({ stato: "disiscritto", disiscritto_il: new Date().toISOString() });
-      if (/^[0-9a-f-]{36}$/i.test(token)) q = q.eq("token", token);
-      else if (emailValida(email)) q = q.eq("email", email);
-      else return risposta({ errore: "Indica l'indirizzo email da disiscrivere" }, 400);
-      await q;
-      return risposta({ ok: true }); // risposta uguale anche se l'indirizzo non c'era
+      // Con il codice (il link in fondo a ogni email): disiscrizione subito.
+      if (/^[0-9a-f-]{36}$/i.test(token)) {
+        await db.from("hub24_iscritti").update({ stato: "disiscritto", disiscritto_il: new Date().toISOString() }).eq("token", token);
+        return risposta({ ok: true });
+      }
+      // Con la sola email (modulo di /hub24?disiscrivi): 30/11/2026, revisione di Nico. Non si disiscrive subito, perché
+      // chiunque potrebbe disiscrivere un indirizzo non suo: si manda all'indirizzo stesso il link con il codice.
+      if (!emailValida(email)) return risposta({ errore: "Indica l'indirizzo email da disiscrivere" }, 400);
+      const { data: isc } = await db.from("hub24_iscritti").select("token, stato").eq("email", email).maybeSingle();
+      if (isc && isc.stato !== "disiscritto") {
+        try {
+          const s = smtp();
+          await s.send({
+            from: MITTENTE, to: email, subject: oggettoMime("Conferma la disiscrizione da HUB 24"),
+            ...corpo(layout(
+              `<p style="margin:0 0 12px">Hai chiesto di non ricevere più HUB 24. Per confermare premi il bottone qui sotto.</p>
+<p style="margin:16px 0 20px">${bottone(`${PAGINA}?disiscrivi=${isc.token}`, "Conferma la disiscrizione")}</p>
+<p style="margin:0 0 12px;font-size:14px">Se non l'hai chiesto tu, ignora questa email: resti iscritto.</p>`,
+              "Ricevi questa email perché da fondocasahub.com/hub24 è stata chiesta la disiscrizione di questo indirizzo.",
+            )),
+          });
+          await s.close();
+        } catch (_) { /* la risposta resta uguale */ }
+      }
+      return risposta({ ok: true, conferma: true }); // risposta uguale anche se l'indirizzo non c'era
     }
 
     /* ---------- riepilogo (solo numeri aggregati, nessun indirizzo) ---------- */

@@ -248,8 +248,13 @@ mai condizione per avere il regalo.
    Le caselle sono nella PR «Consensi in ordine».
 
 ### 8.4 Dopo
-- Sensoria cambia l'indirizzo del modulo nei siti degli immobili (generatore) e quello della richiesta esterna di
-  ManyChat: da quel momento FC 7 e FC 8 sul nostro n8n si spengono.
+- **Siti degli immobili (fatto il 30/11, PR «Porta dei contatti: dopo la pubblicazione»)**: i 7 siti (SH-2 … SH-7 e
+  SH-11) mandano il modulo alla porta invece che a FC 7. In SH-11 la casella della privacy non aveva nome e non veniva
+  inviata: ora manda `privacy=letta`. Dopo l'unione Sensoria spegne FC 7 sul suo n8n.
+- ManyChat (parole degli immobili, ex FC 8): si sposta quando c'è `CONTATTI_CHIAVE`, poi si spegne FC 8.
+- HUB 24: la disiscrizione con la sola email (modulo di `/hub24?disiscrivi`) non è più immediata: arriva all'indirizzo
+  un'email con il link di conferma. Con il link in fondo alle email resta immediata. Lo STOP della porta disiscrive
+  direttamente in tabella (la richiesta arriva dal numero stesso).
 - WhatsApp: ManyChat chiama la porta con `azione: "verifica"` quando arriva «Ciao, mandami la lista…» (abbina il numero
   al modulo e risponde con il link del PDF),
   `richiamami` quando la persona risponde SÌ, `stop` quando scrive STOP. Lo STOP vale per tutto il marketing di FC: segna

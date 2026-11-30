@@ -239,10 +239,10 @@ mai condizione per avere il regalo.
 3. Unisci la PR: `/vendo` va online. Finché l'API WhatsApp non c'è, l'ufficio riceve un'email per ogni richiesta e manda
    il PDF a mano quando arriva il messaggio «VENDO + codice» sul WhatsApp dello store.
 4. **Make e Brevo**: la porta manda a Make («Vendi casa» e «Cerca casa») solo chi ha chiesto la valutazione o ha lasciato
-   un contatto su un immobile, con il campo `consenso_marketing`. Le sequenze di email di Brevo devono partire solo con
-   `consenso_marketing = true`. Lo stesso vale per i moduli che ci sono già: oggi nessuno chiede il consenso al
+   un contatto su un immobile, con il campo `marketing_consent` (`"Sì"`/`"No"`, come `/contatti`). Le sequenze di email di
+   Brevo devono partire solo con `marketing_consent = "Sì"`. Lo stesso vale per i moduli che ci sono già: oggi nessuno chiede il consenso al
    marketing (tranne `/cercacasa`), quindi se le sequenze sono accese arrivano email promozionali a chi non l'ha dato.
-   Proponiamo le caselle in una PR a parte («Consensi in ordine»).
+   Le caselle sono nella PR «Consensi in ordine».
 
 ### 8.4 Dopo
 - Sensoria cambia l'indirizzo del modulo nei siti degli immobili (generatore) e quello della richiesta esterna di

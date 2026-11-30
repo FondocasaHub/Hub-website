@@ -153,7 +153,7 @@ Deno.serve(async (req) => {
           lavori.push(postaMake(MAKE_VENDITORI, {
             categoria: "Vendi casa", origine: `regalo-${regalo}`, nome, email: email || "—", telefono, indirizzo_immobile: zona || "—",
             note: `Regalo ${regalo.toUpperCase()} · chiede la valutazione · consenso marketing: ${cWa || cEmail ? "sì" : "no"}`,
-            consenso_marketing: cWa || cEmail, budget: "—", mq: "—", _subject: "Vendi casa (regalo) – HUB Napoli",
+            marketing_consent: cWa || cEmail ? "Sì" : "No", budget: "—", mq: "—", _subject: "Vendi casa (regalo) – HUB Napoli",
           }));
         } else if (Deno.env.get("WHATSAPP_AUTOMATICO") !== "si") {
           lavori.push(mandaEmail([NOTIFICHE], `Regalo ${regalo.toUpperCase()}: mandare il PDF su WhatsApp`,
@@ -256,7 +256,7 @@ Deno.serve(async (req) => {
               ["Mutuo", risposte.mutuo], ["Temperatura", risposte.temperatura], ["Pagina", body.pagina],
             ])),
           postaMake(MAKE_ACQUIRENTI, {
-            categoria: "Cerca casa", origine: "sito-immobile", nome, email: email ?? "—", telefono,
+            categoria: "Cerca casa", origine: "sito-immobile", marketing_consent: "No", nome, email: email ?? "—", telefono,
             note: [risposte.titolo_pagina ?? immobile, risposte.temperatura, risposte.quando && `quando: ${risposte.quando}`,
               risposte.mutuo && `mutuo: ${risposte.mutuo}`, risposte.vendere && `deve vendere: ${risposte.vendere}`, body.pagina].filter(Boolean).join(" · "),
             budget: "—", mq: "—", indirizzo_immobile: immobile, _subject: `Cerca casa (${immobile}) – HUB Napoli`,
@@ -287,7 +287,7 @@ Deno.serve(async (req) => {
               ["Nome", nome], ["Telefono", telefono], ["Email", email], ["Profilo", body.username], ["Parola", parola],
             ])),
           postaMake(MAKE_ACQUIRENTI, {
-            categoria: "Cerca casa", origine: `social-${canale}`, nome: nome ?? "—", email: email ?? "—", telefono: telefono ?? "—",
+            categoria: "Cerca casa", origine: `social-${canale}`, marketing_consent: "No", nome: nome ?? "—", email: email ?? "—", telefono: telefono ?? "—",
             note: `Parola ${parola} su ${canale}`, budget: "—", mq: "—", indirizzo_immobile: parola, _subject: `Cerca casa (${parola}) – HUB Napoli`,
           }),
         ]);

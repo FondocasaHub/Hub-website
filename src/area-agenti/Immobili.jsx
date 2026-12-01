@@ -519,15 +519,25 @@ function Acquirenti({ d, p, ricarica }) {
   const [nuovo, setNuovo] = useState({ nome: "", stato: "da finanziare", note: "" });
   const [errore, setErrore] = useState("");
 
+  // Acquirente "da finanziare": email automatica al consulente del credito della scheda e allo Store Manager.
+  const avvisaCredito = async (aid) => {
+    const { data, error } = await supabase.functions.invoke("notifica-mutuo", { body: { id: aid } });
+    if (error || data?.errore) setErrore("L'email al consulente del credito non è partita: avvisalo tu.");
+  };
   const aggiungi = async (e) => {
     e.preventDefault();
-    const { error } = await supabase.from("acquirenti_immobile").insert({ immobile_id: d.immobile.id, ...nuovo, note: nuovo.note || null });
+    const { data, error } = await supabase.from("acquirenti_immobile")
+      .insert({ immobile_id: d.immobile.id, ...nuovo, note: nuovo.note || null }).select("id, stato").single();
     setErrore(error ? error.message : "");
-    if (!error) { setNuovo({ nome: "", stato: "da finanziare", note: "" }); ricarica(); }
+    if (!error) {
+      if (data.stato === "da finanziare") await avvisaCredito(data.id);
+      setNuovo({ nome: "", stato: "da finanziare", note: "" }); ricarica();
+    }
   };
   const aggiorna = async (a, campi) => {
     const { error } = await supabase.from("acquirenti_immobile").update(campi).eq("id", a.id);
     setErrore(error ? error.message : "");
+    if (!error && campi.stato === "da finanziare" && !a.notifica_mutuo_il) await avvisaCredito(a.id);
     ricarica();
   };
   const elimina = async (a) => {

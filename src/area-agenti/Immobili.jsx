@@ -3,7 +3,7 @@ import { supabase } from "./supabase";
 import ReportImmobile from "../immobile/ReportImmobile.jsx";
 import {
   STATI_IMMOBILE, FASCE, TIPI_DOCUMENTO, STATI_ACQUIRENTE, ESITI_MUTUO, OBIETTIVI, CAMPI_KPI, CHIAVI_KPI,
-  oggiISO, dataIT, permessi, avanzamento, avvisiImmobile, sonoBuyer, haRuolo,
+  oggiISO, dataIT, permessi, avanzamento, avvisiImmobile, avvisiAssegnazione, sonoBuyer, haRuolo,
 } from "./immobili";
 
 const MAX_MB = 50;
@@ -52,11 +52,14 @@ export function ElencoImmobili({ profilo, vai }) {
         return {
           ...i,
           avanzamento: avanzamento(cat.data || [], attivita),
-          avvisi: avvisiImmobile({ immobile: i, attivita, kpi: di(kpi, i.id), documenti: di(doc, i.id), pubblicazioni: di(pub, i.id) }),
+          avvisi: [
+            ...(permessi(profilo, i).gestore ? avvisiAssegnazione(i) : []),
+            ...avvisiImmobile({ immobile: i, attivita, kpi: di(kpi, i.id), documenti: di(doc, i.id), pubblicazioni: di(pub, i.id) }),
+          ],
         };
       }));
     })();
-  }, []);
+  }, [profilo]);
 
   const gestore = profilo.ruolo === "admin" || profilo.ruolo === "manager";
   const visibili = (dati || []).filter((i) => (!stato || i.stato === stato) && (!team || i.team === team) && (!soloAvvisi || i.avvisi.length));
@@ -100,6 +103,8 @@ export function ElencoImmobili({ profilo, vai }) {
         </div>
       )}
 
+      {profilo.ruolo === "admin" && <AssegnazioniTeam colleghi={colleghi} />}
+
       {errore && <p className="aa-errore">{errore}</p>}
       <section className="aa-card">
         {dati === null ? <p className="aa-nota">Caricamento…</p> : visibili.length === 0 ? (
@@ -130,6 +135,54 @@ export function ElencoImmobili({ profilo, vai }) {
         )}
       </section>
     </div>
+  );
+}
+
+/* ============ Buyer e Credito di ogni team (Store Manager) ============ */
+const TEAM = ["Team Nigido", "Team Esposito"];
+function AssegnazioniTeam({ colleghi }) {
+  const [righe, setRighe] = useState({});
+  const [msg, setMsg] = useState(null);
+  useEffect(() => {
+    supabase.from("team_assegnazioni").select("*").then(({ data }) =>
+      setRighe(Object.fromEntries((data || []).map((r) => [r.team, r]))));
+  }, []);
+  const set = (team, k) => (e) => setRighe({ ...righe, [team]: { ...righe[team], team, [k]: e.target.value || null } });
+  const salva = async (e) => {
+    e.preventDefault();
+    const { error } = await supabase.from("team_assegnazioni").upsert(TEAM.map((t) => ({
+      team: t, buyer_id: righe[t]?.buyer_id || null, consulente_credito_id: righe[t]?.consulente_credito_id || null, aggiornato_il: new Date().toISOString(),
+    })));
+    setMsg(error ? { errore: error.message } : { ok: "Salvato: vale per le nuove schede. Le schede esistenti si cambiano dalla scheda." });
+  };
+  const crediti = colleghi.filter((c) => c.ruolo === "credito" || haRuolo(c, "credito") || haRuolo(c, "credito_store"));
+  return (
+    <details className="aa-card">
+      <summary className="aa-h2">Buyer e Credito di ogni team</summary>
+      <p className="aa-nota">Chi viene assegnato in automatico alle nuove schede del team. Se il Listing è anche consulente del credito, il credito dei suoi immobili resta a lui.</p>
+      <form onSubmit={salva}>
+        {TEAM.map((t) => (
+          <div key={t} className="aa-griglia-campi">
+            <div className="aa-campo"><span>Team</span><p className="im-valore">{t}</p></div>
+            <label className="aa-campo"><span>Buyer Agent</span>
+              <select value={righe[t]?.buyer_id || ""} onChange={set(t, "buyer_id")}>
+                <option value="">Non assegnata</option>
+                {colleghi.filter((c) => sonoBuyer(c) && c.team === t).map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
+              </select>
+            </label>
+            <label className="aa-campo"><span>Consulente del credito</span>
+              <select value={righe[t]?.consulente_credito_id || ""} onChange={set(t, "consulente_credito_id")}>
+                <option value="">Non assegnato</option>
+                {crediti.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
+              </select>
+            </label>
+          </div>
+        ))}
+        <div className="im-salva"><button className="aa-btn aa-btn-pieno">Salva</button></div>
+        {msg?.errore && <p className="aa-errore">{msg.errore}</p>}
+        {msg?.ok && <p className="aa-info">{msg.ok}</p>}
+      </form>
+    </details>
   );
 }
 
@@ -168,7 +221,7 @@ export function SchedaImmobile({ id, profilo, vai }) {
     ? [["checklist", "Check-list"], ["pubblicazioni", "Pubblicazioni"], ["numeri", "Numeri"], ["documenti", "Documenti"], ["acquirenti", "Acquirenti"], ["dati", "Dati e report"], ["storico", "Storico"]]
     : [["acquirenti", "Acquirenti da finanziare"], ["checklist", "Check-list"], ["documenti", "Documenti"]];
   const attiva = scheda || schede[0][0];
-  const avvisi = avvisiImmobile(d);
+  const avvisi = [...(p.gestore ? avvisiAssegnazione(i) : []), ...avvisiImmobile(d)];
 
   return (
     <div className="im-area">
@@ -547,7 +600,7 @@ function DatiReport({ d, p, colleghi, vai, ricarica }) {
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const conRuolo = (fn) => colleghi.filter((c) => fn(c) && (c.team === i.team || !c.team || c.ruolo === "credito" || haRuolo(c, "credito")));
   const buyers = conRuolo(sonoBuyer);
-  const crediti = colleghi.filter((c) => c.ruolo === "credito" || haRuolo(c, "credito"));
+  const crediti = colleghi.filter((c) => c.ruolo === "credito" || haRuolo(c, "credito") || haRuolo(c, "credito_store"));
 
   const salva = async (e) => {
     e.preventDefault();
@@ -621,13 +674,13 @@ function DatiReport({ d, p, colleghi, vai, ricarica }) {
         <div className="aa-griglia-campi">
           <label className="aa-campo"><span>Buyer Agent</span>
             <select value={f.buyer_id || ""} onChange={set("buyer_id")} disabled={!p.gestore}>
-              <option value="">Da assegnare</option>
+              <option value="">Buyer non assegnata</option>
               {buyers.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
             </select>
           </label>
           <label className="aa-campo"><span>Consulente del credito</span>
             <select value={f.consulente_credito_id || ""} onChange={set("consulente_credito_id")} disabled={!p.gestore}>
-              <option value="">Da assegnare</option>
+              <option value="">Credito non assegnato</option>
               {crediti.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
             </select>
           </label>

@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import { ORG_REF } from '../config/azienda';
 
 // Layout condiviso per le landing dei servizi (Aste, Ristruttura e rivendi).
 // Le FAQ visibili in pagina sono le stesse del markup FAQPage, parola per parola.
@@ -17,13 +18,7 @@ export default function ServizioLanding({ navigate, colors, dati }) {
       'description': dati.descrizioneSchema,
       'url': url,
       'areaServed': { '@type': 'City', 'name': 'Napoli' },
-      'provider': {
-        '@type': 'RealEstateAgent',
-        'name': 'FondoCasa Hub Napoli Vomero',
-        'telephone': '+3908118653202',
-        'url': 'https://www.fondocasahub.com/',
-        'address': { '@type': 'PostalAddress', 'streetAddress': 'Via Pietro Mascagni 35', 'postalCode': '80128', 'addressLocality': 'Napoli', 'addressCountry': 'IT' },
-      },
+      'provider': ORG_REF,
     },
     {
       '@context': 'https://schema.org',

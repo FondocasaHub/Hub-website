@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import { Trappola, sembraBot } from '../utils/antispam';
+import { ORG_REF } from '../config/azienda';
 
 const FAQ_MUTUO = [
   { q: "Quanto costa la consulenza WeUnit?", a: "La consulenza e la prequalifica sono gratuite: analizziamo il tuo profilo e confrontiamo le offerte senza costi. Solo a mutuo erogato è previsto un compenso di mediazione dall'1% al 3% dell'importo erogato, in base all'istituto e alla tipologia di pratica, che ti comunichiamo per iscritto prima di procedere. Lavorando sul risultato, abbiamo interesse a chiudere in fretta e bene." },
@@ -52,16 +53,18 @@ export default function ConsulenteMutuoNapoliPage({ navigate, colors }) {
     })),
   };
 
+  // Servizio di consulenza mutui offerto dall'azienda (entità unica in index.html)
+  // con il marchio WeUnit: non è un'attività separata con sede e telefono propri.
   const financialServiceSchema = {
     '@context': 'https://schema.org',
-    '@type': 'FinancialService',
-    'name': 'WeUnit',
+    '@type': 'Service',
+    'name': 'Consulenza mutui a Napoli – mediazione creditizia WeUnit',
     'description': 'Mediazione creditizia per mutui, surroghe, prestiti personali',
     'url': 'https://www.fondocasahub.com/consulente-mutuo-napoli',
-    'telephone': '+3908118653202',
+    'provider': ORG_REF,
+    'brand': { '@type': 'Brand', 'name': 'WeUnit' },
     'areaServed': 'Campania',
     'serviceType': ['Mutuo', 'Surroga', 'Mutuo acquisto e ristrutturazione', 'Cessione del quinto', 'Prestito Personale'],
-    'founder': { '@type': 'Organization', 'name': 'FondoCasa Hub' },
     'hasOfferCatalog': {
       '@type': 'OfferCatalog',
       'name': 'Mutui e finanziamenti WeUnit',

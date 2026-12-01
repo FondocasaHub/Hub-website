@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Trappola, sembraBot } from "../utils/antispam";
+import { ORG_REF } from '../config/azienda';
 
 /*
  * Landing "/valuta-il-tuo-immobile" — strumento di valutazione a step.
@@ -224,21 +225,7 @@ export default function ValutaIlTuoImmobile() {
     "@type": "Service",
     "name": "Valutazione Immobiliare Gratuita Napoli",
     "description": "Strumento gratuito per richiedere la valutazione del proprio immobile a Napoli: tipologia, indirizzo, metratura e stato di conservazione, con stima inviata da un consulente entro 24 ore.",
-    "provider": {
-      "@type": "RealEstateAgent",
-      "name": "FondoCasa Hub",
-      "url": "https://www.fondocasahub.com",
-      "telephone": "+3908118653202",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Via Pietro Mascagni, 35",
-        "addressLocality": "Napoli",
-        "addressRegion": "NA",
-        "postalCode": "80128",
-        "addressCountry": "IT",
-      },
-      "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJ9QSKiKcJOxMRO3--jorfbQw",
-    },
+    "provider": ORG_REF,
     "areaServed": { "@type": "City", "name": "Napoli" },
     "offers": {
       "@type": "Offer",

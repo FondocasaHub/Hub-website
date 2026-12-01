@@ -203,6 +203,13 @@ const PAGE_META = {
     canonical: 'https://www.fondocasahub.com/blog/condono-edilizio-2027-manovra-napoli',
     image: 'https://www.fondocasahub.com/images/blog/condono-edilizio-2027-manovra-napoli.jpg',
     imageAlt: 'Copertina: condono edilizio 2027 nella Manovra, cosa cambia per chi vende casa a Napoli'
+  },
+  'blog-mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli': {
+    title: 'Mutuo fisso o variabile? Il rialzo BCE di dicembre',
+    desc: 'La BCE verso il rialzo al 2,75% il 17 dicembre: quanto sale la rata del variabile, quanto costa il fisso e cosa conviene a chi compra casa a Napoli.',
+    canonical: 'https://www.fondocasahub.com/blog/mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli',
+    image: 'https://www.fondocasahub.com/images/blog/mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli.jpg',
+    imageAlt: 'Copertina: mutuo fisso o variabile prima del rialzo BCE di dicembre 2026, cosa conviene a Napoli'
   }
 };
 

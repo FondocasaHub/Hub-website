@@ -1,5 +1,6 @@
 import { HelmetProvider, Helmet } from 'react-helmet-async';
 import RegaloVendo from '../components/RegaloVendo';
+import { Trappola, sembraBot } from '../utils/antispam';
 
 const FAQ_VENDI = [
   { q: "Quanto vale il mio appartamento al Vomero?", a: "Dipende soprattutto dalla strada, dal piano e dallo stato dell'immobile. Sul venduto che seguiamo, in via Luca Giordano circa il 70% delle compravendite si chiude intorno a 4.724 €/mq, in piazza Vanvitelli intorno a 4.450, in via Cilea intorno a 3.800. Per una stima riferita al tuo immobile serve un sopralluogo: la valutazione è gratuita." },
@@ -15,6 +16,8 @@ export default function VendiCasaVomeroPage({ navigate, colors }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    // Bot: nessun invio e nessuna pagina /grazie (che registrerebbe la conversione)
+    if (sembraBot()) return;
     const formData = new FormData(e.target);
     const data = {
       nome: formData.get('nome'),
@@ -196,6 +199,7 @@ export default function VendiCasaVomeroPage({ navigate, colors }) {
               <span>Voglio ricevere novità e proposte di FCpuntoHUB per email e WhatsApp (facoltativo).</span>
             </label>
             <p style={{ fontSize: 13, lineHeight: 1.5, margin: 0, opacity: 0.8 }}>Inviando il modulo ci chiedi di ricontattarti: usiamo i tuoi dati solo per questa richiesta. <a href="/privacy">Privacy Policy</a></p>
+            <Trappola />
             <button type="submit" style={{ padding: '16px 32px', background: GOLD, color: NAVY, border: 'none', borderRadius: 4, fontSize: 16, fontWeight: 700, cursor: 'pointer', fontFamily: 'Jost' }}>Richiedi Valutazione Gratuita</button>
           </form>
         </section>

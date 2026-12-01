@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
+import { Trappola, sembraBot } from '../utils/antispam';
 
 // Scenario Make "HUB - Partner WeUnit" (8447388): notifica a info@fondocasahub.com
 // in cc na.vomero@fondocasa.it + email di conferma al candidato.
@@ -182,6 +183,7 @@ export default function PartnerWeUnit() {
     if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) { setErrMsg("Controlla l'indirizzo email."); return; }
     if (!form.formula) { setErrMsg("Scegli la formula che ti interessa."); return; }
     if (!form.consenso) { setErrMsg("Serve il consenso al trattamento dei dati."); return; }
+    if (sembraBot()) { setStatus("success"); return; }
 
     setStatus("sending");
     try {
@@ -396,6 +398,7 @@ export default function PartnerWeUnit() {
                   <span>Acconsento al trattamento dei dati personali per essere ricontattato, ai sensi del GDPR. <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> *</span>
                 </label>
                 {errMsg && <div className="pw-err">{errMsg}</div>}
+                <Trappola />
                 <button type="submit" className="pw-btn pw-btn-gold pw-submit" disabled={status === "sending"}>
                   {status === "sending" ? "Invio in corso…" : "Invia la candidatura"}
                 </button>

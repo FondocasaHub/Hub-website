@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
+import { Trappola, sembraBot } from '../utils/antispam';
 
 const MAKE_WEBHOOK = "https://hook.eu1.make.com/f5y10qwk1czp77a9vbgk9e2vxqpoyycg";
 
@@ -218,6 +219,7 @@ export default function Costruttori() {
       alert("Compila i campi obbligatori: Nome, Telefono ed Email.");
       return;
     }
+    if (sembraBot()) { setStatus("success"); return; }
     setStatus("sending");
     try {
       await fetch(MAKE_WEBHOOK, {
@@ -634,6 +636,7 @@ export default function Costruttori() {
                   <span>Voglio ricevere novità e proposte di FCpuntoHUB per email e WhatsApp (facoltativo).</span>
                 </label>
                 <p className="c-privacy">Inviando il modulo ci chiedi di ricontattarti: usiamo i tuoi dati solo per questa richiesta. <a href="/privacy">Privacy Policy</a></p>
+                <Trappola />
                 <button className="c-btn-submit" onClick={handleSubmit} disabled={status==="sending"}>
                   {status==="sending" ? "⏳ Invio in corso..." : "→ Richiedi Consulenza Gratuita"}
                 </button>

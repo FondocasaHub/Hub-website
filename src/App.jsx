@@ -27,6 +27,7 @@ import AgenziaImmobiliareCentroStoricoNapoli from "./pages/AgenziaImmobiliareCen
 import AgenziaImmobiliareSoccavoNapoli from "./pages/AgenziaImmobiliareSoccavoNapoli";
 import ValutaIlTuoImmobile from "./pages/ValutaIlTuoImmobile";
 import PartnerWeUnit from "./pages/PartnerWeUnit";
+import { Trappola, sembraBot } from "./utils/antispam";
 
 // === LOGO HUB ===
 const HUB_LOGO = "/images/logo-hub-inline.png";
@@ -1722,6 +1723,7 @@ export function CominciaQuiPage({ colors }) {
 
   const handleSend = async () => {
     if (!canSend || sending) return;
+    if (sembraBot()) { setSent(true); return; }
     setSending(true);
     try {
       const res = await fetch('https://hook.eu1.make.com/7fqc30vc6gfaqi4vgsi9neyrwijpxg1d', {
@@ -1876,6 +1878,7 @@ export function CominciaQuiPage({ colors }) {
                       <input type="checkbox" checked={data.marketing} onChange={e => setData({...data, marketing: e.target.checked})} />
                       <span>Voglio ricevere novità e proposte di FCpuntoHUB per email e WhatsApp (facoltativo).</span>
                     </label>
+                    <Trappola />
                     <button
                       className="btn-gold"
                       style={{ padding: "16px", borderRadius: 3, border: "none", cursor: canSend && !sending ? "pointer" : "not-allowed", fontSize: 14, letterSpacing: 1.5, textTransform: "uppercase", marginTop: 10, opacity: canSend && !sending ? 1 : 0.5 }}
@@ -1938,6 +1941,7 @@ export function CarrieraPage({ colors }) {
   const handleCandSend = async () => {
     const canSend = candForm.nome && candForm.telefono && candForm.email && candForm.area && candForm.privacy;
     if (!canSend || candSending) return;
+    if (sembraBot()) { setCandSent(true); return; }
     setCandSending(true);
     try {
       const res = await fetch('https://hook.eu1.make.com/h4ao1l1gmh9v3yhx8kb4mdoj3gve87t9', {
@@ -2077,6 +2081,7 @@ export function CarrieraPage({ colors }) {
                     <input type="checkbox" checked={candForm.privacy} onChange={e => setCandForm({...candForm, privacy: e.target.checked})} />
                     <span>Acconsento al trattamento dei dati per finalità di selezione (GDPR)</span>
                   </label>
+                  <Trappola />
                   <button
                     className="btn-gold"
                     style={{ padding: "16px", borderRadius: 3, border: "none", cursor: candSending ? "not-allowed" : "pointer", fontSize: 14, letterSpacing: 1.5, textTransform: "uppercase", marginTop: 8, opacity: candSending ? 0.6 : 1 }}
@@ -2113,6 +2118,7 @@ export function ContactPage({ navigate, colors }) {
 
   const handleSend = async () => {
     if (!canSend) return;
+    if (sembraBot()) { setSent(true); return; }
 
     try {
       const emailResponse = await fetch('https://hook.eu1.make.com/vxi6kpwrhgfruxdf9bddsy7gjf5apxy8', {
@@ -2204,6 +2210,7 @@ export function ContactPage({ navigate, colors }) {
                     <input type="checkbox" checked={form.marketing} onChange={e => setForm({ ...form, marketing: e.target.checked })} />
                     <span>Acconsento all'utilizzo dei miei dati per finalità di marketing e al caricamento delle liste contatti su Meta/Facebook per campagne personalizzate.</span>
                   </label>
+                  <Trappola />
                   <button
                     className="btn-gold"
                     style={{ padding: "16px", borderRadius: 3, border: "none", cursor: canSend ? "pointer" : "not-allowed", fontSize: 14, letterSpacing: 1.5, textTransform: "uppercase", marginTop: 8, opacity: canSend ? 1 : 0.5 }}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
+import { Trappola, sembraBot } from "../utils/antispam";
 
 /*
  * Landing "/valuta-il-tuo-immobile" — strumento di valutazione a step.
@@ -186,6 +187,7 @@ export default function ValutaIlTuoImmobile() {
   };
 
   const handleSubmit = async () => {
+    if (sembraBot()) { setStatus("success"); return; }
     setStatus("sending");
     try {
       await fetch(MAKE_WEBHOOK_VENDITORI, {
@@ -411,6 +413,7 @@ export default function ValutaIlTuoImmobile() {
                     <label>Email *</label>
                     <input type="email" value={form.email} onChange={(e) => set("email")(e.target.value)} placeholder="mario@email.it" />
                   </div>
+                  <Trappola />
                   <div className="v-privacy-row">
                     <input type="checkbox" checked={form.privacy} onChange={(e) => set("privacy")(e.target.checked)} />
                     <span>Acconsento al trattamento dei dati personali ai sensi del GDPR per essere ricontattato da FondoCasa Hub. <a href="/privacy">Privacy Policy</a> *</span>

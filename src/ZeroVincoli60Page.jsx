@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { trackFormSubmit } from './utils/trackingEvents';
+import { Trappola, sembraBot } from './utils/antispam';
 
 const FAQ_ZV60 = [
   { q: "Fino a quando posso aderire a Zero Vincoli 60?", a: "La promozione è stata prorogata fino al 31 dicembre 2026. Vale per gli incarichi sottoscritti entro quella data, sempre previa verifica dell'idoneità dell'immobile in fase di valutazione. Le condizioni restano le stesse: 60 giorni per giudicare il nostro lavoro e recesso senza penali se non sei soddisfatto o se non abbiamo svolto le attività previste dal contratto." },
@@ -119,6 +120,7 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!isFormValid) return;
+    if (sembraBot()) { setFormStatus('success'); return; }
     setFormStatus('loading');
     setErrorMsg('');
     try {
@@ -793,6 +795,7 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
                 </div>
               )}
 
+              <Trappola />
               <button
                 type="submit"
                 disabled={!isFormValid || formStatus === 'loading'}

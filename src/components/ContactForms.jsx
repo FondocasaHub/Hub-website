@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Trappola, sembraBot } from "../utils/antispam";
 
 const NAVY = "#0A1F3D";
 const NAVY_DEEP = "#061229";
@@ -48,6 +49,7 @@ export default function ContactForms() {
   const handleSend = async (e) => {
     e.preventDefault();
     if (!canSend) return;
+    if (sembraBot()) { setSent(true); return; }
     setSending(true);
     setError("");
     try {
@@ -289,6 +291,7 @@ export default function ContactForms() {
                     <div style={{ color: "#e07070", fontSize: 13, marginBottom: 16 }}>{error}</div>
                   )}
 
+                  <Trappola />
                   <button
                     type="submit"
                     disabled={!canSend}

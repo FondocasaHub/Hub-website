@@ -313,6 +313,7 @@
   <div class="actions">
     <span class="foot">FC Punto Hub Srl · Via Pietro Mascagni 35, Vomero, Napoli · 081 18653202 · P.IVA 01924140096</span>
     <div class="btns">
+      <div class="trappola" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="sito">Lascia vuoto</label><input id="sito" name="sito" type="text" tabindex="-1" autocomplete="off"></div>
       <button class="primary" id="send" type="button">Invia la richiesta</button>
     </div>
   </div>
@@ -322,6 +323,7 @@
 <script>
 (function(){
   const $ = id => document.getElementById(id);
+  const APERTURA = Date.now(); // antispam: nessuno compila la scheda in meno di 3 secondi
   const num = v => { const n = parseFloat(String(v||'').replace(/\./g,'').replace(/[^\d,]/g,'').replace(',','.')); return isNaN(n)?0:n; };
   const eur = n => '€ ' + Math.round(n).toLocaleString('it-IT');
 
@@ -406,6 +408,16 @@
     if (!/^\S+@\S+\.\S+$/.test($('email').value.trim())){ msg.textContent = "Controlla l'indirizzo email."; $('email').focus(); return; }
     if (!$('p1').checked){ msg.textContent = "Per inviare serve il consenso al trattamento dei dati."; $('p1').focus(); return; }
     const r = calc(), v = id => ($(id).value||'').trim();
+    // Antispam (come /vendo): campo esca compilato o invio troppo rapido = bot.
+    // Nessun invio e nessun evento di tracciamento; si mostra la stessa conferma.
+    const bot = ($('sito') && $('sito').value.trim() !== '') || (Date.now() - APERTURA < 3000);
+    if (bot) {
+      const box = document.createElement('div');
+      box.className = 'thanks';
+      box.innerHTML = '<h2>Grazie, richiesta ricevuta</h2><p>Un nostro consulente ti ricontatterà entro 24 ore lavorative.</p>';
+      document.querySelector('.actions').replaceWith(box);
+      return;
+    }
     btn.disabled = true; btn.textContent = 'Invio in corso…'; msg.hidden = true;
     const modi = [];
     if ($('chk-propri').checked) modi.push('Mezzi propri');

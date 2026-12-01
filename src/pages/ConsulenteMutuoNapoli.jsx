@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import { Trappola, sembraBot } from '../utils/antispam';
 import { ORG_REF } from '../config/azienda';
 
 const FAQ_MUTUO = [
@@ -18,6 +19,8 @@ export default function ConsulenteMutuoNapoliPage({ navigate, colors }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    // Bot: nessun invio e nessuna pagina /grazie (che registrerebbe la conversione)
+    if (sembraBot()) return;
     const formData = new FormData(e.target);
     const data = {
       nome: formData.get('nome'),
@@ -206,6 +209,7 @@ export default function ConsulenteMutuoNapoliPage({ navigate, colors }) {
               <span>Voglio ricevere novità e proposte di FCpuntoHUB per email e WhatsApp (facoltativo).</span>
             </label>
             <p style={{ fontSize: 13, lineHeight: 1.5, margin: 0, opacity: 0.8 }}>Inviando il modulo ci chiedi di ricontattarti: usiamo i tuoi dati solo per questa richiesta. <a href="/privacy">Privacy Policy</a></p>
+            <Trappola />
             <button type="submit" style={{ padding: '16px 32px', background: GOLD, color: NAVY, border: 'none', borderRadius: 4, fontSize: 16, fontWeight: 700, cursor: 'pointer', fontFamily: 'Jost' }}>Richiedi Consulenza Gratuita</button>
           </form>
         </section>

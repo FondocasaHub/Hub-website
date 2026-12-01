@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { trackFormSubmit } from './utils/trackingEvents';
+import { Trappola, sembraBot } from './utils/antispam';
 import { ORG_REF, WEBSITE_ID } from './config/azienda';
 
 const FAQ_ZV60 = [
@@ -113,6 +114,7 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!isFormValid) return;
+    if (sembraBot()) { setFormStatus('success'); return; }
     setFormStatus('loading');
     setErrorMsg('');
     try {
@@ -787,6 +789,7 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
                 </div>
               )}
 
+              <Trappola />
               <button
                 type="submit"
                 disabled={!isFormValid || formStatus === 'loading'}

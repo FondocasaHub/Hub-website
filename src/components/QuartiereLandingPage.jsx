@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import RegaloVendo from "./RegaloVendo";
+import { Trappola, sembraBot } from "../utils/antispam";
 import { ORG_REF, WEBSITE_ID } from '../config/azienda';
 
 /*
@@ -239,6 +240,7 @@ export default function QuartiereLandingPage({
       alert("Compila i campi obbligatori: Nome, Telefono ed Email.");
       return;
     }
+    if (sembraBot()) { setStatus("success"); return; }
     setStatus("sending");
     try {
       await fetch(MAKE_WEBHOOK_VENDITORI, {
@@ -500,6 +502,7 @@ export default function QuartiereLandingPage({
                   <span>Voglio ricevere novità e proposte di FCpuntoHUB per email e WhatsApp (facoltativo).</span>
                 </label>
                 <p className="q-privacy">Inviando il modulo ci chiedi di ricontattarti: usiamo i tuoi dati solo per questa richiesta. <a href="/privacy">Privacy Policy</a></p>
+                <Trappola />
                 <button className="q-btn-submit" onClick={handleSubmit} disabled={status==="sending"}>
                   {status==="sending" ? "⏳ Invio in corso..." : "→ Richiedi Valutazione Gratuita"}
                 </button>

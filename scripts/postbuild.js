@@ -12,7 +12,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PAGE_META = {
   'chi-siamo': {
     title: 'Team Immobiliare Vomero Napoli | FondoCasa Hub',
-    desc: 'Scopri il team FondoCasa Hub: 27 anni di esperienza tra immobiliare, mutui e assicurazioni al Vomero di Napoli. Contattaci per un servizio su misura.',
+    desc: 'Scopri il team FondoCasa Hub: 18 professionisti tra immobiliare, mutui e assicurazioni al Vomero, guidati da Nicola Nigido, nel settore dal 1999.',
     canonical: 'https://www.fondocasahub.com/chi-siamo'
   },
   'il-nostro-metodo': {
@@ -57,7 +57,7 @@ const PAGE_META = {
   },
   'vendi-casa-vomero': {
     title: 'Vendi Casa al Vomero Napoli | FondoCasa Hub',
-    desc: 'Vuoi vendere casa al Vomero? FondoCasa Hub offre valutazione gratuita e un piano di marketing dedicato, con 27 anni di esperienza nel quartiere. Contattaci.',
+    desc: 'Vuoi vendere casa al Vomero? FondoCasa Hub offre valutazione gratuita e un piano di marketing dedicato, con un titolare nel settore dal 1999. Contattaci.',
     canonical: 'https://www.fondocasahub.com/vendi-casa-vomero'
   },
   'aste-immobiliari-napoli': {
@@ -90,7 +90,7 @@ const PAGE_META = {
   },
   'zero-vincoli-60': {
     title: 'Zero Vincoli 60: Vendi Casa Senza Vincoli | FondoCasa Hub',
-    desc: "Vendi casa a Napoli con Zero Vincoli 60: metodo di vendita garantito e recesso senza penali dopo 60 giorni. Promo valida fino al 31 dicembre 2026.",
+    desc: "Vendi casa a Napoli con Zero Vincoli 60: metodo e processo garantiti da capitolato e recesso senza penali dopo 60 giorni. Promo fino al 31/12/2026.",
     canonical: 'https://www.fondocasahub.com/zero-vincoli-60'
   },
   'blog-come-vendere-casa-napoli-guida-completa': {

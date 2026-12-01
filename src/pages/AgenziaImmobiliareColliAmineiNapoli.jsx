@@ -13,8 +13,8 @@ export default function AgenziaImmobiliareColliAmineiNapoli() {
       slug="colli-aminei"
       heroEyebrow="Agenzia Immobiliare a Napoli, Colli Aminei"
       heroTitle={<>Agenzia immobiliare a Napoli,<br/>zona <span className="accent">Colli Aminei</span>.</>}
-      heroSubtitle="Compra o vendi casa ai Colli Aminei con un'agenzia con 27 anni di esperienza sul mercato immobiliare di Napoli. Valutazione gratuita e servizio integrato immobiliare, mutuo e assicurazione."
-      heroPills={["27 anni di esperienza", "Valutazione gratuita", "Via Pietro Mascagni 35"]}
+      heroSubtitle="Compra o vendi casa ai Colli Aminei con un'agenzia guidata da un titolare attivo dal 1999 sul mercato immobiliare di Napoli. Valutazione gratuita e servizio integrato immobiliare, mutuo e assicurazione."
+      heroPills={["Esperienza dal 1999", "Valutazione gratuita", "Via Pietro Mascagni 35"]}
       alsoServesAreas={["Vomero", "Chiaia", "Posillipo", "Fuorigrotta", "Arenella"]}
       nearbyAreas={[
         { name: "Arenella", slug: "arenella" },
@@ -25,8 +25,8 @@ export default function AgenziaImmobiliareColliAmineiNapoli() {
       whyUsPoints={[
         {
           icon: "🏠",
-          title: "27 anni sul mercato di Napoli",
-          desc: "Dalla sede di Via Pietro Mascagni 35 seguiamo compravendite anche ai Colli Aminei, con un metodo collaudato in 27 anni di attività.",
+          title: "Esperienza dal 1999 sul mercato di Napoli",
+          desc: "Dalla sede di Via Pietro Mascagni 35 seguiamo compravendite anche ai Colli Aminei, con il metodo costruito sull'esperienza del titolare, nel settore dal 1999.",
         },
         {
           icon: "📊",
@@ -78,7 +78,7 @@ export default function AgenziaImmobiliareColliAmineiNapoli() {
       ]}
       seo={{
         title: "Agenzia Immobiliare a Napoli, Colli Aminei | FondoCasa Hub",
-        description: "Compra o vendi casa a Napoli, zona Colli Aminei, con FondoCasa Hub: 27 anni di esperienza al servizio del quartiere. Richiedi una valutazione gratuita.",
+        description: "Compra o vendi casa a Napoli, zona Colli Aminei, con FondoCasa Hub: titolare nel settore dal 1999, al servizio del quartiere. Richiedi una valutazione gratuita.",
       }}
     />
   );

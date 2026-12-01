@@ -360,7 +360,7 @@ export default function QuartiereLandingPage({
             <p className="q-hero-areas">Operativi anche a {alsoServesAreas.join(", ")}.</p>
           )}
           <div className="q-pills">
-            {(heroPills || ["27 anni di esperienza", "Valutazione gratuita", quartiere]).map((p, i) => (
+            {(heroPills || ["Esperienza dal 1999", "Valutazione gratuita", quartiere]).map((p, i) => (
               <span key={i} className={`q-pill ${i === 0 ? "q-pill-gold" : ""}`}>{p}</span>
             ))}
           </div>

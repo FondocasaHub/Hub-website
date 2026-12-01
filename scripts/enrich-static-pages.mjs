@@ -18,6 +18,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { ORG_AUTORE } from "../src/config/azienda.js";
 
 const DIST = path.resolve("dist");
 const SITE = "https://www.fondocasahub.com";
@@ -53,12 +54,8 @@ const dataIT = (iso) => {
   return `${d} ${MESI[m - 1]} ${y}`;
 };
 
-const organization = {
-  "@type": "Organization",
-  name: "FondoCasa Hub",
-  url: SITE,
-  telephone: PHONE,
-};
+// Stessa entità aziendale di index.html (src/config/azienda.js), con lo stesso @id.
+const organization = { ...ORG_AUTORE, telephone: PHONE };
 
 function propertyFromText(text) {
   const t = text.toLowerCase();

@@ -15,24 +15,23 @@ Crawl-delay: 5
 User-agent: SemrushBot
 Crawl-delay: 5
 
-# AI answer engine / assistenti — accesso esplicitamente consentito
+# AI answer engine / assistenti — accesso esplicitamente consentito.
+# Un gruppo con User-agent specifico sostituisce quello "*": per questo i
+# blocchi delle risorse interne (es. /formazione/, materiale per gli agenti)
+# sono ripetuti qui, altrimenti questi bot potrebbero leggerle.
+User-agent: OAI-SearchBot
 User-agent: GPTBot
-Allow: /
-
 User-agent: ChatGPT-User
-Allow: /
-
 User-agent: ClaudeBot
-Allow: /
-
 User-agent: anthropic-ai
-Allow: /
-
 User-agent: PerplexityBot
-Allow: /
-
 User-agent: Google-Extended
 Allow: /
+Disallow: /src/
+Disallow: /*.json$
+Disallow: /*.jsx$
+Disallow: /node_modules/
+Disallow: /formazione/
 
 # Sitemap
 Sitemap: https://www.fondocasahub.com/sitemap.xml

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
+import { ORG_REF } from '../config/azienda';
 
 const MAKE_WEBHOOK = "https://hook.eu1.make.com/f5y10qwk1czp77a9vbgk9e2vxqpoyycg";
 
@@ -274,45 +275,7 @@ export default function Costruttori() {
           "@type": "Service",
           "name": "Divisione Cantieri – Vendita Immobili in Costruzione",
           "description": "Servizio specializzato per costruttori e sviluppatori immobiliari a Napoli. FondoCasa Hub gestisce marketing avanzato, prequalifica finanziaria degli acquirenti, trattativa e rogito. Zero anticipo, zero rischio.",
-          "provider": {
-            "@type": "RealEstateAgent",
-            "name": "FondoCasa Hub",
-            "url": "https://www.fondocasahub.com",
-            "logo": "https://www.fondocasahub.com/logo-hub.png",
-            "telephone": "+3908118653202",
-            "address": {
-              "@type": "PostalAddress",
-              "streetAddress": "Via Pietro Mascagni, 35",
-              "addressLocality": "Napoli",
-              "addressRegion": "NA",
-              "postalCode": "80128",
-              "addressCountry": "IT"
-            },
-            "geo": {
-              "@type": "GeoCoordinates",
-              "latitude": 40.8446157,
-              "longitude": 14.2207702
-            },
-            "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJ9QSKiKcJOxMRO3--jorfbQw",
-            "areaServed": [
-              {"@type": "Country", "name": "Italia", "identifier": "IT"},
-              {"@type": "City", "name": "Napoli"},
-              {"@type": "City", "name": "Milano"},
-              {"@type": "City", "name": "Roma"},
-              {"@type": "City", "name": "Torino"},
-              {"@type": "City", "name": "Bologna"},
-              {"@type": "City", "name": "Firenze"},
-              {"@type": "City", "name": "Bari"},
-              {"@type": "City", "name": "Caserta"}
-            ],
-            "sameAs": [
-              "https://www.fondocasa.it",
-              "https://www.facebook.com/fcpuntohub",
-              "https://www.instagram.com/fcpuntohub",
-              "https://www.linkedin.com/company/fc-punto-hub-srl",
-              "https://www.youtube.com/@FondoCasaHub"
-            ]
-          },
+          "provider": ORG_REF,
           "serviceType": "Vendita Immobili in Costruzione",
           "areaServed": {
             "@type": "Country",

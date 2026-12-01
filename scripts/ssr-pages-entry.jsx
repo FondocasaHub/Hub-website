@@ -79,6 +79,7 @@ const PAGES = {
   "blog-bce-ferma-tassi-ottobre-2026-cosa-cambia-mutui-napoli": BlogPage,
   "blog-cedolare-secca-5-canone-concordato-2027-napoli": BlogPage,
   "blog-condono-edilizio-2027-manovra-napoli": BlogPage,
+  "blog-mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli": BlogPage,
 };
 
 // navigate() e' gestito da App.jsx lato client: in prerender e' un no-op,
@@ -107,6 +108,7 @@ const CON_FOOTER = new Set([
   'blog-bce-ferma-tassi-ottobre-2026-cosa-cambia-mutui-napoli',
   'blog-cedolare-secca-5-canone-concordato-2027-napoli',
   'blog-condono-edilizio-2027-manovra-napoli',
+  'blog-mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli',
 ]);
 const PAGE_PROPS = {
   "vomero": { navigate: noop, colors: COLORS },
@@ -141,6 +143,7 @@ const PAGE_PROPS = {
   "blog-bce-ferma-tassi-ottobre-2026-cosa-cambia-mutui-napoli": { navigate: noop, colors: COLORS, initialSlug: "bce-ferma-tassi-ottobre-2026-cosa-cambia-mutui-napoli" },
   "blog-cedolare-secca-5-canone-concordato-2027-napoli": { navigate: noop, colors: COLORS, initialSlug: "cedolare-secca-5-canone-concordato-2027-napoli" },
   "blog-condono-edilizio-2027-manovra-napoli": { navigate: noop, colors: COLORS, initialSlug: "condono-edilizio-2027-manovra-napoli" },
+  "blog-mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli": { navigate: noop, colors: COLORS, initialSlug: "mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli" },
 };
 
 export function renderSsrPage(slug) {

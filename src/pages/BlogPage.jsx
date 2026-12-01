@@ -3,6 +3,72 @@ import { ORG_AUTORE } from '../config/azienda';
 
 export const ARTICLES = [
   {
+    slug: "mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli",
+    title: "Mutuo fisso o variabile prima del rialzo BCE di dicembre: cosa conviene a Napoli",
+    excerpt: "La BCE verso il rialzo al 2,75% il 17 dicembre: quanto sale la rata del variabile, quanto costa il fisso e cosa conviene a chi compra casa a Napoli.",
+    date: "2026-12-01",
+    publishedAt: "2026-12-01T08:30:00+01:00",
+    category: "Mutui & Credito",
+    readTime: "5 min",
+    image: "https://www.fondocasahub.com/images/blog/mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli.jpg",
+    imageAlt: "Copertina: mutuo fisso o variabile prima del rialzo BCE di dicembre 2026, cosa conviene a Napoli",
+    keywords: "mutuo fisso o variabile, rialzo BCE dicembre 2026, tassi mutui dicembre 2026, BCE 17 dicembre, Euribor oggi, Eurirs oggi, rata mutuo variabile, surroga mutuo, mutuo Napoli, mutuo Vomero",
+    luoghi: [
+      "Napoli",
+      "Vomero",
+      "Arenella"
+    ],
+    content: "<p><strong>In breve:</strong> il 17 dicembre 2026 la BCE dovrebbe alzare il tasso sui depositi dal 2,50% al 2,75%, un rialzo che i mercati danno al 91%. Chi sceglie oggi un mutuo variabile deve mettere in conto una rata più alta già dai primi mesi del 2027, mentre il fisso costa solo pochi decimali in più. Per chi compra a Napoli con un budget stretto il fisso resta la scelta più prudente; il variabile ha senso solo con margini di reddito ampi.</p>\n<h2>Cosa decide la BCE il 17 dicembre 2026?</h2>\n<p>Dopo i due rialzi di giugno e settembre, il 29 ottobre la Banca centrale europea ha lasciato il tasso sui depositi al 2,50%. Per la riunione del 17 dicembre le rilevazioni LSEG sui mercati monetari, riportate da Money.it il 1° dicembre, indicano una probabilità del 91% di un aumento di 25 punti base, al 2,75%. Nel sondaggio Reuters di metà novembre tutti i 71 economisti interpellati si aspettano la stessa mossa.</p>\n<p>Il motivo è l'inflazione, ancora lontana dall'obiettivo del 2%: nell'area euro era al 4% a ottobre (Eurostat) e in Italia la stima preliminare Istat di novembre, diffusa il 30 novembre, la conferma al 5,5% annuo. Sul 2027 gli analisti sono divisi: la maggioranza vede il 2,75% come punto d'arrivo, una parte (tra cui Nordea) prevede un ultimo ritocco al 3% a marzo. A febbraio, intanto, Christine Lagarde lascerà la presidenza allo spagnolo Pablo Hernández de Cos.</p>\n<h2>Quanto sale la rata di un mutuo variabile?</h2>\n<p>Il variabile segue l'Euribor, che a sua volta si muove con i tassi BCE. Il 30 novembre l'Euribor a 1 mese era al 2,45% e quello a 3 mesi al 2,79% (MutuiOnline): una parte del rialzo è quindi già nei prezzi, ma se la BCE conferma la stretta gli indici tenderanno a salire ancora.</p>\n<p>Un esempio concreto con le offerte censite da Facile.it a fine novembre, su 170.000 euro in 30 anni:</p>\n<ul>\n<li>variabile al 2,74% (Banco BPM, Euribor 1 mese + 0,30%): rata di circa <strong>693 euro</strong>;</li>\n<li>lo stesso mutuo dopo un aumento dell'Euribor di 0,25 punti, al 2,99%: circa <strong>716 euro</strong>, 23 euro in più al mese;</li>\n<li>fisso al 2,99% (Crédit Agricole, offerta promozionale con polizza vita): <strong>716 euro</strong>, bloccati per 30 anni.</li>\n</ul>\n<p>In altre parole, basta un solo rialzo perché il variabile di oggi arrivi a costare quanto il miglior fisso. Con un secondo ritocco nel 2027 andrebbe oltre.</p>\n<h2>Il mutuo a tasso fisso conviene ancora?</h2>\n<p>I fissi dipendono dall'Eurirs, che riflette le attese sui tassi a lungo termine. Il 30 novembre l'Eurirs a 20 anni era al 3,39% e quello a 30 anni al 3,26%, in leggero calo rispetto a una settimana prima (3,43% e 3,28% il 20 novembre). Per questo le migliori offerte a tasso fisso restano tra il 3% e il 3,2% di Tan, con una differenza rispetto al variabile scesa a circa 30-40 centesimi.</p>\n<p>Il tasso medio dei nuovi mutui per la casa, secondo l'ABI, era al 3,67% a ottobre: le offerte più basse sono spesso legate a classe energetica alta, under 36 o polizze abbinate. Conviene sempre confrontare il Taeg, che include le spese, e non solo il Tan.</p>\n<h2>Cosa significa per chi compra a Napoli?</h2>\n<p>A ottobre 2026 il prezzo medio richiesto a Napoli era di 3.044 euro al metro quadro, mentre nella zona Vomero-Arenella si arrivava a 4.436 euro (Immobiliare.it). Un appartamento di 80 mq al Vomero vale quindi intorno ai 355.000 euro: con un mutuo all'80%, circa 284.000 euro in 30 anni, la rata passa da circa 1.158 euro al 2,74% a circa 1.196 euro al 2,99%. Sono circa 455 euro in più all'anno per ogni quarto di punto.</p>\n<p>Per chi vende, un rialzo dei tassi riduce il budget di chi compra: prezzi realistici fin dall'inizio e acquirenti con un mutuo già valutato dalla banca accorciano i tempi. Per chi affitta, il mercato resta teso: a Napoli i canoni richiesti sono saliti dell'8% in un anno.</p>\n<h2>Cosa fare prima del 17 dicembre?</h2>\n<ul>\n<li>Chi deve ancora chiedere il mutuo può farsi fare subito una simulazione con fisso e variabile e verificare quale rata regge anche con tassi più alti di mezzo punto.</li>\n<li>Chi ha già un variabile e una rata pesante può valutare la surroga verso un fisso, che non costa nulla in commissioni bancarie.</li>\n<li>Chi vende può far partire la vendita con una <a href=\"/valuta-il-tuo-immobile\">valutazione gratuita dell'immobile</a>, per fissare un prezzo coerente con quanto le banche finanziano oggi.</li>\n</ul>\n<p>Per confrontare le offerte di più banche puoi chiedere una consulenza gratuita al nostro <a href=\"/consulente-mutuo-napoli\">consulente mutuo a Napoli</a> o passare in agenzia al Vomero, in via Pietro Mascagni 35 (<a href=\"/agenzia-immobiliare-vomero-napoli\">agenzia immobiliare Vomero</a>). E se vuoi ricevere ogni domenica tassi, prezzi e novità fiscali sulla casa, iscriviti gratis a <a href=\"/hub24\">HUB 24</a>, il settimanale dell'Hub.</p>",
+    faq: [
+      {
+        "q": "La BCE alzerà i tassi il 17 dicembre 2026?",
+        "a": "È lo scenario più probabile ma non è ancora deciso. Al 1° dicembre i mercati monetari stimano al 91% un rialzo del tasso sui depositi dal 2,50% al 2,75%, e tutti gli economisti del sondaggio Reuters di novembre lo prevedono."
+      },
+      {
+        "q": "Quanto aumenta la rata del mutuo variabile con un rialzo di 0,25 punti?",
+        "a": "Su un mutuo di 170.000 euro in 30 anni la rata sale da circa 693 a circa 716 euro al mese. Su 284.000 euro, l'importo tipico per un appartamento di 80 mq al Vomero, l'aumento è di circa 38 euro al mese."
+      },
+      {
+        "q": "Meglio il mutuo fisso o variabile a dicembre 2026?",
+        "a": "Con tassi BCE in salita e una differenza di soli 30-40 centesimi, il fisso è la scelta più prudente per chi ha un budget stretto. Il variabile può avere senso per chi ha margini di reddito ampi e conta su un calo dei tassi nei prossimi anni."
+      },
+      {
+        "q": "Il rialzo BCE fa salire anche i mutui a tasso fisso già firmati?",
+        "a": "No. La rata di un mutuo a tasso fisso resta la stessa per tutta la durata. Il rialzo può invece rendere più care le nuove offerte a tasso fisso, se salgono anche gli indici Eurirs."
+      },
+      {
+        "q": "Posso passare da un mutuo variabile a uno fisso?",
+        "a": "Sì, con la surroga si trasferisce il mutuo a un'altra banca a condizioni diverse, senza commissioni né spese notarili a carico del cliente. In alternativa si può chiedere una rinegoziazione alla propria banca."
+      }
+    ],
+    fonti: [
+      {
+        "titolo": "Money.it – Tassi BCE verso il 2,75% a dicembre (01/12/2026)",
+        "url": "https://www.money.it/tassi-bce-verso-il-275-a-dicembre-conviene-restare-corti-o-bloccare-i-rendimenti-dei-btp"
+      },
+      {
+        "titolo": "MutuiOnline – Aggiornamento tassi Euribor e IRS del 30/11/2026",
+        "url": "https://www.mutuionline.it/news/aggiornamento-tassi/00049030-aggiornamento-tassi-lunedi-30-novembre-2026.asp"
+      },
+      {
+        "titolo": "Facile.it – Tassi dei mutui a fine novembre 2026",
+        "url": "https://www.facile.it/mutui/news/mutui-tassi-fine-novembre-2026.html"
+      },
+      {
+        "titolo": "ANSA – Istat, l'inflazione a novembre stabile al 5,5% (30/11/2026)",
+        "url": "https://www.ansa.it/sito/notizie/economia/pmi/2026/11/30/-istat-linflazione-a-novembre-stabile-al-55-_4bc4003e-0bbe-4b4a-b893-ba780795ef6b.html"
+      },
+      {
+        "titolo": "Immobiliare.it – Mercato immobiliare Vomero-Arenella, Napoli",
+        "url": "https://www.immobiliare.it/mercato-immobiliare/campania/napoli/vomero-arenella/"
+      },
+      {
+        "titolo": "Immobiliare.it – Mercato immobiliare Napoli",
+        "url": "https://www.immobiliare.it/mercato-immobiliare/campania/napoli/"
+      }
+    ],
+  },
+  {
     slug: "condono-edilizio-2027-manovra-napoli",
     title: "Condono edilizio 2027 nella Manovra: cosa cambia per chi vende casa a Napoli",
     excerpt: "Condono edilizio nella Manovra 2027: pratiche pendenti, riapertura del 2003 e piccole difformità. Cosa è solo proposta e cosa vale oggi per chi vende a Napoli.",

@@ -117,17 +117,32 @@ h2{font:600 clamp(28px,7vw,42px)/1.08 var(--sans);letter-spacing:-.02em;margin:1
 .filtro{font:400 clamp(24px,6vw,32px)/1.2 var(--serif);font-style:italic;color:var(--oro-chiaro);margin:0 0 16px}
 .indirizzo{font-size:14.5px;color:rgba(243,240,235,.7);margin:0}
 
-/* HUB 24 */
-.hub24{padding:44px 0 8px}
-.regalo{position:relative;background:var(--carta);border:1px solid var(--linea);border-radius:22px;padding:24px 22px 22px;overflow:hidden}
-.regalo::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--oro),var(--oro-chiaro))}
-.regalo .etichetta{color:var(--oro-scuro)}
-.regalo h2{font-size:clamp(26px,6.4vw,36px);margin:10px 0 12px}
-.regalo h2 em{color:var(--oro-scuro);font-size:1.08em}
-.regalo p{margin:0 0 16px}
-.regalo ul{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.regalo li{padding:7px 12px;border-radius:999px;background:rgba(200,173,115,.16);font:600 14px/1.2 var(--sans)}
-.regalo small{display:block;margin-top:12px;color:var(--grigio);font-size:14px}
+/* HUB 24: stessa grafica della pagina /hub24 di Nico (font, colori, etichetta, titolo, temi e scheda); font in locale */
+@font-face{font-family:'Libre Caslon Display';font-style:normal;font-weight:400;font-display:swap;src:url(font/LibreCaslonDisplay-400-latin.woff2) format('woff2')}
+@font-face{font-family:'Libre Caslon Text';font-style:normal;font-weight:400;font-display:swap;src:url(font/LibreCaslonText-400-latin.woff2) format('woff2')}
+@font-face{font-family:'Libre Caslon Text';font-style:italic;font-weight:400;font-display:swap;src:url(font/LibreCaslonText-400-italic-latin.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:400;font-display:swap;src:url(font/SourceSerif4-400-latin.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans Condensed';font-style:normal;font-weight:400;font-display:swap;src:url(font/IBMPlexSansCondensed-400-latin.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(font/IBMPlexSansCondensed-600-latin.woff2) format('woff2')}
+.hub24{--h-carta:#F5E1CF;--h-inchiostro:#1B1714;--h-tenue:#5A4D44;--h-navy:#0A1628;--h-oro:#C9A15A;
+  --h-display:"Libre Caslon Display","Libre Caslon Text",Georgia,serif;--h-titoli:"Libre Caslon Text",Georgia,serif;--h-testo:"Source Serif 4",Georgia,serif;--h-ui:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
+  background:var(--h-navy);color:var(--h-carta);padding:48px 0 56px;border-top:1px solid rgba(201,161,90,.35)}
+.hub24 .contenitore{display:grid;gap:28px}
+.hub24 .contenitore>*{min-width:0}
+@media (min-width:820px){.hub24 .contenitore{max-width:1000px;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}}
+.hub24 .kick{display:inline-block;font:600 13px/1.3 var(--h-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--h-oro);border:1.5px solid var(--h-oro);padding:5px 10px}
+.hub24 .titolo-h{font:400 clamp(64px,18vw,116px)/.92 var(--h-display);letter-spacing:0;margin:18px 0 10px;color:#fff}
+.hub24 .titolo-h b{font-weight:400;color:var(--h-oro)}
+.hub24 .lead{font:italic 400 clamp(19px,5vw,23px)/1.35 var(--h-titoli);margin:0 0 20px;max-width:34ch}
+.hub24 .temi{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;font:400 15px/1.4 var(--h-ui)}
+.hub24 .temi li{border-top:1px solid rgba(201,161,90,.5);padding-top:8px}
+.hub24 .temi b{display:block;color:var(--h-oro);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.hub24 .scheda-h{background:var(--h-carta);color:var(--h-inchiostro);padding:26px 24px;border-top:4px solid var(--h-oro);box-shadow:0 24px 50px rgba(0,0,0,.35);font:400 16px/1.55 var(--h-testo)}
+.hub24 .scheda-h h3{font:400 26px/1.15 var(--h-titoli);margin:0 0 6px}
+.hub24 .scheda-h p{margin:0 0 16px;color:var(--h-tenue);font-size:15px}
+.hub24 .bt-h{display:block;padding:15px;text-align:center;font:600 17px/1.2 var(--h-ui);letter-spacing:.04em;background:var(--h-navy);color:#fff;text-decoration:none;border-radius:2px}
+.hub24 .bt-h:hover{background:#13284a}
+.hub24 .scheda-h p.alt{margin:14px 0 0;font:400 13.5px/1.5 var(--h-ui);color:var(--h-tenue)}
 
 /* Modulo */
 .modulo{padding:44px 0 56px}
@@ -154,7 +169,6 @@ h2{font:600 clamp(28px,7vw,42px)/1.08 var(--sans);letter-spacing:-.02em;margin:1
 .facolt{font-weight:400;color:var(--grigio)}
 .scelta.obbligo{margin:4px 0 10px;padding:12px 14px;border:1.5px solid var(--oro);border-radius:14px;background:#fff}
 .scelta.obbligo b{font-weight:600}
-.regalo small a{color:var(--navy);font-weight:600}
 .msg{min-height:1.4em;margin:12px 0 0;font-size:15px}
 .msg.err{color:#A33A2B}
 .passo2 h3{font:400 30px/1.15 var(--serif);font-style:italic;margin:0 0 10px}
@@ -245,19 +259,24 @@ h2{font:600 clamp(28px,7vw,42px)/1.08 var(--sans);letter-spacing:-.02em;margin:1
   </div>
 </section>
 
-<section class="hub24" id="hub24">
+<section class="hub24" id="hub24" aria-label="HUB 24, il settimanale dell'Hub">
   <div class="contenitore">
-    <div class="regalo">
-      <div class="etichetta">Insieme alla lista</div>
-      <h2>HUB 24, <em>ogni domenica per email</em></h2>
-      <p>Il settimanale dell'Hub, per restare sempre aggiornato su casa e mutui a Napoli. Con la lista ti iscrivi anche a HUB 24: gratis, e ti disiscrivi con un clic da ogni email.</p>
-      <ul>
-        <li>Tassi e mutui</li>
-        <li>Mercato a Napoli e in Italia</li>
-        <li>Fisco sugli affitti</li>
-        <li>Novità dell'Hub</li>
+    <div>
+      <span class="kick">Gratis · ogni domenica alle 8</span>
+      <h2 class="titolo-h">HUB <b>24</b></h2>
+      <p class="lead">Il settimanale dell'Hub su casa, mutui, affitti e mercato di Napoli, direttamente nella tua email.</p>
+      <ul class="temi">
+        <li><b>Tassi e mutui</b>BCE, Euribor, offerte della settimana</li>
+        <li><b>Mercato</b>Compravendite e prezzi, Italia e Napoli</li>
+        <li><b>Fisco e affitti</b>Brevi, transitori e lunghi</li>
+        <li><b>Dall'Hub</b>Promozioni, cantieri e servizi</li>
       </ul>
-      <small>Preferisci WhatsApp? HUB 24 c'è anche sul <a data-canale href="https://whatsapp.com/channel/0029Vb9MtnQJZg4AIaaEiH1Y" target="_blank" rel="noopener">canale WhatsApp</a>: nessuno vede il tuo numero.</small>
+    </div>
+    <div class="scheda-h">
+      <h3>Ricevilo gratis ogni domenica</h3>
+      <p>Con la lista ti iscrivi anche a HUB 24: ti mandiamo un'email per confermare l'iscrizione. Puoi disiscriverti quando vuoi.</p>
+      <a class="bt-h" href="#ricevi">Scarica la lista e iscriviti</a>
+      <p class="alt">Preferisci WhatsApp? <a data-canale href="https://whatsapp.com/channel/0029Vb9MtnQJZg4AIaaEiH1Y" target="_blank" rel="noopener">Segui il canale WhatsApp HUB 24</a>: ogni domenica il nuovo numero, nessuno vede il tuo numero.</p>
     </div>
   </div>
 </section>

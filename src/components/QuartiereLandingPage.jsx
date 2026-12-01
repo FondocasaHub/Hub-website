@@ -293,7 +293,7 @@ export default function QuartiereLandingPage({
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      "name": `Compravendita immobiliare a ${quartiere}, Napoli`,
+      "name": `Compravendita immobiliare – ${quartiere}, Napoli`,
       "serviceType": "Intermediazione immobiliare",
       "url": canonicalUrl,
       "provider": ORG_REF,

@@ -50,26 +50,6 @@ const PAGE_META = {
     desc: "Informazioni societarie, condizioni d'uso e avvertenze legali di FC Punto Hub Srl, titolare del sito FondoCasa Hub. Consulta tutti i dettagli societari.",
     canonical: 'https://www.fondocasahub.com/note-legali'
   },
-  'vomero': {
-    title: 'Agenzia Immobiliare Vomero Napoli | FondoCasa Hub',
-    desc: 'Compra o vendi casa al Vomero con FondoCasa Hub: 27 anni di esperienza nel quartiere, valutazioni gratuite e consulenza su mutuo e assicurazione. Contattaci.',
-    canonical: 'https://www.fondocasahub.com/vomero'
-  },
-  'posillipo': {
-    title: 'Agenzia Immobiliare Posillipo Napoli | FondoCasa Hub',
-    desc: 'Vuoi comprare o vendere casa a Posillipo? FondoCasa Hub conosce il mercato locale e offre valutazioni gratuite con consulenza su mutuo e assicurazione.',
-    canonical: 'https://www.fondocasahub.com/posillipo'
-  },
-  'chiaia': {
-    title: 'Agenzia Immobiliare Chiaia Napoli | FondoCasa Hub',
-    desc: 'FondoCasa Hub segue compravendite immobiliari a Chiaia, Napoli: valutazione gratuita del tuo immobile e assistenza fino al rogito. Richiedi una consulenza.',
-    canonical: 'https://www.fondocasahub.com/chiaia'
-  },
-  'centro-storico': {
-    title: 'Agenzia Immobiliare Centro Storico Napoli | FondoCasa Hub',
-    desc: 'Acquista o vendi casa nel Centro Storico di Napoli con FondoCasa Hub: consulenza immobiliare, mutuo e assicurazione integrati. Richiedi info gratuite.',
-    canonical: 'https://www.fondocasahub.com/centro-storico'
-  },
   'blog': {
     title: 'Blog Immobiliare Napoli | FondoCasa Hub',
     desc: 'Guide pratiche su casa, mutui e mercato immobiliare a Napoli: consigli per vendere, comprare o scegliere il quartiere giusto. Leggi gli articoli del blog.',
@@ -153,16 +133,6 @@ const PAGE_META = {
     desc: 'Dalla ricerca al rogito: tutto quello che devi sapere per comprare la prima casa a Napoli. La guida passo dopo passo di FondoCasa Hub per non sbagliare.',
     canonical: 'https://www.fondocasahub.com/blog/acquisto-prima-casa-napoli-guida'
   },
-  'blog-agenzia-immobiliare-napoli-come-scegliere': {
-    title: "Scegliere l'Agenzia Immobiliare a Napoli | FondoCasa Hub",
-    desc: "I 7 criteri per scegliere l'agenzia immobiliare giusta a Napoli: esperienza, trasparenza e servizi integrati. Scopri come valutarli con FondoCasa Hub.",
-    canonical: 'https://www.fondocasahub.com/blog/agenzia-immobiliare-napoli-come-scegliere'
-  },
-  'blog-come-vendere-casa-napoli': {
-    title: 'Vendere Casa a Napoli: la Guida Pratica | FondoCasa Hub',
-    desc: 'Documentazione, valutazione, marketing e negoziazione: gli aspetti pratici per vendere casa a Napoli spiegati passo dopo passo dal team FondoCasa Hub.',
-    canonical: 'https://www.fondocasahub.com/blog/come-vendere-casa-napoli'
-  },
   'blog-mutuo-prima-casa-napoli': {
     title: 'Mutuo Prima Casa a Napoli: la Guida | FondoCasa Hub',
     desc: 'Tassi, requisiti e documenti per ottenere il mutuo prima casa a Napoli. La guida aggiornata di WeUnit e FondoCasa Hub per scegliere la banca giusta.',
@@ -217,8 +187,13 @@ if (!fs.existsSync(templatePath)) {
 const template = fs.readFileSync(templatePath, 'utf8');
 let count = 0;
 
+// Il blocco JSON-LD WebPage della home (id="ld-home-webpage") vale solo per la
+// home: nelle altre pagine dichiarerebbe url "/" e nome della home.
+const HOME_WEBPAGE_LD = /\s*<script type="application\/ld\+json" id="ld-home-webpage">[\s\S]*?<\/script>/;
+
 for (const [slug, meta] of Object.entries(PAGE_META)) {
   let html = template
+    .replace(HOME_WEBPAGE_LD, '')
     .replace(/<title>[^<]*<\/title>/, `<title>${meta.title}</title>`)
     .replace(/(<meta name="description" content=")[^"]*(")/g, `$1${meta.desc}$2`)
     .replace(/(<link rel="canonical" href=")[^"]*(")/g, `$1${meta.canonical}$2`)

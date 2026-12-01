@@ -33,14 +33,14 @@ if (!fs.existsSync(templatePath)) {
 // Slug -> tipi JSON-LD attesi nel proprio blocco pagina (usato solo per la
 // validazione del report finale, non incide sul rendering).
 export const SSR_PAGES = [
-  { slug: 'agenzia-immobiliare-vomero-napoli', expectTypes: ['RealEstateAgent', 'FAQPage'] },
-  { slug: 'agenzia-immobiliare-arenella-napoli', expectTypes: ['RealEstateAgent', 'FAQPage'] },
-  { slug: 'agenzia-immobiliare-chiaia-napoli', expectTypes: ['RealEstateAgent', 'FAQPage'] },
-  { slug: 'agenzia-immobiliare-posillipo-napoli', expectTypes: ['RealEstateAgent', 'FAQPage'] },
-  { slug: 'agenzia-immobiliare-fuorigrotta-napoli', expectTypes: ['RealEstateAgent', 'FAQPage'] },
-  { slug: 'agenzia-immobiliare-colli-aminei-napoli', expectTypes: ['RealEstateAgent', 'FAQPage'] },
-  { slug: 'agenzia-immobiliare-centro-storico-napoli', expectTypes: ['RealEstateAgent', 'FAQPage'] },
-  { slug: 'agenzia-immobiliare-soccavo-napoli', expectTypes: ['RealEstateAgent', 'FAQPage'] },
+  { slug: 'agenzia-immobiliare-vomero-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
+  { slug: 'agenzia-immobiliare-arenella-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
+  { slug: 'agenzia-immobiliare-chiaia-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
+  { slug: 'agenzia-immobiliare-posillipo-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
+  { slug: 'agenzia-immobiliare-fuorigrotta-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
+  { slug: 'agenzia-immobiliare-colli-aminei-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
+  { slug: 'agenzia-immobiliare-centro-storico-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
+  { slug: 'agenzia-immobiliare-soccavo-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
   { slug: 'valuta-il-tuo-immobile', expectTypes: ['Service', 'BreadcrumbList'] },
   // Le vecchie pagine /vomero, /chiaia, /posillipo, /centro-storico sono
   // reindirizzate alle landing corrispondenti: non vanno piu' prerenderizzate.
@@ -111,7 +111,9 @@ function stripExistingSeoTags(html, { stripGlobalFaqPage }) {
     .replace(/\s*<link rel="canonical"[^>]*\/>/, '')
     .replace(/\s*<meta property="og:[^"]*"[^>]*\/>/g, '')
     .replace(/\s*<meta property="twitter:[^"]*"[^>]*\/>/g, '')
-    .replace(/\s*<meta name="twitter:[^"]*"[^>]*\/>/g, '');
+    .replace(/\s*<meta name="twitter:[^"]*"[^>]*\/>/g, '')
+    // WebPage della home: solo in dist/index.html (vedi postbuild.js)
+    .replace(/\s*<script type="application\/ld\+json" id="ld-home-webpage">[\s\S]*?<\/script>/, '');
 
   if (stripGlobalFaqPage) {
     // Il FAQPage globale (domande generiche sul sito) non deve comparire

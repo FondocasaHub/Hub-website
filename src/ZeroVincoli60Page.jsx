@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { trackFormSubmit } from './utils/trackingEvents';
+import { ORG_REF, WEBSITE_ID } from './config/azienda';
 
 const FAQ_ZV60 = [
   { q: "Fino a quando posso aderire a Zero Vincoli 60?", a: "La promozione è stata prorogata fino al 31 dicembre 2026. Vale per gli incarichi sottoscritti entro quella data, sempre previa verifica dell'idoneità dell'immobile in fase di valutazione. Le condizioni restano le stesse: 60 giorni per giudicare il nostro lavoro e recesso senza penali se non sei soddisfatto o se non abbiamo svolto le attività previste dal contratto." },
@@ -54,14 +55,7 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
         "name": "Zero Vincoli 60 – Vendi casa a Napoli senza vincoli",
         "description": "Mandato in esclusiva per vendere casa a Napoli senza restare vincolati: se entro 60 giorni non sei soddisfatto del servizio, o se non abbiamo svolto tutte le attività previste dal contratto, puoi recedere senza penali e senza costi.",
         "url": "https://www.fondocasahub.com/zero-vincoli-60",
-        "provider": {
-          "@type": "RealEstateAgent",
-          "name": "HUB – FC Punto Hub Srl",
-          "url": "https://www.fondocasahub.com",
-          "telephone": "+3908118653202",
-          "address": { "@type": "PostalAddress", "streetAddress": "Via Pietro Mascagni, 35", "addressLocality": "Napoli", "addressRegion": "NA", "postalCode": "80128", "addressCountry": "IT" },
-          "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJ9QSKiKcJOxMRO3--jorfbQw"
-        },
+        "provider": ORG_REF,
         "areaServed": [{ "@type": "City", "name": "Napoli" }, { "@type": "Place", "name": "Vomero" }, { "@type": "Place", "name": "Chiaia" }, { "@type": "Place", "name": "Posillipo" }],
         "offers": { "@type": "Offer", "validThrough": "2026-12-31", "areaServed": "Napoli" }
       },
@@ -71,7 +65,7 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
         "name": "Zero Vincoli 60: Vendi Casa Senza Vincoli | FondoCasa Hub",
         "url": "https://www.fondocasahub.com/zero-vincoli-60",
         "inLanguage": "it-IT",
-        "isPartOf": { "@type": "WebSite", "url": "https://www.fondocasahub.com" },
+        "isPartOf": { "@id": WEBSITE_ID },
         "dateModified": "2026-09-23"
       },
       {

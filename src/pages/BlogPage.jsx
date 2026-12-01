@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { ORG_AUTORE } from '../config/azienda';
 
 export const ARTICLES = [
   {
@@ -1086,7 +1087,7 @@ export default function BlogPage({ navigate, colors, initialSlug = null }) {
   const { NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM } = colors;
   const [selectedArticle, setSelectedArticle] = useState(initialSlug);
 
-  const AUTORE = { "@type": "Organization", "name": "FC Punto Hub Srl", "url": "https://www.fondocasahub.com" };
+  const AUTORE = ORG_AUTORE;
 
   const articoloCorrente = ARTICLES.find((a) => a.slug === selectedArticle);
   const schema = articoloCorrente
@@ -1098,11 +1099,7 @@ export default function BlogPage({ navigate, colors, initialSlug = null }) {
         "datePublished": articoloCorrente.publishedAt || articoloCorrente.date,
         "dateModified": articoloCorrente.dateModified || articoloCorrente.publishedAt || articoloCorrente.date,
         "author": AUTORE,
-        "publisher": {
-          "@type": "Organization",
-          "name": "FC Punto Hub Srl",
-          "logo": { "@type": "ImageObject", "url": "https://www.fondocasahub.com/logo-hub.png" },
-        },
+        "publisher": ORG_AUTORE,
         "mainEntityOfPage": `https://www.fondocasahub.com/blog/${articoloCorrente.slug}`,
         "articleSection": articoloCorrente.category,
         ...(articoloCorrente.image && { "image": articoloCorrente.image }),
@@ -1121,7 +1118,7 @@ export default function BlogPage({ navigate, colors, initialSlug = null }) {
         "name": "Blog Immobiliare HUB Napoli",
         "description": "Articoli e guide pratiche sul mercato immobiliare di Napoli: vendere casa, mutui, quartieri e molto altro.",
         "url": "https://www.fondocasahub.com/blog",
-        "publisher": { "@type": "Organization", "name": "FC Punto Hub Srl", "url": "https://www.fondocasahub.com" },
+        "publisher": ORG_AUTORE,
         "blogPost": ARTICLES.map((a) => ({
           "@type": "BlogPosting",
           "headline": a.title,

@@ -68,15 +68,27 @@
     })(window,document,'script','dataLayer','GTM-NBFS2FNQ');</script>
     <!-- End Google Tag Manager -->
 
-    <!-- Schema.org structured data -->
+    <!-- Schema.org: entità aziendale unica. Le altre pagine vi rimandano con
+         "@id": "https://www.fondocasahub.com/#organizzazione" (src/config/azienda.js).
+         foundingDate = costituzione di FC Punto Hub Srl; il 1999 è l'inizio
+         dell'attività del titolare (founder), non della società. -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": ["RealEstateAgent", "LocalBusiness"],
-      "name": "HUB - Fondocasa Hub",
-      "alternateName": "FC Punto Hub Srl",
-      "description": "Hub Immobiliare, Creditizio e Assicurativo a Napoli. 27 anni di esperienza nel Vomero, Posillipo, Centro Storico e tutta Napoli.",
-      "url": "https://www.fondocasahub.com",
+      "@type": [
+        "RealEstateAgent",
+        "LocalBusiness"
+      ],
+      "@id": "https://www.fondocasahub.com/#organizzazione",
+      "name": "FondoCasa Hub",
+      "legalName": "FC Punto Hub Srl",
+      "alternateName": [
+        "Fc Punto Hub Napoli Vomero (FondoCasa Hub)",
+        "HUB",
+        "FondoCasa Hub Napoli"
+      ],
+      "description": "Agenzia immobiliare, mediazione creditizia e consulenza assicurativa nella stessa sede al Vomero, Napoli. Guidata dall'amministratore Nicola Nigido, nel settore immobiliare e creditizio dal 1999.",
+      "url": "https://www.fondocasahub.com/",
       "logo": "https://www.fondocasahub.com/logo-hub.png",
       "image": [
         "https://www.fondocasahub.com/og-image.jpg",
@@ -100,11 +112,16 @@
         "longitude": 14.2207702
       },
       "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJ9QSKiKcJOxMRO3--jorfbQw",
-      "openingHours": ["Mo-Fr 09:00-19:00", "Sa 09:30-13:00"],
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
           "opens": "09:00",
           "closes": "19:00"
         },
@@ -115,35 +132,92 @@
           "closes": "13:00"
         }
       ],
-      "foundingDate": "1999",
-      "numberOfEmployees": { "@type": "QuantitativeValue", "value": 10 },
+      "foundingDate": "2025-05-28",
+      "founder": {
+        "@type": "Person",
+        "@id": "https://www.fondocasahub.com/#nicola-nigido",
+        "name": "Nicola Nigido",
+        "jobTitle": "Amministratore",
+        "description": "Nel settore immobiliare e creditizio dal 1999."
+      },
       "priceRange": "€€",
       "areaServed": [
-        { "@type": "City", "name": "Napoli" },
-        { "@type": "AdministrativeArea", "name": "Campania" },
-        { "@type": "Place", "name": "Vomero" },
-        { "@type": "Place", "name": "Posillipo" },
-        { "@type": "Place", "name": "Chiaia" },
-        { "@type": "Place", "name": "Centro Storico Napoli" },
-        { "@type": "Place", "name": "Mergellina" },
-        { "@type": "Place", "name": "Arenella" },
-        { "@type": "Place", "name": "Fuorigrotta" },
-        { "@type": "Place", "name": "Bagnoli" },
-        { "@type": "Place", "name": "Soccavo" },
-        { "@type": "Place", "name": "Colli Aminei" }
+        {
+          "@type": "City",
+          "name": "Napoli"
+        },
+        {
+          "@type": "Place",
+          "name": "Vomero"
+        },
+        {
+          "@type": "Place",
+          "name": "Arenella"
+        },
+        {
+          "@type": "Place",
+          "name": "Chiaia"
+        },
+        {
+          "@type": "Place",
+          "name": "Posillipo"
+        },
+        {
+          "@type": "Place",
+          "name": "Fuorigrotta"
+        },
+        {
+          "@type": "Place",
+          "name": "Colli Aminei"
+        },
+        {
+          "@type": "Place",
+          "name": "Centro Storico Napoli"
+        },
+        {
+          "@type": "Place",
+          "name": "Soccavo"
+        }
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Servizi Immobiliari HUB Napoli",
+        "name": "Servizi FondoCasa Hub a Napoli",
         "itemListElement": [
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Compravendita immobiliare a Napoli", "areaServed": "Napoli" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mediazione creditizia e mutui a Napoli", "areaServed": "Napoli" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Consulenza assicurativa casa a Napoli", "areaServed": "Napoli" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Valutazione immobile gratuita Napoli", "areaServed": "Napoli" } }
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Compravendita immobiliare a Napoli",
+              "areaServed": "Napoli"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Mediazione creditizia e mutui a Napoli",
+              "areaServed": "Napoli"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Consulenza assicurativa casa a Napoli",
+              "areaServed": "Napoli"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Valutazione immobile gratuita Napoli",
+              "areaServed": "Napoli"
+            }
+          }
         ]
       },
       "sameAs": [
-        "https://www.fondocasa.it",
         "https://www.facebook.com/fcpuntohub",
         "https://www.instagram.com/fcpuntohub",
         "https://www.linkedin.com/company/fc-punto-hub-srl",
@@ -152,38 +226,50 @@
       "vatID": "IT01924140096"
     }
     </script>
-    <!-- WebPage + BreadcrumbList schema -->
+    <!-- WebSite: comune a tutte le pagine -->
     <script type="application/ld+json">
-    [
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "HUB – Fondocasa Hub Napoli",
-        "url": "https://www.fondocasahub.com",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": { "@type": "EntryPoint", "urlTemplate": "https://www.fondocasahub.com/?q={search_term_string}" },
-          "query-input": "required name=search_term_string"
-        }
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "name": "HUB | Agenzia Immobiliare, Mutui e Assicurazioni a Napoli",
-        "description": "HUB Napoli: agenzia immobiliare, mediazione creditizia e consulenza assicurativa integrata. 27 anni al Vomero, Posillipo, Chiaia e tutta Napoli.",
-        "url": "https://www.fondocasahub.com/",
-        "inLanguage": "it-IT",
-        "isPartOf": { "@type": "WebSite", "url": "https://www.fondocasahub.com" },
-        "breadcrumb": {
-          "@type": "BreadcrumbList",
-          "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.fondocasahub.com/" }]
-        },
-        "about": { "@type": "RealEstateAgent", "name": "HUB – FC Punto Hub Srl", "url": "https://www.fondocasahub.com" },
-        "dateModified": "2026-09-23"
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": "https://www.fondocasahub.com/#sito",
+      "name": "FondoCasa Hub",
+      "url": "https://www.fondocasahub.com/",
+      "inLanguage": "it-IT",
+      "publisher": {
+        "@id": "https://www.fondocasahub.com/#organizzazione"
       }
-    ]
+    }
     </script>
-
+    <!-- WebPage della home: postbuild.js e prerender-ssr-pages.mjs lo tolgono dalle altre pagine -->
+    <script type="application/ld+json" id="ld-home-webpage">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": "https://www.fondocasahub.com/#pagina",
+      "name": "Agenzia Immobiliare e Mutui Napoli | FondoCasa Hub",
+      "description": "Agenzia immobiliare, mediazione creditizia e consulenza assicurativa nella stessa sede al Vomero, Napoli.",
+      "url": "https://www.fondocasahub.com/",
+      "inLanguage": "it-IT",
+      "isPartOf": {
+        "@id": "https://www.fondocasahub.com/#sito"
+      },
+      "about": {
+        "@id": "https://www.fondocasahub.com/#organizzazione"
+      },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.fondocasahub.com/"
+          }
+        ]
+      },
+      "dateModified": "2026-12-01"
+    }
+    </script>
 
     <!-- Google Ads Conversion Tracking (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18237592158"></script>

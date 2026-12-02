@@ -904,6 +904,22 @@ function PromoZeroVincoli() {
   );
 }
 
+// Loghi dei tre marchi (sfondo trasparente), usati in home e in Chi siamo
+const LOGHI_MARCHI = {
+  fondocasa: { src: "/images/marchi/fondocasa.webp", alt: "Fondocasa consulenti immobiliari", w: 333, h: 75, largo: 210 },
+  weunit: { src: "/images/marchi/weunit.webp", alt: "WeUnit", w: 600, h: 122, largo: 200 },
+  henia: { src: "/images/marchi/henia.webp", alt: "Henia Insurance Broker", w: 569, h: 166, largo: 175 }
+};
+
+function LogoMarchio({ marchio }) {
+  const l = LOGHI_MARCHI[marchio];
+  return (
+    <div style={{ height: 64, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 24 }}>
+      <img src={l.src} alt={l.alt} width={l.w} height={l.h} loading="lazy" style={{ width: l.largo, maxWidth: "100%", height: "auto" }} />
+    </div>
+  );
+}
+
 // =====================================================
 // HOME
 // =====================================================
@@ -919,9 +935,9 @@ export function HomePage({ navigate, colors }) {
   ];
 
   const services = [
-    { logo: { src: "/images/marchi/fondocasa.webp", alt: "Fondocasa consulenti immobiliari", w: 333, h: 75, largo: 210 }, title: "Immobiliare", desc: "Vendita e acquisto in esclusiva" },
-    { logo: { src: "/images/marchi/weunit.webp", alt: "WeUnit", w: 600, h: 122, largo: 200 }, title: "Creditizio", desc: "Mediazione mutui e credito" },
-    { logo: { src: "/images/marchi/henia.webp", alt: "Henia Insurance Broker", w: 569, h: 166, largo: 175 }, title: "Assicurativo", desc: "Protezione del patrimonio" }
+    { marchio: "fondocasa", title: "Immobiliare", desc: "Vendita e acquisto in esclusiva" },
+    { marchio: "weunit", title: "Creditizio", desc: "Mediazione mutui e credito" },
+    { marchio: "henia", title: "Assicurativo", desc: "Protezione del patrimonio" }
   ];
 
   return (
@@ -1011,9 +1027,7 @@ export function HomePage({ navigate, colors }) {
           <div className="grid-3-mobile" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 28 }}>
             {services.map((s, i) => (
               <div key={i} className="pillar-card" style={{ padding: 44, background: "white", borderRadius: 6, textAlign: "center" }}>
-                <div style={{ height: 64, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 24 }}>
-                  <img src={s.logo.src} alt={s.logo.alt} width={s.logo.w} height={s.logo.h} loading="lazy" style={{ width: s.logo.largo, maxWidth: "100%", height: "auto" }} />
-                </div>
+                <LogoMarchio marchio={s.marchio} />
                 <h3 className="serif" style={{ fontSize: "1.8rem", fontWeight: 700, marginBottom: 16, color: NAVY }}>{s.title}</h3>
                 <p style={{ color: "rgba(10,31,61,0.7)", lineHeight: 1.6, fontSize: 15 }}>{s.desc}</p>
               </div>
@@ -1485,12 +1499,12 @@ export function ChiSiamoPage({ colors }) {
           <p style={{ color: "rgba(10,31,61,0.7)", fontSize: 15, marginBottom: 48 }}>Tre brand consolidati che operano in sinergia</p>
           <div className="grid-3-mobile" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 32 }}>
             {[
-              { brand: "Fondocasa", role: "Consulenza Immobiliare", desc: "Vendita, acquisto, locazione. Specializzazione su Napoli con metodo dei 7 Pilastri." },
-              { brand: "WeUnit", role: "Mediazione Creditizia", desc: "Mutui, credito personale, surroga. Mediatore creditizio iscritto OAM." },
-              { brand: "Henia", role: "Insurance Broker", desc: "Polizze casa, vita, mutuo. Intermediario assicurativo iscritto RUI/IVASS." }
+              { marchio: "fondocasa", role: "Consulenza Immobiliare", desc: "Vendita, acquisto, locazione. Specializzazione su Napoli con metodo dei 7 Pilastri." },
+              { marchio: "weunit", role: "Mediazione Creditizia", desc: "Mutui, credito personale, surroga. Mediatore creditizio iscritto OAM." },
+              { marchio: "henia", role: "Insurance Broker", desc: "Polizze casa, vita, mutuo. Intermediario assicurativo iscritto RUI/IVASS." }
             ].map((b, i) => (
               <div key={i} style={{ padding: 32, background: "white", borderRadius: 6, borderTop: `3px solid ${GOLD}` }}>
-                <div className="serif" style={{ fontSize: "1.5rem", fontWeight: 700, color: NAVY, marginBottom: 8 }}>{b.brand}</div>
+                <LogoMarchio marchio={b.marchio} />
                 <div style={{ fontSize: 12, letterSpacing: 1.5, color: GOLD, textTransform: "uppercase", marginBottom: 16 }}>{b.role}</div>
                 <p style={{ color: "rgba(10,31,61,0.7)", fontSize: 14, lineHeight: 1.6 }}>{b.desc}</p>
               </div>

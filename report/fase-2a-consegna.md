@@ -180,3 +180,19 @@ Misurati sull'HTML prerenderizzato, cioè quello che leggono i crawler senza ese
   - robots.txt: ripristinare la riga;
   - pagina affitti: togliere la rotta da `vercel.json`, `App.jsx`, `routes.js`, `ssr-pages-entry.jsx`, `prerender-ssr-pages.mjs`, `postbuild.js`, sitemap e llms.txt;
   - link: `NavLink` si può sostituire con lo `<span onClick>` di prima, file per file.
+
+## 11. Controlli finali prima della revisione (2 dicembre 2026)
+Eseguiti sul commit `e1c7630`: build da zero, HTML prerenderizzato in `dist/`, anteprima Vercel dello stesso commit, produzione in sola lettura. **Esito: 10 controlli su 10 superati, nessuna modifica al codice.**
+
+| # | Controllo | Esito | Dettaglio |
+|---|---|---|---|
+| 1 | Numero 21 coerente | ✓ | **Totale in `azienda.js`:** 21. **Home:** «21 · Professionisti e collaboratori in 5 aree». **Chi siamo:** 3 frasi con «21 professionisti e collaboratori», tabella 14+2+1+2+2 = 21, riga Totale 21. **llms.txt:** «Team: 21 professionisti e collaboratori». |
+| 2 | Nessun «18 professionisti», «10 professionisti», «26 anni» nelle pagine pubbliche | ✓ | **Pagine HTML, llms.txt e sitemap:** 0 occorrenze. **Unico riscontro:** «10 professionisti» nel bundle dell'Area Agenti (area riservata, non toccata). Lì indica un obiettivo di attività del percorso credito («20 chiamate + 10 personali + 10 professionisti»), non la dimensione del team. |
+| 3 | Mai «21 dipendenti» | ✓ | 0 occorrenze nelle pagine e in llms.txt. Il termine compare solo nel commento di `azienda.js` che ne vieta l'uso. «Dipendenti» resta solo in altri significati: «dipendenti pubblici» per la cessione del quinto, «non siamo dipendenti di una banca», «indipendente». Nessun `numberOfEmployees`. |
+| 4 | Affitti: intermediazione, promozione e registrazione distinte, senza gestione continuativa | ✓ | `Service` con serviceType «Intermediazione per la locazione». La promozione dell'immobile è una voce a sé. Frase esplicita: «non offriamo la gestione continuativa dell'immobile, come l'incasso dei canoni o le manutenzioni». Locazioni residenziali e commerciali. Nessun riferimento a garanzie, rendimenti, importi in €, provvigioni o tempi. |
+| 5 | Registrazione come servizio aggiuntivo a pagamento | ✓ | «servizio a pagamento a parte»: 3 volte nel testo (elenco proprietari, FAQ documenti, sezione documentazione), più JSON-LD e llms.txt. Nessun importo indicato. |
+| 6 | Link della pagina affitti e delle 8 landing | ✓ | 28 link interni: **tutti 200** sull'anteprima. Le 8 zone puntano alle landing corrette (Vomero, Arenella, Chiaia, Posillipo, Fuorigrotta, Colli Aminei, Centro Storico, Soccavo → `/agenzia-immobiliare-<zona>-napoli`). Link esterni: telefono, WhatsApp e privacy/cookie policy di iubenda. |
+| 7 | JSON-LD di Chi siamo senza duplicati | ✓ | Una sola definizione di `#organizzazione` (RealEstateAgent), di `#nicola-nigido` (Person, come founder) e di `#sito`. L'`AboutPage` li richiama solo per `@id` (about → `#organizzazione`, mentions → `#nicola-nigido`). Una sola Person. |
+| 8 | 50 URL della sitemap: canonical e risposta | ✓ | Anteprima Vercel: **50/50** con risposta 200, un solo canonical uguale all'URL della sitemap, nessun noindex, un solo H1. |
+| 9 | Endpoint, payload, moduli e sistemi esterni invariati | ✓ | **File toccati:** solo quelli del §2. `ContactForms.jsx`, antispam, `api/`, `src/area-agenti/` e Supabase non compaiono nel diff. **Nel diff contro `main`:** nessuna riga con `fetch(`, webhook, Make, Brevo, Supabase, FormData, payload, gtag o conversioni. **`vercel.json`:** solo la nuova rewrite di `/affitti-vomero-napoli`. **Moduli:** nessun invio effettuato. |
+| 10 | PR aperta, senza merge né deploy | ✓ | PR 131 **aperta, non unita**; `main` fermo a `1d4839c`. **Produzione invariata:** robots.txt ha ancora la riga `LLM:` e `/affitti-vomero-napoli` risponde 404. |

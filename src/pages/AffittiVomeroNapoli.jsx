@@ -7,7 +7,8 @@ import NavLink from '../components/NavLink';
 // disponibilità o garanzia; si descrive solo l'intermediazione per la
 // locazione e la promozione dell'immobile. Confermato dal titolare (2/12/2026):
 // nessuna gestione continuativa (incasso canoni, manutenzioni); la registrazione
-// del contratto è un servizio a pagamento a parte. Affitti brevi: non citati.
+// del contratto è un servizio a pagamento a parte. Locazioni residenziali e
+// commerciali (titolare, 2/12/2026); affitti brevi/turistici non citati.
 // Nessun form nuovo: le CTA portano a /contatti, al telefono e a WhatsApp,
 // così endpoint e automazioni esistenti restano invariati.
 
@@ -15,7 +16,7 @@ export const AFFITTI = {
   slug: 'affitti-vomero-napoli',
   servizio: 'Intermediazione per la locazione',
   title: 'Affitti al Vomero e a Napoli | FondoCasa Hub',
-  desc: 'Vuoi affittare casa o cerchi un appartamento in affitto al Vomero e a Napoli? FondoCasa Hub segue la locazione dalla promozione alla firma del contratto.',
+  desc: 'Affitti di case e locali commerciali al Vomero e a Napoli: FondoCasa Hub segue la locazione dalla promozione dell\'immobile alla firma del contratto.',
   h1: 'Affitti al Vomero e a Napoli: i servizi di FondoCasa Hub',
 };
 
@@ -33,7 +34,7 @@ const ZONE = [
 const FAQ = [
   {
     q: 'Come posso affittare casa al Vomero?',
-    a: "Contatta FondoCasa Hub in Via Pietro Mascagni 35 o per telefono. Un consulente vede con te l'immobile, ti aiuta a definire un canone coerente con il mercato della zona e il tipo di contratto più adatto, cura la promozione dell'immobile e organizza le visite con le persone interessate, fino alla firma del contratto.",
+    a: "Contatta FondoCasa Hub in Via Pietro Mascagni 35 o per telefono. Un consulente vede con te l'immobile, ti aiuta a definire un canone coerente con il mercato della zona e il tipo di contratto più adatto (abitativo o commerciale), cura la promozione dell'immobile e organizza le visite con le persone interessate, fino alla firma del contratto.",
   },
   {
     q: 'Quali documenti servono?',
@@ -49,7 +50,7 @@ const FAQ = [
   },
   {
     q: 'FondoCasa Hub segue le locazioni a Napoli?',
-    a: 'Sì. Oltre alla compravendita, FondoCasa Hub segue le locazioni al Vomero e nelle altre zone di Napoli in cui opera: Arenella, Chiaia, Posillipo, Fuorigrotta, Colli Aminei, Centro Storico e Soccavo.',
+    a: 'Sì. Oltre alla compravendita, FondoCasa Hub segue le locazioni residenziali e commerciali al Vomero e nelle altre zone di Napoli in cui opera: Arenella, Chiaia, Posillipo, Fuorigrotta, Colli Aminei, Centro Storico e Soccavo.',
   },
 ];
 
@@ -63,7 +64,7 @@ export default function AffittiVomeroNapoli({ navigate, colors }) {
       '@type': 'Service',
       'name': 'Affitti al Vomero e a Napoli',
       'serviceType': AFFITTI.servizio,
-      'description': "Intermediazione per la locazione di immobili residenziali al Vomero e a Napoli: promozione dell'immobile, visite con le persone interessate, raccolta della documentazione e accompagnamento fino alla firma del contratto; registrazione del contratto su richiesta, come servizio a pagamento a parte.",
+      'description': "Intermediazione per la locazione di immobili residenziali e commerciali al Vomero e a Napoli: promozione dell'immobile, visite con le persone interessate, raccolta della documentazione e accompagnamento fino alla firma del contratto; registrazione del contratto su richiesta, come servizio a pagamento a parte.",
       'url': url,
       'areaServed': [
         { '@type': 'City', 'name': 'Napoli' },
@@ -115,13 +116,13 @@ export default function AffittiVomeroNapoli({ navigate, colors }) {
           <p style={{ fontSize: 12, letterSpacing: 3, textTransform: 'uppercase', color: GOLD, fontWeight: 600, marginBottom: 16 }}>Locazioni · Vomero e Napoli</p>
           <h1 style={{ fontSize: 'clamp(30px, 5vw, 44px)', fontWeight: 700, marginBottom: 20, fontFamily: 'Jost', lineHeight: 1.15, maxWidth: 900, marginLeft: 'auto', marginRight: 'auto' }}>{AFFITTI.h1}</h1>
           <p style={{ fontSize: 18, maxWidth: 720, margin: '0 auto', opacity: 0.9, lineHeight: 1.6 }}>
-            Per chi vuole affittare il proprio immobile e per chi cerca casa in affitto: un interlocutore in agenzia, dal primo contatto alla firma del contratto.
+            Per chi vuole affittare il proprio immobile, abitazione o locale commerciale, e per chi cerca casa in affitto: un interlocutore in agenzia, dal primo contatto alla firma del contratto.
           </p>
         </section>
 
         <section style={{ ...sezione, paddingBottom: 20 }}>
           <p style={testo}>
-            FondoCasa Hub, in Via Pietro Mascagni 35 al Vomero, non segue solo la compravendita: si occupa anche di locazioni residenziali, al Vomero e nelle altre zone di Napoli in cui opera.
+            FondoCasa Hub, in Via Pietro Mascagni 35 al Vomero, non segue solo la compravendita: si occupa anche di locazioni, residenziali e commerciali, al Vomero e nelle altre zone di Napoli in cui opera.
           </p>
           <p style={testo}>
             Affittare un immobile richiede le stesse attenzioni di una vendita: documenti in ordine, un canone coerente con il mercato, una presentazione chiara e la scelta consapevole delle persone con cui firmare il contratto. Qui trovi come lavoriamo, sia con i proprietari sia con chi cerca casa.
@@ -130,7 +131,7 @@ export default function AffittiVomeroNapoli({ navigate, colors }) {
 
         <section style={sezione}>
           <h2 style={h2}>Affittare un immobile</h2>
-          <p style={testo}>Se sei proprietario di un appartamento e vuoi affittarlo, ti affianchiamo in questi passaggi:</p>
+          <p style={testo}>Se sei proprietario di un appartamento o di un locale commerciale e vuoi affittarlo, ti affianchiamo in questi passaggi:</p>
           <ul style={lista}>
             <li>sopralluogo e analisi dell'immobile, per capire a chi può interessare;</li>
             <li>indicazione di un canone coerente con il mercato della zona e del tipo di contratto più adatto;</li>
@@ -146,7 +147,7 @@ export default function AffittiVomeroNapoli({ navigate, colors }) {
           <div style={{ maxWidth: 900, margin: '0 auto' }}>
             <h2 style={{ ...h2, color: CREAM }}>Cercare casa in affitto</h2>
             <p style={{ ...testo, color: CREAM, opacity: 0.9 }}>
-              Se cerchi un appartamento in affitto al Vomero o a Napoli, raccontaci cosa ti serve: zona, numero di locali, budget, tempi e tipo di contratto. Ti diciamo se tra gli immobili che seguiamo c'è qualcosa in linea con la tua ricerca e ti spieghiamo quali documenti ti verranno chiesti per presentare la tua candidatura al proprietario.
+              Se cerchi un appartamento in affitto al Vomero o a Napoli, raccontaci cosa ti serve: zona, numero di locali, budget, tempi e tipo di contratto. Lo stesso vale se cerchi un locale commerciale per la tua attività. Ti diciamo se tra gli immobili che seguiamo c'è qualcosa in linea con la tua ricerca e ti spieghiamo quali documenti ti verranno chiesti per presentare la tua candidatura al proprietario.
             </p>
             <p style={{ ...testo, color: CREAM, opacity: 0.9, marginBottom: 0 }}>
               Per scriverci o fissare un appuntamento usa la pagina <NavLink to="contatti" navigate={navigate} style={{ color: GOLD, fontWeight: 600 }}>Contatti</NavLink>.
@@ -216,7 +217,7 @@ export default function AffittiVomeroNapoli({ navigate, colors }) {
         </section>
 
         <section style={{ background: `linear-gradient(135deg, ${NAVY_DEEP} 0%, ${NAVY} 100%)`, color: CREAM, padding: '70px 20px', textAlign: 'center' }}>
-          <h2 style={{ ...h2, color: CREAM, marginBottom: 14 }}>Vuoi affittare casa o cerchi un appartamento in affitto?</h2>
+          <h2 style={{ ...h2, color: CREAM, marginBottom: 14 }}>Vuoi affittare un immobile o ne cerchi uno in affitto?</h2>
           <p style={{ fontSize: 16, opacity: 0.85, maxWidth: 620, margin: '0 auto 30px', lineHeight: 1.6 }}>
             Vieni in agenzia in Via Pietro Mascagni 35 al Vomero, chiamaci o scrivici: ti spieghiamo come possiamo seguirti.
           </p>

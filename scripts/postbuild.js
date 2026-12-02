@@ -62,7 +62,7 @@ const PAGE_META = {
   },
   'affitti-vomero-napoli': {
     title: 'Affitti al Vomero e a Napoli | FondoCasa Hub',
-    desc: 'Vuoi affittare casa o cerchi un appartamento in affitto al Vomero e a Napoli? FondoCasa Hub segue la locazione dalla promozione alla firma del contratto.',
+    desc: 'Affitti di case e locali commerciali al Vomero e a Napoli: FondoCasa Hub segue la locazione dalla promozione dell\'immobile alla firma del contratto.',
     canonical: 'https://www.fondocasahub.com/affitti-vomero-napoli'
   },
   'aste-immobiliari-napoli': {

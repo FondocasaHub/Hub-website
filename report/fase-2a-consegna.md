@@ -121,7 +121,7 @@ Misurati sull'HTML prerenderizzato, cioè quello che leggono i crawler senza ese
 | Controllo | /affitti-vomero-napoli | /chi-siamo |
 |---|---|---|
 | Title | Affitti al Vomero e a Napoli \| FondoCasa Hub (44 caratteri) | Team Immobiliare Vomero Napoli \| FondoCasa Hub (invariato) |
-| Description | 155 caratteri, senza promesse | 21 professionisti e collaboratori… (invariata) |
+| Description | 148 caratteri, residenziali e commerciali, senza promesse | 21 professionisti e collaboratori… (invariata) |
 | Canonical | https://www.fondocasahub.com/affitti-vomero-napoli | https://www.fondocasahub.com/chi-siamo |
 | H1 | 1: "Affitti al Vomero e a Napoli: i servizi di FondoCasa Hub" | 1 |
 | JSON-LD | entità globale `#organizzazione` + `Service` (provider = `#organizzazione`) + `FAQPage` (5 domande, identiche al testo visibile) + `BreadcrumbList` | entità globale + `AboutPage` (about `#organizzazione`, mentions `#nicola-nigido`) |
@@ -161,7 +161,7 @@ Misurati sull'HTML prerenderizzato, cioè quello che leggono i crawler senza ese
 1. **Perimetro del servizio affitti: confermato dal titolare il 2/12/2026.**
    - **Nessuna gestione continuativa** (incasso canoni, manutenzioni): la pagina ora lo dice in modo esplicito.
    - **Registrazione del contratto:** la segue l'agenzia, come **servizio a pagamento a parte**. È indicata nella pagina, nelle FAQ, nel JSON-LD e in llms.txt, senza importi.
-   - **Ancora aperto:** gli affitti brevi o turistici non sono citati finché il titolare non lo conferma.
+   - **Tipi di locazione:** residenziali e commerciali. La pagina cita entrambi: abitazioni e locali commerciali, contratto abitativo o commerciale. Gli affitti brevi o turistici non sono citati.
 2. **Il menu in alto non è nell'HTML prerenderizzato.** Il prerender include contenuto e piè di pagina, ma non la barra di navigazione. I crawler senza JavaScript vedono i link del piè di pagina (sufficienti per 0 orfane); il menu lo vedono dopo il rendering. Portarlo nel prerender è un intervento separato.
 3. **Link "privacy policy" nel consenso dei moduli.** È ancora uno `<span>` cliccabile: non l'ho toccato perché sta dentro il modulo.
 4. **Vecchie pagine `/vomero`, `/chiaia`, `/posillipo`, `/centro-storico`.** Hanno ancora pulsanti `<button>`, ma sono reindirizzate da `vercel.json` alle landing: non vengono servite.

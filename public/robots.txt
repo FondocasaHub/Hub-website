@@ -35,4 +35,3 @@ Disallow: /formazione/
 
 # Sitemap
 Sitemap: https://www.fondocasahub.com/sitemap.xml
-LLM: https://www.fondocasahub.com/llms.txt

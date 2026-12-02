@@ -28,6 +28,22 @@ export const ORG_AUTORE = {
 
 export const TITOLARE = 'Nicola Nigido';
 export const ANNO_INIZIO_TITOLARE = 1999;
+// Costituzione di FC Punto Hub Srl (stessa data di foundingDate in index.html).
+export const DATA_COSTITUZIONE = '2025-05-28';
+export const DATA_COSTITUZIONE_TESTO = '28 maggio 2025';
+// @id della persona Nicola Nigido, definita come founder in index.html.
+export const TITOLARE_ID = `${SITE}/#nicola-nigido`;
 
-export const TEAM = { totale: 18, immobiliare: 14, marketing: 2, legale: 1, credito: 1 };
+// Composizione del team (confermata dal titolare, dicembre 2026): 21 professionisti
+// e collaboratori, NON 21 dipendenti. Non usare mai "dipendenti" né numberOfEmployees
+// nel JSON-LD: molte persone non hanno un rapporto di lavoro subordinato con la Srl.
+export const TEAM = { totale: 21, immobiliare: 14, marketing: 2, legale: 1, credito: 2, amministrazione: 2 };
+export const TEAM_AREE = [
+  { area: 'Area immobiliare', numero: TEAM.immobiliare },
+  { area: 'Marketing', numero: TEAM.marketing },
+  { area: 'Area legale', numero: TEAM.legale },
+  { area: 'Consulenza del credito', numero: TEAM.credito },
+  { area: 'Area amministrativa', numero: TEAM.amministrazione },
+];
+export const TEAM_FRASE = `Un team di ${TEAM.totale} professionisti e collaboratori, con competenze nell'area immobiliare, nel marketing, nell'ambito legale, nella consulenza creditizia e nell'amministrazione.`;
 export const FAMIGLIE_ASSISTITE = '3.500';

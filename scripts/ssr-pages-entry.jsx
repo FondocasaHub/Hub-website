@@ -35,6 +35,7 @@ import ServizioLanding from "../src/pages/ServizioLanding.jsx";
 import { ASTE, RISTRUTTURA } from "../src/pages/serviziContenuti.js";
 import VendiCasaVomeroPage from "../src/pages/VendiCasaVomero.jsx";
 import BlogPage from "../src/pages/BlogPage.jsx";
+import AffittiVomeroNapoli from "../src/pages/AffittiVomeroNapoli.jsx";
 import ValutaIlTuoImmobile from "../src/pages/ValutaIlTuoImmobile.jsx";
 
 const PAGES = {
@@ -55,6 +56,7 @@ const PAGES = {
   "costruttori": Costruttori,
   "zero-vincoli-60": ZeroVincoli60Page,
   "consulente-mutuo-napoli": ConsulenteMutuoNapoliPage,
+  "affitti-vomero-napoli": AffittiVomeroNapoli,
   "aste-immobiliari-napoli": ServizioLanding,
   "ristruttura-e-rivendi": ServizioLanding,
   "il-nostro-metodo": MetodoPage,
@@ -91,7 +93,7 @@ const CON_FOOTER = new Set([
   'index', 'comincia', 'chi-siamo', 'contatti', 'lavora-con-noi',
   'vomero', 'chiaia', 'posillipo', 'centro-storico',
   'zero-vincoli-60', 'consulente-mutuo-napoli', 'vendi-casa-vomero',
-  'aste-immobiliari-napoli', 'ristruttura-e-rivendi', 'il-nostro-metodo',
+  'aste-immobiliari-napoli', 'ristruttura-e-rivendi', 'il-nostro-metodo', 'affitti-vomero-napoli',
   'costruttori', 'valuta-il-tuo-immobile', 'blog',
   'blog-come-vendere-casa-napoli-guida-completa',
   'blog-tasse-costi-vendita-casa-napoli-2026',
@@ -119,6 +121,7 @@ const PAGE_PROPS = {
   // Costruttori non riceve props.
   "zero-vincoli-60": { navigate: noop, colors: COLORS },
   "consulente-mutuo-napoli": { navigate: noop, colors: COLORS },
+  "affitti-vomero-napoli": { navigate: noop, colors: COLORS },
   "aste-immobiliari-napoli": { navigate: noop, colors: COLORS, dati: ASTE },
   "ristruttura-e-rivendi": { navigate: noop, colors: COLORS, dati: RISTRUTTURA },
   "il-nostro-metodo": { navigate: noop, colors: COLORS },

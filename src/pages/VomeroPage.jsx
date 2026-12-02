@@ -86,7 +86,7 @@ export default function VomeroPage({ navigate, colors }) {
         </p>
         <p style={{ fontSize: 16, lineHeight: 1.9, marginBottom: 20 }}>
           FondoCasa Hub (FC Punto Hub Srl), guidata da Nicola Nigido, nel settore dal 1999, ha sede in <strong>Via Pietro Mascagni 35</strong>.
-          Il nostro team di 18 professionisti conosce ogni microzona: da Vomero Alto a Belvedere, da Antignano a Piazza degli Artisti.
+          Il nostro team di 21 professionisti e collaboratori conosce ogni microzona: da Vomero Alto a Belvedere, da Antignano a Piazza degli Artisti.
         </p>
         <p style={{ fontSize: 16, lineHeight: 1.9, marginBottom: 40 }}>
           Grazie al modello integrato Fondocasa (immobiliare) + WeUnit (mutui) + Henia (assicurazioni),

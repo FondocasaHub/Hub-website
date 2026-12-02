@@ -12,7 +12,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PAGE_META = {
   'chi-siamo': {
     title: 'Team Immobiliare Vomero Napoli | FondoCasa Hub',
-    desc: 'Scopri il team FondoCasa Hub: 18 professionisti tra immobiliare, mutui e assicurazioni al Vomero, guidati da Nicola Nigido, nel settore dal 1999.',
+    desc: 'Scopri il team FondoCasa Hub: 21 professionisti e collaboratori tra immobiliare, credito, legale, marketing e amministrazione, al Vomero di Napoli.',
     canonical: 'https://www.fondocasahub.com/chi-siamo'
   },
   'il-nostro-metodo': {
@@ -59,6 +59,11 @@ const PAGE_META = {
     title: 'Vendi Casa al Vomero Napoli | FondoCasa Hub',
     desc: 'Vuoi vendere casa al Vomero? FondoCasa Hub offre valutazione gratuita e un piano di marketing dedicato, con un titolare nel settore dal 1999. Contattaci.',
     canonical: 'https://www.fondocasahub.com/vendi-casa-vomero'
+  },
+  'affitti-vomero-napoli': {
+    title: 'Affitti al Vomero e a Napoli | FondoCasa Hub',
+    desc: 'Affitti di case e locali commerciali al Vomero e a Napoli: FondoCasa Hub segue la locazione dalla promozione dell\'immobile alla firma del contratto.',
+    canonical: 'https://www.fondocasahub.com/affitti-vomero-napoli'
   },
   'aste-immobiliari-napoli': {
     title: 'Aste Immobiliari Napoli: Assistenza Completa | FondoCasa Hub',

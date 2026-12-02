@@ -1,0 +1,52 @@
+{
+ "piattaforma": "google",
+ "id": "C4",
+ "domanda": "",
+ "data": "2026-12-02T10:36:41.226Z",
+ "condizioni": "browser integrato, senza login, hl=it gl=it, localita da IP (Lombardia)",
+ "panoramica_ai": true,
+ "testo": "Overview dell'AI\nFondoCasa Hub si occupa di intermediazione immobiliare, WeUnit gestisce la mediazione creditizia (mutui e finanziamenti) e Henia opera come broker assicurativo per proteggere persone, immobili e redditi. \nHenia - Insurance Broker\n +4\nLe differenze principali\nFondoCasa Hub (Immobiliare): È il polo immobiliare attivo a Napoli (e collegato al network Fondocasa / FCgroup). Gestisce compravendita di immobili e progetti di cantiere, coordinando le fasi della trattativa. Scopri di più su FondoCasa Hub. \nWeUnit (Credito e mutui): È il brand di mediazione creditizia (iscritto all'OAM). Confronta le offerte di diversi istituti di credito per individuare mutui o finanziamenti adatti al cliente. \nwww.fondocasahub.com\n +1\nHenia (Assicurazioni): È un broker assicurativo (iscritto al RUI/IVASS). Struttura coperture legate all'immobile, al mutuo e al reddito familiare (come polizze su casa, canoni, vita/TCM o tutela del reddito). Approfondisci su Henia. \nCome lavorano insieme\nNell'ecosistema del gruppo lavorano in sinergia lungo lo stesso percorso di acquisto o locazione: prima si valuta l'immobile e la fattibilità, poi si struttura il finanziamento tramite WeUnit e si affiancano le coperture assicurative tramite Henia. \nWeUnit\n +3\nSe mi dici qual è il tuo obiettivo principale—acquistare casa, ottenere un mutuo o tutelare immobile e reddito—posso aiutarti a capire quali aspetti verificare per ciascun passaggio.\nLe risposte dell'AI potrebbero contenere errori. Scopri di più",
+ "fonti_panoramica": [
+  "fondocasahub.com"
+ ],
+ "organici": [
+  {
+   "dominio": "fondocasahub.com",
+   "titolo": "FondoCasa Hub: Agenzia Immobiliare e Mutui Napoli",
+   "cite": "https://www.fondocasahub.com"
+  },
+  {
+   "dominio": "fcgroup.top",
+   "titolo": "FCgroup Holddig S.p.A.",
+   "cite": "https://www.fcgroup.top › azienda"
+  },
+  {
+   "dominio": "fondocasahub.com",
+   "titolo": "Consulente Mutuo a Napoli — WeUnit - FondoCasa Hub",
+   "cite": "https://www.fondocasahub.com › consulente-mutuo-na..."
+  },
+  {
+   "dominio": "fcgroup.top",
+   "titolo": "Multiservice",
+   "cite": "https://www.fcgroup.top › multiservice"
+  },
+  {
+   "dominio": "fondocasa.it",
+   "titolo": "Fondocasa + WeUnit.it: La Rivoluzione nell'Immobiliare e ...",
+   "cite": "https://fondocasa.it › dettaglio_news"
+  },
+  {
+   "dominio": "fondocasahub.com",
+   "titolo": "Valutazione Gratuita Immobile Napoli - FondoCasa Hub",
+   "cite": "https://www.fondocasahub.com › comincia"
+  },
+  {
+   "dominio": "fondocasahub.com",
+   "titolo": "Aste Immobiliari Napoli: Assistenza Completa - FondoCasa Hub",
+   "cite": "https://www.fondocasahub.com › aste-immobiliari-napoli"
+  }
+ ],
+ "pacchetto_locale": [
+  "Il mio centro per gli annunci"
+ ]
+}

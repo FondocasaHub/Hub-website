@@ -1,0 +1,64 @@
+{
+ "piattaforma": "google",
+ "id": "21",
+ "domanda": "",
+ "data": "2026-12-02T10:34:34.846Z",
+ "condizioni": "browser integrato, senza login, hl=it gl=it, localita da IP (Lombardia)",
+ "panoramica_ai": true,
+ "testo": "Overview dell'AI\nPer trovare un consulente o mediatore creditizio per un mutuo a Napoli, puoi valutare sia professionisti locali attivi su reti di mediazione sia portali e associazioni del territorio. \nEuroansa\n +2\nConsulenti e mediatori creditizi a Napoli\nEuroansa (Napoli e provincia): rete di broker mutui con consulenti locali come Vincenzo Trionfante, Sebastiano Donnarumma, Alberto Ragosta e Davide Amato per prima casa, seconda casa e surroga. \nEuroansa\n +1\nNicola Nigido (WeUnit): consulente del credito con studio in Via Pietro Mascagni, 35 (Napoli), attivo in presenza e online su mutui, prestiti e cessione del quinto. \nWeUnit\nMichele Speranza (Credipass): promotore creditizio a Napoli specializzato in mediazione creditizia per mutui e finanziamenti. \nCredipass\nAntonio Esposito: mediatore creditizio a Napoli per consulenza su mutui, cessione del quinto e analisi del merito creditizio. \nAggiudicato\nVincenzo Eremitico: mediatore creditizio attivo su Napoli e Torre del Greco, con recensioni verificate su Vincenzo Eremitico Consulente Creditizio Recensioni. \nSportelli e piattaforme utili\nCLAAI Campania: offre assistenza per mutui prima casa e surroga in Campania, consultabile tramite la pagina CLAAI Campania.\nProntoPro: consente di confrontare consulenti finanziari e del credito a Napoli filtrando per recensioni e servizi richiesti. \nCLAAI Campania\n +1\nCosa verificare prima di scegliere\nIscrizione all'OAM: verifica che il mediatore creditizio o agente in attività finanziaria sia regolarmente iscritto agli elenchi dell'Organismo agenti e mediatori.\nTrasparenza sui costi: chiedi subito se la prima consulenza è gratuita e quali compensi o commissioni sono previsti in caso di erogazione.\nConvenzioni bancarie: valuta con quali istituti collabora per confrontare tassi (fisso o variabile), spese di istruttoria e perizia.\nSe mi indichi importo indicativo del mutuo, tipologia di operazione (prima casa, seconda casa o surroga) e tuo profilo reddituale (dipendente, autonomo, under 36), posso aiutarti a capire quali aspetti valutare di più.\nLe risposte dell'AI potrebbero contenere errori. Per una consulenza finanziaria, rivolgiti a un professionista. Scopri di più",
+ "fonti_panoramica": [],
+ "organici": [
+  {
+   "dominio": "euroansa.it",
+   "titolo": "Broker Mutui Napoli: Scegli il migliore per le tue esigenze",
+   "cite": "https://www.euroansa.it › Broker Mutui"
+  },
+  {
+   "dominio": "it.trustpilot.com",
+   "titolo": "Vincenzo Eremitico Consulente Creditizio Recensioni",
+   "cite": "https://it.trustpilot.com › ... › Broker di mutui"
+  },
+  {
+   "dominio": "weunit.it",
+   "titolo": "Nicola Nigido - Consulente del credito",
+   "cite": "https://www.weunit.it › consulenti › nigido-nicola"
+  },
+  {
+   "dominio": "prontopro.it",
+   "titolo": "I 40 migliori Consulenti Finanziario a Napoli",
+   "cite": "https://prontopro.it › Consulente Finanziario"
+  },
+  {
+   "dominio": "credipass.it",
+   "titolo": "Michele Speranza, Promotore Creditizio ...",
+   "cite": "https://www.credipass.it › consulenti › napoli-michele-s..."
+  },
+  {
+   "dominio": "aggiudicato.io",
+   "titolo": "Antonio Esposito | Miglior mediatore creditizio Napoli",
+   "cite": "https://www.aggiudicato.io › elenco-esperti › profilo"
+  },
+  {
+   "dominio": "euroansa.it",
+   "titolo": "Davide Amato - Consulente del Credito",
+   "cite": "https://www.euroansa.it › consulente › davide-amato"
+  },
+  {
+   "dominio": "vincenzoeremitico.it",
+   "titolo": "Vincenzo Eremitico Mediatore Creditizio a Napoli e Torre del ...",
+   "cite": "https://www.vincenzoeremitico.it"
+  },
+  {
+   "dominio": "claaicampania.it",
+   "titolo": "Il tuo mutuo, senza stress – con CLAAI Campania",
+   "cite": "https://www.claaicampania.it › il-tuo-mutuo-senza-stress-..."
+  }
+ ],
+ "pacchetto_locale": [
+  "Napoli NA",
+  "Il mio centro per gli annunci",
+  "Antonio Scarpato - Consulente patrimoniale",
+  "Agenzia Kiron Napoli S.Giacomo Dei Capri",
+  "Cash Flow - Società di Mediazione Creditizia"
+ ]
+}

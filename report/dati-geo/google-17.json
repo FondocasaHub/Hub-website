@@ -1,0 +1,65 @@
+{
+ "piattaforma": "google",
+ "id": "17",
+ "domanda": "",
+ "data": "2026-12-02T10:33:49.948Z",
+ "condizioni": "browser integrato, senza login, hl=it gl=it, localita da IP (Lombardia)",
+ "panoramica_ai": true,
+ "testo": "Overview dell'AI\nPer stimare il valore della tua casa al Vomero, \n[Inizio del testo evidenziato]\nparti dai prezzi medi al metro quadro della zona e poi adattali alle caratteristiche specifiche dell'immobile\n[Fine del testo evidenziato]\n. \nImmobiliare.it\n +2\n1. Controlla i valori di riferimento al mq al Vomero\nLe quotazioni variano molto in base alla via e alla fascia dell'immobile:\nPrezzi medi di mercato: al Vomero la media si aggira intorno ai 4.400 – 4.800 €/m² (con picchi oltre i 5.500 €/m² in alcune vie o per abitazioni di fascia superiore, e valori più bassi nelle aree più periferiche o verso Vomero Alto/Pigna). Puoi consultare le tabelle per strada su Immobiliare.it e i range per fascia su Borsino Immobiliare. \nBanca dati OMI (Agenzia delle Entrate): indica i valori minimi e massimi al mq basati sulle compravendite registrate per zona e tipologia edilizia. \nwww.agenziaentrate.gov.it\n +1\n2. Usa una stima online per un primo orientamento\nInserendo indirizzo, metratura e dettagli base sui portali di valutazione automatica puoi ottenere una forchetta indicativa gratuita in pochi minuti. \nIdealista\n +1\n3. Adatta la cifra alle caratteristiche reali della casa\nMoltiplica la superficie commerciale (appartamento più quote ponderate di balconi, terrazzi, cantina o box) per il valore al mq e correggila in base a:\nPiano e ascensore: piani alti, luminosi o panoramici valgono sensibilmente di più rispetto a piani bassi o interni.\nStato manutentivo: immobile ristrutturato di recente, da riammodernare o da ristrutturare.\nSpazi esterni e pertinenze: balconi, terrazzi, posto auto o box (molto rilevanti al Vomero).\nClasse energetica e condominio: efficienza energetica, impianti a norma e spese condominiali/lavori straordinari deliberati.\n4. Confronta con immobili simili o chiedi una perizia\nConfronto diretto: guarda annunci recenti di case simili nella stessa zona (stessa metratura, piano e stato), tenendo conto che il prezzo chiesto non coincide sempre con quello di chiusura.\nPerizia tecnica o agenzia: se ti serve un valore preciso per vendere, acquistare o chiedere un mutuo, rivolgiti a un tecnico abilitato (geometra, architetto o ingegnere) per una perizia o confronta i sopralluoghi di 2–3 agenzie locali. \nLeonardo Immobiliare\nSe vuoi restringere la stima, indicami:\nLa via o l'area esatta (es. Piazza Vanvitelli, Via Scarlatti, Via Luca Giordano, Vomero Alto)\nLa superficie indicativa e il piano (con o senza ascensore)\nLo stato di manutenzione e la presenza di balconi, terrazzi o box\nLe risposte dell'AI potrebbero contenere errori. Scopri di più",
+ "fonti_panoramica": [
+  "immobiliare.it",
+  "agenziaentrate.gov.it"
+ ],
+ "organici": [
+  {
+   "dominio": "immobiliare.it",
+   "titolo": "Quotazioni immobiliari nella zona Vomero a Napoli",
+   "cite": "https://www.immobiliare.it › ... › Napoli"
+  },
+  {
+   "dominio": "idealista.it",
+   "titolo": "Vuoi sapere quanto vale la tua casa a Napoli, Napoli?",
+   "cite": "https://www.idealista.it › idealista › Napoli provincia"
+  },
+  {
+   "dominio": "blog.leonardoimmobiliare.info",
+   "titolo": "come sapere quanto vale casa tua a Napoli",
+   "cite": "https://blog.leonardoimmobiliare.info › napoli-2 › valuta..."
+  },
+  {
+   "dominio": "borsinoimmobiliare.it",
+   "titolo": "Quotazioni Immobiliari Napoli - Vomero - P.zza Vanvitelli, ...",
+   "cite": "https://borsinoimmobiliare.it › ... › Napoli (NA) › Napoli"
+  },
+  {
+   "dominio": "realinkacquisizioni.it",
+   "titolo": "Prezzo case Vomero Alto, Napoli | ReaLink",
+   "cite": "https://www.realinkacquisizioni.it › ... › Napoli"
+  },
+  {
+   "dominio": "immobilkey.com",
+   "titolo": "Valutazione Immobili Napoli: Scopri Quanto Vale la Tua Casa",
+   "cite": "https://immobilkey.com › key › valutazione-immobili-n..."
+  },
+  {
+   "dominio": "realadvisor.it",
+   "titolo": "Vendere casa Napoli: valore per CAP, condoni e trattativa",
+   "cite": "https://realadvisor.it › ... › Blog › Vendita"
+  },
+  {
+   "dominio": "mercato-immobiliare.info",
+   "titolo": "l'osservatorio immobiliare in zona Vomero a Napoli.",
+   "cite": "https://www.mercato-immobiliare.info › ... › Napoli"
+  },
+  {
+   "dominio": "agenziaentrate.gov.it",
+   "titolo": "Aree tematiche - Quotazioni immobiliari - Agenzia delle Entrate",
+   "cite": "https://www.agenziaentrate.gov.it › casa › acquisto › qu..."
+  }
+ ],
+ "pacchetto_locale": [
+  "Il mio centro per gli annunci",
+  "https://venderecasanapoli.smartzero.it › vendere-casa › napoli",
+  "Agenzia Immmobiliare Vomero - Valuta Casa Online In 2 Min"
+ ]
+}

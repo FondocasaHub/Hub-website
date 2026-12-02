@@ -1,0 +1,64 @@
+{
+ "piattaforma": "google",
+ "id": "29",
+ "domanda": "",
+ "data": "2026-12-02T10:35:50.010Z",
+ "condizioni": "browser integrato, senza login, hl=it gl=it, localita da IP (Lombardia)",
+ "panoramica_ai": true,
+ "testo": "Overview dell'AI\nA Napoli \n[Inizio del testo evidenziato]\ndiverse realtà integrano intermediazione immobiliare, consulenza mutui/finanziamenti e servizi assicurativi sotto lo stesso tetto\n[Fine del testo evidenziato]\n. \nwww.fondocasahub.com\n +2\nHub Integrati (Immobiliare + Mutuo + Assicurazione)\nFondoCasa Hub (Vomero)\nServizi integrati: si presenta esplicitamente come hub immobiliare, creditizio e assicurativo a Napoli con un solo interlocutore (27 anni di esperienza al Vomero). \nwww.fondocasahub.com\n +1\nAgenzia Immobiliare Centro Napoli – Toscano — Via Francesco Caracciolo, 13\nServizi integrati: offre compravendita immobiliare, consulenza per finanziamenti/mutui, ristrutturazioni e assicurazioni.\nContatti e orari: Lun–Ven 9:00–20:00, Sab 9:00–13:00. \nwww.toscano.it\n +1\nTempocasa Napoli - Vittorio Emanuele — Corso Vittorio Emanuele, 417/418\nServizi integrati: compravendita e locazione insieme a finanziamenti e mutui, assicurazioni e consulenze tecniche/legali.\nContatti: napolivittorioemanuele@tempocasa.it. \nTempocasa\nTempocasa Napoli - San Ferdinando — Via Raffaele De Cesare, 9\nServizi integrati: intermediazione immobiliare nel quartiere San Ferdinando con servizi di mutui, assicurazioni e consulenze tecniche e legali.\nContatti: napolisanferdinando@tempocasa.it. \nTempocasa\nDirezione Casa — Via Geronimo Carafa, 2g/2h\nServizi integrati: compravendita/affitto, consulenza finanziaria (mutui, prestiti, cessioni del quinto, sostituzione mutui) e assicurazione casa.\nOrari: Lun–Ven 9:00–13:30 e 15:30–20:00, Sab 9:00–13:30. \ndirezione casa\n +1\nAgenzie con Forte Consulenza Mutui / Finanza\n7Case Immobiliare & Finanza — Via Lepanto, 78 (Fuorigrotta) | Tel: +39 081 593 9516 | Lun–Sab 9:30–21:00\nUnisce compravendita e locazione residenziale/commerciale alla consulenza finanziaria e sui mutui bancari. \nLeonardo Immobiliare (Sede Centro Storico) — Via Toledo, 306 | Tel: +39 081 414180 | Lun–Mar 8:30–20:00, Mer–Sab 9:00–20:00, Dom 9:00–13:00\nAgenzia del centro storico con supporto tramite intermediari per la sottoscrizione del mutuo (su appuntamento, anche online). \nConfronto Rapido\nRealtà\tZona\tMutui / Finanza\tAssicurazioni\nFondoCasa Hub\tVomero\tSì\tSì\nToscano (Via Caracciolo)\tChiaia / Centro\tSì\tSì\nTempocasa (Vittorio Emanuele)\tCorso Vittorio Emanuele\tSì\tSì\nTempocasa (San Ferdinando)\tSan Ferdinando\tSì\tSì\nDirezione Casa\tVia Geronimo Carafa\tSì\tSì (assicurazione casa)\nSe mi indichi il quartiere di interesse a Napoli, il tuo obiettivo (acquisto con mutuo, vendita, locazione o polizza casa) e se preferisci un interlocutore unico per tutte le pratiche, posso aiutarti a restringere la scelta e preparare le domande chiave da fare in sede.\nLe risposte dell'AI potrebbero contenere errori. Scopri di più",
+ "fonti_panoramica": [
+  "fondocasahub.com",
+  "toscano.it",
+  "tempocasa.it"
+ ],
+ "organici": [
+  {
+   "dominio": "fondocasahub.com",
+   "titolo": "FondoCasa Hub: Agenzia Immobiliare e Mutui Napoli",
+   "cite": "https://www.fondocasahub.com"
+  },
+  {
+   "dominio": "tempocasa.it",
+   "titolo": "Agenzia Immobiliare Tempocasa Napoli - San Ferdinando",
+   "cite": "https://tempocasa.it › ... › Provincia di Napoli › Napoli"
+  },
+  {
+   "dominio": "fondocasahub.com",
+   "titolo": "Valutazione Gratuita Immobile Napoli - FondoCasa Hub",
+   "cite": "https://www.fondocasahub.com › comincia"
+  },
+  {
+   "dominio": "toscano.it",
+   "titolo": "Agenzia Immobiliare Centro Napoli | Toscano",
+   "cite": "https://www.toscano.it › comune-napoli › agenzia-immo..."
+  },
+  {
+   "dominio": "immobiliare.it",
+   "titolo": "Agenzie immobiliari a Napoli",
+   "cite": "https://www.immobiliare.it › Provincia di Napoli"
+  },
+  {
+   "dominio": "direzionecasa.it",
+   "titolo": "direzione casa",
+   "cite": "https://www.direzionecasa.it"
+  },
+  {
+   "dominio": "tempocasa.it",
+   "titolo": "Agenzia Immobiliare Tempocasa Napoli - Colli Aminei",
+   "cite": "https://tempocasa.it › ... › Provincia di Napoli › Napoli"
+  },
+  {
+   "dominio": "dimorama.it",
+   "titolo": "Dimorama Napoli",
+   "cite": "https://dimorama.it › Agenzie"
+  },
+  {
+   "dominio": "euroansa.it",
+   "titolo": "Agenzia di Napoli 02 | Mutui e Finanziamenti",
+   "cite": "https://www.euroansa.it › agenzia › napoli-02"
+  }
+ ],
+ "pacchetto_locale": [
+  "Il mio centro per gli annunci"
+ ]
+}

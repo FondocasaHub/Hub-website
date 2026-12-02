@@ -1,0 +1,71 @@
+{
+ "piattaforma": "google",
+ "id": "19",
+ "domanda": "",
+ "data": "2026-12-02T10:34:19.240Z",
+ "condizioni": "browser integrato, senza login, hl=it gl=it, localita da IP (Lombardia)",
+ "panoramica_ai": true,
+ "testo": "Overview dell'AI\nAl Vomero (Napoli), il valore medio di un appartamento in vendita si aggira \n[Inizio del testo evidenziato]\ntra 4.700 € e 4.800 €/m²\n[Fine del testo evidenziato]\n, con oscillazioni ampie in base a microzona, stato dell'immobile e piano. \nImmobiliare.it\n +2\nStime per tipologia e fascia\nMedia generale della zona Vomero: circa 4.700 – 4.804 €/m² (dati aggiornati a ottobre–dicembre 2026). \nIdealista\n +1\nAbitazioni di fascia media: circa 4.850 €/m² (con forchetta indicativa tra 3.640 e 6.075 €/m²). \nAbitazioni di qualità superiore (1ª fascia, es. aree più richieste o panoramiche): media intorno a 6.100 €/m² (fino a oltre 7.500 €/m² per soluzioni di pregio). \nAbitazioni di qualità inferiore / da ristrutturare (2ª fascia): media intorno a 3.270 €/m² (con minimi sotto i 3.000 €/m²). \nAree limitrofe spesso accorpate (a titolo di confronto): l'Arenella si colloca intorno ai 3.900 – 4.015 €/m², mentre il Rione Alto si muove intorno ai 3.600 €/m². \nImmobiliare.it\n +1\nFattori che spostano il prezzo al m²\nMicrozona e vicinanza ai servizi: prossimità a Piazza Vanvitelli, Via Scarlatti, Via Luca Giordano, Floridiana, San Martino e stazioni della Linea 1 della metropolitana.\nStato manutentivo ed efficienza: ristrutturato chiavi in mano vs. da ristrutturare.\nPiano, ascensore e affaccio: piani alti, luminosità e vista panoramica aumentano sensibilmente il valore.\nPertinenze: presenza di posto auto o box (molto rilevante nel quartiere). \nLeonardo Immobiliare\n +1\nSe vuoi una stima più mirata, indicami la via o microzona esatta, la metratura e lo stato di manutenzione (da ristrutturare, abitabile o ristrutturato).\nLe risposte dell'AI potrebbero contenere errori. Scopri di più",
+ "fonti_panoramica": [
+  "immobiliare.it"
+ ],
+ "organici": [
+  {
+   "dominio": "immobiliare.it",
+   "titolo": "Quotazioni immobiliari nella zona Vomero, Arenella a Napoli",
+   "cite": "https://www.immobiliare.it › ... › Napoli"
+  },
+  {
+   "dominio": "immobiliare.it",
+   "titolo": "Quotazioni immobiliari nella zona Vomero a Napoli",
+   "cite": "https://www.immobiliare.it › ... › Napoli"
+  },
+  {
+   "dominio": "idealista.it",
+   "titolo": "Evoluzione del prezzo delle case in vendita, Vomero- ...",
+   "cite": "https://www.idealista.it › napoli › vomero-arenella"
+  },
+  {
+   "dominio": "blog.leonardoimmobiliare.info",
+   "titolo": "Vendere casa al Vomero: cosa cercano oggi gli acquirenti",
+   "cite": "https://blog.leonardoimmobiliare.info › vendere-casa-al-..."
+  },
+  {
+   "dominio": "realinkacquisizioni.it",
+   "titolo": "Prezzo case Vomero Alto, Napoli | ReaLink",
+   "cite": "https://www.realinkacquisizioni.it › ... › Napoli"
+  },
+  {
+   "dominio": "borsinoimmobiliare.it",
+   "titolo": "Quotazioni Immobiliari Napoli - Vomero - P.zza Vanvitelli, ...",
+   "cite": "https://borsinoimmobiliare.it › ... › Napoli (NA) › Napoli"
+  },
+  {
+   "dominio": "leonardoimmobiliare.info",
+   "titolo": "Quotazioni immobiliari a Napoli",
+   "cite": "https://www.leonardoimmobiliare.info › 13-quotazioni-..."
+  },
+  {
+   "dominio": "mercato-immobiliare.info",
+   "titolo": "l'osservatorio immobiliare in zona Vomero a Napoli.",
+   "cite": "https://www.mercato-immobiliare.info › ... › Napoli"
+  },
+  {
+   "dominio": "realadvisor.it",
+   "titolo": "Mercato immobiliare a Napoli (80122) - RealAdvisor",
+   "cite": "https://realadvisor.it › ... › Provincia di Napoli › Napoli"
+  }
+ ],
+ "pacchetto_locale": [
+  "Il mio centro per gli annunci",
+  "Quotazioni immobiliari nella zona Vomero, Arenella a Napoli",
+  "immobiliare.it",
+  "https://www.immobiliare.it",
+  "Calcola Valore Immobile - Calcola valore immobile web",
+  "RealAdvisor",
+  "https://www.realadvisor.it › valutazione › immobile",
+  "Case da privati in vendita a Vomero - Arenella, Napoli — idealista",
+  "idealista.it",
+  "https://www.idealista.it"
+ ]
+}

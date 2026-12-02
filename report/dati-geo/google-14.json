@@ -1,0 +1,64 @@
+{
+ "piattaforma": "google",
+ "id": "14",
+ "domanda": "",
+ "data": "2026-12-02T10:33:27.707Z",
+ "condizioni": "browser integrato, senza login, hl=it gl=it, localita da IP (Lombardia)",
+ "panoramica_ai": true,
+ "testo": "Overview dell'AI\nA Napoli la provvigione dell'agenzia immobiliare per vendere casa è in genere \n[Inizio del testo evidenziato]\ntra il 2% e il 4% del prezzo di vendita (più IVA al 22%, salvo regime forfettario)\n[Fine del testo evidenziato]\n, anche se la percentuale è trattabile perché non è fissata per legge. \nRockAgent\n +2\nCome funziona il costo\nPercentuale media: a Napoli e in Campania si colloca spesso tra il 2% e il 3%, con una media nazionale tradizionale del 2–4% per ciascuna parte (venditore e acquirente), salvo accordi diversi. \nImmobiliare.it\n +2\nFormule alternative: alcune agenzie propongono tariffe dedicate, come Gromia (3% per chi vende o 3.000 € fissi sotto i 100.000 €, IVA esclusa) oppure Dove.it (0% a carico del venditore e 4% sull'acquirente). \nGromia\n +1\nIVA: va aggiunta al compenso (22% ordinario), a meno che il professionista operi in regime forfettario. \nDove.it\n +1\nQuando si paga: matura solo alla conclusione dell'affare (di solito all'accettazione della proposta o al preliminare/compromesso) e deve essere pagata con mezzi tracciabili. \nYouTube\n·Angelo Greco\n +2\nAltri costi da considerare nella vendita\nOltre alla provvigione, il venditore deve mettere in conto spese accessorie come l'attestato di prestazione energetica (APE), eventuali verifiche o pratiche urbanistiche/catastali o condoni aperti, e l'eventuale plusvalenza (se si vende entro 5 anni dall'acquisto, nei casi previsti). \nrealadvisor.it\n +1\nSe mi indichi il valore stimato dell'immobile, il quartiere di Napoli e se preferisci un'agenzia tradizionale o un modello a tariffa/commissione dedicata, posso aiutarti a calcolare una stima più precisa della provvigione.\nLe risposte dell'AI potrebbero contenere errori. Scopri di più",
+ "fonti_panoramica": [
+  "immobiliare.it",
+  "dove.it",
+  "realadvisor.it"
+ ],
+ "organici": [
+  {
+   "dominio": "gromia.com",
+   "titolo": "Agenzia immobiliare Napoli: sede, agenti e costi",
+   "cite": "https://www.gromia.com › Agenzia immobiliare"
+  },
+  {
+   "dominio": "gromia.com",
+   "titolo": "Vendere casa a Napoli: prezzi, agenti e valutazione gratuita",
+   "cite": "https://www.gromia.com › Vendere casa"
+  },
+  {
+   "dominio": "dove.it",
+   "titolo": "Quanto Costa un'Agenzia Immobiliare: commissioni 2026",
+   "cite": "https://www.dove.it › Guide › Valutazione"
+  },
+  {
+   "dominio": "realadvisor.it",
+   "titolo": "Vendere casa Napoli: valore per CAP, condoni e trattativa",
+   "cite": "https://realadvisor.it › ... › Blog › Vendita"
+  },
+  {
+   "dominio": "casaspetti.it",
+   "titolo": "Vendere Casa Senza Provvigioni Napoli 7 Vantaggi ...",
+   "cite": "https://casaspetti.it › vendere-casa-senza-provvigioni-nap..."
+  },
+  {
+   "dominio": "rockagent.it",
+   "titolo": "Le percentuali di provvigione per le vendite immobiliari ...",
+   "cite": "https://www.rockagent.it › news › percentuali-provvigi..."
+  },
+  {
+   "dominio": "dokicasa.it",
+   "titolo": "Spese vendita casa 2026: tutti i costi a carico del venditore",
+   "cite": "https://dokicasa.it › servizi › spese-vendita-immobile"
+  },
+  {
+   "dominio": "blog.casavo.com",
+   "titolo": "Quanto costa vendere casa con un'agenzia - Blog",
+   "cite": "https://blog.casavo.com › articoli › quanto-costa-vender..."
+  },
+  {
+   "dominio": "immobiliare.it",
+   "titolo": "Provvigione agenzia immobiliare: cos'è e come si calcola?",
+   "cite": "https://www.immobiliare.it › ... › Contratti e Documenti"
+  }
+ ],
+ "pacchetto_locale": [
+  "Il mio centro per gli annunci"
+ ]
+}

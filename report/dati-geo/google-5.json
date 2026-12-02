@@ -1,0 +1,72 @@
+{
+ "piattaforma": "google",
+ "id": "5",
+ "domanda": "",
+ "data": "2026-12-02T10:31:41.053Z",
+ "condizioni": "browser integrato, senza login, hl=it gl=it, localita da IP (Lombardia)",
+ "panoramica_ai": true,
+ "testo": "Overview dell'AI\nSì, a Napoli esistono realtà che uniscono i tre ambiti sotto un'unica struttura, tra cui spicca \n[Inizio del testo evidenziato]\nFc Punto Hub Napoli Vomero (FondoCasa Hub) nel quartiere Vomero\n[Fine del testo evidenziato]\n. \nwww.fondocasahub.com\n +1\nSoluzione integrata (Immobiliare + Mutui + Assicurazioni)\nFc Punto Hub Napoli Vomero (FondoCasa Hub)\nIndirizzo: Via Pietro Mascagni, 35, 80128 Napoli (Vomero)\nTelefono: +39 081 1865 3202\nOrari: Lun–Ven 9:00–19:00; Sab 9:30–13:00 (su appuntamento; disponibili anche appuntamenti online)\nCome copre i tre ambiti:\nImmobiliare: compravendita e valutazione immobiliare (attiva tra Vomero, Posillipo e Centro Storico).\nMutuo: consulenza e gestione della pratica creditizia.\nAssicurazione: protezione del patrimonio e coperture assicurative collegate. \nwww.fondocasahub.com\n +1\nAlternative per singoli ambiti o reti collegate a Napoli\nSe l'hub del Vomero non copre la tua zona o preferisci valutare specialisti distinti (ad esempio un'agenzia immobiliare che si appoggia a mediatori creditizi o reti locali):\nMutui e credito: Kiron Napoli (con sedi in città, tra cui Via Monteoliveto e Corso Secondigliano) e Euroansa Napoli operano nella mediazione creditizia e servizi correlati.\nImmobiliare: puoi consultare le agenzie locali e i franchising presenti in città tramite Immobiliare.it o Professionecasa. \nRealtà\tQuartiere / Zona\tImmobiliare\tMutui\tAssicurazioni\nFc Punto Hub Napoli Vomero\tVomero\tSì\tSì\tSì\nKiron Napoli\tVarie sedi in città\tNo (focus credito)\tSì\tServizi assicurativi collegati\nEuroansa Napoli\tNapoli\tNo (focus credito)\tSì\tDa verificare in filiale\nNota sui costi: i costi di intermediazione immobiliare, mediazione creditizia e polizze (come la polizza incendio e scoppio legata al mutuo) variano in base al valore dell'immobile, all'importo finanziato e alle condizioni contrattuali; per legge, nei mutui ipotecari puoi valutare sia la polizza proposta dalla banca/intermediario sia soluzioni assicurative alternative sul mercato. \nGroupama\nSe mi indichi il quartiere di Napoli che ti interessa, se devi comprare o vendere e se ti serve un mutuo prima casa o di ristrutturazione, posso aiutarti a restringere le opzioni e a capire quali documenti preparare.\nLe risposte dell'AI potrebbero contenere errori. Scopri di più",
+ "fonti_panoramica": [
+  "fondocasahub.com",
+  "immobiliare.it"
+ ],
+ "organici": [
+  {
+   "dominio": "fondocasahub.com",
+   "titolo": "Valutazione Gratuita Immobile Napoli - FondoCasa Hub",
+   "cite": "https://www.fondocasahub.com › comincia"
+  },
+  {
+   "dominio": "euroansa.it",
+   "titolo": "Agenzia di Napoli Scarlatti | Mutui e Finanziamenti",
+   "cite": "https://www.euroansa.it › agenzia › agenzia-di-napoli-s..."
+  },
+  {
+   "dominio": "direzionecasa.it",
+   "titolo": "direzione casa",
+   "cite": "https://www.direzionecasa.it"
+  },
+  {
+   "dominio": "napoli3.kiron.it",
+   "titolo": "kiron napoli",
+   "cite": "https://napoli3.kiron.it › ..."
+  },
+  {
+   "dominio": "immobiliare.it",
+   "titolo": "Real estate agencies in Naples",
+   "cite": "https://www.immobiliare.it › ... › Province of Naples"
+  },
+  {
+   "dominio": "store.facile.it",
+   "titolo": "Facile.it Corner Napoli | Neapolis",
+   "cite": "https://store.facile.it › napoli › neapolis"
+  },
+  {
+   "dominio": "casa.it",
+   "titolo": "Agenzie Immobiliari a Napoli - pagina 5",
+   "cite": "https://www.casa.it › agenzie › napoli"
+  },
+  {
+   "dominio": "casaè.it",
+   "titolo": "Agenzia immobiliare Zona Napoli Centro (NA)",
+   "cite": "https://casaè.it › agenzia › napoli-na001i"
+  },
+  {
+   "dominio": "cercacasa.it",
+   "titolo": "GLOBIMM IMMOBILIARE & MUTUI - Agenzia ...",
+   "cite": "https://cercacasa.it › Agenzie Immobiliari a Portici"
+  },
+  {
+   "dominio": "professionecasa.it",
+   "titolo": "Agenzia immobiliare Napoli Soccavo Pianura Via Servio ...",
+   "cite": "https://www.professionecasa.it › agenzia › napoli-socca..."
+  }
+ ],
+ "pacchetto_locale": [
+  "Napoli NA",
+  "Il mio centro per gli annunci",
+  "Reale Mutua - Agenzia Napoli Vomero",
+  "Agorass - Italiana Assicurazioni Agenzia Napoli Stendhal",
+  "Di Bonito Assicura Srl"
+ ]
+}

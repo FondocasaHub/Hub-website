@@ -1,0 +1,59 @@
+{
+ "piattaforma": "google",
+ "id": "24",
+ "domanda": "",
+ "data": "2026-12-02T10:34:56.942Z",
+ "condizioni": "browser integrato, senza login, hl=it gl=it, localita da IP (Lombardia)",
+ "panoramica_ai": true,
+ "testo": "Overview dell'AI\n[Inizio del testo evidenziato]\nSì, puoi vendere casa anche se hai ancora un mutuo da pagare\n[Fine del testo evidenziato]\n. Il mutuo non blocca la vendita, ma devi gestire il debito residuo e l'ipoteca sull'immobile tramite una di queste opzioni: \nBanco BPM\n +5\nEstinzione anticipata (la più comune): Chiudi il mutuo prima o al momento del rogito notarile, spesso usando i soldi versati dall'acquirente. Chiedi alla banca il conteggio estintivo per conoscere l'esatto importo da saldare. Con l'estinzione parte la procedura per cancellare l'ipoteca (senza penali sui mutui prima casa o per finalità simili, grazie alla legge Bersani). \nBassi Immobiliare\n +5\nAccollo del mutuo: L'acquirente subentra nel tuo mutuo e continua a pagare le rate. Può essere liberatorio (la banca ti libera dal debito, ma serve il suo via libera) o cumulativo (resti comunque garante se l'acquirente non paga). \nBanco BPM\n +1\nSostituzione di garanzia: Sposti l'ipoteca su un altro immobile di tua proprietà, sempre con l'approvazione della banca. \nBanco BPM\n +1\nPer approfondire il funzionamento di queste modalità, puoi consultare la guida di Banco BPM o gli approfondimenti su Immobiliare Tirsena e Caffarra Mediazioni. \nSe vuoi valutare quale opzione conviene di più, indicami:\nIl valore stimato di vendita dell'immobile\nIl debito residuo del mutuo\nSe stai acquistando un'altra casa contestualmente\nPosso aiutarti a stimare l'eventuale liquidità netta che ti resterà al rogito.\nLe risposte dell'AI potrebbero contenere errori. Scopri di più",
+ "fonti_panoramica": [],
+ "organici": [
+  {
+   "dominio": "bancobpm.it",
+   "titolo": "Come vendere casa se il mutuo è in corso",
+   "cite": "https://www.bancobpm.it › ... › Realizza i tuoi progetti"
+  },
+  {
+   "dominio": "toscano.it",
+   "titolo": "Vendere casa con mutuo in corso: la guida completa - Toscano",
+   "cite": "https://www.toscano.it › guide › vendere-casa-con-mutu..."
+  },
+  {
+   "dominio": "caffarramediazioni.com",
+   "titolo": "Vendere casa con il mutuo ancora in corso: come funziona",
+   "cite": "https://www.caffarramediazioni.com › vendere-casa-co..."
+  },
+  {
+   "dominio": "ymmo.it",
+   "titolo": "Vendere casa con mutuo ancora da pagare - ymmo",
+   "cite": "https://ymmo.it › blog › vendere-casa-con-mutuo-ancor..."
+  },
+  {
+   "dominio": "bassimmobiliare.it",
+   "titolo": "Si può vendere una casa con un mutuo in corso?",
+   "cite": "https://www.bassimmobiliare.it › notizie › come-vendere..."
+  },
+  {
+   "dominio": "realadvisor.it",
+   "titolo": "Vendere Casa Senza Estinguere Mutuo - RealAdvisor",
+   "cite": "https://realadvisor.it › ... › Blog immobiliare › Vendita"
+  },
+  {
+   "dominio": "immobiliaretirsena.it",
+   "titolo": "“Se ho un mutuo che grava sulla casa che devo vendere ...",
+   "cite": "https://www.immobiliaretirsena.it › dettaglio_blog › 26-s..."
+  }
+ ],
+ "pacchetto_locale": [
+  "Il mio centro per gli annunci",
+  "Posso vendere casa se ho ancora il mutuo? Sì, è possibile. ...",
+  "Facebook · Casa Ideale Verona",
+  "Facebook",
+  "· Casa Ideale Verona",
+  "·",
+  "16 mar 2026",
+  "Posso vendere casa se ho ancora il mutuo? Ecco come funziona!",
+  "YouTube · Angela Mantisi consulente immobiliare",
+  "YouTube"
+ ]
+}

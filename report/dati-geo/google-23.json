@@ -1,0 +1,64 @@
+{
+ "piattaforma": "google",
+ "id": "23",
+ "domanda": "",
+ "data": "2026-12-02T10:34:49.730Z",
+ "condizioni": "browser integrato, senza login, hl=it gl=it, localita da IP (Lombardia)",
+ "panoramica_ai": true,
+ "testo": "Overview dell'AI\nLa scelta dipende dal tuo profilo reddituale e dalla complessità dell'immobile: andare direttamente in banca conviene se hai un reddito stabile e lineare e vuoi evitare costi di intermediazione, mentre il mediatore creditizio conviene se hai una situazione complessa o vuoi confrontare più istituti con un unico referente. \nFacebook\n·Melpumcasa\n +2\nQuando conviene andare direttamente in banca\nProfilo standard: Hai un contratto a tempo indeterminato, redditi regolari e nessuna segnalazione creditizia.\nNessuna provvigione di intermediazione: Eviti il compenso extra del mediatore (paghi solo le normali spese bancarie, istruttoria, perizia e imposte).\nRapporto diretto: Parli direttamente con l'istituto che valuta il merito creditizio e delibera il mutuo.\nLimite principale: Hai una visione parziale del mercato e devi muoverti in autonomia se vuoi fare più preventivi in banche diverse. \nCredipass\n +4\nQuando conviene un mediatore creditizio\nSituazioni meno lineari: Sei autonomo/libero professionista, hai contratti atipici, redditi esteri o passati disguidi nei rimborsi. \nDi Forti Immobiliare\n +2\nConfronto tra più banche: Può orientarti verso istituti con politiche creditizie più adatte al tuo caso e canali dedicati. \nCredipass\n +1\nSupporto nella pratica: Ti affianca nella preparazione documentale e nel coordinamento, spesso in raccordo con tecnici in caso di dubbi sull'immobile. \nCalcolo della rata del mutuo\n +1\nLimite principale: Ha un costo (spesso intorno all'1%–2% dell'importo erogato, maturato solo a buon fine) e non delibera né eroga il mutuo, perché la decisione resta sempre della banca. \nMutuiSupermarket\n +2\nSe valuti un mediatore, verifica che sia iscritto all'elenco OAM e controlla che non ti chieda anticipi ingiustificati prima dell'esito. Per approfondire come si muove la figura rispetto all'istituto di credito, puoi leggere Credit One o la guida su Immobiliare Frontini. \nSe vuoi, indicami:\nIl tuo tipo di reddito (dipendente a tempo indeterminato, partita IVA, altro)\nL'importo del mutuo e il valore dell'immobile (LTV)\nSe hai urgenza di tempi o dubbi sull'immobile\nPosso aiutarti a capire quale strada è più pratica per il tuo caso.\nLe risposte dell'AI potrebbero contenere errori. Per una consulenza finanziaria, rivolgiti a un professionista. Scopri di più",
+ "fonti_panoramica": [],
+ "organici": [
+  {
+   "dominio": "credit-one.it",
+   "titolo": "Mediatore creditizio o banca: quando conviene l'uno o l'altra",
+   "cite": "https://www.credit-one.it › media-center › articoli › medi..."
+  },
+  {
+   "dominio": "immobiliarefrontini.com",
+   "titolo": "Serve davvero un mediatore creditizio per ottenere ...",
+   "cite": "https://www.immobiliarefrontini.com › Guide"
+  },
+  {
+   "dominio": "migliormutuoprimacasa.it",
+   "titolo": "Mediatore creditizio o banca: cosa conviene",
+   "cite": "https://migliormutuoprimacasa.it › mediatore-creditizio-o..."
+  },
+  {
+   "dominio": "difortiimmobiliare.com",
+   "titolo": "Mutuo Casa: Banca o Mediatore Creditizio?",
+   "cite": "https://www.difortiimmobiliare.com › mutuo-casa-banc..."
+  },
+  {
+   "dominio": "piumutuicasa.it",
+   "titolo": "La tua banca o un mediatore creditizio: sei sicuro di poter ...",
+   "cite": "https://www.piumutuicasa.it › blog › la-tua-banca-o-un-..."
+  },
+  {
+   "dominio": "credipass.it",
+   "titolo": "Mutuo: meglio cercarlo online o rivolgersi ad un Consulente?",
+   "cite": "https://www.credipass.it › mutuo › mutuo-meglio-cerca..."
+  },
+  {
+   "dominio": "calcoloratamutuo.org",
+   "titolo": "Broker mutui: 3 motivi per affidarsi ad un mediatore creditizio",
+   "cite": "https://www.calcoloratamutuo.org › guida › broker-mutui"
+  },
+  {
+   "dominio": "blog.immobiliaremaggiolina.it",
+   "titolo": "Devo accedere ad un mutuo: meglio la banca o il broker?",
+   "cite": "https://blog.immobiliaremaggiolina.it › devo-accedere-a..."
+  }
+ ],
+ "pacchetto_locale": [
+  "Il mio centro per gli annunci",
+  "Per ottenere un mutuo conviene andare direttamente in banca ...",
+  "Facebook · Melpumcasa",
+  "Facebook",
+  "· Melpumcasa",
+  "·",
+  "29 giu 2026",
+  "Mediatore creditizio: serve davvero o conviene andare in ...",
+  "Facebook · Roberto Puddu - Vendere Casa a Cagliari",
+  "· Roberto Puddu - Vendere Casa a Cagliari"
+ ]
+}

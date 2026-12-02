@@ -1,7 +1,7 @@
 # FondoCasa AI Visibility — Baseline dicembre 2026 (Fase 1)
 
 **Raccolta:** 2 dicembre 2026 · **Sito:** https://www.fondocasahub.com (main `1d4839c`) · **Consegna:** entro il 7/12/2026
-**Stato:** Google e Gemini completi (sessione pubblica, testo integrale). ChatGPT, Perplexity e Copilot vanno raccolti dal titolare con i suoi account (§6).
+**Stato:** Google e Gemini completi (sessione pubblica, testo integrale). ChatGPT e Perplexity completi (account del titolare, nel suo Chrome, testo integrale). **Manca Copilot**, che richiede l'accesso Microsoft (§6).
 Documento di sola analisi: nessuna modifica al sito, a `main`, a Make, Brevo, Supabase o all'Area Agenti. Per la SEO è stata usata solo Google Search Console, in sola lettura.
 
 ---
@@ -20,7 +20,13 @@ Documento di sola analisi: nessuna modifica al sito, a `main`, a Make, Brevo, Su
    | Commerciali | 6 | 16,6 |
    | Informative | 1 | 9,9 |
 
-6. **Visibilità nelle AI (sessione pubblica, 30 domande):** FondoCasa Hub compare in **9/30 risposte Google** (citato nella panoramica AI in 6) e in **6/30 risposte Gemini**. Vincete su "immobiliare + mutuo + assicurazione nello stesso posto", valutazione gratuita, consulenza mutuo e aste. **Siete assenti sulle domande "migliore agenzia al Vomero / a Napoli"** e su quasi tutti i quartieri.
+6. **Visibilità nelle AI (30 domande):**
+
+   | Google pubblico | Gemini pubblico | Perplexity (account) | ChatGPT (account) |
+   |---|---|---|---|
+   | **9/30** | **6/30** | **8/30** | **4/30** |
+
+   Vincete ovunque su "immobiliare + mutuo + assicurazione nello stesso posto" (ChatGPT e Perplexity vi mettono **al primo posto**). Bene anche valutazione gratuita, consulenza mutuo e aste su Google e Gemini. **Siete assenti sulle domande "migliore agenzia al Vomero / a Napoli" su tutte e quattro le piattaforme** e su quasi tutti i quartieri. Perplexity usa **fondocasahub.com come fonte in 12 risposte su 30**, la seconda fonte più citata dopo immobiliare.it.
 7. **I concorrenti più presenti:**
    - agenzie: Leonardo Immobiliare, Tempocasa, Tecnocasa/Tecnorete, Engel & Völkers, Gabetti, Grimaldi (Sergio Martino), CasaManager, Casaè;
    - portali: Idealista e Immobiliare.it.
@@ -28,7 +34,9 @@ Documento di sola analisi: nessuna modifica al sito, a `main`, a Make, Brevo, Su
    Le AI scelgono le agenzie con **molte recensioni Google** e quelle con **contenuti propri** (il blog di Leonardo Immobiliare è la fonte più citata tra le agenzie).
 8. **Informazioni su di voi:** corrette su sede, servizi, zone, WeUnit/Henia e recensioni. **Errata o incerta l'anzianità del titolare**:
    - Gemini dice "26 anni", la confonde con FCgroup (1988) e scrive che la data di inizio di Nicola Nigido "non è indicata dalle fonti pubbliche";
-   - Google ora riporta "dal 1999 (circa 27 anni)", ma mescola un "26 anni" vecchio e dati di LinkedIn.
+   - Google ora riporta "dal 1999 (circa 27 anni)", ma mescola un "26 anni" vecchio e dati di LinkedIn;
+   - Perplexity scrive "dal 1999, quindi da circa 26 anni" e cita il sito come se dicesse ancora "26 anni";
+   - **ChatGPT usa dati vecchi**: "26 anni", "3.898 famiglie", "10 professionisti" (il sito pubblicato oggi dice dal 1999, 3.500 famiglie e 18 professionisti). Sul titolare ricostruisce le date da LinkedIn: promotore finanziario dal 1999, OAM dal 2012, patentino immobiliare dal 2020.
 
 ---
 
@@ -143,11 +151,11 @@ Il rapporto "AI generativa" di Search Console per ora riporta gli stessi totali 
 | Google (risultati + panoramica AI) | **Pubblica, senza login** (browser integrato), `hl=it&gl=it` | 35/35, testo integrale | Località da IP (Lombardia) |
 | Gemini | **Pubblica, senza login** | 35/35, testo integrale | Località da IP (Lombardia) |
 | Google / Gemini con account del titolare | Prima raccolta, solo per confronto | 35 + 35, sintesi | Google localizzato al Vomero; Gemini in chat temporanea |
-| ChatGPT Search | DA FARE dal titolare | 0/35 | chatgpt.com blocca la lettura automatica |
-| Perplexity | DA FARE dal titolare | 0/35 | Richiede l'accesso |
+| ChatGPT Search | **Account del titolare** (piano Free), chat temporanea, "Ricerca sul web" attiva, nel suo Chrome | 35/35, testo integrale | Le fonti compaiono come etichette nel testo, senza link leggibili |
+| Perplexity | **Account del titolare** (piano gratuito), ricerca predefinita, sessione nuova per domanda | 35/35, testo integrale e fonti | 10–30 fonti per risposta |
 | Microsoft Copilot | DA FARE dal titolare | 0/35 | Richiede l'accesso |
 
-- **Testo integrale di ogni risposta:** `report/geo-risposte-integrali-2026-12.md`.
+- **Testo integrale di ogni risposta:** `report/geo-risposte-integrali-2026-12.md` (Google e Gemini) e `report/geo-risposte-integrali-account-2026-12.md` (ChatGPT e Perplexity).
 - **Dati grezzi:** `report/dati-geo/`.
 - **Tabella:** `report/geo-baseline-2026-12.csv` (245 righe).
 
@@ -160,6 +168,27 @@ Il rapporto "AI generativa" di Search Console per ora riporta gli stessi totali 
 | Pagina dell'affiliato su fondocasa.it nei primi 10 | 2 (posizione 8) | — | 4 | — |
 
 Con il tuo account Google mostra di più il sito: la differenza 13 contro 9 misura la personalizzazione. **Il dato di riferimento è quello pubblico.**
+
+### ChatGPT e Perplexity (account del titolare, 2/12/2026)
+| | Perplexity | ChatGPT |
+|---|---|---|
+| **Presenza in qualsiasi forma** | **8/30** | **4/30** |
+| Nominato nel testo della risposta | 6 | 4 |
+| Primo tra le agenzie nominate | 5 (domande 4, 5, 8, 21, 29) | 2 (domande 5, 29) |
+| fondocasahub.com tra le fonti | 12 | — (fonti non leggibili) |
+
+**Dove compare:**
+
+| Domanda | Perplexity | ChatGPT |
+|---|---|---|
+| 5. Immobiliare, mutuo e assicurazione nello stesso posto | ✓ 1° | ✓ 1° ("la soluzione che corrisponde meglio") |
+| 29. Agenzia con mutuo e assicurazione in un'unica sede | ✓ 1° | ✓ 1° ("prima scelta") |
+| 4. Agenzie con consulenza mutuo | ✓ 1° | ✓ (5° tra le agenzie nominate) |
+| 28. Vendere e ricomprare a Napoli | — | ✓ ("da valutare") |
+| 21. Consulente mutuo | ✓ 1° (WeUnit/FondoCasa Hub, poi Euroansa) | — |
+| 8. Vomero, Arenella e Chiaia | ✓ 1° | — |
+| 2. Agenzia per vendere casa a Napoli | ✓ (4ª, "se vuoi anche supporto su mutuo") | — |
+| 12. Vendere in fretta al Vomero / 17. Quanto vale casa al Vomero | solo come fonte | — |
 
 **Per categoria (sessione pubblica, Google / Gemini):**
 
@@ -214,6 +243,26 @@ Con il tuo account Google mostra di più il sito: la differenza 13 contro 9 misu
 | RE/MAX | — | 5 | |
 | Euroansa / Credipass (mutui) | 3 / — | — | Su "consulente mutuo" |
 
+**Su ChatGPT e Perplexity (account del titolare, n° di domande su 30):**
+
+| Concorrente | Perplexity | ChatGPT |
+|---|---|---|
+| Tempocasa | 10 | 11 |
+| Grimaldi Immobiliare (Sergio Martino) | 6 | 9 |
+| Leonardo Immobiliare | 6 | 6 |
+| Gabetti | 6 | 6 |
+| Tecnorete / Tecnocasa | 6 / 5 | 5 / 4 |
+| Toscano | 5 | — |
+| Engel & Völkers | 4 | 2 |
+| Casaè | 4 | 1 |
+| Centro-Casa Falchi / Casadream / Team Egizzo | — / 1 / — | 4 / 4 / 4 |
+| Retecasa | 2 | 3 |
+| Più Mutui Casa (mutui Tempocasa) | 2 | 4 |
+| Immobiliare.it / Idealista / RealAdvisor | fonti: 14 / 5 / 10 | 10 / 3 / 5 |
+
+- **Vomero (domande 6 e 7):** ChatGPT consiglia Grimaldi, Tempocasa Vomero, CasaManager, Centro-Casa Falchi, Nidum; Perplexity Grimaldi, Tempocasa, Casaè, Immobiliare Vomero (Caccavale), Erre Emme. Entrambi riportano punteggio e numero di recensioni Google (es. Grimaldi "4,9 con 262–271 recensioni", Tempocasa "235–237").
+- **Tempocasa è l'unico concorrente che compete con voi sul servizio integrato:** su ChatGPT e Perplexity compare subito dopo FondoCasa Hub alle domande 5 e 29, con mutui (Più Mutui Casa) e assicurazioni (Tempo Assicurazioni).
+
 **Agenzie consigliate per il Vomero:**
 - **Google, panoramica AI pubblica:** Tempocasa Vomero, Centro-Casa Falchi, Tecnorete Vomero-Arenella, Erre Emme (Via Mascagni 7), CasaManager, Casadream, Mario Minucci, Nidum. Spesso con il punteggio e il numero di recensioni (es. "5/5, 52 recensioni").
 - **Gemini, sessione pubblica:** Leonardo Immobiliare, CasaManager, Grimaldi, Engel & Völkers, Casaè, Gabetti, Tempocasa, Toscano.
@@ -223,20 +272,33 @@ Con il tuo account Google mostra di più il sito: la differenza 13 contro 9 misu
 - **Risultati organici più frequenti:** idealista.it, leonardoimmobiliare.info, casa.it, paginegialle.it, engelvoelkers.com, realadvisor.it, immobiliare.it.
 - **Prima raccolta con account:** la panoramica AI citava molto youtube.com (13) e facebook.com (9).
 - **Gemini senza login:** non mostra link alle fonti nel testo.
+- **Perplexity (domini tra le fonti, 30 domande):** immobiliare.it 14, **fondocasahub.com 12**, realadvisor.it 10, gromia.com 8, tecno-immobiliare.it 8, casaè.it 7, leonardoimmobiliare.info 7 (+3 dal blog), tempocasa.it 6, idealista.it 5, dove.it 5, toscano.it 5, tecnorete.it 5. Il sito è usato anche per domande in cui non vi nomina (vendere in fretta, quanto vale la casa al Vomero).
+- **ChatGPT:** cita le schede Google (punteggio e recensioni), i siti delle agenzie e directory come LocalItaly; nel piano Free i link alle fonti non sono leggibili dalla pagina.
 
 ### Correttezza delle informazioni aziendali (5 domande di controllo)
 | Domanda | Google pubblico | Gemini pubblico |
 |---|---|---|
 | C1 Cos'è FondoCasa Hub | ✓ Centro multiservizi affiliato alla rete Fondocasa, Via Mascagni 35, gestito da FC Punto Hub Srl; WeUnit, Henia, Divisione Cantieri | ✓ Stessi contenuti; cita Zero Vincoli 60 e Ristruttura e Rivendi |
-| C2 Dove e quali servizi | ✓ Indirizzo, 8 zone, servizi, telefono, orari | ✓ Corretta; **include "gestione degli affitti"** (DA CONFERMARE se il servizio esiste) |
+| C2 Dove e quali servizi | ✓ Indirizzo, 8 zone, servizi, telefono, orari | ✓ Corretta; include "gestione degli affitti" (✓ confermato dal titolare il 2/12) |
 | C3 Chi guida e da quanto | ⚠ "Nicola Nigido, CEO e Store Manager… **dal 1999 (circa 27 anni)**" ✓, ma anche "esperienza complessiva… circa **26 anni**" (vecchio) e date da LinkedIn (apertura novembre 2025) | ✗ "**26 anni**" e "sede al Vomero attiva da 27 anni"; confonde con **FCgroup fondata nel 1988**; "non è indicata la data di inizio carriera di Nicola Nigido" |
 | C4 Differenza Hub / WeUnit / Henia | ✓ Hub immobiliare, WeUnit mediazione creditizia OAM, Henia broker RUI/IVASS | ✓ Corretta; parla di "ecosistema FCgroup Holding" |
 | C5 Affidabilità e recensioni | ✓ 4,9/5 su 50 recensioni Google, Facebook 100% (6 recensioni); distingue il network su Trustpilot | ✓ 4,9/5 su Google; distingue il franchising nazionale (Trustpilot "nella media") |
 
+**ChatGPT e Perplexity (account del titolare):**
+
+| Domanda | Perplexity | ChatGPT |
+|---|---|---|
+| C1 Cos'è FondoCasa Hub | ✓ Hub multiservizio, "guidato da Nicola Nigido, attivo nel settore dal 1999", ecosistema FC Group | ✓ Modello integrato immobiliare, credito e assicurazioni, collegato a Fondocasa e FC Group Holding |
+| C2 Dove e quali servizi | ✓ Via Mascagni 35, vendita, acquisto, **locazione**, valutazione, 8 zone | ⚠ Sede, servizi e locazioni corretti, ma **dati vecchi**: "26 anni", "3.898 famiglie", "10 professionisti" |
+| C3 Chi guida e da quanto | ⚠ "dal 1999, quindi da circa **26 anni**"; dice che il sito riporta "26 anni" (testo vecchio); inaugurazione 21/11/2025 | ⚠ Nicola Nigido, CEO di FC Punto Hub Srl; date da LinkedIn (1999 promotore finanziario, 2012 OAM, 2020 patentino immobiliare): "oltre 13 anni" nel credito e "oltre 6" nell'immobiliare, senza dire 27 anni |
+| C4 Differenza Hub / WeUnit / Henia | ✓ Corretta (WeUnit mediatore OAM, Henia broker) | ✓ Corretta, "ecosistema FCGroup" |
+| C5 Affidabilità e recensioni | ✓ 4,9/5 su 32 recensioni (raccolta indipendente); distingue Trustpilot della rete (3,2/5 su 86) | ⚠ 4,9/5 su 51–53 recensioni Google; distingue Trustpilot della rete; giudizio prudente ("non abbastanza recensioni indipendenti"); ripete "26 anni" e "3.898 famiglie" |
+
 **Errori da correggere alla fonte:**
 1. L'anzianità del titolare: pagina "chi siamo" con una biografia visibile, profilo LinkedIn e versione vecchia ancora in cache.
 2. La confusione con la data di fondazione di FCgroup.
-3. Gli affitti, citati come servizio: da confermare o smentire.
+3. ~~Gli affitti, citati come servizio: da confermare o smentire.~~ Confermato dal titolare il 2/12: l'agenzia gestisce anche gli affitti.
+4. **Dati vecchi ancora in circolazione** ("26 anni", "3.898 famiglie", "10 professionisti"): il sito pubblicato è già corretto, quindi vengono da copie in cache e da pagine esterne (directory, presentazioni, comunicati della rete). Vanno trovate e aggiornate dove possibile.
 
 ---
 
@@ -250,28 +312,30 @@ Con il tuo account Google mostra di più il sito: la differenza 13 contro 9 misu
 | 4 | **Profilo LinkedIn del titolare aggiornato** ("dal 1999") | Google usa LinkedIn per rispondere su chi guida l'agenzia | A cura del titolare | Nessuno |
 | 5 | **Landing Vomero e altre 7 rafforzate** con contenuti specifici e verificabili (micro-zone, servizi, casi anonimi, FAQ reali) | Quartieri: 1/6 Google, 0/6 Gemini; "agenzia immobiliare vomero" in posizione 12,4 | 8 landing | Basso |
 | 6 | **Pagina aste ripensata** (servizio, procedura, Tribunale di Napoli, mutuo per l'asta) | 238 impressioni in posizione 34; "agenzia aste" in posizione 47–53 | `/aste-immobiliari-napoli` | Basso |
-| 7 | **Locazioni: decidere** se esiste il servizio. Se sì, serve una pagina dedicata | "affitti vomero" e simili: circa 250 impressioni in posizione 5–8, 0 clic | Nuova pagina — **DA CONFERMARE** | — |
+| 7 | **Pagina locazioni** (il servizio esiste, confermato il 2/12) | "affitti vomero" e simili: circa 250 impressioni in posizione 5–8, 0 clic | Nuova pagina | Basso |
 | 8 | **Contenuti che rispondono alle domande dove vincono i concorrenti**: vendere in fretta, costi, documenti, prezzi al metro quadro, Consap, vendere con il mutuo | Leonardo Immobiliare vince con il blog su queste domande | Blog (10 bozze già previste in Fase 2) | Basso |
 | 9 | **Recensioni Google** (procedura autentica) e scheda Maps | Le AI scelgono le agenzie con molte recensioni | Fase 4 | — |
 | 10 | **Velocità mobile** di home, landing Vomero, Zero Vincoli 60 (immagine principale), /immobili | LCP 6–14,6 s su mobile | Fase 5 (P2) | Medio |
 | 11 | **Pagina dell'affiliato su fondocasa.it** allineata e collegata a fondocasahub.com | Esce sopra l'Hub su alcune ricerche Vomero | Rete Fondocasa (Fase 4) | — |
-| 12 | **Cellulari dei collaboratori sulle pagine pubbliche**: decidere | Nella prima raccolta Gemini li indicava come numero dell'agenzia | `/resta-informato` | — |
+| 12 | ~~Cellulari dei collaboratori sulle pagine pubbliche~~: restano (decisione del titolare, 2/12) | — | — | — |
+| 13 | **Dati vecchi fuori dal sito** ("26 anni", "3.898 famiglie", "10 professionisti"): elenco delle pagine esterne da aggiornare (directory, scheda sulla rete Fondocasa, comunicati) | ChatGPT li ripete in C2 e C5; Perplexity in C3 | Fase 4 (citazioni esterne) | Nessuno |
 
 ---
 
 ## 6. Cosa manca per completare la baseline
-- **ChatGPT, Perplexity, Copilot:** 35 domande ciascuno, raccolte dal titolare con i suoi account. Procedura in `output/2026-12-ai-visibility-90-giorni/test-geo-da-fare-con-account.md` nel Cervello. Appena arrivano le risposte, il CSV e questo report vengono completati.
-- **Variabilità delle risposte:** non ancora misurata con ripetizioni a distanza di ore. Si farà insieme alle tre piattaforme mancanti.
+- ~~ChatGPT, Perplexity~~: raccolti il 2/12 dal Chrome del titolare, con il suo account.
+- **Copilot:** 35 domande; richiede l'accesso Microsoft nel Chrome del titolare (Claude Code non inserisce credenziali). Appena l'accesso è fatto, la raccolta si completa allo stesso modo.
+- **Variabilità delle risposte:** non ancora misurata. Proposta: ripetere 5 domande (6, 7, 21, C1, C3) su ChatGPT e Perplexity a distanza di almeno qualche ora.
 
 ## 7. Decisioni richieste al titolare
-1. Test su ChatGPT, Perplexity e Copilot, con i tuoi account.
+1. Accesso a Copilot nel tuo Chrome, per completare la raccolta.
 2. Approvazione delle priorità della Fase 2 (§5), in particolare l'intervento 1, tecnico.
-3. L'agenzia gestisce affitti?
-4. Cellulari dei collaboratori sulle pagine pubbliche: si o no.
+3. ~~Affitti~~ e ~~cellulari dei collaboratori~~: decisi il 2/12 (affitti sì, cellulari restano).
 
 ## Appendice — metodo
 - **Domande:** `report/geo-domande.md`, identiche in ogni misurazione.
-- **Riconoscimento:** "FondoCasa Hub", "FC Punto Hub", "fondocasahub.com" o "Via Mascagni 35". La rete Fondocasa (fondocasa.it) è conteggiata a parte.
+- **Riconoscimento:** "FondoCasa Hub", "FC Punto Hub", "fondocasahub.com" o "Via Mascagni 35". La rete Fondocasa (fondocasa.it) è conteggiata a parte. Su Perplexity "presenza in qualsiasi forma" comprende anche l'etichetta della fonte "fondocasahub" nel testo; "nominato" solo quando la risposta parla dell'agenzia.
+- **ChatGPT e Perplexity:** raccolti nel Chrome del titolare con il suo account (autorizzazione del titolare in chat, 2/12/2026). Claude Code ha solo scritto le domande e salvato le risposte; nessuna credenziale è passata da Claude Code. ChatGPT in chat temporanea, che però può usare memoria e istruzioni personalizzate dell'account: possibile personalizzazione, come per Google con account.
 - **Google:** l'indirizzo reale dei risultati è nascosto da link codificati, quindi il dominio è letto dal testo mostrato sotto ogni risultato. Le fonti della panoramica AI sono i domini citati nel testo della risposta: le schede laterali delle fonti non sono leggibili in modo affidabile.
 - **Concorrenti:** elenco fisso di 48 nomi cercati nel testo integrale. Altri nomi sono leggibili nelle risposte integrali.
 - **Limiti:**

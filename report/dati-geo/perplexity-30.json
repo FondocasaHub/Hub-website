@@ -1,0 +1,51 @@
+{
+ "piattaforma": "perplexity",
+ "id": "30",
+ "domanda": "Chi vende appartamenti in costruzione per conto dei costruttori in Italia?",
+ "data": "2026-12-02T12:00:09.879Z",
+ "condizioni": "Chrome del titolare, account collegato (piano gratuito), ricerca predefinita",
+ "url": "https://www.perplexity.ai/session/0d14b7bf-825b-484b-a735-69bda6ad4a21",
+ "testo": "In Italia, gli appartamenti in costruzione vengono venduti principalmente dal costruttore/promotore immobiliare, che può affidare la commercializzazione a un ufficio vendite interno, a un’agenzia immobiliare specializzata o a una società di marketing immobiliare. Il venditore giuridico, però, è quasi sempre l’impresa o la società proprietaria dell’immobile, non l’agenzia.\ngovonilaw\n+1\n\nChi può vendere\nSoggetto\tRuolo\nCostruttore / promotore immobiliare\tÈ il proprietario o l’impresa che realizza l’opera e conclude il preliminare e il rogito con l’acquirente. \ngovonilaw\n+1\n\nUfficio vendite del costruttore\tGestisce direttamente visite, trattative, prenotazioni e contratti preliminari per conto dell’impresa. \ncanthiere\n+1\n\nAgenzia immobiliare incaricata\tTrova acquirenti, organizza le visite e segue la trattativa; la vendita resta a nome del costruttore. \ngromia\n\nSocietà di commercializzazione / marketing immobiliare\tCrea la strategia di vendita, genera e qualifica i contatti, gestisce l’ufficio vendite in cantiere e può affiancare l’agenzia del costruttore. \ncanthiere\n+1\n\nBroker immobiliari specializzati\tAlcune reti, come Gabetti Home Value, accompagnano costruttori e sviluppatori dalla progettazione alla commercializzazione delle nuove costruzioni. \ngabettihomevalue\n+1\nCome funziona nella pratica\n\nPer un intero cantiere, è comune che il costruttore affidi la vendita a un partner specializzato: l’agenzia o la società di commercializzazione si occupa di annunci, marketing, lead, appuntamenti e trattative, mentre il costruttore — o il suo ufficio vendite — firma il preliminare e il rogito.\ncanthiere\n+2\n\nAd esempio, Immobildream dichiara di gestire la vendita di immobili in costruzione tramite agenti e consulenti presso gli uffici vendita in cantiere; Canthiere invece si presenta come marketing immobiliare che porta acquirenti qualificati al commerciale o all’agenzia del costruttore, senza fare intermediazione.\ncanthiere\n+1\n\nCosa verificare come acquirente\n\nChi è il venditore nel contratto: controlla ragione sociale, sede, P. IVA e potere di firma della società indicata nel preliminare.\ngovonilaw\n\nChi è il costruttore effettivo: l’impresa che esegue i lavori può essere diversa dalla società che vende l’appartamento.\ngovonilaw\n\nRuolo dell’agenzia: l’agente può accompagnarti nella trattativa, ma non è automaticamente autorizzato a impegnare il venditore o firmare per lui.\ngovonilaw\n\nGaranzie e acconti: per un immobile da costruire, il preliminare e le tutele del costruttore meritano verifica prima di versare denaro.\ndistrettocasa\n\nIn breve: il costruttore vende, ma molto spesso l’agenzia immobiliare o una società di commercializzazione vende per suo conto.\ngromia\n+1",
+ "fonti": [
+  {
+   "u": "https://www.govonilaw.com/italy-off-plan-selling-company/",
+   "t": "govonilaw https://www.govonilaw.com/italy-off-plan-selling-company/ Buying Off-Plan in Italy: Who Is the Seller? | Govoni Law A project brand is not necessarily"
+  },
+  {
+   "u": "https://www.gromia.com/blog/comprare-casa/acquisto-casa-da-costruttore-tramite-agenzia/",
+   "t": "gromia https://www.gromia.com/blog/comprare-casa/acquisto-casa-da-costruttore-tramite-agenzia/ Casa nuova, conti chiari: provvigioni, garanzie e IVA quando acqu"
+  },
+  {
+   "u": "https://www.canthiere.it/servizi/vendere-appartamenti-cantiere",
+   "t": "canthiere https://www.canthiere.it/servizi/vendere-appartamenti-cantiere Vendere gli appartamenti del cantiere | Canthiere Per costruttori e sviluppatori: porti"
+  },
+  {
+   "u": "https://www.immobildream.it/per-i-costruttori.html",
+   "t": "immobildream https://www.immobildream.it/per-i-costruttori.html Immobildream RE Srl | per i costruttori La divisione Grandi Cantieri del Gruppo Immobildream è s"
+  },
+  {
+   "u": "https://www.canthiere.it/",
+   "t": "canthiere https://www.canthiere.it/ Canthiere | Agenzia Marketing Immobiliare per Costruttori Agenzia di marketing immobiliare a Roma: lead generation, render 3"
+  },
+  {
+   "u": "https://www.gabettihomevalue.it/it/edutainment/commercializzazione-cantieri-residenziali-strategie-go-to-market-pricing",
+   "t": "gabettihomevalue https://www.gabettihomevalue.it/it/edutainment/commercializzazione-cantieri-residenziali-strategie-go-to-market-pricing Commercializzazione can"
+  },
+  {
+   "u": "https://www.gabettihomevalue.it/it/chi-siamo/ghv",
+   "t": "gabettihomevalue https://www.gabettihomevalue.it/it/chi-siamo/ghv Broker per nuove costruzioni residenziali - Gabetti Home Value Gabetti Home Value è il partner"
+  },
+  {
+   "u": "https://distrettocasa.com/comprare-casa-su-carta/",
+   "t": "distrettocasa https://distrettocasa.com/comprare-casa-su-carta/ Comprare casa su carta: cosa significa, quanto si risparmia e come tutelarsi - Distretto Casa Co"
+  },
+  {
+   "u": "https://www.cantierevenduto.com/",
+   "t": "cantierevenduto https://www.cantierevenduto.com/ CANTIERE VENDUTO Milano: Vendita Cantieri Residenziali ... Il Progetto Cantiere Venduto è pensato per la gestio"
+  },
+  {
+   "u": "https://www.clickcase.it/nuove-costruzioni",
+   "t": "clickcase https://www.clickcase.it/nuove-costruzioni Annunci di case nuove e immobili in costruzione su ClickCase.it Annunci di case e nuove costruzioni propost"
+  }
+ ]
+}

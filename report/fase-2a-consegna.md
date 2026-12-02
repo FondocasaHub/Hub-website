@@ -141,7 +141,7 @@ Misurati sull'HTML prerenderizzato, cioè quello che leggono i crawler senza ese
 7. le 5 FAQ richieste;
 8. contatti e CTA: Contatti, telefono, WhatsApp. Nessun modulo nuovo.
 
-**Non contiene** canoni, rendimenti, tempi, provvigioni, disponibilità o garanzie.
+**Non contiene** canoni, rendimenti, tempi, provvigioni, disponibilità o garanzie. Dice che la registrazione del contratto è un servizio a pagamento a parte e che la gestione continuativa non è offerta.
 
 ## 7. Nuova composizione del team (su /chi-siamo e in tutto il sito)
 | Area | Numero |
@@ -158,18 +158,10 @@ Misurati sull'HTML prerenderizzato, cioè quello che leggono i crawler senza ese
 - **Coerenza dei dati, tutti allineati a 21 / 1999 / 28/05/2025:** `azienda.js`, Chi siamo, home, Vomero, blog, `postbuild.js`, llms.txt e JSON-LD.
 
 ## 8. Problemi aperti
-1. **Perimetro del servizio affitti: da confermare con il titolare.** La pagina dichiara solo:
-   - intermediazione per la locazione;
-   - promozione dell'immobile;
-   - visite;
-   - raccolta dei documenti;
-   - accompagnamento fino alla firma.
-
-   **Da confermare:**
-   - (a) se FondoCasa Hub offre anche la **gestione continuativa** (incasso canoni, manutenzioni, rapporti con l'inquilino), che oggi non è dichiarata;
-   - (b) se è corretto dire che aiutiamo a definire **il canone e il tipo di contratto**;
-   - (c) se **la registrazione del contratto** la segue l'agenzia (oggi è citata solo come obbligo);
-   - (d) se gli **affitti brevi o turistici** sono inclusi (non citati).
+1. **Perimetro del servizio affitti: confermato dal titolare il 2/12/2026.**
+   - **Nessuna gestione continuativa** (incasso canoni, manutenzioni): la pagina ora lo dice in modo esplicito.
+   - **Registrazione del contratto:** la segue l'agenzia, come **servizio a pagamento a parte**. È indicata nella pagina, nelle FAQ, nel JSON-LD e in llms.txt, senza importi.
+   - **Ancora aperto:** gli affitti brevi o turistici non sono citati finché il titolare non lo conferma.
 2. **Il menu in alto non è nell'HTML prerenderizzato.** Il prerender include contenuto e piè di pagina, ma non la barra di navigazione. I crawler senza JavaScript vedono i link del piè di pagina (sufficienti per 0 orfane); il menu lo vedono dopo il rendering. Portarlo nel prerender è un intervento separato.
 3. **Link "privacy policy" nel consenso dei moduli.** È ancora uno `<span>` cliccabile: non l'ho toccato perché sta dentro il modulo.
 4. **Vecchie pagine `/vomero`, `/chiaia`, `/posillipo`, `/centro-storico`.** Hanno ancora pulsanti `<button>`, ma sono reindirizzate da `vercel.json` alle landing: non vengono servite.
@@ -179,7 +171,7 @@ Misurati sull'HTML prerenderizzato, cioè quello che leggono i crawler senza ese
 ## 9. Rischi
 - **Navigazione:** tutti i link interni ora sono `<a>`. Testati menu desktop e mobile, piè di pagina, blog e indietro/avanti. Rischio residuo: pagine o percorsi non provati a mano (ad esempio le landing standalone, che però non sono state modificate).
 - **Blog:** prima l'apertura di un articolo non cambiava l'URL; ora sì. Effetto: si può condividere e salvare il link dell'articolo e GA4 vede un URL diverso. Il tracciamento non è stato modificato.
-- **Testi della pagina affitti:** generici e prudenti, ma vanno riletti dal titolare prima del merge (vedi il punto 8.1).
+- **Testi della pagina affitti:** il perimetro è confermato (punto 8.1); resta la rilettura finale del titolare prima del merge.
 
 ## 10. Procedura di rollback
 - **Prima del merge:** basta non unire la PR 131, oppure chiuderla. La produzione non è mai stata toccata.

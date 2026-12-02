@@ -5,8 +5,9 @@ import NavLink from '../components/NavLink';
 // Pagina servizi per le locazioni (Fase 2A, dicembre 2026).
 // Regole dei contenuti: nessun canone, rendimento, tempo, provvigione,
 // disponibilità o garanzia; si descrive solo l'intermediazione per la
-// locazione e la promozione dell'immobile. La gestione continuativa
-// (incasso canoni, manutenzioni) NON è dichiarata: da confermare con il titolare.
+// locazione e la promozione dell'immobile. Confermato dal titolare (2/12/2026):
+// nessuna gestione continuativa (incasso canoni, manutenzioni); la registrazione
+// del contratto è un servizio a pagamento a parte. Affitti brevi: non citati.
 // Nessun form nuovo: le CTA portano a /contatti, al telefono e a WhatsApp,
 // così endpoint e automazioni esistenti restano invariati.
 
@@ -36,7 +37,7 @@ const FAQ = [
   },
   {
     q: 'Quali documenti servono?',
-    a: "Per il proprietario servono, tra gli altri, il documento d'identità, i dati catastali e la planimetria dell'immobile e l'attestato di prestazione energetica (APE), obbligatorio per affittare e da indicare già negli annunci. Il contratto va poi registrato presso l'Agenzia delle Entrate. Ti indichiamo l'elenco completo in base al tuo immobile e al tipo di contratto.",
+    a: "Per il proprietario servono, tra gli altri, il documento d'identità, i dati catastali e la planimetria dell'immobile e l'attestato di prestazione energetica (APE), obbligatorio per affittare e da indicare già negli annunci. Il contratto va poi registrato presso l'Agenzia delle Entrate: se vuoi, la registrazione la seguiamo noi, come servizio a pagamento a parte. Ti indichiamo l'elenco completo dei documenti in base al tuo immobile e al tipo di contratto.",
   },
   {
     q: "Come si organizza la ricerca di un inquilino?",
@@ -62,7 +63,7 @@ export default function AffittiVomeroNapoli({ navigate, colors }) {
       '@type': 'Service',
       'name': 'Affitti al Vomero e a Napoli',
       'serviceType': AFFITTI.servizio,
-      'description': "Intermediazione per la locazione di immobili residenziali al Vomero e a Napoli: promozione dell'immobile, visite con le persone interessate, raccolta della documentazione e accompagnamento fino alla firma del contratto.",
+      'description': "Intermediazione per la locazione di immobili residenziali al Vomero e a Napoli: promozione dell'immobile, visite con le persone interessate, raccolta della documentazione e accompagnamento fino alla firma del contratto; registrazione del contratto su richiesta, come servizio a pagamento a parte.",
       'url': url,
       'areaServed': [
         { '@type': 'City', 'name': 'Napoli' },
@@ -135,9 +136,10 @@ export default function AffittiVomeroNapoli({ navigate, colors }) {
             <li>indicazione di un canone coerente con il mercato della zona e del tipo di contratto più adatto;</li>
             <li>promozione dell'immobile: descrizione, foto e pubblicazione sui canali dell'agenzia;</li>
             <li>gestione delle richieste e delle visite con le persone interessate;</li>
-            <li>raccolta della documentazione e accompagnamento fino alla firma del contratto.</li>
+            <li>raccolta della documentazione e accompagnamento fino alla firma del contratto;</li>
+            <li>su richiesta, registrazione del contratto presso l'Agenzia delle Entrate, come servizio a pagamento a parte.</li>
           </ul>
-          <p style={testo}>La scelta dell'inquilino e le condizioni del contratto restano sempre del proprietario.</p>
+          <p style={testo}>La scelta dell'inquilino e le condizioni del contratto restano sempre del proprietario. Il nostro lavoro si conclude con la firma (e, se richiesta, la registrazione) del contratto: non offriamo la gestione continuativa dell'immobile, come l'incasso dei canoni o le manutenzioni.</p>
         </section>
 
         <section style={{ background: NAVY, color: CREAM, padding: '60px 20px' }}>
@@ -193,7 +195,7 @@ export default function AffittiVomeroNapoli({ navigate, colors }) {
             <li>le informazioni sul condominio utili all'inquilino, come le spese a suo carico.</li>
           </ul>
           <p style={testo}>
-            Il contratto di locazione va registrato presso l'Agenzia delle Entrate. La scelta tra le diverse formule (ad esempio canone libero o canone concordato) incide anche sul regime fiscale: per le novità sul canone concordato leggi la nostra guida sulla{' '}
+            Il contratto di locazione va registrato presso l'Agenzia delle Entrate: possiamo occuparcene noi, come servizio a pagamento a parte. La scelta tra le diverse formule (ad esempio canone libero o canone concordato) incide anche sul regime fiscale: per le novità sul canone concordato leggi la nostra guida sulla{' '}
             <a href="/blog/cedolare-secca-5-canone-concordato-2027-napoli" style={link}>cedolare secca al 5% nel 2027</a>.
           </p>
           <p style={{ ...testo, fontSize: 14, color: '#666' }}>

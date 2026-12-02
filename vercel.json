@@ -126,6 +126,10 @@
       "destination": "/consulente-mutuo-napoli.html"
     },
     {
+      "source": "/affitti-vomero-napoli",
+      "destination": "/affitti-vomero-napoli.html"
+    },
+    {
       "source": "/aste-immobiliari-napoli",
       "destination": "/aste-immobiliari-napoli.html"
     },

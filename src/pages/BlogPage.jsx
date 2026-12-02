@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { ORG_AUTORE } from '../config/azienda';
+import NavLink from '../components/NavLink';
 
 export const ARTICLES = [
   {
@@ -1153,6 +1154,30 @@ export default function BlogPage({ navigate, colors, initialSlug = null }) {
   const { NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM } = colors;
   const [selectedArticle, setSelectedArticle] = useState(initialSlug);
 
+  // Ogni articolo ha il suo URL (/blog/<slug>): i link sono <a href> veri,
+  // il click normale resta navigazione interna e aggiorna la barra degli indirizzi.
+  const isClickNormale = (e) => e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+  const apriArticolo = (e, slug) => {
+    if (e && !isClickNormale(e)) return;
+    if (e) e.preventDefault();
+    setSelectedArticle(slug);
+    const url = slug ? `/blog/${slug}` : '/blog';
+    if (typeof window !== 'undefined') {
+      if (window.location.pathname !== url) window.history.pushState({ page: 'blog' }, '', url);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  };
+  useEffect(() => {
+    // Indietro/avanti del browser tra /blog e /blog/<slug>
+    const onPop = () => {
+      const path = window.location.pathname;
+      if (path.startsWith('/blog/')) setSelectedArticle(path.replace('/blog/', '').replace(/\/$/, ''));
+      else if (path === '/blog') setSelectedArticle(null);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
   const AUTORE = ORG_AUTORE;
 
   const articoloCorrente = ARTICLES.find((a) => a.slug === selectedArticle);
@@ -1223,12 +1248,13 @@ export default function BlogPage({ navigate, colors, initialSlug = null }) {
           />
         )}
         <div style={{ maxWidth: 800, margin: "0 auto", padding: "64px 32px" }}>
-          <button
-            onClick={() => setSelectedArticle(null)}
-            style={{ background: "none", border: "none", color: GOLD, cursor: "pointer", fontSize: 14, letterSpacing: 1, fontWeight: 600, marginBottom: 32, display: "flex", alignItems: "center", gap: 8 }}
+          <a
+            href="/blog"
+            onClick={(e) => apriArticolo(e, null)}
+            style={{ background: "none", border: "none", color: GOLD, cursor: "pointer", fontSize: 14, letterSpacing: 1, fontWeight: 600, marginBottom: 32, display: "inline-flex", alignItems: "center", gap: 8, textDecoration: "none" }}
           >
             ← Torna al blog
-          </button>
+          </a>
           <div style={{ fontSize: 12, letterSpacing: 2, color: GOLD, textTransform: "uppercase", fontWeight: 600, marginBottom: 8 }}>{art.category} · {art.readTime} di lettura</div>
           <h1 style={{ fontSize: "clamp(1.6rem,4vw,2.4rem)", fontWeight: 700, color: NAVY, lineHeight: 1.3, marginBottom: 16 }}>{art.title}</h1>
           {art.image && (
@@ -1273,10 +1299,25 @@ export default function BlogPage({ navigate, colors, initialSlug = null }) {
           <div style={{ marginTop: 48, padding: 32, background: NAVY_DEEP, borderRadius: 4, color: CREAM, textAlign: "center" }}>
             <div style={{ fontSize: 12, letterSpacing: 2, color: GOLD, textTransform: "uppercase", fontWeight: 600, marginBottom: 12 }}>Hai bisogno di una consulenza?</div>
             <p style={{ marginBottom: 24, opacity: 0.85 }}>HUB offre consulenze gratuite per vendere, comprare o trovare il mutuo giusto a Napoli.</p>
-            <button onClick={() => navigate("comincia")} style={{ background: GOLD, color: NAVY, border: "none", padding: "14px 32px", fontWeight: 700, cursor: "pointer", borderRadius: 3, fontSize: 14, letterSpacing: 1, textTransform: "uppercase" }}>
+            <NavLink to="comincia" navigate={navigate} style={{ display: "inline-block", background: GOLD, color: NAVY, border: "none", padding: "14px 32px", fontWeight: 700, cursor: "pointer", borderRadius: 3, fontSize: 14, letterSpacing: 1, textTransform: "uppercase" }}>
               Consulenza gratuita
-            </button>
+            </NavLink>
           </div>
+          {/* Altri articoli: i 3 successivi nell'elenco (circolare), così ogni
+              articolo riceve link interni anche dagli altri articoli. */}
+          <nav aria-label="Altri articoli del blog" style={{ marginTop: 48 }}>
+            <div style={{ fontSize: 12, letterSpacing: 2, color: GOLD, textTransform: "uppercase", fontWeight: 600, marginBottom: 16 }}>Altri articoli</div>
+            <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
+              {(() => {
+                const i = ARTICLES.findIndex(a => a.slug === art.slug);
+                return [1, 2, 3].map(k => ARTICLES[(i + k) % ARTICLES.length]).filter(a => a.slug !== art.slug);
+              })().map(a => (
+                <li key={a.slug} style={{ borderBottom: "1px solid rgba(10,31,61,0.1)", padding: "12px 0" }}>
+                  <a href={`/blog/${a.slug}`} onClick={(e) => apriArticolo(e, a.slug)} style={{ color: NAVY, fontWeight: 600, textDecoration: "none", fontSize: 16, lineHeight: 1.4 }}>{a.title}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
     );
@@ -1308,7 +1349,7 @@ export default function BlogPage({ navigate, colors, initialSlug = null }) {
           {ARTICLES.map(art => (
             <article
               key={art.slug}
-              onClick={() => setSelectedArticle(art.slug)}
+              onClick={(e) => apriArticolo(e, art.slug)}
               style={{
                 background: "#fff",
                 borderRadius: 4,
@@ -1327,13 +1368,15 @@ export default function BlogPage({ navigate, colors, initialSlug = null }) {
                   <span style={{ fontSize: 11, letterSpacing: 1.5, color: GOLD, textTransform: "uppercase", fontWeight: 600 }}>{art.category}</span>
                   <span style={{ fontSize: 12, color: "rgba(10,31,61,0.45)" }}>{art.readTime}</span>
                 </div>
-                <h2 style={{ fontSize: "1.1rem", fontWeight: 700, color: NAVY, lineHeight: 1.4, marginBottom: 12 }}>{art.title}</h2>
+                <h2 style={{ fontSize: "1.1rem", fontWeight: 700, color: NAVY, lineHeight: 1.4, marginBottom: 12 }}>
+                  <a href={`/blog/${art.slug}`} onClick={(e) => { e.stopPropagation(); apriArticolo(e, art.slug); }} style={{ color: "inherit", textDecoration: "none" }}>{art.title}</a>
+                </h2>
                 <p style={{ fontSize: 14, lineHeight: 1.7, color: "rgba(10,31,61,0.7)", marginBottom: 20 }}>{art.excerpt}</p>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <span style={{ fontSize: 12, color: "rgba(10,31,61,0.45)" }}>
                     {new Date(art.date).toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' })}
                   </span>
-                  <span style={{ fontSize: 13, color: GOLD, fontWeight: 600 }}>Leggi →</span>
+                  <a href={`/blog/${art.slug}`} onClick={(e) => { e.stopPropagation(); apriArticolo(e, art.slug); }} aria-label={`Leggi: ${art.title}`} style={{ fontSize: 13, color: GOLD, fontWeight: 600, textDecoration: "none" }}>Leggi →</a>
                 </div>
               </div>
             </article>
@@ -1346,8 +1389,8 @@ export default function BlogPage({ navigate, colors, initialSlug = null }) {
           <h2 style={{ fontSize: "1.6rem", fontWeight: 700, marginBottom: 16, lineHeight: 1.3 }}>Parla con un consulente HUB Napoli</h2>
           <p style={{ opacity: 0.8, marginBottom: 32, maxWidth: 500, margin: "0 auto 32px" }}>Ogni situazione è unica. I nostri consulenti rispondono alle tue domande gratuitamente, senza impegno.</p>
           <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
-            <button onClick={() => navigate("comincia")} style={{ background: GOLD, color: NAVY, border: "none", padding: "14px 32px", fontWeight: 700, cursor: "pointer", borderRadius: 3, fontSize: 14, letterSpacing: 1, textTransform: "uppercase" }}>Consulenza gratuita</button>
-            <button onClick={() => navigate("contatti")} style={{ background: "transparent", color: CREAM, border: `2px solid rgba(255,255,255,0.3)`, padding: "14px 32px", fontWeight: 700, cursor: "pointer", borderRadius: 3, fontSize: 14, letterSpacing: 1, textTransform: "uppercase" }}>Contattaci</button>
+            <NavLink to="comincia" navigate={navigate} style={{ display: "inline-block", background: GOLD, color: NAVY, border: "none", padding: "14px 32px", fontWeight: 700, cursor: "pointer", borderRadius: 3, fontSize: 14, letterSpacing: 1, textTransform: "uppercase" }}>Consulenza gratuita</NavLink>
+            <NavLink to="contatti" navigate={navigate} style={{ display: "inline-block", background: "transparent", color: CREAM, border: `2px solid rgba(255,255,255,0.3)`, padding: "14px 32px", fontWeight: 700, cursor: "pointer", borderRadius: 3, fontSize: 14, letterSpacing: 1, textTransform: "uppercase" }}>Contattaci</NavLink>
           </div>
         </div>
       </section>

@@ -28,6 +28,11 @@ export const ORG_AUTORE = {
 
 export const TITOLARE = 'Nicola Nigido';
 export const ANNO_INIZIO_TITOLARE = 1999;
+// Costituzione di FC Punto Hub Srl (stessa data di foundingDate in index.html).
+export const DATA_COSTITUZIONE = '2025-05-28';
+export const DATA_COSTITUZIONE_TESTO = '28 maggio 2025';
+// @id della persona Nicola Nigido, definita come founder in index.html.
+export const TITOLARE_ID = `${SITE}/#nicola-nigido`;
 
 // Composizione del team (confermata dal titolare, dicembre 2026): 21 professionisti
 // e collaboratori, NON 21 dipendenti. Non usare mai "dipendenti" né numberOfEmployees

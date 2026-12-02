@@ -28,7 +28,10 @@ import AgenziaImmobiliareSoccavoNapoli from "./pages/AgenziaImmobiliareSoccavoNa
 import ValutaIlTuoImmobile from "./pages/ValutaIlTuoImmobile";
 import PartnerWeUnit from "./pages/PartnerWeUnit";
 import { Trappola, sembraBot } from "./utils/antispam";
-import { TEAM as TEAM_COMPOSIZIONE, TEAM_AREE } from './config/azienda';
+import { TEAM as TEAM_COMPOSIZIONE, TEAM_AREE, TITOLARE, TITOLARE_ID, ANNO_INIZIO_TITOLARE, RAGIONE_SOCIALE, NOME_PUBBLICO, DATA_COSTITUZIONE_TESTO, ORG_REF, SITE } from './config/azienda';
+import { PAGE_URLS, urlDiPagina } from './config/routes';
+import NavLink from './components/NavLink';
+import AffittiVomeroNapoli from './pages/AffittiVomeroNapoli';
 
 // === LOGO HUB ===
 const HUB_LOGO = "/images/logo-hub-inline.png";
@@ -261,6 +264,7 @@ const URL_TO_PAGE = {
   '/chiaia': 'chiaia',
   '/centro-storico': 'centro-storico',
   '/blog': 'blog',
+  '/affitti-vomero-napoli': 'affitti-vomero-napoli',
 };
 
 // Pagine standalone con la propria navbar/footer: non devono ricevere anche
@@ -336,45 +340,13 @@ export default function App() {
     'blog': { title: 'Blog Immobiliare Napoli | FondoCasa Hub', desc: 'Guide pratiche su casa, mutui e mercato immobiliare a Napoli: consigli per vendere, comprare o scegliere il quartiere giusto. Leggi gli articoli del blog.' },
   };
 
-  const PAGE_URLS = {
-    'home': '/',
-    'chi-siamo': '/chi-siamo',
-    'metodo': '/il-nostro-metodo',
-    'contatti': '/contatti',
-    'comincia': '/comincia',
-    'carriera': '/lavora-con-noi',
-    'privacy': '/privacy',
-    'cookie': '/cookie',
-    'note-legali': '/note-legali',
-    'zero-vincoli-60': '/zero-vincoli-60',
-    'costruttori': '/costruttori',
-    'partner-weunit': '/partner-weunit',
-    'vendi-casa-vomero': '/vendi-casa-vomero',
-    'consulente-mutuo-napoli': '/consulente-mutuo-napoli',
-    'aste-immobiliari-napoli': '/aste-immobiliari-napoli',
-    'ristruttura-e-rivendi': '/ristruttura-e-rivendi',
-    'agenzia-immobiliare-vomero-napoli': '/agenzia-immobiliare-vomero-napoli',
-    'agenzia-immobiliare-arenella-napoli': '/agenzia-immobiliare-arenella-napoli',
-    'agenzia-immobiliare-chiaia-napoli': '/agenzia-immobiliare-chiaia-napoli',
-    'agenzia-immobiliare-posillipo-napoli': '/agenzia-immobiliare-posillipo-napoli',
-    'agenzia-immobiliare-fuorigrotta-napoli': '/agenzia-immobiliare-fuorigrotta-napoli',
-    'agenzia-immobiliare-colli-aminei-napoli': '/agenzia-immobiliare-colli-aminei-napoli',
-    'agenzia-immobiliare-centro-storico-napoli': '/agenzia-immobiliare-centro-storico-napoli',
-    'agenzia-immobiliare-soccavo-napoli': '/agenzia-immobiliare-soccavo-napoli',
-    'valuta-il-tuo-immobile': '/valuta-il-tuo-immobile',
-    'grazie': '/grazie',
-    'vomero': '/vomero',
-    'posillipo': '/posillipo',
-    'chiaia': '/chiaia',
-    'centro-storico': '/centro-storico',
-    'blog': '/blog',
-  };
+  // PAGE_URLS: vedi src/config/routes.js (condiviso con NavLink).
 
   // Pagine che gestiscono i propri meta tag via <Helmet> (vedi rispettivi componenti):
   // updateMeta() non deve sovrascriverli con i meta della home.
   const PAGES_WITH_OWN_HELMET = [
     'costruttori', 'partner-weunit', 'vendi-casa-vomero', 'consulente-mutuo-napoli',
-    'aste-immobiliari-napoli', 'ristruttura-e-rivendi',
+    'aste-immobiliari-napoli', 'ristruttura-e-rivendi', 'affitti-vomero-napoli',
     'agenzia-immobiliare-vomero-napoli', 'agenzia-immobiliare-arenella-napoli',
     'agenzia-immobiliare-chiaia-napoli', 'agenzia-immobiliare-posillipo-napoli',
     'agenzia-immobiliare-fuorigrotta-napoli', 'agenzia-immobiliare-colli-aminei-napoli',
@@ -404,7 +376,8 @@ export default function App() {
 
   useEffect(() => {
     const onPopState = (e) => {
-      const p = URL_TO_PAGE[window.location.pathname] || 'home';
+      const path = window.location.pathname;
+      const p = path.startsWith('/blog/') ? 'blog' : (URL_TO_PAGE[path] || 'home');
       setPage(p);
     };
     window.addEventListener('popstate', onPopState);
@@ -421,7 +394,7 @@ export default function App() {
     setPage(p);
     setMobileMenu(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
-    const url = PAGE_URLS[p] || '/' + p;
+    const url = urlDiPagina(p);
     window.history.pushState({ page: p }, '', url);
   };
 
@@ -457,7 +430,7 @@ export default function App() {
         borderBottom: scrolled || page !== "home" ? `1px solid rgba(193,154,91,0.2)` : "none"
       }}>
         <div style={{ maxWidth: 1280, margin: "0 auto", padding: "16px 32px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 14, cursor: "pointer" }} onClick={() => navigate("home")}>
+          <NavLink to="home" navigate={navigate} aria-label="FondoCasa Hub, torna alla home" style={{ display: "flex", alignItems: "center", gap: 14, cursor: "pointer" }}>
             <div className="logo-container" style={{ width: 52, height: 52 }}>
               <img src={HUB_LOGO} alt="HUB FondoCasa: agenzia immobiliare, creditizia e assicurativa a Napoli" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
             </div>
@@ -466,22 +439,23 @@ export default function App() {
               <div className="serif" style={{ fontSize: 18, fontWeight: 600, lineHeight: 1, letterSpacing: 1 }}>HUB</div>
               <div style={{ fontSize: 9, letterSpacing: 1.8, color: "rgba(245,239,228,0.6)", textTransform: "uppercase", marginTop: 2 }}>Napoli</div>
             </div>
-          </div>
+          </NavLink>
 
           <div className="hide-mobile" style={{ display: "flex", gap: 28, alignItems: "center", color: CREAM, fontSize: 14 }}>
             {navItems.map(item => (
               item.highlight ? (
-                <button
+                <NavLink
                   key={item.id}
+                  to={item.id}
+                  navigate={navigate}
                   className="btn-gold"
                   style={{
-                    padding: "10px 22px", borderRadius: 3, border: "none", cursor: "pointer",
+                    display: "inline-block", padding: "10px 22px", borderRadius: 3, border: "none", cursor: "pointer",
                     fontSize: 12, letterSpacing: 1.2, textTransform: "uppercase", fontWeight: 600
                   }}
-                  onClick={() => navigate(item.id)}
                 >
                   {item.label}
-                </button>
+                </NavLink>
               ) : item.href ? (
                 <a
                   key={item.id}
@@ -492,14 +466,16 @@ export default function App() {
                   {item.label}
                 </a>
               ) : (
-                <span
+                <NavLink
                   key={item.id}
+                  to={item.id}
+                  navigate={navigate}
                   className={`nav-link ${page === item.id ? "active" : ""}`}
-                  onClick={() => navigate(item.id)}
+                  aria-current={page === item.id ? "page" : undefined}
                   style={{ color: page === item.id ? GOLD : CREAM }}
                 >
                   {item.label}
-                </span>
+                </NavLink>
               )
             ))}
           </div>
@@ -525,9 +501,11 @@ export default function App() {
                 {item.label}
               </a>
             ) : (
-              <span
+              <NavLink
                 key={item.id}
-                onClick={() => navigate(item.id)}
+                to={item.id}
+                navigate={navigate}
+                aria-current={page === item.id ? "page" : undefined}
                 style={{
                   color: item.highlight ? GOLD : CREAM,
                   fontSize: 16, padding: "8px 0", cursor: "pointer",
@@ -537,7 +515,7 @@ export default function App() {
                 }}
               >
                 {item.label}
-              </span>
+              </NavLink>
             ))}
           </div>
         )}
@@ -567,6 +545,7 @@ export default function App() {
       {page === "valuta-il-tuo-immobile" && <ValutaIlTuoImmobile />}
       {page === "vendi-casa-vomero" && <VendiCasaVomeroPage navigate={navigate} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
       {page === "consulente-mutuo-napoli" && <ConsulenteMutuoNapoliPage navigate={navigate} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
+      {page === "affitti-vomero-napoli" && <AffittiVomeroNapoli navigate={navigate} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
       {page === "aste-immobiliari-napoli" && <ServizioLanding navigate={navigate} dati={ASTE} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
       {page === "ristruttura-e-rivendi" && <ServizioLanding navigate={navigate} dati={RISTRUTTURA} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
       {page === "grazie" && <GraziePage navigate={navigate} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
@@ -929,9 +908,10 @@ export function HomePage({ navigate, colors }) {
   const { NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM } = colors;
 
   const numbers = [
-    { value: "26", suffix: "anni", label: "Di esperienza nel mercato immobiliare e creditizio" },
+    // Dati da src/config/azienda.js: l'anno 1999 è dell'amministratore, non della società.
+    { value: String(ANNO_INIZIO_TITOLARE), label: "L'anno in cui il titolare ha iniziato nel settore immobiliare e creditizio" },
     { value: "3.500", label: "Famiglie assistite tra immobile, credito e assicurazione" },
-    { value: "10", label: "Professionisti specializzati su due team" },
+    { value: String(TEAM_COMPOSIZIONE.totale), label: "Professionisti e collaboratori in 5 aree di competenza" },
     { value: "Napoli", label: "La nostra città, presidiata in ogni quartiere" }
   ];
 
@@ -979,15 +959,15 @@ export function HomePage({ navigate, colors }) {
             </p>
 
             <div className="fade-up" style={{ animationDelay: "0.7s", display: "flex", gap: 16, flexWrap: "wrap", opacity: 0 }}>
-              <button className="btn-gold" style={{ padding: "18px 36px", borderRadius: 3, border: "none", cursor: "pointer", fontSize: 14, letterSpacing: 1.5, textTransform: "uppercase", animation: "pulseGold 2.5s infinite" }} onClick={() => navigate("comincia")}>
+              <NavLink to="comincia" navigate={navigate} className="btn-gold" style={{ display: "inline-block", padding: "18px 36px", borderRadius: 3, border: "none", cursor: "pointer", fontSize: 14, letterSpacing: 1.5, textTransform: "uppercase", animation: "pulseGold 2.5s infinite" }}>
                 Comincia da qui →
-              </button>
-              <button className="btn-outline" style={{ padding: "18px 36px", borderRadius: 3, cursor: "pointer", fontSize: 14, letterSpacing: 1.5, textTransform: "uppercase" }} onClick={() => navigate("metodo")}>
+              </NavLink>
+              <NavLink to="metodo" navigate={navigate} className="btn-outline" style={{ display: "inline-block", padding: "18px 36px", borderRadius: 3, cursor: "pointer", fontSize: 14, letterSpacing: 1.5, textTransform: "uppercase" }}>
                 Scopri il metodo
-              </button>
-              <button className="btn-outline" style={{ padding: "18px 36px", borderRadius: 3, cursor: "pointer", fontSize: 14, letterSpacing: 1.5, textTransform: "uppercase" }} onClick={() => navigate("contatti")}>
+              </NavLink>
+              <NavLink to="contatti" navigate={navigate} className="btn-outline" style={{ display: "inline-block", padding: "18px 36px", borderRadius: 3, cursor: "pointer", fontSize: 14, letterSpacing: 1.5, textTransform: "uppercase" }}>
                 Contattaci
-              </button>
+              </NavLink>
             </div>
           </div>
 
@@ -1050,19 +1030,19 @@ export function HomePage({ navigate, colors }) {
 
           <div className="grid-2-mobile" style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 24 }}>
             {[
-              { title: "Vuoi vendere il tuo immobile?", desc: "Scopri il metodo dei 7 Pilastri e richiedi una valutazione gratuita.", cta: "Comincia →", action: () => navigate("comincia") },
+              { title: "Vuoi vendere il tuo immobile?", desc: "Scopri il metodo dei 7 Pilastri e richiedi una valutazione gratuita.", cta: "Comincia →", href: urlDiPagina("comincia"), action: () => navigate("comincia") },
               { title: "Quanto vale casa tua?", desc: "5 semplici domande e ricevi una stima reale, basata su vendite comparabili della tua zona, entro 24 ore.", cta: "Valuta il tuo immobile →", href: "/valuta-il-tuo-immobile", action: () => navigate("valuta-il-tuo-immobile") },
-              { title: "Cerchi casa a Napoli?", desc: "Comincia da qui e ti facciamo trovare l'immobile giusto, con il mutuo già pronto.", cta: "Comincia →", action: () => navigate("comincia") },
-              { title: "Vuoi conoscerci meglio?", desc: "Scopri chi siamo, il nostro team e perché 3.500 famiglie ci hanno scelto.", cta: "Chi siamo →", action: () => navigate("chi-siamo") },
-              { title: "Vuoi lavorare con noi?", desc: "Ti formiamo, ti diamo gli strumenti, ti accompagniamo. Scopri la carriera in HUB.", cta: "Carriera →", action: () => navigate("carriera") },
-              { title: "Sei un costruttore?", desc: "Divisione Cantieri: vendi il tuo cantiere in tutta Italia. Zero anticipo, zero rischio. Solo risultati. Metodo ZERCOSS.", cta: "Scopri il servizio →", action: () => navigate("costruttori"), gold: true }
+              { title: "Cerchi casa a Napoli?", desc: "Comincia da qui e ti facciamo trovare l'immobile giusto, con il mutuo già pronto.", cta: "Comincia →", href: urlDiPagina("comincia"), action: () => navigate("comincia") },
+              { title: "Vuoi conoscerci meglio?", desc: "Scopri chi siamo, il nostro team e perché 3.500 famiglie ci hanno scelto.", cta: "Chi siamo →", href: urlDiPagina("chi-siamo"), action: () => navigate("chi-siamo") },
+              { title: "Vuoi lavorare con noi?", desc: "Ti formiamo, ti diamo gli strumenti, ti accompagniamo. Scopri la carriera in HUB.", cta: "Carriera →", href: urlDiPagina("carriera"), action: () => navigate("carriera") },
+              { title: "Sei un costruttore?", desc: "Divisione Cantieri: vendi il tuo cantiere in tutta Italia. Zero anticipo, zero rischio. Solo risultati. Metodo ZERCOSS.", cta: "Scopri il servizio →", href: urlDiPagina("costruttori"), action: () => navigate("costruttori"), gold: true }
             ].map((c, i) => {
               const Tag = c.href ? "a" : "div";
               return (
                 <Tag
                   key={i}
                   href={c.href}
-                  onClick={c.href ? (e) => { e.preventDefault(); c.action(); } : c.action}
+                  onClick={c.href ? (e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); c.action(); } : c.action}
                   style={{
                     padding: 40, background: "rgba(255,255,255,0.04)",
                     border: c.gold ? `1px solid ${GOLD}` : "1px solid rgba(193,154,91,0.2)", borderRadius: 6, cursor: "pointer",
@@ -1142,14 +1122,15 @@ export function HomePage({ navigate, colors }) {
                 <span key={tag} style={{ fontSize: 11, fontWeight: 600, letterSpacing: 1.2, textTransform: "uppercase", color: GOLD, border: "1px solid rgba(201,168,76,0.35)", padding: "5px 12px", borderRadius: 2 }}>{tag}</span>
               ))}
             </div>
-            <button
-              onClick={() => navigate("costruttori")}
-              style={{ background: GOLD, color: NAVY, border: "none", padding: "16px 36px", borderRadius: 3, fontSize: 13, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", cursor: "pointer", transition: "background 0.2s" }}
+            <NavLink
+              to="costruttori"
+              navigate={navigate}
+              style={{ display: "inline-block", background: GOLD, color: NAVY, border: "none", padding: "16px 36px", borderRadius: 3, fontSize: 13, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", cursor: "pointer", transition: "background 0.2s" }}
               onMouseEnter={e => e.currentTarget.style.background = "#E2C97E"}
               onMouseLeave={e => e.currentTarget.style.background = GOLD}
             >
               Scopri la Divisione Cantieri →
-            </button>
+            </NavLink>
           </div>
           <div style={{ flex: "1 1 260px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
             {[
@@ -1441,6 +1422,58 @@ export function ChiSiamoPage({ colors }) {
         </div>
       </section>
 
+      {/* Chi guida FondoCasa Hub (Fase 2A). Dati da src/config/azienda.js.
+          La persona è la stessa entità di index.html (@id #nicola-nigido):
+          qui la si richiama per @id, senza dichiarare una nuova organizzazione. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "url": `${SITE}/chi-siamo`,
+        "about": ORG_REF,
+        "mentions": { "@id": TITOLARE_ID },
+      }) }} />
+      <section aria-labelledby="chi-guida" style={{ padding: "90px 32px", background: "#fff" }}>
+        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+          <div className="grid-2-mobile" style={{ display: "grid", gridTemplateColumns: "1fr 1.4fr", gap: 64, alignItems: "start" }}>
+            <div>
+              <img src={TEAM_PHOTOS[9]} alt={`${TITOLARE}, amministratore di ${RAGIONE_SOCIALE}`} loading="lazy" style={{ width: "100%", maxWidth: 360, borderRadius: 6, display: "block", borderBottom: `4px solid ${GOLD}` }} />
+            </div>
+            <div style={{ color: "rgba(10,31,61,0.82)", fontSize: 16, lineHeight: 1.8 }}>
+              <span className="badge-gold" style={{ background: "rgba(10,31,61,0.05)", color: NAVY, borderColor: "rgba(193,154,91,0.4)" }}>La guida</span>
+              <h2 id="chi-guida" className="serif" style={{ fontSize: "2.4rem", fontWeight: 700, marginTop: 20, marginBottom: 20, lineHeight: 1.15, color: NAVY }}>
+                Chi guida {NOME_PUBBLICO}
+              </h2>
+              <p style={{ marginBottom: 16 }}>
+                <strong>{TITOLARE}</strong> è l'amministratore di {RAGIONE_SOCIALE} e lavora nel settore immobiliare e creditizio dal {ANNO_INIZIO_TITOLARE}.
+              </p>
+              <p style={{ marginBottom: 16 }}>
+                {RAGIONE_SOCIALE} è stata costituita il {DATA_COSTITUZIONE_TESTO}. {NOME_PUBBLICO} è il progetto gestito dalla società: la sede di Via Pietro Mascagni 35, al Vomero, dove compravendita immobiliare (Fondocasa), consulenza del credito (WeUnit) e consulenza assicurativa (Henia) lavorano insieme. L'esperienza dal {ANNO_INIZIO_TITOLARE} è quella professionale del suo amministratore; la società è più recente.
+              </p>
+              <p style={{ marginBottom: 24 }}>
+                Oggi {NOME_PUBBLICO} riunisce un team di {TEAM_COMPOSIZIONE.totale} professionisti e collaboratori con competenze integrate: chi vende o compra casa trova nello stesso posto l'agente immobiliare, il consulente del credito, il supporto legale e amministrativo e il marketing dedicato all'immobile.
+              </p>
+              <h3 style={{ fontSize: 15, letterSpacing: 1.5, textTransform: "uppercase", color: GOLD, marginBottom: 12, fontWeight: 600 }}>La composizione del team</h3>
+              {/* Professionisti e collaboratori, non dipendenti (vedi src/config/azienda.js) */}
+              <table style={{ borderCollapse: "collapse", width: "100%", maxWidth: 420, fontSize: 15, color: NAVY }}>
+                <caption style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>Composizione del team di {NOME_PUBBLICO} per area</caption>
+                <tbody>
+                  {TEAM_AREE.map(t => (
+                    <tr key={t.area} style={{ borderBottom: "1px solid rgba(193,154,91,0.3)" }}>
+                      <th scope="row" style={{ textAlign: "left", fontWeight: 400, padding: "8px 0" }}>{t.area}</th>
+                      <td style={{ textAlign: "right", fontWeight: 700, color: GOLD, padding: "8px 0" }}>{t.numero}</td>
+                    </tr>
+                  ))}
+                  <tr>
+                    <th scope="row" style={{ textAlign: "left", padding: "10px 0", fontWeight: 700 }}>Totale professionisti e collaboratori</th>
+                    <td style={{ textAlign: "right", fontWeight: 700, padding: "10px 0" }}>{TEAM_COMPOSIZIONE.totale}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Network */}
       <section style={{ padding: "80px 32px", background: "#ECE4D2" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto", textAlign: "center" }}>
@@ -1705,9 +1738,9 @@ export function MetodoPage({ navigate, colors }) {
           <p style={{ color: "rgba(245,239,228,0.85)", fontSize: "1.1rem", lineHeight: 1.6, marginBottom: 36 }}>
             Inizia con una valutazione gratuita: in 48 ore ti consegniamo il Dossier Proprietario con il valore reale di mercato.
           </p>
-          <button className="btn-gold" style={{ padding: "20px 44px", borderRadius: 3, border: "none", cursor: "pointer", fontSize: 14, letterSpacing: 1.5, textTransform: "uppercase", animation: "pulseGold 2.5s infinite" }} onClick={() => navigate("comincia")}>
+          <NavLink to="comincia" navigate={navigate} className="btn-gold" style={{ display: "inline-block", padding: "20px 44px", borderRadius: 3, border: "none", cursor: "pointer", fontSize: 14, letterSpacing: 1.5, textTransform: "uppercase", animation: "pulseGold 2.5s infinite" }}>
             Verifica se possiamo aiutarti →
-          </button>
+          </NavLink>
         </div>
       </section>
     </>
@@ -2263,7 +2296,7 @@ export function ContactPage({ navigate, colors }) {
                 <p style={{ color: "rgba(245,239,228,0.7)", fontSize: 14, lineHeight: 1.7, marginTop: 14 }}>
                   Oppure clicca il pulsante in basso per tornare alla home e scoprire il metodo completo.
                 </p>
-                <button className="btn-outline" style={{ marginTop: 18, padding: "14px 24px", borderRadius: 3, border: "1px solid rgba(193,154,91,0.4)", background: "transparent", color: CREAM, cursor: "pointer", textTransform: "uppercase", fontSize: 12, letterSpacing: 1.2 }} onClick={() => navigate("home")}>Torna alla home</button>
+                <NavLink to="home" navigate={navigate} className="btn-outline" style={{ display: "inline-block", marginTop: 18, padding: "14px 24px", borderRadius: 3, border: "1px solid rgba(193,154,91,0.4)", background: "transparent", color: CREAM, cursor: "pointer", textTransform: "uppercase", fontSize: 12, letterSpacing: 1.2 }}>Torna alla home</NavLink>
               </div>
             </div>
           </div>
@@ -2485,13 +2518,14 @@ export function Footer({ navigate, colors }) {
           <div>
             <h4 style={{ fontSize: 12, letterSpacing: 2, textTransform: "uppercase", color: GOLD, marginBottom: 20 }}>Sezioni</h4>
             <div style={{ fontSize: 14, color: "rgba(245,239,228,0.75)", lineHeight: 2 }}>
-              <div style={{ cursor: "pointer" }} onClick={() => navigate("home")}>Home</div>
-              <div style={{ cursor: "pointer" }} onClick={() => navigate("chi-siamo")}>Chi siamo</div>
-              <div style={{ cursor: "pointer" }} onClick={() => navigate("metodo")}>Il nostro metodo</div>
-              <div style={{ cursor: "pointer" }} onClick={() => navigate("blog")}>Blog</div>
+              <NavLink to="home" navigate={navigate} style={{ display: "block" }}>Home</NavLink>
+              <NavLink to="chi-siamo" navigate={navigate} style={{ display: "block" }}>Chi siamo</NavLink>
+              <NavLink to="metodo" navigate={navigate} style={{ display: "block" }}>Il nostro metodo</NavLink>
+              <NavLink to="blog" navigate={navigate} style={{ display: "block" }}>Blog</NavLink>
+              <a href="/cercacasa" style={{ display: "block", color: "inherit", textDecoration: "none" }}>Cerca casa</a>
               <a href="/immobili" style={{ display: "block", color: "inherit", textDecoration: "none" }}>Immobili in vendita</a>
               <a href="/hub24" style={{ display: "block", color: "inherit", textDecoration: "none" }}>HUB 24 · il settimanale gratuito</a>
-              <div style={{ cursor: "pointer", color: GOLD }} onClick={() => navigate("comincia")}>Comincia da qui</div>
+              <NavLink to="comincia" navigate={navigate} style={{ display: "block", color: GOLD }}>Comincia da qui</NavLink>
               <a
                 href="/valuta-il-tuo-immobile"
                 onClick={(e) => { e.preventDefault(); navigate("valuta-il-tuo-immobile"); }}
@@ -2499,18 +2533,21 @@ export function Footer({ navigate, colors }) {
               >
                 Valuta il tuo immobile
               </a>
-              <div style={{ cursor: "pointer" }} onClick={() => navigate("carriera")}>Lavora con noi</div>
+              <NavLink to="carriera" navigate={navigate} style={{ display: "block" }}>Lavora con noi</NavLink>
+              <NavLink to="contatti" navigate={navigate} style={{ display: "block" }}>Contatti</NavLink>
             </div>
           </div>
 
           <div>
             <h4 style={{ fontSize: 12, letterSpacing: 2, textTransform: "uppercase", color: GOLD, marginBottom: 20 }}>Servizi</h4>
             <div style={{ fontSize: 14, color: "rgba(245,239,228,0.75)", lineHeight: 2 }}>
-              <div style={{ cursor: "pointer" }} onClick={() => navigate("zero-vincoli-60")}>Zero Vincoli 60</div>
+              <NavLink to="zero-vincoli-60" navigate={navigate} style={{ display: "block" }}>Zero Vincoli 60</NavLink>
+              <NavLink to="vendi-casa-vomero" navigate={navigate} style={{ display: "block" }}>Vendere casa al Vomero</NavLink>
+              <NavLink to="affitti-vomero-napoli" navigate={navigate} style={{ display: "block" }}>Affitti</NavLink>
               {[["consulente-mutuo-napoli", "Consulente mutuo"], ["aste-immobiliari-napoli", "Aste immobiliari"], ["ristruttura-e-rivendi", "Ristruttura e rivendi"]].map(([k, l]) => (
                 <a key={k} href={`/${k}`} onClick={(e) => { e.preventDefault(); navigate(k); }} style={{ display: "block", color: "inherit", textDecoration: "none" }}>{l}</a>
               ))}
-              <div style={{ cursor: "pointer", color: GOLD, fontWeight: 600 }} onClick={() => navigate("costruttori")}>Divisione Cantieri ↗</div>
+              <NavLink to="costruttori" navigate={navigate} style={{ display: "block", color: GOLD, fontWeight: 600 }}>Divisione Cantieri ↗</NavLink>
             </div>
           </div>
         </div>
@@ -2555,7 +2592,7 @@ export function Footer({ navigate, colors }) {
           <div style={{ display: "flex", gap: 24 }}>
             <a href="https://www.iubenda.com/privacy-policy/40741385" target="_blank" rel="noopener noreferrer" style={{ color: "rgba(245,239,228,0.5)", textDecoration: "none", cursor: "pointer" }}>Privacy Policy</a>
             <a href="https://www.iubenda.com/privacy-policy/40741385/cookie-policy" target="_blank" rel="noopener noreferrer" style={{ color: "rgba(245,239,228,0.5)", textDecoration: "none", cursor: "pointer" }}>Cookie Policy</a>
-            <span style={{ cursor: "pointer" }} onClick={() => navigate("note-legali")}>Note legali</span>
+            <NavLink to="note-legali" navigate={navigate} style={{ color: "rgba(245,239,228,0.5)" }}>Note legali</NavLink>
           </div>
         </div>
       </div>

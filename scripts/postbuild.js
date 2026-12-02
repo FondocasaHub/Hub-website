@@ -60,6 +60,11 @@ const PAGE_META = {
     desc: 'Vuoi vendere casa al Vomero? FondoCasa Hub offre valutazione gratuita e un piano di marketing dedicato, con un titolare nel settore dal 1999. Contattaci.',
     canonical: 'https://www.fondocasahub.com/vendi-casa-vomero'
   },
+  'affitti-vomero-napoli': {
+    title: 'Affitti al Vomero e a Napoli | FondoCasa Hub',
+    desc: 'Vuoi affittare casa o cerchi un appartamento in affitto al Vomero e a Napoli? FondoCasa Hub segue la locazione dalla promozione alla firma del contratto.',
+    canonical: 'https://www.fondocasahub.com/affitti-vomero-napoli'
+  },
   'aste-immobiliari-napoli': {
     title: 'Aste Immobiliari Napoli: Assistenza Completa | FondoCasa Hub',
     desc: "Compra casa all'asta a Napoli senza rischi: selezioniamo l'immobile giusto e, con il team legale, ti seguiamo fino all'aggiudicazione, anche con mutuo.",

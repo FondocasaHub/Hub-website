@@ -674,8 +674,9 @@ function GlobalStyles({ NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM }) {
         box-shadow: 0 2px 8px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.6);
       }
 
+      /* Sopra il pulsante privacy di Iubenda (38px, a 16px dall'angolo in basso a destra) */
       .whatsapp-float {
-        position: fixed; bottom: 24px; right: 24px;
+        position: fixed; bottom: 68px; right: 16px;
         width: 60px; height: 60px;
         background: #25D366; border-radius: 50%;
         display: flex; align-items: center; justify-content: center;
@@ -685,6 +686,8 @@ function GlobalStyles({ NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM }) {
         text-decoration: none;
       }
       .whatsapp-float:hover { transform: scale(1.08); }
+      /* Con il riquadro newsletter aperto (parte da 72px dal basso) WhatsApp sta a sinistra del pulsante privacy */
+      body:has(.iub-newsletter-widget-bottom-right) .whatsapp-float { bottom: 6px; right: 66px; }
 
       .team-card {
         background: white;
@@ -916,9 +919,9 @@ export function HomePage({ navigate, colors }) {
   ];
 
   const services = [
-    { brand: "Fondocasa", title: "Immobiliare", icon: "◆", desc: "Vendita e acquisto in esclusiva" },
-    { brand: "WeUnit", title: "Creditizio", icon: "◆", desc: "Mediazione mutui e credito" },
-    { brand: "Henia", title: "Assicurativo", icon: "◆", desc: "Protezione del patrimonio" }
+    { logo: { src: "/images/marchi/fondocasa.webp", alt: "Fondocasa consulenti immobiliari", w: 333, h: 75, largo: 210 }, title: "Immobiliare", desc: "Vendita e acquisto in esclusiva" },
+    { logo: { src: "/images/marchi/weunit.webp", alt: "WeUnit", w: 600, h: 122, largo: 200 }, title: "Creditizio", desc: "Mediazione mutui e credito" },
+    { logo: { src: "/images/marchi/henia.webp", alt: "Henia Insurance Broker", w: 569, h: 166, largo: 175 }, title: "Assicurativo", desc: "Protezione del patrimonio" }
   ];
 
   return (
@@ -1008,8 +1011,9 @@ export function HomePage({ navigate, colors }) {
           <div className="grid-3-mobile" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 28 }}>
             {services.map((s, i) => (
               <div key={i} className="pillar-card" style={{ padding: 44, background: "white", borderRadius: 6, textAlign: "center" }}>
-                <div style={{ color: GOLD, fontSize: 36, marginBottom: 20 }}>{s.icon}</div>
-                <div style={{ fontSize: 11, letterSpacing: 2.5, color: GOLD, textTransform: "uppercase", marginBottom: 12, fontWeight: 600 }}>{s.brand}</div>
+                <div style={{ height: 64, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 24 }}>
+                  <img src={s.logo.src} alt={s.logo.alt} width={s.logo.w} height={s.logo.h} loading="lazy" style={{ width: s.logo.largo, maxWidth: "100%", height: "auto" }} />
+                </div>
                 <h3 className="serif" style={{ fontSize: "1.8rem", fontWeight: 700, marginBottom: 16, color: NAVY }}>{s.title}</h3>
                 <p style={{ color: "rgba(10,31,61,0.7)", lineHeight: 1.6, fontSize: 15 }}>{s.desc}</p>
               </div>

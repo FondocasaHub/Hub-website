@@ -165,7 +165,7 @@ Misurati sull'HTML prerenderizzato, cioè quello che leggono i crawler senza ese
 2. **Il menu in alto non è nell'HTML prerenderizzato.** Il prerender include contenuto e piè di pagina, ma non la barra di navigazione. I crawler senza JavaScript vedono i link del piè di pagina (sufficienti per 0 orfane); il menu lo vedono dopo il rendering. Portarlo nel prerender è un intervento separato.
 3. **Link "privacy policy" nel consenso dei moduli.** È ancora uno `<span>` cliccabile: non l'ho toccato perché sta dentro il modulo.
 4. **Vecchie pagine `/vomero`, `/chiaia`, `/posillipo`, `/centro-storico`.** Hanno ancora pulsanti `<button>`, ma sono reindirizzate da `vercel.json` alle landing: non vengono servite.
-5. **`/vendi-casa-vomero` ora è collegata dal piè di pagina.** Se è una landing riservata alle campagne a pagamento, si toglie con una riga.
+5. **`/vendi-casa-vomero` è collegata dal piè di pagina:** il titolare ha confermato il 2/12/2026 che il link resta.
 6. **Anteprima Vercel protetta da login:** il controllo visivo sull'anteprima lo fa il titolare.
 
 ## 9. Rischi

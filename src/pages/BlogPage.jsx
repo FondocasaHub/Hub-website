@@ -678,7 +678,7 @@ export const ARTICLES = [
       </ul>
 
       <h3>HUB: esperienza dal 1999 nel tuo quartiere</h3>
-      <p>HUB ha 18 professionisti che vivono e lavorano a Napoli, guidati da Nicola Nigido, nel settore dal 1999. Conosciamo ogni microzona, ogni costruttore, ogni tipo di immobile.</p>
+      <p>Il team di HUB riunisce 21 professionisti e collaboratori che vivono e lavorano a Napoli, guidati da Nicola Nigido, nel settore dal 1999. Conosciamo ogni microzona, ogni costruttore, ogni tipo di immobile.</p>
       <p>Se cerchi un agente che conosce davvero il tuo quartiere e sa come vendere velocemente, contattaci per una consulenza gratuita. Ti spiegheremo come funzioniamo e cosa faremo per la TUA casa specifica.</p>
       <p>Non promettiamo miracoli. Promettiamo trasparenza, professionalità e risultati basati sull'esperienza nel mercato napoletano maturata dal 1999.</p>
     `

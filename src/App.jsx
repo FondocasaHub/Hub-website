@@ -28,6 +28,7 @@ import AgenziaImmobiliareSoccavoNapoli from "./pages/AgenziaImmobiliareSoccavoNa
 import ValutaIlTuoImmobile from "./pages/ValutaIlTuoImmobile";
 import PartnerWeUnit from "./pages/PartnerWeUnit";
 import { Trappola, sembraBot } from "./utils/antispam";
+import { TEAM as TEAM_COMPOSIZIONE, TEAM_AREE } from './config/azienda';
 
 // === LOGO HUB ===
 const HUB_LOGO = "/images/logo-hub-inline.png";
@@ -318,7 +319,7 @@ export default function App() {
   // SEO: sync browser URL and meta tags with current page
   const PAGE_META = {
     'home': { title: 'Agenzia Immobiliare e Mutui Napoli | FondoCasa Hub', desc: 'A Napoli immobiliare, mutuo e assicurazione con un solo interlocutore, al Vomero, con un titolare nel settore dal 1999. Richiedi una valutazione gratuita.' },
-    'chi-siamo': { title: 'Team Immobiliare Vomero Napoli | FondoCasa Hub', desc: 'Scopri il team FondoCasa Hub: 18 professionisti tra immobiliare, mutui e assicurazioni al Vomero, guidati da Nicola Nigido, nel settore dal 1999.' },
+    'chi-siamo': { title: 'Team Immobiliare Vomero Napoli | FondoCasa Hub', desc: 'Scopri il team FondoCasa Hub: 21 professionisti e collaboratori tra immobiliare, credito, legale, marketing e amministrazione, al Vomero di Napoli.' },
     'metodo': { title: 'Metodo dei 7 Pilastri per Vendere Casa | FondoCasa Hub', desc: 'Vendi casa senza sorprese con il Metodo dei 7 Pilastri: due diligence, marketing dedicato e gestione di mutuo e assicurazione. Scopri come funziona.' },
     'contatti': { title: 'Contatti Agenzia Immobiliare Vomero | FondoCasa Hub', desc: 'Vieni in Via Pietro Mascagni 35 al Vomero o scrivici: rispondiamo entro 24 ore. Aperti lun-ven 9-19, sab 9:30-13. Richiedi una consulenza gratuita.' },
     'comincia': { title: 'Valutazione Gratuita Immobile Napoli | FondoCasa Hub', desc: 'Richiedi la valutazione gratuita del tuo immobile a Napoli: analisi di mercato precisa e risposta entro 24 ore dal team FondoCasa Hub. Inizia subito.' },
@@ -1410,7 +1411,7 @@ export function ChiSiamoPage({ colors }) {
           </h1>
           <div className="gold-line" style={{ width: 80, margin: "0 auto 24px" }} />
           <p style={{ color: "rgba(245,239,228,0.85)", fontSize: "1.15rem", lineHeight: 1.7, maxWidth: 720, margin: "0 auto" }}>
-            Dietro HUB ci sono 18 professionisti (14 nell'immobiliare, 2 nel marketing, 1 nel legale, 1 nel credito) che ogni giorno mettono competenza, passione e strumenti digitali al servizio di chi vuole vendere casa, comprare casa, accendere un mutuo o proteggere il proprio patrimonio.
+            Dietro HUB c'è un team di 21 professionisti e collaboratori (14 nell'area immobiliare, 2 nel marketing, 1 nell'area legale, 2 consulenti del credito e 2 nell'area amministrativa) che ogni giorno mettono competenza, passione e strumenti digitali al servizio di chi vuole vendere casa, comprare casa, accendere un mutuo o proteggere il proprio patrimonio.
           </p>
         </div>
       </section>
@@ -1470,8 +1471,16 @@ export function ChiSiamoPage({ colors }) {
               Le persone <em style={{ color: GOLD }}>dietro il metodo.</em>
             </h2>
             <p style={{ color: "rgba(10,31,61,0.7)", fontSize: 16, marginTop: 20, maxWidth: 600, margin: "20px auto 0" }}>
-              18 professionisti, una sede, una visione condivisa.
+              {TEAM_COMPOSIZIONE.totale} professionisti e collaboratori, una sede, una visione condivisa.
             </p>
+            {/* Composizione del team per area (src/config/azienda.js): professionisti e collaboratori, non dipendenti */}
+            <ul aria-label="Composizione del team per area" style={{ listStyle: "none", padding: 0, margin: "28px auto 0", display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 12, maxWidth: 900 }}>
+              {TEAM_AREE.map(t => (
+                <li key={t.area} style={{ background: "#fff", border: "1px solid rgba(193,154,91,0.35)", borderRadius: 4, padding: "10px 16px", fontSize: 14, color: NAVY }}>
+                  <strong style={{ color: GOLD, fontSize: 18, marginRight: 6 }}>{t.numero}</strong>{t.area}
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Filtri area */}

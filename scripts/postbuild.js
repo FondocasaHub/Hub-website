@@ -12,7 +12,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PAGE_META = {
   'chi-siamo': {
     title: 'Team Immobiliare Vomero Napoli | FondoCasa Hub',
-    desc: 'Scopri il team FondoCasa Hub: 18 professionisti tra immobiliare, mutui e assicurazioni al Vomero, guidati da Nicola Nigido, nel settore dal 1999.',
+    desc: 'Scopri il team FondoCasa Hub: 21 professionisti e collaboratori tra immobiliare, credito, legale, marketing e amministrazione, al Vomero di Napoli.',
     canonical: 'https://www.fondocasahub.com/chi-siamo'
   },
   'il-nostro-metodo': {

@@ -394,7 +394,7 @@ export const ARTICLES = [
 
       <h3>Zero Vincoli 60: se vuoi vendere senza restare vincolato</h3>
       <p>Se temi di restare bloccato per mesi con un'agenzia che non lavora davvero sull'immobile, abbiamo una soluzione specifica:</p>
-      <p><strong>Zero Vincoli 60:</strong> non garantiamo la vendita in 60 giorni, ma garantiamo l'applicazione completa del nostro metodo e del nostro processo, come da capitolato. Se al termine dei 60 giorni non sei soddisfatto, o se non abbiamo svolto tutte le attività previste, recedi senza penali e senza costi. Come funziona? Lo spieghiamo di persona.</p>
+      <p><a href="/zero-vincoli-60">Zero Vincoli 60</a> è riservata ai primi 100 clienti a partire dal 3 dicembre 2026 e agli immobili idonei. Non garantiamo la vendita in 60 giorni, ma garantiamo l'applicazione completa del nostro metodo e del nostro processo, come da capitolato. Se al termine dei 60 giorni dal lancio dell'annuncio non sei soddisfatto del servizio, o se non abbiamo svolto tutte le attività previste, recedi senza penali e senza costi. Come funziona? Lo spieghiamo di persona.</p>
 
       <h3>Domande frequenti</h3>
       <p><strong>Quanto tempo ci vuole a vendere una casa a Napoli?</strong><br/>In media, 45-90 giorni se il prezzo è realistico e la documentazione è completa. Sopravvalutate o con difetti: 6-12 mesi o più.</p>
@@ -1135,8 +1135,8 @@ export const ARTICLES = [
         <li>Assistenza legale e notarile</li>
       </ul>
 
-      <h3>La garanzia Zero Vincoli 60 di HUB</h3>
-      <p>HUB offre una soluzione che nella vendita privata non esiste: Zero Vincoli 60. Affidi l'incarico e resti libero: se entro 60 giorni non sei soddisfatto del servizio, o se non abbiamo svolto tutte le attività previste dal contratto, puoi recedere senza penali e senza costi.</p>
+      <h3>Zero Vincoli 60 di HUB</h3>
+      <p><a href="/zero-vincoli-60">Zero Vincoli 60</a> è riservata ai primi 100 clienti a partire dal 3 dicembre 2026 e agli immobili idonei. Affidi l'incarico in esclusiva e, al termine dei 60 giorni dal lancio dell'annuncio, se non sei soddisfatto del servizio o se non abbiamo svolto tutte le attività previste dal contratto, puoi recedere senza penali e senza costi. Non è una garanzia di vendita in 60 giorni.</p>
 
       <h3>Conclusione</h3>
       <p>La vendita privata può sembrare conveniente sulla carta, ma i rischi e il tempo richiesto spesso superano il risparmio sulla provvigione. Con HUB hai la certezza di un metodo applicato per intero, come da capitolato, e la tranquillità di un servizio professionale.</p>

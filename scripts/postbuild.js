@@ -22,12 +22,12 @@ const PAGE_META = {
   },
   'contatti': {
     title: 'Contatti Agenzia Immobiliare Vomero | FondoCasa Hub',
-    desc: 'Vieni in Via Pietro Mascagni 35 al Vomero o scrivici: rispondiamo entro 24 ore. Aperti lun-ven 9-19, sab 9:30-13. Richiedi una consulenza gratuita.',
+    desc: 'Vieni in Via Pietro Mascagni 35 al Vomero o scrivici: rispondiamo entro 24 ore lavorative. Aperti lun-ven 9-19, sab 9:30-13. Richiedi una consulenza gratuita.',
     canonical: 'https://www.fondocasahub.com/contatti'
   },
   'comincia': {
     title: 'Valutazione Gratuita Immobile Napoli | FondoCasa Hub',
-    desc: 'Richiedi la valutazione gratuita del tuo immobile a Napoli: analisi di mercato precisa e risposta entro 24 ore dal team FondoCasa Hub. Inizia subito.',
+    desc: 'Richiedi la valutazione gratuita del tuo immobile a Napoli: analisi di mercato precisa e risposta entro 24 ore lavorative dal team FondoCasa Hub. Inizia subito.',
     canonical: 'https://www.fondocasahub.com/comincia'
   },
   'lavora-con-noi': {

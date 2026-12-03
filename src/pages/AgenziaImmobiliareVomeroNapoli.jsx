@@ -304,7 +304,7 @@ export default function AgenziaImmobiliareVomeroNapoli() {
               Vuoi approfondire? Leggi come lavoriamo quando devi <a href="/vendi-casa-vomero">vendere casa al Vomero</a>, la guida ai <a href="/blog/documenti-vendita-immobile-napoli">documenti per la vendita</a> e quella su <a href="/blog/tasse-costi-vendita-casa-napoli-2026">tasse e costi</a>.
             </p>
             <p className="v-testo">
-              Con <a href="/zero-vincoli-60">Zero Vincoli 60</a>, riservata ai primi 100 clienti a partire dal 3 dicembre 2026 e agli immobili idonei, dopo 60 giorni puoi recedere dall'incarico senza penali se non sei soddisfatto del servizio o se non abbiamo svolto le attività previste. Non è una garanzia di vendita in 60 giorni.
+              Con <a href="/zero-vincoli-60">Zero Vincoli 60</a>, riservata ai primi 100 clienti a partire dal 3 dicembre 2026 e agli immobili idonei, dopo 60 giorni dalla pubblicazione dell'annuncio puoi recedere dall'incarico senza penali se non sei soddisfatto del servizio o se non abbiamo svolto le attività previste. Non è una garanzia di vendita in 60 giorni.
             </p>
           </div>
         </section>

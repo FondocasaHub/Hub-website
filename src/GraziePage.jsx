@@ -43,7 +43,7 @@ export default function GraziePage({ navigate, colors }) {
     <>
       <Helmet>
         <title>Richiesta Ricevuta | FondoCasa Hub</title>
-        <meta name="description" content="Grazie per averci contattato: un consulente FondoCasa Hub ti richiamerà entro 24 ore per la tua richiesta su casa, mutuo o assicurazione a Napoli." />
+        <meta name="description" content="Grazie per averci contattato: un consulente FondoCasa Hub ti richiamerà entro 24 ore lavorative per la tua richiesta su casa, mutuo o assicurazione a Napoli." />
         <meta name="robots" content="noindex" />
       </Helmet>
 
@@ -90,7 +90,7 @@ export default function GraziePage({ navigate, colors }) {
             fontWeight: 300,
             opacity: 0.95,
           }}>
-            Ti ricontatteremo entro 24 ore.<br />
+            Ti ricontatteremo entro 24 ore lavorative.<br />
             Controlla anche la tua email.
           </p>
 

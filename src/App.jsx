@@ -325,14 +325,14 @@ export default function App() {
     'home': { title: 'Agenzia Immobiliare e Mutui Napoli | FondoCasa Hub', desc: 'A Napoli immobiliare, mutuo e assicurazione con un solo interlocutore, al Vomero, con un titolare nel settore dal 1999. Richiedi una valutazione gratuita.' },
     'chi-siamo': { title: 'Team Immobiliare Vomero Napoli | FondoCasa Hub', desc: 'Scopri il team FondoCasa Hub: 21 professionisti e collaboratori tra immobiliare, credito, legale, marketing e amministrazione, al Vomero di Napoli.' },
     'metodo': { title: 'Metodo dei 7 Pilastri per Vendere Casa | FondoCasa Hub', desc: 'Vendi casa senza sorprese con il Metodo dei 7 Pilastri: due diligence, marketing dedicato e gestione di mutuo e assicurazione. Scopri come funziona.' },
-    'contatti': { title: 'Contatti Agenzia Immobiliare Vomero | FondoCasa Hub', desc: 'Vieni in Via Pietro Mascagni 35 al Vomero o scrivici: rispondiamo entro 24 ore. Aperti lun-ven 9-19, sab 9:30-13. Richiedi una consulenza gratuita.' },
-    'comincia': { title: 'Valutazione Gratuita Immobile Napoli | FondoCasa Hub', desc: 'Richiedi la valutazione gratuita del tuo immobile a Napoli: analisi di mercato precisa e risposta entro 24 ore dal team FondoCasa Hub. Inizia subito.' },
+    'contatti': { title: 'Contatti Agenzia Immobiliare Vomero | FondoCasa Hub', desc: 'Vieni in Via Pietro Mascagni 35 al Vomero o scrivici: rispondiamo entro 24 ore lavorative. Aperti lun-ven 9-19, sab 9:30-13. Richiedi una consulenza gratuita.' },
+    'comincia': { title: 'Valutazione Gratuita Immobile Napoli | FondoCasa Hub', desc: 'Richiedi la valutazione gratuita del tuo immobile a Napoli: analisi di mercato precisa e risposta entro 24 ore lavorative dal team FondoCasa Hub. Inizia subito.' },
     'carriera': { title: 'Lavora con Noi: Agenti Immobiliari Napoli | FondoCasa Hub', desc: 'Cerchi lavoro nel settore immobiliare a Napoli? Candidati come agente, consulente creditizio o assicurativo nel team FondoCasa Hub. Posizioni aperte.' },
     'privacy': { title: 'Informativa sulla Privacy | FondoCasa Hub', desc: 'Scopri come FondoCasa Hub tratta i tuoi dati personali nel rispetto del GDPR: raccolta, uso e conservazione delle informazioni. Leggi l\'informativa completa.' },
     'cookie': { title: 'Cookie Policy del Sito | FondoCasa Hub', desc: 'Informazioni sui cookie tecnici e di terze parti utilizzati dal sito fondocasahub.com e su come gestire le tue preferenze. Consulta i dettagli completi.' },
     'note-legali': { title: 'Note Legali e Dati Societari | FondoCasa Hub', desc: 'Informazioni societarie, condizioni d\'uso e avvertenze legali di FC Punto Hub Srl, titolare del sito FondoCasa Hub. Consulta tutti i dettagli societari.' },
     'zero-vincoli-60': { title: 'Zero Vincoli 60: Vendi Casa Senza Vincoli | FondoCasa Hub', desc: 'Vendi casa a Napoli con Zero Vincoli 60: metodo e processo garantiti da capitolato e recesso senza penali dopo 60 giorni. Promo per i primi 100 clienti.' },
-    'grazie': { title: 'Richiesta Ricevuta | FondoCasa Hub', desc: 'Grazie per averci contattato: un consulente FondoCasa Hub ti richiamerà entro 24 ore per la tua richiesta su casa, mutuo o assicurazione a Napoli.' },
+    'grazie': { title: 'Richiesta Ricevuta | FondoCasa Hub', desc: 'Grazie per averci contattato: un consulente FondoCasa Hub ti richiamerà entro 24 ore lavorative per la tua richiesta su casa, mutuo o assicurazione a Napoli.' },
     'vomero': { title: 'Agenzia Immobiliare Vomero Napoli | FondoCasa Hub', desc: 'Compra o vendi casa al Vomero con FondoCasa Hub: sede nel quartiere, valutazioni gratuite e consulenza su mutuo e assicurazione. Contattaci.' },
     'posillipo': { title: 'Agenzia Immobiliare Posillipo Napoli | FondoCasa Hub', desc: 'Vuoi comprare o vendere casa a Posillipo? FondoCasa Hub conosce il mercato locale e offre valutazioni gratuite con consulenza su mutuo e assicurazione.' },
     'chiaia': { title: 'Agenzia Immobiliare Chiaia Napoli | FondoCasa Hub', desc: 'FondoCasa Hub segue compravendite immobiliari a Chiaia, Napoli: valutazione gratuita del tuo immobile e assistenza fino al rogito. Richiedi una consulenza.' },
@@ -1049,7 +1049,7 @@ export function HomePage({ navigate, colors }) {
           <div className="grid-2-mobile" style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 24 }}>
             {[
               { title: "Vuoi vendere il tuo immobile?", desc: "Scopri il metodo dei 7 Pilastri e richiedi una valutazione gratuita.", cta: "Comincia →", href: urlDiPagina("comincia"), action: () => navigate("comincia") },
-              { title: "Quanto vale casa tua?", desc: "5 semplici domande e ricevi una stima reale, basata su vendite comparabili della tua zona, entro 24 ore.", cta: "Valuta il tuo immobile →", href: "/valuta-il-tuo-immobile", action: () => navigate("valuta-il-tuo-immobile") },
+              { title: "Quanto vale casa tua?", desc: "5 semplici domande e ricevi una stima reale, basata su vendite comparabili della tua zona, entro 24 ore lavorative.", cta: "Valuta il tuo immobile →", href: "/valuta-il-tuo-immobile", action: () => navigate("valuta-il-tuo-immobile") },
               { title: "Cerchi casa a Napoli?", desc: "Comincia da qui e ti facciamo trovare l'immobile giusto, con il mutuo già pronto.", cta: "Comincia →", href: urlDiPagina("comincia"), action: () => navigate("comincia") },
               { title: "Vuoi conoscerci meglio?", desc: "Scopri chi siamo, il nostro team e perché 3.500 famiglie ci hanno scelto.", cta: "Chi siamo →", href: urlDiPagina("chi-siamo"), action: () => navigate("chi-siamo") },
               { title: "Vuoi lavorare con noi?", desc: "Ti formiamo, ti diamo gli strumenti, ti accompagniamo. Scopri la carriera in HUB.", cta: "Carriera →", href: urlDiPagina("carriera"), action: () => navigate("carriera") },
@@ -1924,7 +1924,7 @@ export function CominciaQuiPage({ colors }) {
                   <div style={{ fontSize: 11, letterSpacing: 2, color: GOLD, textTransform: "uppercase", marginBottom: 8, fontWeight: 600 }}>Ultimo passaggio</div>
                   <h2 className="serif" style={{ fontSize: "1.8rem", fontWeight: 700, marginBottom: 8, color: NAVY }}>I tuoi contatti</h2>
                   <p style={{ color: "rgba(10,31,61,0.6)", marginBottom: 32, fontSize: 15 }}>
-                    {isPriority ? "Riceverai una chiamata prioritaria entro 24 ore." : "Ti ricontatteremo entro 48 ore con le informazioni richieste."}
+                    {isPriority ? "Riceverai una chiamata prioritaria entro 24 ore lavorative." : "Ti ricontatteremo entro 48 ore con le informazioni richieste."}
                   </p>
                   <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                     <input className="input-field" placeholder="Nome e cognome *" value={data.nome} onChange={e => setData({...data, nome: e.target.value})} />
@@ -1961,7 +1961,7 @@ export function CominciaQuiPage({ colors }) {
                 <>
                   <h3 className="serif" style={{ fontSize: "2rem", marginBottom: 16, color: CREAM }}>Richiesta prioritaria ricevuta</h3>
                   <p style={{ color: "rgba(245,239,228,0.85)", lineHeight: 1.6, fontSize: 16, marginBottom: 24 }}>
-                    Grazie {data.nome.split(" ")[0]}! Ti contatteremo <strong style={{ color: GOLD }}>entro 24 ore</strong> al numero indicato.
+                    Grazie {data.nome.split(" ")[0]}! Ti contatteremo <strong style={{ color: GOLD }}>entro 24 ore lavorative</strong> al numero indicato.
                     Vista la tempistica, abbiamo segnato la tua richiesta come prioritaria e sarà gestita personalmente dal team direzionale.
                   </p>
                 </>

@@ -52,7 +52,7 @@ export default function AgenziaImmobiliareArenellaNapoli() {
         "Per chi vende, la preparazione documentale resta il passaggio più delicato, specialmente negli edifici più datati dove nel tempo possono essersi accumulate difformità catastali minori. Verificare la regolarità urbanistica prima di mettere l'immobile sul mercato evita rallentamenti in fase di rogito e rafforza la posizione negoziale del venditore, soprattutto in una zona dove il confronto con altre proposte simili è frequente.",
       ]}
       priceTableTitle="Valori del venduto per strada"
-      priceTableNote="Valori rilevati sul venduto reale seguito e monitorato dalla nostra agenzia, non su stime da portale. Il valore ricorrente è quello a cui si chiude circa il 70% delle compravendite della strada; la punta massima è il valore più alto registrato. Per una stima riferita al tuo immobile serve un sopralluogo."
+      priceTableNote="Valori indicativi, in corso di aggiornamento. Non sostituiscono la valutazione del singolo immobile: per una stima riferita al tuo serve un sopralluogo."
       priceTable={[
         { via: "Via Piscicelli", tipico: "3.415 €/mq", massimo: "4.078 €/mq" },
         { via: "Via San Giacomo dei Capri", tipico: "3.300 €/mq", massimo: "4.079 €/mq" },
@@ -61,7 +61,7 @@ export default function AgenziaImmobiliareArenellaNapoli() {
       faq={[
         {
           q: "Quanto vale un appartamento all'Arenella?",
-          a: "Generalmente meno del Vomero centrale, ma comunque in una fascia medio-alta per Napoli. Sul venduto che seguiamo, in via Piscicelli circa il 70% delle compravendite si chiude intorno a 3.415 €/mq, in via San Giacomo dei Capri intorno a 3.300 e in via Domenico Fontana intorno a 3.066, con punte che in tutte e tre superano i 4.000. Richiedi una valutazione gratuita per una stima riferita al tuo immobile.",
+          a: "Generalmente meno del Vomero centrale, ma comunque in una fascia medio-alta per Napoli. Come valori indicativi, in via Piscicelli siamo intorno a 3.415 €/mq, in via San Giacomo dei Capri intorno a 3.300 e in via Domenico Fontana intorno a 3.066, con punte che in tutte e tre superano i 4.000. Richiedi una valutazione gratuita per una stima riferita al tuo immobile.",
         },
         {
           q: "L'Arenella è considerata parte del Vomero?",
@@ -69,7 +69,7 @@ export default function AgenziaImmobiliareArenellaNapoli() {
         },
         {
           q: "Quanto tempo serve per vendere casa all'Arenella?",
-          a: "Dipende soprattutto dal prezzo di partenza, dalla documentazione e dal marketing dell'immobile. Con il programma Zero Vincoli 60 i primi 60 giorni seguono un piano di attività definito da contratto: se al termine non sei soddisfatto del servizio, o se non abbiamo svolto tutte le attività previste, puoi recedere dall'incarico senza penali. Un immobile con carte in regola e prezzo in linea con il mercato si vende generalmente più rapidamente.",
+          a: "Dipende soprattutto dal prezzo di partenza, dalla documentazione e dal marketing dell'immobile. Con Zero Vincoli 60, riservata ai primi 100 clienti a partire dal 3 dicembre 2026 e agli immobili idonei valutati dal nostro team vendita, pubblichiamo l'annuncio entro 15 giorni dalla firma e dopo 60 giorni dalla pubblicazione puoi recedere dall'incarico senza penali se non sei soddisfatto del servizio o se non abbiamo svolto le attività previste. Non è una garanzia di vendita in 60 giorni. Un immobile con carte in regola e prezzo in linea con il mercato si vende generalmente più rapidamente.",
         },
         {
           q: "Come si raggiunge l'Arenella dal centro di Napoli?",

@@ -6,14 +6,14 @@ import { ORG_REF, WEBSITE_ID } from './config/azienda';
 
 const FAQ_ZV60 = [
   { q: "Chi può aderire a Zero Vincoli 60?", a: "La promozione è riservata ai primi 100 clienti che aderiscono a partire dal 3 dicembre 2026, se l'immobile è idoneo. L'idoneità la valuta il nostro team vendita, prima della firma, in base a quattro elementi: prezzo, condizioni manutentive, esposizione e zona. Le condizioni restano le stesse: 60 giorni per giudicare il nostro lavoro e recesso senza penali se non sei soddisfatto o se non abbiamo svolto le attività previste dal contratto." },
-  { q: "Cos'è Zero Vincoli 60?", a: "È un mandato in esclusiva di 6 mesi con una clausola di uscita anticipata. Nei primi 60 giorni dal lancio dell'annuncio seguiamo un piano di attività definito nel contratto: se al termine non sei soddisfatto del servizio, o se non abbiamo svolto tutte le attività previste, puoi recedere senza penali e senza costi." },
-  { q: "Zero Vincoli 60 garantisce la vendita in 60 giorni?", a: "No, e non lo promettiamo. Nessuna agenzia seria può garantire una vendita entro una data: dipende dal mercato, dal prezzo e dall'immobile. Quello che garantiamo per iscritto è diverso e verificabile: l'applicazione completa del nostro metodo e del nostro processo, come da capitolato. Se non lo rispettiamo, o se il servizio non è all'altezza, dopo 60 giorni sei libero di andartene senza pagare nulla." },
+  { q: "Cos'è Zero Vincoli 60?", a: "È un mandato in esclusiva di 6 mesi con una clausola di uscita anticipata. Pubblichiamo l'annuncio entro 15 giorni dalla firma. Nei 60 giorni dalla pubblicazione seguiamo un piano di attività definito nel contratto: se al termine non sei soddisfatto del servizio, o se non abbiamo svolto tutte le attività previste, puoi recedere senza penali e senza costi." },
+  { q: "Zero Vincoli 60 garantisce la vendita in 60 giorni?", a: "No, e non lo promettiamo. Nessuna agenzia seria può garantire una vendita entro una data: dipende dal mercato, dal prezzo e dall'immobile. Quello che garantiamo per iscritto è diverso e verificabile: l'applicazione completa del nostro metodo e del nostro processo, come da capitolato. Se non lo rispettiamo, o se il servizio non è all'altezza, dopo 60 giorni dalla pubblicazione dell'annuncio puoi recedere senza penali." },
   { q: "Cosa comprende il piano di attività dei primi 60 giorni?", a: "Verifica documentale dell'immobile prima della pubblicazione, valutazione basata sulle vendite reali della zona, servizio fotografico professionale, annuncio pubblicato sui principali portali e piano di promozione dedicato. Sono le attività che, se non svolte, ti danno diritto a recedere." },
   { q: "Cosa significa mandato in esclusiva?", a: "Significa che siamo l'unica agenzia autorizzata a promuovere il tuo immobile. È la condizione che ci permette di investire davvero su fotografie, promozione e tempo dedicato: senza esclusiva nessuna agenzia mette risorse serie su un immobile che potrebbe vendere qualcun altro." },
-  { q: "Cosa succede dopo i 60 giorni?", a: "Decidi tu. Se sei soddisfatto del lavoro proseguiamo insieme fino alla vendita, alle stesse condizioni. Se non lo sei, ti liberiamo dal mandato senza penali, senza discussioni e senza costi: non devi giustificare la scelta." },
-  { q: "Quanto costa?", a: "Nulla fino al rogito. Non ci sono spese anticipate, costi di attivazione né penali in caso di recesso nei termini previsti. La provvigione si paga soltanto a vendita conclusa e rogito avvenuto." },
+  { q: "Cosa succede dopo i 60 giorni?", a: "Decidi tu. Se sei soddisfatto del lavoro proseguiamo insieme fino alla vendita, alle stesse condizioni. Se non sei soddisfatto del servizio, o se non abbiamo svolto tutte le attività previste, puoi recedere senza penali, come scritto nell'allegato all'incarico." },
+  { q: "Quanto costa?", a: "Non ci sono costi di attivazione né penali in caso di recesso nei termini previsti. Le condizioni economiche sono scritte nell'incarico: te le spieghiamo prima della firma." },
   { q: "Vale per qualsiasi immobile?", a: "No. L'accesso alla promozione dipende dalle caratteristiche dell'immobile: non tutti rientrano. Lo verifichiamo in fase di valutazione e te lo diciamo subito, prima di farti firmare qualsiasi cosa." },
-  { q: "Posso farlo se abito fuori Napoli?", a: "Sì. Gestiamo da remoto tutta la fase iniziale, dalla richiesta alla valutazione fino alla firma del mandato. Vieni in agenzia solo se e quando vuoi. Operiamo su Napoli e provincia." },
+  { q: "Posso farlo se abito fuori Napoli?", a: "Sì. Gestiamo da remoto tutta la fase iniziale, dalla richiesta alla valutazione fino alla firma del mandato. Vieni in agenzia solo se e quando vuoi. Lavoriamo in tutta Napoli." },
 ];
 
 export default function ZeroVincoli60Page({ navigate, colors }) {
@@ -54,7 +54,7 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Zero Vincoli 60 – Vendi casa a Napoli senza vincoli",
-        "description": "Mandato in esclusiva per vendere casa a Napoli senza restare vincolati: se entro 60 giorni non sei soddisfatto del servizio, o se non abbiamo svolto tutte le attività previste dal contratto, puoi recedere senza penali e senza costi.",
+        "description": "Mandato in esclusiva per vendere casa a Napoli senza restare vincolati: se dopo 60 giorni dalla pubblicazione dell'annuncio non sei soddisfatto del servizio, o se non abbiamo svolto tutte le attività previste dal contratto, puoi recedere senza penali e senza costi.",
         "url": "https://www.fondocasahub.com/zero-vincoli-60",
         "provider": ORG_REF,
         "areaServed": [{ "@type": "City", "name": "Napoli" }, { "@type": "Place", "name": "Vomero" }, { "@type": "Place", "name": "Chiaia" }, { "@type": "Place", "name": "Posillipo" }],
@@ -67,7 +67,7 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
         "url": "https://www.fondocasahub.com/zero-vincoli-60",
         "inLanguage": "it-IT",
         "isPartOf": { "@id": WEBSITE_ID },
-        "dateModified": "2026-09-23"
+        "dateModified": "2026-12-03"
       },
       {
         "@context": "https://schema.org",
@@ -341,7 +341,7 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
             marginRight: 'auto',
           }}>
             Affidaci la vendita della tua casa in <strong style={{ color: '#fff' }}>esclusiva</strong>.
-            Dopo 60 giorni dal lancio annuncio decidi tu — senza penali, senza costi nascosti.
+            Dopo 60 giorni dalla pubblicazione dell'annuncio decidi tu — senza penali, senza costi nascosti.
           </p>
 
           {/* CTAs */}
@@ -390,7 +390,7 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
 
           {/* Trust pills */}
           <div style={{ display: 'flex', gap: 24, justifyContent: 'center', flexWrap: 'wrap' }}>
-            {['✓ Nessuna penale', '✓ Solo online', '✓ Recesso libero a 60 giorni'].map((pill) => (
+            {['✓ Nessuna penale', '✓ Richiesta online in 2 minuti', '✓ Recesso senza penali dopo 60 giorni'].map((pill) => (
               <span key={pill} style={{
                 color: '#a8b8c8',
                 fontSize: 13,
@@ -481,17 +481,17 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
               {
                 n: '01',
                 title: 'Aderisci online',
-                text: 'Compili questo form in 2 minuti. Solo online, nessuna visita necessaria per iniziare.',
+                text: 'Compili il form in 2 minuti. Poi valutiamo la casa e ti diciamo se è idonea, prima della firma.',
               },
               {
                 n: '02',
                 title: 'Lanciamo la tua casa',
-                text: 'Valutiamo, fotografiamo, pubblichiamo su tutti i portali con un piano marketing dedicato.',
+                text: 'Fotografiamo la casa e pubblichiamo l\'annuncio entro 15 giorni dalla firma, sui principali portali e con un piano marketing dedicato.',
               },
               {
                 n: '03',
-                title: 'Decidi tu a 60 giorni',
-                text: 'Se entro 60 giorni dal lancio non sei soddisfatto del percorso, ti liberiamo dal mandato senza costi.',
+                title: 'Decidi tu dopo 60 giorni',
+                text: 'Se dopo 60 giorni dalla pubblicazione dell\'annuncio non sei soddisfatto del servizio, puoi recedere senza penali.',
               },
             ].map((step) => (
               <div key={step.n} style={{
@@ -576,12 +576,12 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
               {
                 icon: '⏱',
                 title: '60 giorni per decidere',
-                text: 'Se dopo 60 giorni dal lancio dell\'annuncio non sei soddisfatto, esci senza penali.',
+                text: 'Se dopo 60 giorni dalla pubblicazione dell\'annuncio non sei soddisfatto del servizio, esci senza penali.',
               },
               {
                 icon: '💰',
                 title: 'Zero costi nascosti',
-                text: 'Paghi solo a rogito avvenuto. Nessuna spesa anticipata, mai.',
+                text: 'Nessun costo di attivazione. Le condizioni economiche sono scritte nell\'incarico, prima della firma.',
               },
               {
                 icon: '📱',
@@ -656,7 +656,7 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
               lineHeight: 1.65,
               margin: 0,
             }}>
-              Compila il form. Ti richiamiamo entro 24 ore per fissare la valutazione gratuita del tuo immobile.
+              Compila il form. Ti richiamiamo entro 24 ore lavorative per fissare la valutazione gratuita del tuo immobile.
             </p>
           </div>
 
@@ -855,9 +855,9 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
             lineHeight: 1.75,
             margin: 0,
           }}>
-            Se entro 60 giorni dal lancio dell'annuncio non sei soddisfatto del nostro lavoro —
-            per qualsiasi motivo — ti liberiamo dal mandato.{' '}
-            <strong style={{ color: '#fff' }}>Nessuna penale, nessuna discussione. Metodo e processo garantiti da capitolato.</strong>
+            Se dopo 60 giorni dalla pubblicazione dell'annuncio non sei soddisfatto del servizio,
+            puoi recedere dall'incarico.{' '}
+            <strong style={{ color: '#fff' }}>Nessuna penale. Metodo e processo garantiti da capitolato.</strong>
           </p>
         </div>
       </section>

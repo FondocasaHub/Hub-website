@@ -54,7 +54,7 @@ export default function AgenziaImmobiliareCentroStoricoNapoli() {
         "Per chi vende nel Centro Storico, la parte più delicata è quasi sempre documentale: provenienze successorie non aggiornate, difformità catastali accumulate nel tempo, sanatorie mai completate. Sono situazioni frequenti nel tessuto storico e non necessariamente bloccanti, ma vanno affrontate all'inizio dell'incarico: scoprirle a trattativa avviata è ciò che fa saltare i rogiti o costringe a rinegoziare il prezzo.",
       ]}
       priceTableTitle="Valori del venduto per strada"
-      priceTableNote="Valori rilevati sul venduto reale seguito e monitorato dalla nostra agenzia, non su stime da portale. Il valore ricorrente è quello a cui si chiude circa il 70% delle compravendite della strada; la punta massima è il valore più alto registrato. Per una stima riferita al tuo immobile serve un sopralluogo."
+      priceTableNote="Valori indicativi, in corso di aggiornamento. Non sostituiscono la valutazione del singolo immobile: per una stima riferita al tuo serve un sopralluogo."
       priceTable={[
         { via: "Piazza San Domenico Maggiore", tipico: "2.610 €/mq", massimo: "2.954 €/mq" },
         { via: "Via San Gregorio Armeno", tipico: "2.335 €/mq", massimo: "2.791 €/mq" },
@@ -63,7 +63,7 @@ export default function AgenziaImmobiliareCentroStoricoNapoli() {
       faq={[
         {
           q: "Quanto vale un appartamento nel Centro Storico di Napoli?",
-          a: "Dipende molto dalla strada. Sul venduto che seguiamo, a Piazza San Domenico Maggiore circa il 70% delle compravendite si chiude intorno a 2.610 €/mq con punte fino a 2.954, in via San Gregorio Armeno intorno a 2.335 €/mq con punte fino a 2.791, in via Duomo intorno a 1.734 €/mq con punte fino a 3.070. Per una stima sul tuo immobile serve un sopralluogo: richiedi una valutazione gratuita.",
+          a: "Dipende molto dalla strada. Come valori indicativi, a Piazza San Domenico Maggiore siamo intorno a 2.610 €/mq con punte fino a 2.954, in via San Gregorio Armeno intorno a 2.335 €/mq con punte fino a 2.791, in via Duomo intorno a 1.734 €/mq con punte fino a 3.070. Per una stima sul tuo immobile serve un sopralluogo: richiedi una valutazione gratuita.",
         },
         {
           q: "Perché in via Duomo la differenza tra valore ricorrente e massimo è così ampia?",

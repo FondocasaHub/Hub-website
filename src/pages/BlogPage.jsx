@@ -244,7 +244,7 @@ export const ARTICLES = [
       </ol>
       <p>Il nostro <strong>consulente del credito WeUnit</strong> lavora con <strong>20 banche partner</strong> e confronta per te le offerte reali, non le vetrine. Se vuoi sapere quanto costa davvero il mutuo che puoi ottenere oggi, la consulenza è gratuita.</p>
       <p><a href="/consulente-mutuo-napoli">Prenota la consulenza mutuo gratuita →</a></p>
-      <p>Se invece devi <strong>vendere</strong> per poi ricomprare, parti dalla valutazione del tuo immobile attuale: in 5 domande ti diamo una stima reale basata sulle vendite comparabili della tua zona, entro 24 ore.</p>
+      <p>Se invece devi <strong>vendere</strong> per poi ricomprare, parti dalla valutazione del tuo immobile attuale: in 5 domande ti diamo una stima reale basata sulle vendite comparabili della tua zona, entro 24 ore lavorative.</p>
       <p><a href="/valuta-il-tuo-immobile">Valuta il tuo immobile gratis →</a></p>
 
       <p>La prossima riunione BCE è fissata per il <strong>17 dicembre 2026</strong>. Fino ad allora, la finestra è aperta. In <a href="/chi-siamo">HUB</a> siamo qui per aiutarti a leggere i numeri e trasformarli in una decisione di cui non ti pentirai.</p>
@@ -264,7 +264,7 @@ export const ARTICLES = [
       <p>Il motivo principale per cui molti proprietari non firmano un incarico in esclusiva è la paura di restare bloccati per mesi con un'agenzia che non lavora davvero sull'immobile. <a href="/zero-vincoli-60">Zero Vincoli 60</a> nasce per togliere questo rischio: ti chiediamo l'esclusiva, ma ti diamo 60 giorni per giudicare il nostro lavoro.</p>
 
       <h2>Come funziona</h2>
-      <p>Firmi un mandato in esclusiva con una clausola di uscita anticipata. Nei primi 60 giorni dal lancio dell'annuncio seguiamo un piano di attività scritto nel contratto:</p>
+      <p>Firmi un mandato in esclusiva con una clausola di uscita anticipata. Pubblichiamo l'annuncio entro 15 giorni dalla firma. Nei 60 giorni dalla pubblicazione seguiamo un piano di attività scritto nel contratto:</p>
       <ul>
         <li>verifica documentale dell'immobile prima della pubblicazione;</li>
         <li>valutazione basata sulle vendite reali della zona, non sulle quotazioni medie;</li>
@@ -272,16 +272,16 @@ export const ARTICLES = [
         <li>annuncio pubblicato sui principali portali;</li>
         <li>piano di promozione dedicato.</li>
       </ul>
-      <p>Al termine dei 60 giorni decidi tu. Se sei soddisfatto proseguiamo fino alla vendita alle stesse condizioni. Se non lo sei, o se non abbiamo svolto tutte le attività previste, recedi senza penali e senza costi, senza dover giustificare la scelta.</p>
+      <p>Al termine dei 60 giorni decidi tu. Se sei soddisfatto proseguiamo fino alla vendita alle stesse condizioni. Se non lo sei, o se non abbiamo svolto tutte le attività previste, puoi recedere senza penali, come scritto nell'allegato all'incarico.</p>
 
       <h2>Cosa non promettiamo</h2>
       <p>Non garantiamo la vendita in 60 giorni: nessuna agenzia seria può farlo, perché dipende da mercato, prezzo e immobile. Garantiamo per iscritto una cosa diversa e verificabile: l'applicazione completa del nostro metodo e del nostro processo, come da capitolato, e la libertà di andartene se il servizio non è all'altezza.</p>
 
       <h2>Quanto costa</h2>
-      <p>Nulla fino al rogito. Nessuna spesa anticipata, nessun costo di attivazione, nessuna penale in caso di recesso nei termini. La provvigione si paga solo a vendita conclusa.</p>
+      <p>Non ci sono costi di attivazione né penali in caso di recesso nei termini previsti. Le condizioni economiche sono scritte nell'incarico: te le spieghiamo prima della firma.</p>
 
       <h2>Chi può aderire</h2>
-      <p>L'accesso dipende dall'immobile: non tutti rientrano. Il nostro team vendita valuta prezzo, condizioni manutentive, esposizione e zona. Lo facciamo durante la <a href="/comincia">valutazione gratuita</a> e te lo diciamo subito, prima di qualsiasi firma. Operiamo su Napoli e provincia, con sede in Via Pietro Mascagni 35 al Vomero; la fase iniziale si può gestire anche da remoto.</p>
+      <p>L'accesso dipende dall'immobile: non tutti rientrano. Il nostro team vendita valuta prezzo, condizioni manutentive, esposizione e zona. Lo facciamo durante la <a href="/comincia">valutazione gratuita</a> e te lo diciamo subito, prima di qualsiasi firma. Lavoriamo in tutta Napoli, con sede in Via Pietro Mascagni 35 al Vomero; la fase iniziale si può gestire anche da remoto.</p>
 
       <h2>Come richiederla</h2>
       <p>Compila la richiesta su <a href="/zero-vincoli-60">/zero-vincoli-60</a> oppure chiamaci allo <a href="tel:+3908118653202">081 18653202</a> o scrivici su WhatsApp al <a href="https://wa.me/393924579047">392 457 9047</a>. La promozione è riservata ai primi 100 clienti a partire dal 3 dicembre 2026, per gli immobili idonei.</p>
@@ -339,7 +339,7 @@ export const ARTICLES = [
         <li><strong>Foto professionali:</strong> foto scattate con smartphone non vendono case. Foto professionali, ben illuminate e ben inquadrate, possono aumentare l'interesse del 40%. Vale la pena investirci.</li>
         <li><strong>Descrizione accurata:</strong> non dire "comodo" o "ben tenuto" (parole vuote). Descrivi specificamente: "Vomero, via XX, piano 4°, 120mq, 4 camere, ristrutturato 2020, affaccio su parco, parcheggio in garage".</li>
         <li><strong>Multichannel:</strong> non affidarti a un solo portale (Immobiliare.it, Subito, ecc.). Sii su tutti, e aggiorna frequentemente gli annunci.</li>
-        <li><strong>Video virtuale o tour 3D:</strong> i video aumentano le visite del 50-70%. Un tour 3D attira visitatori seri, non curiosi.</li>
+        <li><strong>Video virtuale o tour 3D:</strong> aiutano chi cerca casa a capire gli spazi prima della visita, così arrivano persone più interessate.</li>
         <li><strong>Annunci locali e circoli di vicini:</strong> molti venditori trovano acquirenti tra amici e circoli. Comunica che stai vendendo.</li>
       </ul>
 
@@ -394,7 +394,7 @@ export const ARTICLES = [
 
       <h3>Zero Vincoli 60: se vuoi vendere senza restare vincolato</h3>
       <p>Se temi di restare bloccato per mesi con un'agenzia che non lavora davvero sull'immobile, abbiamo una soluzione specifica:</p>
-      <p><a href="/zero-vincoli-60">Zero Vincoli 60</a> è riservata ai primi 100 clienti a partire dal 3 dicembre 2026 e agli immobili idonei. Non garantiamo la vendita in 60 giorni, ma garantiamo l'applicazione completa del nostro metodo e del nostro processo, come da capitolato. Se al termine dei 60 giorni dal lancio dell'annuncio non sei soddisfatto del servizio, o se non abbiamo svolto tutte le attività previste, recedi senza penali e senza costi. Come funziona? Lo spieghiamo di persona.</p>
+      <p><a href="/zero-vincoli-60">Zero Vincoli 60</a> è riservata ai primi 100 clienti a partire dal 3 dicembre 2026 e agli immobili idonei. Non garantiamo la vendita in 60 giorni, ma garantiamo l'applicazione completa del nostro metodo e del nostro processo, come da capitolato. Se al termine dei 60 giorni dalla pubblicazione dell'annuncio non sei soddisfatto del servizio, o se non abbiamo svolto tutte le attività previste, recedi senza penali e senza costi. Come funziona? Lo spieghiamo di persona.</p>
 
       <h3>Domande frequenti</h3>
       <p><strong>Quanto tempo ci vuole a vendere una casa a Napoli?</strong><br/>Dipende da prezzo, zona, condizioni dell'immobile e documenti. Un prezzo realistico e una documentazione completa aumentano le probabilità di vendere prima. Nessuna agenzia può garantire una data.</p>
@@ -980,7 +980,7 @@ export const ARTICLES = [
       <p>Gli annunci pubblicati sui portali riflettono il <em>prezzo richiesto</em>, non quello di vendita. In media, in Italia, lo scarto tra prezzo richiesto e prezzo di vendita è del 10-20%. A Napoli, nelle zone più liquide come il Vomero, lo scarto è più contenuto (5-12%), mentre in zone con meno transazioni può essere superiore.</p>
 
       <h3>La valutazione gratuita di HUB</h3>
-      <p>HUB offre valutazioni gratuite e senza impegno per immobili a Napoli. La valutazione viene elaborata dai nostri agenti con accesso ai dati reali di vendita del quartiere, non da algoritmi automatici. Contattaci per ricevere una stima precisa entro 24 ore.</p>
+      <p>HUB offre valutazioni gratuite e senza impegno per immobili a Napoli. La valutazione viene elaborata dai nostri agenti con accesso ai dati reali di vendita del quartiere, non da algoritmi automatici. Contattaci per ricevere una stima precisa entro 24 ore lavorative.</p>
     `
   },
   {
@@ -1136,7 +1136,7 @@ export const ARTICLES = [
       </ul>
 
       <h3>Zero Vincoli 60 di HUB</h3>
-      <p><a href="/zero-vincoli-60">Zero Vincoli 60</a> è riservata ai primi 100 clienti a partire dal 3 dicembre 2026 e agli immobili idonei. Affidi l'incarico in esclusiva e, al termine dei 60 giorni dal lancio dell'annuncio, se non sei soddisfatto del servizio o se non abbiamo svolto tutte le attività previste dal contratto, puoi recedere senza penali e senza costi. Non è una garanzia di vendita in 60 giorni.</p>
+      <p><a href="/zero-vincoli-60">Zero Vincoli 60</a> è riservata ai primi 100 clienti a partire dal 3 dicembre 2026 e agli immobili idonei. Affidi l'incarico in esclusiva e, al termine dei 60 giorni dalla pubblicazione dell'annuncio, se non sei soddisfatto del servizio o se non abbiamo svolto tutte le attività previste dal contratto, puoi recedere senza penali e senza costi. Non è una garanzia di vendita in 60 giorni.</p>
 
       <h3>Conclusione</h3>
       <p>La vendita privata può sembrare conveniente sulla carta, ma i rischi e il tempo richiesto spesso superano il risparmio sulla provvigione. Con HUB hai la certezza di un metodo applicato per intero, come da capitolato, e la tranquillità di un servizio professionale.</p>

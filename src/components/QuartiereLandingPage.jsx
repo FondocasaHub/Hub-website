@@ -465,7 +465,7 @@ export default function QuartiereLandingPage({
         <div className="q-cons-inner">
           <div>
             <p style={{fontSize:"1rem",lineHeight:1.7,color:"rgba(248,248,248,0.6)",marginBottom:"40px"}}>
-              Vuoi vendere o comprare casa a {quartiere}? Richiedi una valutazione gratuita: un consulente FondoCasa Hub ti risponde entro 24 ore.
+              Vuoi vendere o comprare casa a {quartiere}? Richiedi una valutazione gratuita: un consulente FondoCasa Hub ti risponde entro 24 ore lavorative.
             </p>
             {[
               ["📍", `Conoscenza diretta di ${quartiere}`, "Analisi di mercato basata su vendite comparabili reali della zona, non su stime generiche."],

@@ -52,7 +52,7 @@ export default function AgenziaImmobiliareSoccavoNapoli() {
         "Per chi vende a Soccavo la variabile decisiva è quasi sempre lo stato dell'immobile e del condominio: appartamenti ristrutturati, piani alti serviti da ascensore e stabili con parti comuni in ordine si collocano vicino alle punte massime, mentre gli immobili da rimettere a nuovo restano nella fascia bassa. Prima di definire il prezzo verifichiamo sempre conformità catastale e urbanistica, così da non trovarci sorprese quando la trattativa è già avviata.",
       ]}
       priceTableTitle="Valori del venduto per strada"
-      priceTableNote="Valori rilevati sul venduto reale seguito e monitorato dalla nostra agenzia, non su stime da portale. Il valore ricorrente è quello a cui si chiude circa il 70% delle compravendite della strada; la punta massima è il valore più alto registrato. Per una stima riferita al tuo immobile serve un sopralluogo."
+      priceTableNote="Valori indicativi, in corso di aggiornamento. Non sostituiscono la valutazione del singolo immobile: per una stima riferita al tuo serve un sopralluogo."
       priceTable={[
         { via: "Via dell'Epomeo", tipico: "2.365 €/mq", massimo: "2.765 €/mq" },
         { via: "Via Piave", tipico: "2.100 €/mq", massimo: "2.700 €/mq" },
@@ -61,7 +61,7 @@ export default function AgenziaImmobiliareSoccavoNapoli() {
       faq={[
         {
           q: "Quanto vale un appartamento a Soccavo?",
-          a: "Dipende dalla strada e dallo stato dell'immobile. Sul venduto che seguiamo, in via dell'Epomeo circa il 70% delle compravendite si chiude intorno a 2.365 €/mq con punte fino a 2.765, in via Piave intorno a 2.100 €/mq con punte fino a 2.700, in via Giustiniano intorno a 1.979 €/mq con punte fino a 2.379. Per una stima sul tuo immobile serve un sopralluogo: richiedi una valutazione gratuita.",
+          a: "Dipende dalla strada e dallo stato dell'immobile. Come valori indicativi, in via dell'Epomeo siamo intorno a 2.365 €/mq con punte fino a 2.765, in via Piave intorno a 2.100 €/mq con punte fino a 2.700, in via Giustiniano intorno a 1.979 €/mq con punte fino a 2.379. Per una stima sul tuo immobile serve un sopralluogo: richiedi una valutazione gratuita.",
         },
         {
           q: "Conviene comprare casa a Soccavo?",
@@ -73,7 +73,7 @@ export default function AgenziaImmobiliareSoccavoNapoli() {
         },
         {
           q: "Quanto tempo serve per vendere casa a Soccavo?",
-          a: "Dipende soprattutto dal prezzo di partenza e dallo stato dell'immobile. Con il programma Zero Vincoli 60 i primi 60 giorni seguono un piano di attività definito da contratto: se al termine non sei soddisfatto del servizio, o se non abbiamo svolto tutte le attività previste, puoi recedere dall'incarico senza penali.",
+          a: "Dipende soprattutto dal prezzo di partenza e dallo stato dell'immobile. Con Zero Vincoli 60, riservata ai primi 100 clienti a partire dal 3 dicembre 2026 e agli immobili idonei valutati dal nostro team vendita, pubblichiamo l'annuncio entro 15 giorni dalla firma e dopo 60 giorni dalla pubblicazione puoi recedere dall'incarico senza penali se non sei soddisfatto del servizio o se non abbiamo svolto le attività previste. Non è una garanzia di vendita in 60 giorni.",
         },
       ]}
       seo={{

@@ -1,9 +1,13 @@
 import { HelmetProvider, Helmet } from 'react-helmet-async';
 import RegaloVendo from '../components/RegaloVendo';
 import { Trappola, sembraBot } from '../utils/antispam';
+import { PREZZI, TITOLO_PREZZI, NOTA_PREZZI } from '../utils/prezziVomero';
+
+const STILE_TH = (colore, bordo) => ({ textAlign: 'left', padding: '12px 14px', borderBottom: `2px solid ${bordo}`, color: colore, fontSize: 12, letterSpacing: 1, textTransform: 'uppercase' });
+const STILE_TD = { padding: '12px 14px', borderBottom: '1px solid #e2e2e2' };
 
 const FAQ_VENDI = [
-  { q: "Quanto vale il mio appartamento al Vomero?", a: "Dipende soprattutto dalla strada, dal piano e dallo stato dell'immobile. Sul venduto che seguiamo, in via Luca Giordano circa il 70% delle compravendite si chiude intorno a 4.724 €/mq, in piazza Vanvitelli intorno a 4.450, in via Cilea intorno a 3.800. Per una stima riferita al tuo immobile serve un sopralluogo: la valutazione è gratuita." },
+  { q: "Quanto vale il mio appartamento al Vomero?", a: "Dipende soprattutto dalla strada, dal piano e dallo stato dell'immobile. Nelle 40 compravendite che abbiamo esaminato, da gennaio 2025 a settembre 2026, il valore centrale è circa 5.000 €/mq in via Luca Giordano, 4.480 in piazza Vanvitelli e 4.200 in via Cilea, con differenze ampie tra una casa e l'altra. Per una stima riferita al tuo immobile serve un sopralluogo: la valutazione è gratuita." },
   { q: "Quanto costa la valutazione?", a: "Niente. La valutazione è gratuita e non ti vincola a darci l'incarico. Facciamo un sopralluogo, confrontiamo il tuo immobile con le vendite reali della tua zona e ti consegniamo un prezzo motivato, con i dati su cui è costruito. Poi decidi tu se procedere." },
   { q: "Quali documenti servono per vendere casa al Vomero?", a: "Servono l'atto di provenienza, la visura e la planimetria catastale, l'attestato di prestazione energetica e la verifica di conformità urbanistica e catastale. Se l'immobile arriva da una successione o da una donazione, va sistemata anche quella parte. Ce ne occupiamo noi all'inizio dell'incarico, prima di mettere l'immobile sul mercato." },
   { q: "Posso cambiare idea se non sono soddisfatto?", a: "Sì. Con il programma Zero Vincoli 60 i primi 60 giorni seguono un piano di attività definito da contratto: se al termine non sei soddisfatto del servizio, o se non abbiamo svolto tutte le attività previste, puoi recedere dall'incarico senza penali e senza costi." },
@@ -82,7 +86,7 @@ export default function VendiCasaVomeroPage({ navigate, colors }) {
           <h2 style={{ fontSize: '32px', fontWeight: 700, marginBottom: 60, fontFamily: 'Jost' }}>Come Funziona la Vendita</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 40, maxWidth: 1200, margin: '0 auto' }}>
             {[
-              { num: '1', title: 'Valutazione Gratuita', desc: 'Ti contatteremo entro 24h per una valutazione precisa, senza impegni.' },
+              { num: '1', title: 'Valutazione Gratuita', desc: 'Ti contatteremo entro 24 ore lavorative per una valutazione precisa, senza impegni.' },
               { num: '2', title: 'Piano Marketing Dedicato', desc: 'Fotografie professionali, annuncio scritto per farsi trovare sui motori, pubblicazione multicanale.' },
               { num: '3', title: 'Vendita', desc: 'Negoziazione, documenti, visure catastali, rogito notarile — ce ne occupiamo noi.' },
             ].map((item, i) => (
@@ -106,37 +110,34 @@ export default function VendiCasaVomeroPage({ navigate, colors }) {
             realmente concluse nella tua via.
           </p>
           <p style={{ fontSize: 16, lineHeight: 1.9, marginBottom: 24 }}>
-            Questi sono i valori che rileviamo sul venduto che seguiamo direttamente, non stime da portale. Il valore
-            ricorrente è quello a cui si chiude circa il 70% delle compravendite della strada.
+            Per darti un riferimento abbiamo esaminato 40 compravendite di appartamenti in tre strade del quartiere. Il
+            valore centrale è quello che divide a metà le vendite: metà si è chiusa sopra, metà sotto.
           </p>
 
           <div style={{ overflowX: 'auto', marginBottom: 16 }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15 }}>
+              <caption style={{ textAlign: 'left', fontWeight: 600, paddingBottom: 10 }}>{TITOLO_PREZZI}</caption>
               <thead>
                 <tr>
-                  <th scope="col" style={{ textAlign: 'left', padding: '12px 14px', borderBottom: `2px solid ${GOLD}`, color: NAVY, fontSize: 12, letterSpacing: 1, textTransform: 'uppercase' }}>Strada</th>
-                  <th scope="col" style={{ textAlign: 'left', padding: '12px 14px', borderBottom: `2px solid ${GOLD}`, color: NAVY, fontSize: 12, letterSpacing: 1, textTransform: 'uppercase' }}>Valore ricorrente</th>
-                  <th scope="col" style={{ textAlign: 'left', padding: '12px 14px', borderBottom: `2px solid ${GOLD}`, color: NAVY, fontSize: 12, letterSpacing: 1, textTransform: 'uppercase' }}>Punta massima</th>
+                  {['Strada', 'Vendite rilevate', 'Valore centrale', 'Dal più basso al più alto'].map((h) => (
+                    <th key={h} scope="col" style={STILE_TH(NAVY, GOLD)}>{h}</th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
-                {[
-                  ['Piazza Vanvitelli', '4.450 €/mq', '5.400 €/mq'],
-                  ['Via Luca Giordano', '4.724 €/mq', '5.384 €/mq'],
-                  ['Via Cilea', '3.800 €/mq', '4.300 €/mq'],
-                ].map((r) => (
-                  <tr key={r[0]}>
-                    <td style={{ padding: '12px 14px', borderBottom: '1px solid #e2e2e2', fontWeight: 600 }}>{r[0]}</td>
-                    <td style={{ padding: '12px 14px', borderBottom: '1px solid #e2e2e2' }}>{r[1]}</td>
-                    <td style={{ padding: '12px 14px', borderBottom: '1px solid #e2e2e2' }}>{r[2]}</td>
+                {PREZZI.map(([via, v2025, v2026, centrale, intervallo]) => (
+                  <tr key={via}>
+                    <th scope="row" style={{ ...STILE_TD, textAlign: 'left', fontWeight: 600 }}>{via}</th>
+                    <td style={STILE_TD}>{`${v2025} nel 2025, ${v2026} nel 2026`}</td>
+                    <td style={STILE_TD}>{centrale}</td>
+                    <td style={STILE_TD}>{intervallo}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
           <p style={{ fontSize: 13, lineHeight: 1.7, color: '#6b6b6b', marginBottom: 48 }}>
-            Valori rilevati sul venduto reale seguito e monitorato dalla nostra agenzia. Per una stima riferita al tuo
-            immobile serve un sopralluogo.
+            {NOTA_PREZZI}
           </p>
 
           <h2 style={{ fontSize: '32px', fontWeight: 700, marginBottom: 24, color: NAVY, fontFamily: 'Jost' }}>I documenti da sistemare prima di vendere</h2>

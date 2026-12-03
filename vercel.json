@@ -19,6 +19,16 @@
       "permanent": false
     },
     {
+      "source": "/recensione",
+      "destination": "https://search.google.com/local/writereview?placeid=ChIJ9QSKiKcJOxMRO3--jorfbQw",
+      "permanent": false
+    },
+    {
+      "source": "/recensione/:collaboratore",
+      "destination": "https://search.google.com/local/writereview?placeid=ChIJ9QSKiKcJOxMRO3--jorfbQw",
+      "permanent": false
+    },
+    {
       "source": "/vomero",
       "destination": "/agenzia-immobiliare-vomero-napoli",
       "permanent": true

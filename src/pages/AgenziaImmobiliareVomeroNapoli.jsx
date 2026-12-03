@@ -10,7 +10,7 @@ import { ORG_REF, WEBSITE_ID, SITE, TEAM, FAMIGLIE_ASSISTITE, ANNO_INIZIO_TITOLA
  *
  * Regole dei contenuti:
  *  - servizi per chi vende, 15 giorni, zone e origine dei prezzi: confermati dal
- *    titolare il 3/12/2026. Periodo e numero di vendite dei prezzi: DA CONFERMARE;
+ *    titolare il 3/12/2026. Periodo dei prezzi: ultimi 24 mesi (confermato). Numero di vendite: DA CONFERMARE;
  *  - nessuna promessa di prezzo o di tempi di vendita, nessun costo o percentuale;
  *  - il 1999 è del titolare, non della società; mai "21 dipendenti";
  *  - territorio: fonti nel report/fase-2b-vomero-audit.md.
@@ -301,7 +301,7 @@ export default function AgenziaImmobiliareVomeroNapoli() {
               Vuoi approfondire? Leggi come lavoriamo quando devi <a href="/vendi-casa-vomero">vendere casa al Vomero</a>, la guida ai <a href="/blog/documenti-vendita-immobile-napoli">documenti per la vendita</a> e quella su <a href="/blog/tasse-costi-vendita-casa-napoli-2026">tasse e costi</a>.
             </p>
             <p className="v-testo">
-              Con <a href="/zero-vincoli-60">Zero Vincoli 60</a>, riservata ai primi 100 clienti e agli immobili idonei, dopo 60 giorni puoi recedere dall'incarico senza penali se non sei soddisfatto del servizio o se non abbiamo svolto le attività previste. Non è una garanzia di vendita in 60 giorni.
+              Con <a href="/zero-vincoli-60">Zero Vincoli 60</a>, riservata ai primi 100 clienti a partire dal 3 dicembre 2026 e agli immobili idonei, dopo 60 giorni puoi recedere dall'incarico senza penali se non sei soddisfatto del servizio o se non abbiamo svolto le attività previste. Non è una garanzia di vendita in 60 giorni.
             </p>
           </div>
         </section>
@@ -313,14 +313,14 @@ export default function AgenziaImmobiliareVomeroNapoli() {
               Il valore dipende dalla strada, ma anche da piano, ascensore, affaccio, stato e documenti. Per questo partiamo dai prezzi a cui le case sono state davvero vendute, non da quelli richiesti negli annunci.
             </p>
             <table className="v-tab">
-              <caption>Prezzi reali di vendita in tre strade del Vomero</caption>
+              <caption>Prezzi reali di vendita in tre strade del Vomero, ultimi 24 mesi</caption>
               <thead><tr><th scope="col">Strada</th><th scope="col">Valore ricorrente</th><th scope="col">Valore più alto</th></tr></thead>
               <tbody>
                 {PREZZI.map(([via, tipico, massimo]) => <tr key={via}><th scope="row">{via}</th><td>{tipico}</td><td>{massimo}</td></tr>)}
               </tbody>
             </table>
             <p className="v-nota">
-              Fonte: elaborazione FondoCasa Hub sui prezzi reali di vendita, consultabili anche attraverso i servizi dell'Agenzia delle Entrate. Non sono quotazioni OMI né prezzi di annunci. Sono valori indicativi: non sostituiscono la valutazione del singolo immobile e non sono una promessa di prezzo.
+              Fonte: elaborazione FondoCasa Hub sui prezzi reali di vendita degli ultimi 24 mesi, consultabili anche attraverso i servizi dell'Agenzia delle Entrate. Non sono quotazioni OMI né prezzi di annunci. Sono valori indicativi: non sostituiscono la valutazione del singolo immobile e non sono una promessa di prezzo.
             </p>
             <p className="v-testo">
               La valutazione è gratuita. Puoi iniziare da qui sotto oppure dalla pagina <a href="/valuta-il-tuo-immobile">Valuta il tuo immobile</a>. Per capire il metodo, leggi <a href="/blog/valutazione-immobile-napoli">come si valuta una casa a Napoli</a>.

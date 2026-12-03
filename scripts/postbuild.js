@@ -67,7 +67,7 @@ const PAGE_META = {
   },
   'aste-immobiliari-napoli': {
     title: 'Aste Immobiliari Napoli: Assistenza Completa | FondoCasa Hub',
-    desc: "Compra casa all'asta a Napoli senza rischi: selezioniamo l'immobile giusto e, con il team legale, ti seguiamo fino all'aggiudicazione, anche con mutuo.",
+    desc: "Vuoi comprare casa all'asta a Napoli? Ti aiutiamo a scegliere l'immobile, leggere perizia e avviso, verificare il mutuo e preparare l'offerta.",
     canonical: 'https://www.fondocasahub.com/aste-immobiliari-napoli'
   },
   'ristruttura-e-rivendi': {

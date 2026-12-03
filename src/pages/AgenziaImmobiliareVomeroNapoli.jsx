@@ -10,7 +10,7 @@ import { ORG_REF, WEBSITE_ID, SITE, TEAM, FAMIGLIE_ASSISTITE, ANNO_INIZIO_TITOLA
  *
  * Regole dei contenuti:
  *  - servizi per chi vende, 15 giorni, zone e origine dei prezzi: confermati dal
- *    titolare il 3/12/2026. Periodo dei prezzi: ultimi 24 mesi (confermato). Numero di vendite: DA CONFERMARE;
+ *    titolare il 3/12/2026. Prezzi per strada: compravendite rilevate con euromq il 3/12/2026 (vedi PREZZI);
  *  - nessuna promessa di prezzo o di tempi di vendita, nessun costo o percentuale;
  *  - il 1999 è del titolare, non della società; mai "21 dipendenti";
  *  - territorio: fonti nel report/fase-2b-vomero-audit.md.
@@ -45,10 +45,13 @@ const MARKETING = [
   ["Open House e banca dati", "Promozione dell'Open House e chiamate agli acquirenti prequalificati"],
 ];
 
+// Compravendite di appartamenti (A/2 e A/3) rilevate con euromq il 3/12/2026, atti da gennaio 2025 a settembre 2026.
+// Area: la strada e i palazzi vicini. Valore centrale = mediana dei €/mq; importi arrotondati alla decina.
+// Colonne: strada, vendite 2025, vendite 2026, valore centrale, dal più basso al più alto.
 const PREZZI = [
-  ["Piazza Vanvitelli", "4.450 €/mq", "5.400 €/mq"],
-  ["Via Luca Giordano", "4.724 €/mq", "5.384 €/mq"],
-  ["Via Cilea", "3.800 €/mq", "4.300 €/mq"],
+  ["Piazza Vanvitelli", 9, 3, "4.480 €/mq", "2.800 – 6.480 €/mq"],
+  ["Via Luca Giordano", 6, 5, "5.000 €/mq", "3.830 – 6.670 €/mq"],
+  ["Via Cilea", 6, 11, "4.200 €/mq", "2.780 – 5.420 €/mq"],
 ];
 
 // Agenzia delle Entrate, OMI, Statistiche regionali 2026 Campania, tabella 23 (NTN 2025 e variazione sul 2024).
@@ -321,14 +324,14 @@ export default function AgenziaImmobiliareVomeroNapoli() {
               Il valore dipende dalla strada, ma anche da piano, ascensore, affaccio, stato e documenti. Per questo partiamo dai prezzi a cui le case sono state davvero vendute, non da quelli richiesti negli annunci.
             </p>
             <table className="v-tab">
-              <caption>Prezzi reali di vendita in tre strade del Vomero, ultimi 24 mesi</caption>
-              <thead><tr><th scope="col">Strada</th><th scope="col">Valore ricorrente</th><th scope="col">Valore più alto</th></tr></thead>
+              <caption>Appartamenti venduti in tre strade del Vomero e nei palazzi vicini, da gennaio 2025 a settembre 2026</caption>
+              <thead><tr><th scope="col">Strada</th><th scope="col">Vendite rilevate</th><th scope="col">Valore centrale</th><th scope="col">Dal più basso al più alto</th></tr></thead>
               <tbody>
-                {PREZZI.map(([via, tipico, massimo]) => <tr key={via}><th scope="row">{via}</th><td>{tipico}</td><td>{massimo}</td></tr>)}
+                {PREZZI.map(([via, v2025, v2026, centrale, intervallo]) => <tr key={via}><th scope="row">{via}</th><td>{`${v2025} nel 2025, ${v2026} nel 2026`}</td><td>{centrale}</td><td>{intervallo}</td></tr>)}
               </tbody>
             </table>
             <p className="v-nota">
-              Fonte: elaborazione FondoCasa Hub sui prezzi reali di vendita degli ultimi 24 mesi, consultabili anche attraverso i servizi dell'Agenzia delle Entrate. Non sono quotazioni OMI né prezzi di annunci. Sono valori indicativi: non sostituiscono la valutazione del singolo immobile e non sono una promessa di prezzo.
+              Fonte: elaborazione FondoCasa Hub su 40 compravendite rilevate con il servizio euromq il 3 dicembre 2026. È un campione e può non comprendere tutte le vendite: gli ultimi mesi possono essere incompleti. Il valore centrale è quello che divide a metà le vendite: metà sopra, metà sotto. Non sono quotazioni OMI né prezzi di annunci e non sono vendite concluse da FondoCasa Hub. Sono valori indicativi: non sostituiscono la valutazione del singolo immobile e non sono una promessa di prezzo.
             </p>
             <h3 style={{ marginTop: 40 }}>Quante case si vendono al Vomero</h3>
             <table className="v-tab">

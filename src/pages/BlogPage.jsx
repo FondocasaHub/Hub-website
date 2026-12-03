@@ -398,7 +398,7 @@ export const ARTICLES = [
 
       <h3>Domande frequenti</h3>
       <p><strong>Quanto tempo ci vuole a vendere una casa a Napoli?</strong><br/>Dipende da prezzo, zona, condizioni dell'immobile e documenti. Un prezzo realistico e una documentazione completa aumentano le probabilità di vendere prima. Nessuna agenzia può garantire una data.</p>
-      <p><strong>Posso vendere senza agenzia?</strong><br/>Sì, ma le statistiche mostrano che le case vendute senza agente impiegano 3 volte più a lungo e spesso finiscono per meno soldi (perché l'agente dell'acquirente negozia con più forza quando il venditore è non professionista).</p>
+      <p><strong>Posso vendere senza agenzia?</strong><br/>Sì. In quel caso valutazione, documenti, visite e trattativa restano a tuo carico. Trovi vantaggi e rischi nell'articolo su come <a href="/blog/vendere-casa-senza-agenzia-napoli">vendere casa senza agenzia a Napoli</a>.</p>
       <p><strong>Che documenti devo avere?</strong><br/>Leggi la sezione Fase 3. Se manca anche uno, risolvi prima.</p>
       <p><strong>Se ho una casa con difformità catastale, posso venderla?</strong><br/>Sì, ma sarà più complicato e potrai vendere solo a chi non ha bisogno di mutuo (contanti). Meglio regularizzarla prima se è semplice.</p>
 
@@ -628,7 +628,7 @@ export const ARTICLES = [
       <p>Quando parli con un agente, fai queste domande:</p>
       <ol>
         <li><strong>"Quante case avete venduto nel mio quartiere negli ultimi 12 mesi?"</strong> → Vuoi sentire numeri concreti, non "molte".</li>
-        <li><strong>"Qual è il tempo medio di vendita per case come la mia?"</strong> → Deve darti un range (45-90 giorni se ben prezzata).</li>
+        <li><strong>"Qual è il tempo medio di vendita per case come la mia?"</strong> → Deve dirti su quante vendite e su quale periodo si basa la sua risposta.</li>
         <li><strong>"Come determinate il prezzo di un immobile?"</strong> → Se dicono "al feeling" o "decidiamo noi", passa oltre. Deve basarsi su comparabili recenti.</li>
         <li><strong>"Come vi comunico feedback durante il processo?"</strong> → Devono offrire comunicazione frequente (almeno settimanale).</li>
         <li><strong>"Se la casa non si vende entro 90 giorni, qual è il piano B?"</strong> → Se non hanno un piano B, non sono professionisti.</li>

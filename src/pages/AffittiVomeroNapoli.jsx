@@ -9,6 +9,10 @@ import NavLink from '../components/NavLink';
 // nessuna gestione continuativa (incasso canoni, manutenzioni); la registrazione
 // del contratto è un servizio a pagamento a parte. Locazioni residenziali e
 // commerciali (titolare, 2/12/2026); affitti brevi/turistici non citati.
+// Protezione Affitti di Domeo: citata su richiesta del titolare (3/12/2026),
+// solo per le locazioni abitative e "nei limiti e alle condizioni del contratto".
+// Non scrivere costi, massimali, mensilità, copertura dello sfitto o garanzie
+// assolute. Statistiche: ogni numero con fonte e anno (vedi DATI_AFFITTI).
 // Nessun form nuovo: le CTA portano a /contatti, al telefono e a WhatsApp,
 // così endpoint e automazioni esistenti restano invariati.
 
@@ -31,6 +35,19 @@ const ZONE = [
   ['soccavo', 'Soccavo'],
 ];
 
+// Ministero dell'Interno: file "dati 2025" pubblicato il 6/10/2026. La colonna
+// ufficiale è "Morosità / altra causa": non abbreviarla in "morosità".
+// Italia 26.632 su 37.122 (71,7%); provincia di Napoli 952 + 652 = 1.604 su 2.376.
+// Istat: tavola 6 dell'audizione del 6/9/2022, sole famiglie in affitto, anno 2021.
+const FONTE_INTERNO = 'https://ucs.interno.gov.it/it/le-statistiche/le-indagini/territorio/procedure-di-rilascio-di-immobili-ad-uso-abitativo';
+const FONTE_ISTAT = 'https://www.istat.it/it/files/2022/09/Istat-Audizione-Politiche-per-la-Casa_06_09_22.pdf';
+
+const DATI_AFFITTI = [
+  { n: '9,4%', t: "delle famiglie in affitto in Italia è stato in arretrato con l'affitto almeno una volta nell'anno", f: 'Istat, anno 2021' },
+  { n: '26.632', t: 'provvedimenti di sfratto in Italia per «morosità o altra causa», su 37.122 in totale', f: "Ministero dell'Interno, anno 2025" },
+  { n: '1.604', t: 'provvedimenti di sfratto in provincia di Napoli per «morosità o altra causa», su 2.376 in totale', f: "Ministero dell'Interno, anno 2025" },
+];
+
 const FAQ = [
   {
     q: 'Come posso affittare casa al Vomero?',
@@ -43,6 +60,10 @@ const FAQ = [
   {
     q: "Come si organizza la ricerca di un inquilino?",
     a: "Si parte dalla presentazione dell'immobile: descrizione accurata, foto e pubblicazione sui canali dell'agenzia. Raccogliamo le richieste, organizziamo le visite e mettiamo a disposizione del proprietario le informazioni e i documenti che le persone interessate forniscono, perché sia il proprietario a scegliere l'inquilino.",
+  },
+  {
+    q: "Cosa succede se l'inquilino non paga l'affitto?",
+    a: "Il proprietario può rivolgersi a un avvocato per chiedere al giudice lo sfratto per morosità. Per le locazioni abitative esiste anche Protezione Affitti, un servizio di Domeo Italia Srl che prevede la protezione del canone e degli oneri accessori e l'assistenza legale, nei limiti e alle condizioni del contratto. Va valutato prima di firmare, perché il contratto di locazione deve rispettare alcuni requisiti.",
   },
   {
     q: 'Come posso affidare il mio immobile?',
@@ -141,6 +162,36 @@ export default function AffittiVomeroNapoli({ navigate, colors }) {
             <li>su richiesta, registrazione del contratto presso l'Agenzia delle Entrate, come servizio a pagamento a parte.</li>
           </ul>
           <p style={testo}>La scelta dell'inquilino e le condizioni del contratto restano sempre del proprietario. Il nostro lavoro si conclude con la firma (e, se richiesta, la registrazione) del contratto: non offriamo la gestione continuativa dell'immobile, come l'incasso dei canoni o le manutenzioni.</p>
+        </section>
+
+        <section style={{ ...sezione, paddingTop: 0 }} id="protezione-affitti">
+          <h2 style={h2}>E se l'inquilino non paga? Protezione Affitti</h2>
+          <p style={testo}>È una delle prime domande di chi affitta casa. I dati ufficiali aiutano a farsi un'idea:</p>
+          <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 16px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16 }}>
+            {DATI_AFFITTI.map((d) => (
+              <li key={d.n} style={{ background: 'white', borderTop: `3px solid ${GOLD}`, borderRadius: 4, padding: '22px 20px' }}>
+                <strong style={{ display: 'block', fontSize: 34, lineHeight: 1.1, color: NAVY, fontFamily: 'Jost', marginBottom: 10 }}>{d.n}</strong>
+                <span style={{ display: 'block', fontSize: 15, lineHeight: 1.6, color: '#333', marginBottom: 10 }}>{d.t}</span>
+                <span style={{ display: 'block', fontSize: 13, color: '#666' }}>{d.f}</span>
+              </li>
+            ))}
+          </ul>
+          <p style={{ ...testo, fontSize: 14, color: '#666', marginBottom: 28 }}>
+            Fonti: <a href={FONTE_ISTAT} target="_blank" rel="noopener noreferrer" style={link}>Istat, audizione sulle politiche per la casa</a> (6 settembre 2022, tavola 6) e{' '}
+            <a href={FONTE_INTERNO} target="_blank" rel="noopener noreferrer" style={link}>Ministero dell'Interno, procedure di rilascio di immobili ad uso abitativo</a> (edizione 2026). I provvedimenti di sfratto non indicano quanti inquilini pagano in ritardo; nel 2025 il totale nazionale è sceso del 7,56% rispetto al 2024.
+          </p>
+          <p style={testo}>
+            Per questo, se affitti un'abitazione, possiamo presentarti <strong>Protezione Affitti</strong>, il servizio di Domeo Italia Srl che prevede la protezione del canone e degli oneri accessori e l'assistenza legale, nei limiti e alle condizioni del contratto.
+          </p>
+          <p style={testo}>Per aderire, il contratto di locazione deve rispettare alcuni requisiti. Tra questi:</p>
+          <ul style={lista}>
+            <li>canone pagato in rate mensili anticipate, con addebito diretto tramite Domeo;</li>
+            <li>preavviso dell'inquilino non superiore a tre mesi;</li>
+            <li>una clausola specifica sul mancato pagamento del canone.</li>
+          </ul>
+          <p style={testo}>
+            Conviene quindi parlarne prima di firmare. Il servizio è facoltativo, è fornito da Domeo e non riguarda i locali commerciali: condizioni, costi e limiti sono quelli indicati nel suo contratto. <NavLink to="contatti" navigate={navigate} style={link}>Chiedici informazioni su Protezione Affitti</NavLink>.
+          </p>
         </section>
 
         <section style={{ background: NAVY, color: CREAM, padding: '60px 20px' }}>

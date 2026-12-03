@@ -52,7 +52,7 @@ export default function AgenziaImmobiliareFuorigrottaNapoli() {
         "Per chi vende casa a Fuorigrotta, la preparazione documentale riguarda soprattutto la conformità catastale degli edifici del dopoguerra, spesso oggetto nel tempo di piccole modifiche interne. Un immobile con carte in ordine e un prezzo allineato al mercato si posiziona meglio rispetto alla concorrenza di annunci nella stessa zona, particolarmente numerosi vista l'estensione del quartiere.",
       ]}
       priceTableTitle="Valori del venduto per zona"
-      priceTableNote="Valori indicativi, in corso di aggiornamento. Non sostituiscono la valutazione del singolo immobile: per una stima riferita al tuo serve un sopralluogo."
+      priceTableNote="Fonte: euromq. Valori indicativi, pubblicati qui ad agosto 2026 e in corso di aggiornamento. Non sostituiscono la valutazione del singolo immobile: per una stima riferita al tuo serve un sopralluogo."
       priceTable={[
         { via: "Piazzale Tecchio (zona stadio Maradona)", tipico: "2.900 €/mq", massimo: "3.200 €/mq" },
         { via: "Via Giulio Cesare", tipico: "2.866 €/mq", massimo: "3.166 €/mq" },
@@ -61,7 +61,7 @@ export default function AgenziaImmobiliareFuorigrottaNapoli() {
       faq={[
         {
           q: "Quanto vale un appartamento a Fuorigrotta?",
-          a: "Fuorigrotta è generalmente più accessibile rispetto a Vomero, Chiaia e Posillipo. Come valori indicativi, in piazzale Tecchio siamo intorno a 2.900 €/mq con punte fino a 3.200, in via Giulio Cesare intorno a 2.866 €/mq con punte fino a 3.166, in via Consalvo intorno a 2.500 €/mq con punte fino a 3.100. Richiedi una valutazione gratuita per una stima riferita al tuo immobile.",
+          a: "Fuorigrotta è generalmente più accessibile rispetto a Vomero, Chiaia e Posillipo. Secondo i dati euromq, come valori indicativi, in piazzale Tecchio siamo intorno a 2.900 €/mq con punte fino a 3.200, in via Giulio Cesare intorno a 2.866 €/mq con punte fino a 3.166, in via Consalvo intorno a 2.500 €/mq con punte fino a 3.100. Richiedi una valutazione gratuita per una stima riferita al tuo immobile.",
         },
         {
           q: "Fuorigrotta è una buona zona per investire in affitto?",

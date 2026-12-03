@@ -52,7 +52,7 @@ export default function AgenziaImmobiliareChiaiaNapoli() {
         "Per chi vende un immobile a Chiaia, la documentazione storica dell'edificio richiede spesso un'attenzione particolare, trattandosi in molti casi di palazzi vincolati o con vincoli paesaggistici legati alla vicinanza al lungomare. Un'agenzia con esperienza specifica nella gestione di questi aspetti riduce i tempi di due diligence e protegge sia il venditore sia l'acquirente da sorprese in fase di rogito.",
       ]}
       priceTableTitle="Valori del venduto per strada"
-      priceTableNote="Valori indicativi, in corso di aggiornamento. Non sostituiscono la valutazione del singolo immobile: per una stima riferita al tuo serve un sopralluogo."
+      priceTableNote="Fonte: euromq. Valori indicativi, pubblicati qui ad agosto 2026 e in corso di aggiornamento. Non sostituiscono la valutazione del singolo immobile: per una stima riferita al tuo serve un sopralluogo."
       priceTable={[
         { via: "Via dei Mille", tipico: "4.802 €/mq", massimo: "7.153 €/mq" },
         { via: "Piazza dei Martiri", tipico: "4.500 €/mq", massimo: "6.000 €/mq" },
@@ -61,7 +61,7 @@ export default function AgenziaImmobiliareChiaiaNapoli() {
       faq={[
         {
           q: "Quanto vale un appartamento a Chiaia?",
-          a: "Dipende molto dalla strada, dalla vista e dal piano. Come valori indicativi, in via dei Mille siamo intorno a 4.802 €/mq con punte fino a 7.153, in piazza dei Martiri intorno a 4.500 €/mq con punte fino a 6.000, in via Mergellina intorno a 4.293 €/mq con punte fino a 5.862. Richiedi una valutazione gratuita per una stima riferita al tuo immobile.",
+          a: "Dipende molto dalla strada, dalla vista e dal piano. Secondo i dati euromq, come valori indicativi, in via dei Mille siamo intorno a 4.802 €/mq con punte fino a 7.153, in piazza dei Martiri intorno a 4.500 €/mq con punte fino a 6.000, in via Mergellina intorno a 4.293 €/mq con punte fino a 5.862. Richiedi una valutazione gratuita per una stima riferita al tuo immobile.",
         },
         {
           q: "Qual è la differenza tra Chiaia e Riviera di Chiaia?",

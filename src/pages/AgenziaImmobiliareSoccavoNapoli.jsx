@@ -52,7 +52,7 @@ export default function AgenziaImmobiliareSoccavoNapoli() {
         "Per chi vende a Soccavo la variabile decisiva è quasi sempre lo stato dell'immobile e del condominio: appartamenti ristrutturati, piani alti serviti da ascensore e stabili con parti comuni in ordine si collocano vicino alle punte massime, mentre gli immobili da rimettere a nuovo restano nella fascia bassa. Prima di definire il prezzo verifichiamo sempre conformità catastale e urbanistica, così da non trovarci sorprese quando la trattativa è già avviata.",
       ]}
       priceTableTitle="Valori del venduto per strada"
-      priceTableNote="Valori indicativi, in corso di aggiornamento. Non sostituiscono la valutazione del singolo immobile: per una stima riferita al tuo serve un sopralluogo."
+      priceTableNote="Fonte: euromq. Valori indicativi, pubblicati qui ad agosto 2026 e in corso di aggiornamento. Non sostituiscono la valutazione del singolo immobile: per una stima riferita al tuo serve un sopralluogo."
       priceTable={[
         { via: "Via dell'Epomeo", tipico: "2.365 €/mq", massimo: "2.765 €/mq" },
         { via: "Via Piave", tipico: "2.100 €/mq", massimo: "2.700 €/mq" },
@@ -61,7 +61,7 @@ export default function AgenziaImmobiliareSoccavoNapoli() {
       faq={[
         {
           q: "Quanto vale un appartamento a Soccavo?",
-          a: "Dipende dalla strada e dallo stato dell'immobile. Come valori indicativi, in via dell'Epomeo siamo intorno a 2.365 €/mq con punte fino a 2.765, in via Piave intorno a 2.100 €/mq con punte fino a 2.700, in via Giustiniano intorno a 1.979 €/mq con punte fino a 2.379. Per una stima sul tuo immobile serve un sopralluogo: richiedi una valutazione gratuita.",
+          a: "Dipende dalla strada e dallo stato dell'immobile. Secondo i dati euromq, come valori indicativi, in via dell'Epomeo siamo intorno a 2.365 €/mq con punte fino a 2.765, in via Piave intorno a 2.100 €/mq con punte fino a 2.700, in via Giustiniano intorno a 1.979 €/mq con punte fino a 2.379. Per una stima sul tuo immobile serve un sopralluogo: richiedi una valutazione gratuita.",
         },
         {
           q: "Conviene comprare casa a Soccavo?",

@@ -325,6 +325,9 @@ export default function AgenziaImmobiliareVomeroNapoli() {
             <p className="v-nota">
               {NOTA_PREZZI}
             </p>
+            <p className="v-testo">
+              Vuoi il dettaglio per superficie e il confronto con le quotazioni ufficiali? Leggi <a href="/hub24/prezzi-case-vomero">i prezzi delle case al Vomero su HUB 24</a>.
+            </p>
             <h3 style={{ marginTop: 40 }}>Quante case si vendono al Vomero</h3>
             <table className="v-tab">
               <caption>Abitazioni vendute nel 2025 nelle zone del Vomero e dintorni</caption>

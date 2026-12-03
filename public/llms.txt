@@ -35,6 +35,10 @@ Ragione sociale: FC Punto Hub Srl, P.IVA 01924140096.
 - [Centro Storico](https://www.fondocasahub.com/agenzia-immobiliare-centro-storico-napoli)
 - [Soccavo](https://www.fondocasahub.com/agenzia-immobiliare-soccavo-napoli)
 
+## Prezzi delle case per quartiere
+
+- [Prezzi delle case al Vomero](https://www.fondocasahub.com/hub24/prezzi-case-vomero): prezzi di vendita reali in tre strade del Vomero e nei palazzi vicini, su 40 compravendite di appartamenti da gennaio 2025 a settembre 2026 (elaborazione FondoCasa Hub su dati euromq rilevati il 3 dicembre 2026). Valore centrale 4.360 €/mq; piazza Vanvitelli 4.480, via Luca Giordano 5.000, via Cilea 4.200. Con quotazioni OMI e numero di vendite per zona. È un campione, non una promessa di prezzo.
+
 ## Chi siamo
 
 - [Chi siamo](https://www.fondocasahub.com/chi-siamo): il team di 21 professionisti e collaboratori guidato da Nicola Nigido (nel settore dal 1999) e i tre brand.

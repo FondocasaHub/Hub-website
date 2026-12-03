@@ -63,6 +63,10 @@
       "destination": "/hub24/prezzi-case-arenella.html"
     },
     {
+      "source": "/hub24/prezzi-case-chiaia",
+      "destination": "/hub24/prezzi-case-chiaia.html"
+    },
+    {
       "source": "/vendo",
       "destination": "/vendo/index.html"
     },

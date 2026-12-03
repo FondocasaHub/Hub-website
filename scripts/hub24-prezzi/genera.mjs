@@ -33,18 +33,20 @@ const strade = q.prezzi.map(([via, v25, v26, centrale, intervallo]) => {
   return { via, v25, v26, centrale, intervallo, med: num(centrale), min, max };
 });
 if (q.prezzi.reduce((t, r) => t + somma(r), 0) !== q.vendite) throw new Error("Le vendite per strada non fanno il totale");
-if (q.fasce.reduce((t, r) => t + r[1], 0) !== q.vendite) throw new Error("Le vendite per superficie non fanno il totale");
+if (q.fasce && q.fasce.reduce((t, r) => t + r[1], 0) !== q.vendite) throw new Error("Le vendite per superficie non fanno il totale");
 const alta = [...strade].sort((a, b) => b.med - a.med)[0];
 const elenco = strade.map((s) => `${s.via} ${s.centrale}`).join(", ").replace(/, ([^,]*)$/, " e $1");
 
 const TITLE = `Prezzi case ${q.nome}: €/mq delle vendite reali | HUB 24`;
-const DESC = `Quanto costa una casa ${q.alQuartiere}: ${q.vendite} vendite ${q.periodo}, valore centrale ${q.centrale} €/mq. Prezzi strada per strada e per superficie.`;
-const RISPOSTA = `Nelle ${q.vendite} vendite di appartamenti che abbiamo rilevato ${q.alQuartiere}, ${q.periodo}, il valore centrale è ${q.centrale} euro al metro quadro: metà delle case è stata venduta sopra e metà sotto.`;
+const DESC = q.descrizione || `Quanto costa una casa ${q.alQuartiere}: ${q.vendite} vendite ${q.periodo}, valore centrale ${q.centrale} €/mq. Prezzi strada per strada e per superficie.`;
+const RISPOSTA = q.risposta || `Nelle ${q.vendite} vendite di appartamenti che abbiamo rilevato ${q.alQuartiere}, ${q.periodo}, il valore centrale è ${q.centrale} euro al metro quadro: metà delle case è stata venduta sopra e metà sotto.`;
+
+const OMI_E = q.colonnaOmi ? "valori medi" : "intervalli";
 
 const FAQ = [
   [`Quanto costa al metro quadro una casa ${q.alQuartiere}?`, `${RISPOSTA} Per strada: ${elenco}. Sono valori indicativi: il prezzo di una casa dipende anche da piano, affaccio, stato e documenti.`],
   [`Qual è la strada più cara ${q.alQuartiere} tra quelle analizzate?`, q.faqStrada || `Nel nostro campione è ${alta.via}, con un valore centrale di ${alta.centrale} su ${alta.v25 + alta.v26} vendite. Abbiamo analizzato ${NUMERI[strade.length] || strade.length} strade con i palazzi vicini: non è una classifica di tutto il quartiere.`],
-  ["Perché i prezzi di vendita sono diversi da quelli degli annunci?", "L'annuncio riporta il prezzo richiesto dal proprietario. Il prezzo di vendita è quello scritto nell'atto, dopo la trattativa. Anche le quotazioni OMI sono un'altra cosa: sono intervalli per zona calcolati dall'Agenzia delle Entrate."],
+  ["Perché i prezzi di vendita sono diversi da quelli degli annunci?", "L'annuncio riporta il prezzo richiesto dal proprietario. Il prezzo di vendita è quello scritto nell'atto, dopo la trattativa. Anche le quotazioni OMI sono un'altra cosa: sono " + OMI_E + " per zona calcolati dall'Agenzia delle Entrate."],
   ["Posso usare questi valori per stabilire il prezzo della mia casa?", "Solo come primo riferimento. Nella stessa strada la differenza tra la vendita più bassa e la più alta è molto ampia. Per una valutazione servono un sopralluogo e il controllo dei documenti."],
   ["Quando escono i prezzi degli altri quartieri?", `${prima ? `La rubrica parte con il numero di HUB 24 di domenica ${it(q.uscita)}.` : `La rubrica è partita ${PARTENZA.dal} con il numero di HUB 24 di domenica ${it(PARTENZA.uscita)}.`} Ogni domenica è dedicata a un quartiere di Napoli. Per riceverla basta iscriversi gratis a HUB 24.`],
 ];
@@ -78,7 +80,8 @@ const ld = {
 
 // Grafico: per ogni strada la linea va dalla vendita più bassa alla più alta, il punto è il valore centrale.
 const [MIN, MAX] = q.scala || [2000, 7000];
-const TACCHE = Array.from({ length: (MAX - MIN) / 1000 + 1 }, (_, i) => MIN + i * 1000);
+const PASSO = q.passo || 1000;
+const TACCHE = Array.from({ length: (MAX - MIN) / PASSO + 1 }, (_, i) => MIN + i * PASSO);
 if (strade.some((s) => s.min < MIN || s.max > MAX)) throw new Error("Il grafico non contiene tutti i valori: allargare la scala");
 const x = (v) => (((v - MIN) / (MAX - MIN)) * 100).toFixed(2);
 const grafico = `<figure class="graf" aria-label="Dal valore più basso al più alto per strada, con il valore centrale">
@@ -196,7 +199,7 @@ ${css}
     ${conEtichette(tabStrade, ["Vendite 2025", "Vendite 2026", "Valore centrale", "Dal più basso al più alto"])}
     <p class="nota">${esc(q.notaPrezzi)}</p>
   </section>
-  <section>
+${q.fasce ? `  <section>
     <h2>Le case piccole costano di più al metro quadro?</h2>
     <p>${esc(q.testoFasce || "Nel nostro campione sì. Gli appartamenti fino a 80 mq hanno il valore centrale più alto, quelli oltre 120 mq il più basso. Il prezzo totale, invece, cresce con la superficie.")}</p>
     <div class="tbl"><table>
@@ -206,20 +209,20 @@ ${css}
     </table></div>
     <p class="nota">Con ${conE(q.fasce.map((r) => r[1]))} vendite per gruppo è un'indicazione, non una regola: contano anche strada, piano e stato della casa.</p>
   </section>
-  <section>
+` : ""}  <section>
     <h2>Vendite, quotazioni e annunci: perché i numeri sono diversi</h2>
     <p>Chi cerca i prezzi ${esc(q.delQuartiere)} trova cifre che non coincidono. Misurano tre cose diverse.</p>
     <div class="tre">
       <div><h3>Prezzi di vendita</h3><p>Quelli scritti negli atti. Sono i ${q.centrale} €/mq di questa pagina, su ${q.vendite} vendite.</p></div>
-      <div><h3>Quotazioni OMI</h3><p>Intervalli per zona dell'Agenzia delle Entrate. Non sono il prezzo di una singola casa.</p></div>
+      <div><h3>Quotazioni OMI</h3><p>${OMI_E[0].toUpperCase() + OMI_E.slice(1)} per zona dell'Agenzia delle Entrate. Non sono il prezzo di una singola casa.</p></div>
       <div><h3>Prezzi degli annunci</h3><p>${q.annunci ? `Quanto chiede chi vende: ${q.annunci.valore} €/mq a ${q.annunci.mese} secondo Immobiliare.it, <a href="${q.annunci.file}">citato in HUB 24 n. ${q.annunci.numero}</a>.` : "Quanto chiede chi vende, prima della trattativa. Il prezzo scritto nell'atto può essere diverso."}</p></div>
     </div>
     ${conEtichette(`<div class="tbl"><table>
       <caption>${esc(q.titoloOmi || `Quotazioni ufficiali e numero di vendite nelle zone ${q.delQuartiere} e dintorni`)}</caption>
-      <thead><tr><th scope="col">Zona dell'Agenzia delle Entrate</th><th scope="col">Quotazione, 1° semestre 2026</th><th scope="col">Abitazioni vendute nel 2025</th></tr></thead>
+      <thead><tr><th scope="col">Zona dell'Agenzia delle Entrate</th><th scope="col">${q.colonnaOmi || "Quotazione, 1° semestre 2026"}</th><th scope="col">Abitazioni vendute nel 2025</th></tr></thead>
       <tbody>${q.omi.map(([z, v, n]) => `<tr><th scope="row">${esc(z)}</th><td>${esc(v)}</td><td>${esc(n)}</td></tr>`).join("")}</tbody>
     </table></div>`, ["Quotazione", "Vendute nel 2025"])}
-    <p class="nota">Fonte: Agenzia delle Entrate, Osservatorio del Mercato Immobiliare: <a href="https://www1.agenziaentrate.gov.it/servizi/Consultazione/ricerca.htm" rel="noopener">quotazioni del 1° semestre 2026</a> per abitazioni civili in stato normale e <a href="https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/omi/pubblicazioni/statistiche-regionali" rel="noopener">Statistiche regionali 2026 Campania</a>. Tra parentesi la variazione sul 2024. Le vendite sono transazioni normalizzate: mezza casa venduta conta 0,5. ${esc(q.notaOmi || "Le zone comprendono anche una parte dell'Arenella.")}</p>
+    <p class="nota">Fonte: Agenzia delle Entrate, Osservatorio del Mercato Immobiliare: ${q.fonteOmi || `<a href="https://www1.agenziaentrate.gov.it/servizi/Consultazione/ricerca.htm" rel="noopener">quotazioni del 1° semestre 2026</a> per abitazioni civili in stato normale e <a href="https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/omi/pubblicazioni/statistiche-regionali" rel="noopener">Statistiche regionali 2026 Campania</a>`}. Tra parentesi la variazione sul 2024. Le vendite sono transazioni normalizzate: mezza casa venduta conta 0,5. ${esc(q.notaOmi || "Le zone comprendono anche una parte dell'Arenella.")}</p>
   </section>
   <section>
     <h2>Che cosa significa per te</h2>
@@ -261,7 +264,7 @@ const blocco = `<!-- prezzi-quartieri:inizio (generato da scripts/hub24-prezzi/g
   <div class="grid">
     <article class="c7">
       <p class="kicker">${prima ? "Nuova rubrica" : "Ogni domenica un quartiere"}</p>
-      <h2>${esc(q.nome)}, ${q.centrale} euro al metro quadro: i prezzi di vendita strada per strada</h2>
+      <h2>${esc(q.titoloBlocco || `${q.nome}, ${q.centrale} euro al metro quadro: i prezzi di vendita strada per strada`)}</h2>
       <p>${esc(RISPOSTA)}</p>
       <div class="tbl"><table>
         <thead><tr><th>Strada e palazzi vicini</th><th>Vendite</th><th>Valore centrale</th></tr></thead>
@@ -273,7 +276,7 @@ const blocco = `<!-- prezzi-quartieri:inizio (generato da scripts/hub24-prezzi/g
       <div class="box">
         <h3>Ogni domenica un quartiere</h3>
         <p>${prima ? `Da oggi HUB 24 pubblica ogni settimana i prezzi di vendita di un quartiere di Napoli. Si comincia ${PARTENZA.dal}.` : `HUB 24 pubblica ogni settimana i prezzi di vendita di un quartiere di Napoli. Già usciti: ${conE(usciti.map(([n, s]) => `<a href="${SITE}/hub24/prezzi-case-${s}">${n}</a>`))}.`} Seguiranno ${conE(QUARTIERI.filter((r) => r[1] !== q.slug && !usciti.includes(r)).map(([n]) => n))}.</p>
-        <p><a href="${URL}"><strong>Tutti i prezzi ${esc(q.delQuartiere)}: intervalli, superfici e quotazioni ufficiali</strong></a></p>
+        <p><a href="${URL}"><strong>Tutti i prezzi ${esc(q.delQuartiere)}: intervalli${q.fasce ? ", superfici" : ""} e quotazioni ufficiali</strong></a></p>
       </div>
     </aside>
   </div>

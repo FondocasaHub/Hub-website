@@ -9,6 +9,11 @@
   },
   "redirects": [
     {
+      "source": "/Speciale-Costruttori-2026.pdf",
+      "destination": "/costruttori",
+      "permanent": false
+    },
+    {
       "source": "/30min",
       "destination": "https://calendly.com/fondocasahub",
       "permanent": false

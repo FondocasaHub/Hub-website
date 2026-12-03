@@ -1053,7 +1053,7 @@ export function HomePage({ navigate, colors }) {
               { title: "Cerchi casa a Napoli?", desc: "Comincia da qui e ti facciamo trovare l'immobile giusto, con il mutuo già pronto.", cta: "Comincia →", href: urlDiPagina("comincia"), action: () => navigate("comincia") },
               { title: "Vuoi conoscerci meglio?", desc: "Scopri chi siamo, il nostro team e perché 3.500 famiglie ci hanno scelto.", cta: "Chi siamo →", href: urlDiPagina("chi-siamo"), action: () => navigate("chi-siamo") },
               { title: "Vuoi lavorare con noi?", desc: "Ti formiamo, ti diamo gli strumenti, ti accompagniamo. Scopri la carriera in HUB.", cta: "Carriera →", href: urlDiPagina("carriera"), action: () => navigate("carriera") },
-              { title: "Sei un costruttore?", desc: "Divisione Cantieri: vendi il tuo cantiere in tutta Italia. Zero anticipo, zero rischio. Solo risultati. Metodo ZERCOSS.", cta: "Scopri il servizio →", href: urlDiPagina("costruttori"), action: () => navigate("costruttori"), gold: true }
+              { title: "Sei un costruttore?", desc: "Una divisione dedicata alla commercializzazione del tuo cantiere a Napoli e provincia, dall'analisi del progetto alla vendita delle unità.", cta: "Scopri il servizio →", href: urlDiPagina("costruttori"), action: () => navigate("costruttori"), gold: true }
             ].map((c, i) => {
               const Tag = c.href ? "a" : "div";
               return (
@@ -1124,22 +1124,20 @@ export function HomePage({ navigate, colors }) {
         </div>
       </section>
 
-      {/* BANNER DIVISIONE CANTIERI */}
+      {/* BANNER COSTRUTTORI */}
       <section style={{ padding: "80px 32px", background: NAVY }}>
         <div style={{ maxWidth: 1100, margin: "0 auto", display: "flex", flexWrap: "wrap", alignItems: "center", gap: 48, justifyContent: "space-between" }}>
-          <div style={{ flex: "1 1 480px" }}>
-            <div style={{ fontSize: 11, letterSpacing: 3, color: GOLD, textTransform: "uppercase", fontWeight: 600, marginBottom: 16 }}>Divisione Cantieri · Copertura Nazionale</div>
-            <h2 className="serif" style={{ fontSize: "clamp(1.8rem,3.5vw,2.8rem)", fontWeight: 700, color: "#F8F8F8", lineHeight: 1.2, marginBottom: 20 }}>
-              Sei un <em style={{ color: GOLD }}>costruttore</em>?<br />Vendiamo il tuo cantiere<br />in tutta Italia.
+          <div style={{ flex: "1 1 420px" }}>
+            <div style={{ fontSize: 11, letterSpacing: 3, color: GOLD, textTransform: "uppercase", fontWeight: 600, marginBottom: 16 }}>FondoCasa Hub Costruttori</div>
+            <h2 className="serif" style={{ fontSize: "clamp(1.7rem,3.2vw,2.5rem)", fontWeight: 700, color: "#F8F8F8", lineHeight: 1.2, marginBottom: 20, textTransform: "uppercase" }}>
+              Hai un cantiere da <span style={{ color: GOLD }}>commercializzare?</span>
             </h2>
-            <p style={{ fontSize: 15, color: "rgba(248,248,248,0.75)", lineHeight: 1.7, marginBottom: 28, maxWidth: 520 }}>
-              FondoCasa Hub – Divisione Cantieri affianca sviluppatori e costruttori su tutto il territorio nazionale. Marketing avanzato, prequalifica finanziaria degli acquirenti, gestione trattativa e rogito. <strong style={{ color: GOLD }}>Zero anticipo. Zero rischio. Solo risultati.</strong>
+            <p style={{ fontSize: 17, color: "#F8F8F8", lineHeight: 1.6, marginBottom: 16, maxWidth: 520 }}>
+              Il tuo progetto immobiliare merita una strategia di vendita dedicata.
             </p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBottom: 32 }}>
-              {["Zero anticipo", "Zero rischio", "Marketing avanzato", "Prequalifica mutuo", "Gestione rogito", "Copertura nazionale"].map(tag => (
-                <span key={tag} style={{ fontSize: 11, fontWeight: 600, letterSpacing: 1.2, textTransform: "uppercase", color: GOLD, border: "1px solid rgba(201,168,76,0.35)", padding: "5px 12px", borderRadius: 2 }}>{tag}</span>
-              ))}
-            </div>
+            <p style={{ fontSize: 15, color: "rgba(248,248,248,0.75)", lineHeight: 1.7, marginBottom: 32, maxWidth: 520 }}>
+              FondoCasa Hub affianca imprese edili e costruttori nella commercializzazione di nuove iniziative immobiliari.
+            </p>
             <NavLink
               to="costruttori"
               navigate={navigate}
@@ -1147,21 +1145,26 @@ export function HomePage({ navigate, colors }) {
               onMouseEnter={e => e.currentTarget.style.background = "#E2C97E"}
               onMouseLeave={e => e.currentTarget.style.background = GOLD}
             >
-              Scopri la Divisione Cantieri →
+              Presenta il tuo progetto
             </NavLink>
           </div>
-          <div style={{ flex: "1 1 260px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
-            {[
-              { n: "0%", label: "Anticipo richiesto" },
-              { n: "1,5%", label: "Solo a rogito avvenuto" },
-              { n: "100%", label: "Gestione end-to-end" },
-              { n: "360°", label: "Marketing & finanza" },
-            ].map(s => (
-              <div key={s.n} style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(201,168,76,0.2)", borderRadius: 4, padding: "24px 16px", textAlign: "center" }}>
-                <div style={{ fontSize: "1.8rem", fontWeight: 700, color: GOLD, fontFamily: "'Playfair Display', serif" }}>{s.n}</div>
-                <div style={{ fontSize: 12, color: "rgba(248,248,248,0.6)", marginTop: 6, letterSpacing: 0.5 }}>{s.label}</div>
-              </div>
-            ))}
+          <div style={{ flex: "1 1 340px", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(201,168,76,0.2)", borderRadius: 4, padding: "32px 32px 24px" }}>
+            <p style={{ fontSize: 15, fontWeight: 600, color: GOLD, marginBottom: 12 }}>Mettiamo a disposizione:</p>
+            <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+              {[
+                "Analisi commerciale e posizionamento del progetto.",
+                "Strategie di marketing e promozione.",
+                "Produzione fotografica e video professionali.",
+                "Campagne pubblicitarie mirate.",
+                "Ricerca e gestione dei potenziali acquirenti.",
+                "Consulenza creditizia per i clienti interessati all'acquisto.",
+              ].map((v, i) => (
+                <li key={v} style={{ fontSize: 15, lineHeight: 1.5, color: "rgba(248,248,248,0.85)", padding: "12px 0", borderTop: i ? "1px solid rgba(201,168,76,0.15)" : "none" }}>{v}</li>
+              ))}
+            </ul>
+            <p style={{ fontSize: 15, lineHeight: 1.6, color: "#F8F8F8", borderTop: "1px solid rgba(201,168,76,0.35)", paddingTop: 18, marginTop: 8 }}>
+              Costruiamo insieme il percorso commerciale del tuo prossimo progetto.
+            </p>
           </div>
         </div>
       </section>
@@ -2565,7 +2568,7 @@ export function Footer({ navigate, colors }) {
               {[["consulente-mutuo-napoli", "Consulente mutuo"], ["aste-immobiliari-napoli", "Aste immobiliari"], ["ristruttura-e-rivendi", "Ristruttura e rivendi"]].map(([k, l]) => (
                 <a key={k} href={`/${k}`} onClick={(e) => { e.preventDefault(); navigate(k); }} style={{ display: "block", color: "inherit", textDecoration: "none" }}>{l}</a>
               ))}
-              <NavLink to="costruttori" navigate={navigate} style={{ display: "block", color: GOLD, fontWeight: 600 }}>Divisione Cantieri ↗</NavLink>
+              <NavLink to="costruttori" navigate={navigate} style={{ display: "block", color: GOLD, fontWeight: 600 }}>Costruttori ↗</NavLink>
             </div>
           </div>
         </div>

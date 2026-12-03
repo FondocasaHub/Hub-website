@@ -89,8 +89,8 @@ const PAGE_META = {
     robots: 'noindex, follow'
   },
   'costruttori': {
-    title: 'Vendi Immobili in Costruzione in Italia | FondoCasa Hub',
-    desc: 'Vendi appartamenti in costruzione in tutta Italia senza anticipo: FondoCasa Hub gestisce marketing, prequalifica acquirenti e rogito. Consulenza gratuita.',
+    title: 'Commercializzazione cantieri a Napoli | FondoCasa Hub',
+    desc: 'FondoCasa Hub Costruttori affianca imprese edili e sviluppatori a Napoli e provincia: analisi del progetto, marketing, vendita delle unità e supporto sul mutuo.',
     canonical: 'https://www.fondocasahub.com/costruttori'
   },
   'zero-vincoli-60': {

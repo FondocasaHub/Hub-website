@@ -5,7 +5,7 @@ import { Trappola, sembraBot } from './utils/antispam';
 import { ORG_REF, WEBSITE_ID } from './config/azienda';
 
 const FAQ_ZV60 = [
-  { q: "Chi può aderire a Zero Vincoli 60?", a: "La promozione è riservata ai primi 100 clienti, sempre previa verifica dell'idoneità dell'immobile in fase di valutazione. Le condizioni restano le stesse: 60 giorni per giudicare il nostro lavoro e recesso senza penali se non sei soddisfatto o se non abbiamo svolto le attività previste dal contratto." },
+  { q: "Chi può aderire a Zero Vincoli 60?", a: "La promozione è riservata ai primi 100 clienti che aderiscono a partire dal 3 dicembre 2026, se l'immobile ha le caratteristiche richieste: lo verifichiamo in fase di valutazione. Le condizioni restano le stesse: 60 giorni per giudicare il nostro lavoro e recesso senza penali se non sei soddisfatto o se non abbiamo svolto le attività previste dal contratto." },
   { q: "Cos'è Zero Vincoli 60?", a: "È un mandato in esclusiva di 6 mesi con una clausola di uscita anticipata. Nei primi 60 giorni dal lancio dell'annuncio seguiamo un piano di attività definito nel contratto: se al termine non sei soddisfatto del servizio, o se non abbiamo svolto tutte le attività previste, puoi recedere senza penali e senza costi." },
   { q: "Zero Vincoli 60 garantisce la vendita in 60 giorni?", a: "No, e non lo promettiamo. Nessuna agenzia seria può garantire una vendita entro una data: dipende dal mercato, dal prezzo e dall'immobile. Quello che garantiamo per iscritto è diverso e verificabile: l'applicazione completa del nostro metodo e del nostro processo, come da capitolato. Se non lo rispettiamo, o se il servizio non è all'altezza, dopo 60 giorni sei libero di andartene senza pagare nulla." },
   { q: "Cosa comprende il piano di attività dei primi 60 giorni?", a: "Verifica documentale dell'immobile prima della pubblicazione, valutazione basata sulle vendite reali della zona, servizio fotografico professionale, annuncio pubblicato sui principali portali e piano di promozione dedicato. Sono le attività che, se non svolte, ti danno diritto a recedere." },
@@ -58,7 +58,7 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
         "url": "https://www.fondocasahub.com/zero-vincoli-60",
         "provider": ORG_REF,
         "areaServed": [{ "@type": "City", "name": "Napoli" }, { "@type": "Place", "name": "Vomero" }, { "@type": "Place", "name": "Chiaia" }, { "@type": "Place", "name": "Posillipo" }],
-        "offers": { "@type": "Offer", "description": "Promozione riservata ai primi 100 clienti, previa verifica dell'idoneità dell'immobile", "areaServed": "Napoli" }
+        "offers": { "@type": "Offer", "description": "Promozione riservata ai primi 100 clienti a partire dal 3 dicembre 2026, previa verifica dell'idoneità dell'immobile", "validFrom": "2026-12-03", "areaServed": "Napoli" }
       },
       {
         "@context": "https://schema.org",
@@ -313,7 +313,7 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
             letterSpacing: '0.1em',
             marginBottom: 40,
           }}>
-            ◆ Promo esclusiva · Online only · Riservata ai primi 100 clienti ◆
+            ◆ Online only · Dal 3 dicembre 2026 · Primi 100 clienti ◆
           </div>
 
           {/* H1 */}
@@ -989,7 +989,7 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
             letterSpacing: '0.12em',
             marginBottom: 24,
           }}>
-            ZERO VINCOLI 60 · RISERVATA AI PRIMI 100 CLIENTI
+            ZERO VINCOLI 60 · DAL 3 DICEMBRE 2026 · PRIMI 100 CLIENTI
           </div>
           <h2 className="serif" style={{
             fontSize: 'clamp(32px, 5vw, 52px)',

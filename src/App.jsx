@@ -865,7 +865,7 @@ function PromoZeroVincoli() {
           borderRadius: 2,
           marginBottom: 28,
           fontWeight: 600,
-        }}>◆ Promo esclusiva · Riservata ai primi 100 clienti ◆</span>
+        }}>◆ Dal 3 dicembre 2026 · Primi 100 clienti ◆</span>
 
         <h2 className="serif" style={{
           fontSize: "3.2rem", fontWeight: 700, color: CREAM,

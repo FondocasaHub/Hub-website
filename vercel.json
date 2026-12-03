@@ -91,6 +91,14 @@
       "destination": "/resta-informato/pagina.html"
     },
     {
+      "source": "/recensione",
+      "destination": "/recensione/pagina.html"
+    },
+    {
+      "source": "/recensione/:collaboratore",
+      "destination": "/recensione/pagina.html"
+    },
+    {
       "source": "/",
       "destination": "/index.html"
     },

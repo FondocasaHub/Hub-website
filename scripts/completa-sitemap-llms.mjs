@@ -29,7 +29,7 @@ const log = (...a) => console.log("[sitemap-llms]", ...a);
 const warn = (...a) => console.warn("[sitemap-llms] ATTENZIONE:", ...a);
 
 // Pagine servite ma da non mettere in sitemap anche senza noindex nel file.
-const ESCLUSE = new Set(["/grazie", "/area-agenti", "/resta-informato", "/privacy", "/cookie", "/note-legali"]);
+const ESCLUSE = new Set(["/grazie", "/area-agenti", "/resta-informato", "/recensione", "/privacy", "/cookie", "/note-legali"]);
 
 const unesc = (s) =>
   s.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");

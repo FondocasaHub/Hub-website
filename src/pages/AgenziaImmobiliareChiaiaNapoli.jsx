@@ -1,4 +1,5 @@
 import QuartiereLandingPage from "../components/QuartiereLandingPage";
+import { PREZZI, TITOLO_PREZZI, NOTA_PREZZI } from "../utils/prezziChiaia";
 
 /*
  * Landing "agenzia immobiliare a Napoli, Chiaia".
@@ -47,25 +48,22 @@ export default function AgenziaImmobiliareChiaiaNapoli() {
       marketText={[
         "Chiaia è uno dei quartieri più prestigiosi e centrali di Napoli, affacciato sul lungomare e delimitato dalla Riviera di Chiaia, da via dei Mille e da Piazza dei Martiri. La sua posizione — a ridosso del mare, della Villa Comunale e a pochi passi dal centro storico e dal Vomero, con cui è collegata dalla funicolare di Chiaia — la rende una delle zone più richieste sia per chi cerca la residenza principale sia per chi investe in un immobile da valorizzare. La concentrazione di boutique, gallerie d'arte, ristoranti e uffici professionali ne fa anche uno dei quartieri più vivi durante la giornata, oltre che uno dei più eleganti della città.",
         "Il patrimonio immobiliare è in larga parte composto da palazzi signorili di fine Ottocento e primo Novecento, con soffitti alti, decorazioni d'epoca e affacci prestigiosi lungo strade come via Filangieri, via Carlo Poerio e i vicoli intorno a Piazza dei Martiri. Non mancano edifici più moderni, soprattutto verso Mergellina, mentre le zone di via Bisignano e via Belledonne alle Riviere, cuore della vita serale del quartiere, restano tra le più vivaci e frequentate della città. Molti di questi palazzi sono sottoposti a vincoli architettonici o di tutela, un aspetto che va sempre verificato prima di pianificare ristrutturazioni importanti.",
-        "Sul fronte dei prezzi, Chiaia è tradizionalmente una delle zone più costose di Napoli insieme a Posillipo: mediamente tra 4.000 e 7.000 €/mq. Gli immobili con vista mare o affaccio sulla Villa Comunale spuntano generalmente un premio significativo rispetto al resto del quartiere, così come i piani alti con terrazzo.",
+        "Sul fronte dei prezzi, a Chiaia una media sola dice poco: i valori cambiano molto da una strada all'altra e anche dentro la stessa strada. Contano il palazzo, il piano, l'ascensore, l'affaccio e lo stato della casa. Per questo partiamo dalle vendite strada per strada, che trovi nella tabella.",
         "La domanda arriva sia da acquirenti napoletani di fascia alta sia da chi investe in immobili da destinare alla locazione turistica o residenziale, vista la forte attrattività turistica e commerciale della zona. Prima di procedere con un investimento a scopo locativo è comunque opportuno verificare la normativa comunale e condominiale aggiornata, che negli ultimi anni ha introdotto vincoli più stringenti in diverse aree della città. Non mancano infine acquirenti stranieri, attratti dalla combinazione di centralità, mare e patrimonio storico che rende Chiaia difficilmente paragonabile ad altre zone della città.",
-        "Per chi vende un immobile a Chiaia, la documentazione storica dell'edificio richiede spesso un'attenzione particolare, trattandosi in molti casi di palazzi vincolati o con vincoli paesaggistici legati alla vicinanza al lungomare. Un'agenzia con esperienza specifica nella gestione di questi aspetti riduce i tempi di due diligence e protegge sia il venditore sia l'acquirente da sorprese in fase di rogito.",
+        "Per chi vende un immobile a Chiaia, la documentazione storica dell'edificio richiede spesso un'attenzione particolare, trattandosi in molti casi di palazzi vincolati o con vincoli paesaggistici legati alla vicinanza al lungomare. Per questo conviene controllare provenienza, planimetria, titoli edilizi e vincoli prima di pubblicare l'annuncio.",
       ]}
-      priceTableTitle="Valori del venduto per strada"
-      priceTableNote="Fonte: euromq. Valori indicativi, pubblicati qui ad agosto 2026 e in corso di aggiornamento. Non sostituiscono la valutazione del singolo immobile: per una stima riferita al tuo serve un sopralluogo."
-      priceTable={[
-        { via: "Via dei Mille", tipico: "4.802 €/mq", massimo: "7.153 €/mq" },
-        { via: "Piazza dei Martiri", tipico: "4.500 €/mq", massimo: "6.000 €/mq" },
-        { via: "Via Mergellina", tipico: "4.293 €/mq", massimo: "5.862 €/mq" },
-      ]}
+      priceTableTitle={TITOLO_PREZZI}
+      priceTableHeaders={["Valore centrale", "Dal più basso al più alto"]}
+      priceTableNote={<>{NOTA_PREZZI} Il dettaglio è in <a href="/hub24/prezzi-case-chiaia" style={{ color: "#C9A15A" }}>prezzi delle case a Chiaia su HUB 24</a>.</>}
+      priceTable={PREZZI.map(([via, , , centrale, intervallo]) => ({ via, tipico: centrale, massimo: intervallo }))}
       faq={[
         {
           q: "Quanto vale un appartamento a Chiaia?",
-          a: "Dipende molto dalla strada, dalla vista e dal piano. Secondo i dati euromq, come valori indicativi, in via dei Mille siamo intorno a 4.802 €/mq con punte fino a 7.153, in piazza dei Martiri intorno a 4.500 €/mq con punte fino a 6.000, in via Mergellina intorno a 4.293 €/mq con punte fino a 5.862. Richiedi una valutazione gratuita per una stima riferita al tuo immobile.",
+          a: "Dipende molto dalla strada. Nelle 21 vendite di appartamenti che abbiamo rilevato in tre strade di Chiaia e nei palazzi vicini, da gennaio 2025 a settembre 2026, il valore centrale è 5.820 €/mq in via dei Mille, 4.560 sulla Riviera di Chiaia e 2.930 in via Francesco Crispi. È un campione (fonte: elaborazione FondoCasa Hub su dati euromq, 3 dicembre 2026). Per la tua casa servono un sopralluogo e il controllo dei documenti.",
         },
         {
           q: "Qual è la differenza tra Chiaia e Riviera di Chiaia?",
-          a: "Chiaia è il quartiere nel suo complesso, mentre la Riviera di Chiaia è il viale che costeggia la Villa Comunale verso il mare: gli immobili su questo affaccio sono generalmente tra i più richiesti e costosi della zona.",
+          a: "Chiaia è il quartiere nel suo complesso, mentre la Riviera di Chiaia è il viale che costeggia la Villa Comunale verso il mare. Il valore di una casa sulla Riviera dipende molto dal palazzo, dal piano e dall'affaccio.",
         },
         {
           q: "Chiaia è adatta per un investimento locativo?",

@@ -17,6 +17,8 @@ Se non c'è un file con quella data, nel numero non si scrive nessun prezzo di q
 ## Aggiungere un quartiere
 1. Rilevare le compravendite (anno in corso e precedente, appartamenti) nelle strade scelte. Mai civici o nomi.
 2. Creare `quartieri/<slug>.mjs` sul modello di `vomero.mjs`. Valore centrale = mediana dei €/mq, arrotondata alla decina.
+   Facoltativi: `fasce` (si toglie se una fascia ha meno di 5 vendite), `descrizione`, `risposta`, `titoloBlocco`, `passo`,
+   `colonnaOmi`, `fonteOmi`. Esempio: `chiaia.mjs`.
 3. Lanciare lo script, rilanciarlo per i quartieri già pubblicati (aggiorna i link tra le pagine).
 4. Aggiungere il rewrite in `vercel.json`, la pagina in `public/sitemap.xml` e in `public/llms.txt`, il link nella landing del
    quartiere e nella sezione "I prezzi dei quartieri" di `public/hub24/index.html`.

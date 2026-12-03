@@ -1316,7 +1316,7 @@ const FAQS = [
   },
   {
     q: "Quanto tempo impiega HUB per vendere un immobile a Napoli?",
-    a: "I tempi di vendita dipendono dal quartiere, dal prezzo e dalle condizioni dell'immobile. Con il metodo HUB, grazie alla corretta valutazione iniziale e alla qualificazione degli acquirenti, i tempi medi si accorciano significativamente rispetto al mercato. Gli immobili correttamente prezzati e con documentazione in ordine trovano acquirente entro 60-90 giorni. Contattaci per una stima personalizzata basata sul tuo specifico immobile."
+    a: "I tempi di vendita dipendono dal quartiere, dal prezzo e dalle condizioni dell'immobile. Un prezzo in linea con le vendite reali della zona, i documenti in ordine e acquirenti già prequalificati aumentano le probabilità di vendere prima. Non promettiamo una data: lavoriamo su un piano di attività verificabile. Contattaci per una valutazione gratuita del tuo immobile."
   },
   {
     q: "HUB opera solo al Vomero o anche in altri quartieri di Napoli?",

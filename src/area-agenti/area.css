@@ -270,6 +270,13 @@ a { color: inherit; }
 .aa-com-anteprima { margin: 2px 0 0; color: var(--tenue); font-size: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .aa-nuova { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 10px; background: var(--gold); color: #fff; font-size: 11px; font-style: normal; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; vertical-align: 2px; }
 .aa-com-testo { white-space: pre-line; margin: 0 0 12px; }
+.aa-da-leggere { background: var(--navy); }
+.aa-ricevuta { margin-top: 16px; }
+.aa-ricevuta-ok { margin: 14px 0 0; color: var(--verde); font-weight: 600; }
+.aa-ricevuta-avviso { margin: 0 0 8px; font-weight: 600; }
+.aa-ricevute { margin-top: 10px; font-size: 14px; }
+.aa-ricevute summary { cursor: pointer; font-weight: 600; }
+.aa-ricevute p { margin: 6px 0 0; }
 .aa-com-attiva { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(193, 154, 91, 0.35); }
 .aa-com-allegati { display: flex; flex-wrap: wrap; gap: 8px; }
 .aa-chip { background: var(--cream); border: 1px solid var(--linea); border-radius: 20px; padding: 6px 14px; font-size: 14px; font-weight: 500; }

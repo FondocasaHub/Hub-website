@@ -137,7 +137,7 @@ export default function AreaApp() {
   let contenuto;
   switch (pagina) {
     case "documenti": contenuto = <Documenti vai={vai} isManager={isManager} />; break;
-    case "comunicazioni": contenuto = <PaginaComunicazioni />; break;
+    case "comunicazioni": contenuto = <PaginaComunicazioni profilo={profilo} />; break;
     case "accordo": contenuto = <PaginaAccordo profilo={profilo} />; break;
     // Stesso indirizzo per tutti: SM e Amministrazione vedono la gestione, il collaboratore il suo accordo da firmare
     case "accordi": contenuto = (isAdmin || (profilo.ruolo === "staff" && profilo.reparto === "amministrazione")) ? <GestioneAccordi profilo={profilo} /> : <PaginaAccordo profilo={profilo} />; break;
@@ -175,7 +175,7 @@ export default function AreaApp() {
       if (/^incarichi-ricerca\/\d+$/.test(pagina)) { contenuto = <SchedaIncaricoRicerca id={pagina.split("/")[1]} profilo={profilo} vai={vai} />; break; }
       if (/^compensi\/\d+$/.test(pagina)) { contenuto = <DettaglioReport id={pagina.split("/")[1]} profilo={profilo} vai={vai} />; break; }
       if (/^copioni\/[a-z0-9][a-z0-9-]{1,80}$/.test(pagina)) { contenuto = <SchedaCopione id={pagina.split("/")[1]} profilo={profilo} vai={vai} />; break; }
-      if (/^comunicazioni\/\d+$/.test(pagina)) { contenuto = <PaginaComunicazioni id={pagina.split("/")[1]} />; break; }
+      if (/^comunicazioni\/\d+$/.test(pagina)) { contenuto = <PaginaComunicazioni profilo={profilo} id={pagina.split("/")[1]} />; break; }
       if (/^richieste\/\d+$/.test(pagina)) { contenuto = <DettaglioRichiesta id={pagina.split("/")[1]} vai={vai} gestore={gestoreMarketing} />; break; }
       contenuto = <Home profilo={profilo} vai={vai} isManager={isManager} vedeUtility={vedeUtility} />;
   }

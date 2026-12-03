@@ -281,7 +281,7 @@ export const ARTICLES = [
       <p>Nulla fino al rogito. Nessuna spesa anticipata, nessun costo di attivazione, nessuna penale in caso di recesso nei termini. La provvigione si paga solo a vendita conclusa.</p>
 
       <h2>Chi può aderire</h2>
-      <p>L'accesso dipende dalle caratteristiche dell'immobile: non tutti rientrano. Lo verifichiamo durante la <a href="/comincia">valutazione gratuita</a> e te lo diciamo subito, prima di qualsiasi firma. Operiamo su Napoli e provincia, con sede in Via Pietro Mascagni 35 al Vomero; la fase iniziale si può gestire anche da remoto.</p>
+      <p>L'accesso dipende dall'immobile: non tutti rientrano. Il nostro team vendita valuta prezzo, condizioni manutentive, esposizione e zona. Lo facciamo durante la <a href="/comincia">valutazione gratuita</a> e te lo diciamo subito, prima di qualsiasi firma. Operiamo su Napoli e provincia, con sede in Via Pietro Mascagni 35 al Vomero; la fase iniziale si può gestire anche da remoto.</p>
 
       <h2>Come richiederla</h2>
       <p>Compila la richiesta su <a href="/zero-vincoli-60">/zero-vincoli-60</a> oppure chiamaci allo <a href="tel:+3908118653202">081 18653202</a> o scrivici su WhatsApp al <a href="https://wa.me/393924579047">392 457 9047</a>. La promozione è riservata ai primi 100 clienti a partire dal 3 dicembre 2026, per gli immobili idonei.</p>
@@ -313,7 +313,7 @@ export const ARTICLES = [
       <p>L'errore più comune è sopravvalutare la casa per "avere margine di trattativa". Non funziona così:</p>
       <ul>
         <li><strong>Un prezzo gonfiato allontana gli acquirenti reali</strong> dal primo annuncio. Le visite diminuiscono, la casa rimane in vendita più a lungo e alla fine la abbassi comunque.</li>
-        <li><strong>A Napoli, le case ben prezzate si vendono in 30-60 giorni.</strong> Le case sopravvalutate restano sul mercato 6-12 mesi, abbattendo ulteriormente il valore percepito.</li>
+        <li><strong>Una casa con il prezzo giusto tende a vendersi prima.</strong> Una casa sopravvalutata tende a restare più a lungo sul mercato, e questo può abbassarne il valore percepito.</li>
         <li><strong>Come calcolare il prezzo giusto:</strong> non usare annunci gonfiati sui portali. Usa comparabili recenti di vendite reali (negli ultimi 6 mesi) nella tua zona, in condizioni simili alla tua casa.</li>
       </ul>
       <p><strong>Consiglio:</strong> HUB offre valutazioni gratuite basate su dati reali di vendita nel tuo quartiere e nel tuo mese. Richiedi una stima senza impegno.</p>
@@ -397,7 +397,7 @@ export const ARTICLES = [
       <p><a href="/zero-vincoli-60">Zero Vincoli 60</a> è riservata ai primi 100 clienti a partire dal 3 dicembre 2026 e agli immobili idonei. Non garantiamo la vendita in 60 giorni, ma garantiamo l'applicazione completa del nostro metodo e del nostro processo, come da capitolato. Se al termine dei 60 giorni dal lancio dell'annuncio non sei soddisfatto del servizio, o se non abbiamo svolto tutte le attività previste, recedi senza penali e senza costi. Come funziona? Lo spieghiamo di persona.</p>
 
       <h3>Domande frequenti</h3>
-      <p><strong>Quanto tempo ci vuole a vendere una casa a Napoli?</strong><br/>In media, 45-90 giorni se il prezzo è realistico e la documentazione è completa. Sopravvalutate o con difetti: 6-12 mesi o più.</p>
+      <p><strong>Quanto tempo ci vuole a vendere una casa a Napoli?</strong><br/>Dipende da prezzo, zona, condizioni dell'immobile e documenti. Un prezzo realistico e una documentazione completa aumentano le probabilità di vendere prima. Nessuna agenzia può garantire una data.</p>
       <p><strong>Posso vendere senza agenzia?</strong><br/>Sì, ma le statistiche mostrano che le case vendute senza agente impiegano 3 volte più a lungo e spesso finiscono per meno soldi (perché l'agente dell'acquirente negozia con più forza quando il venditore è non professionista).</p>
       <p><strong>Che documenti devo avere?</strong><br/>Leggi la sezione Fase 3. Se manca anche uno, risolvi prima.</p>
       <p><strong>Se ho una casa con difformità catastale, posso venderla?</strong><br/>Sì, ma sarà più complicato e potrai vendere solo a chi non ha bisogno di mutuo (contanti). Meglio regularizzarla prima se è semplice.</p>

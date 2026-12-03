@@ -51,6 +51,14 @@ const PREZZI = [
   ["Via Cilea", "3.800 €/mq", "4.300 €/mq"],
 ];
 
+// Agenzia delle Entrate, OMI, Statistiche regionali 2026 Campania, tabella 23 (NTN 2025 e variazione sul 2024).
+// Per il 2026 l'Agenzia pubblica per ora solo il totale di Napoli: il dettaglio per zona va aggiunto quando esce.
+const VENDITE_2025 = [
+  ["San Martino, via Luca Giordano, via Scarlatti", "158", "+2,4%"],
+  ["Piazza Medaglie d'Oro, via Cilea, piazza Quattro Giornate", "283", "-6,0%"],
+  ["Vomero Alto, via Castellino, Parco Omodeo, via Fontana, via San Domenico", "546", "+8,5%"],
+];
+
 const AREE = [
   ["Piazza Vanvitelli, via Scarlatti e via Luca Giordano", "Il cuore commerciale del quartiere, con tratti pedonali e la stazione Vanvitelli della linea 1. Qui contano molto il piano, l'affaccio e lo stato dell'edificio."],
   ["San Martino", "La parte orientale, verso la Certosa e Castel Sant'Elmo. Vista e accessibilità possono cambiare da un palazzo all'altro: vanno valutate sul posto."],
@@ -163,7 +171,7 @@ const stili = `
   .v-root h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.65rem, 2.8vw, 2.4rem); font-weight: 700; line-height: 1.22; margin-bottom: 20px; }
   .v-root h3 { font-size: 1.08rem; font-weight: 600; line-height: 1.4; margin-bottom: 8px; }
   .v-testo { font-size: 1.05rem; line-height: 1.75; color: rgba(248,248,248,0.86); margin-bottom: 18px; max-width: 760px; }
-  .v-testo a, .v-dati a { color: #E2C97E; }
+  .v-testo a, .v-nota a, .v-dati a { color: #E2C97E; }
   .v-sez { padding: 84px 24px; }
   .v-sez-chiara { background: #16243a; }
   .v-in { max-width: 1120px; margin: 0 auto; }
@@ -321,6 +329,20 @@ export default function AgenziaImmobiliareVomeroNapoli() {
             </table>
             <p className="v-nota">
               Fonte: elaborazione FondoCasa Hub sui prezzi reali di vendita degli ultimi 24 mesi, consultabili anche attraverso i servizi dell'Agenzia delle Entrate. Non sono quotazioni OMI né prezzi di annunci. Sono valori indicativi: non sostituiscono la valutazione del singolo immobile e non sono una promessa di prezzo.
+            </p>
+            <h3 style={{ marginTop: 40 }}>Quante case si vendono al Vomero</h3>
+            <table className="v-tab">
+              <caption>Abitazioni vendute nel 2025 nelle zone del Vomero e dintorni</caption>
+              <thead><tr><th scope="col">Zona</th><th scope="col">Vendite 2025</th><th scope="col">Rispetto al 2024</th></tr></thead>
+              <tbody>
+                {VENDITE_2025.map(([zona, vendite, variazione]) => <tr key={zona}><th scope="row">{zona}</th><td>{vendite}</td><td>{variazione}</td></tr>)}
+              </tbody>
+            </table>
+            <p className="v-testo">
+              Nel 2026 i dati ufficiali per zona non sono ancora usciti. Per tutta Napoli, nei primi sei mesi dell'anno, le abitazioni vendute sono state 4.323: 2.087 nel primo trimestre e 2.236 nel secondo.
+            </p>
+            <p className="v-nota">
+              Fonte: Agenzia delle Entrate, Osservatorio del Mercato Immobiliare, <a href="https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/omi/pubblicazioni/statistiche-regionali" target="_blank" rel="noopener noreferrer">Statistiche regionali 2026 Campania</a> e <a href="https://www.agenziaentrate.gov.it/portale/statistiche-trimestrali-2026" target="_blank" rel="noopener noreferrer">statistiche trimestrali 2026</a>. Le vendite sono transazioni normalizzate: se si vende metà di una casa, conta 0,5. Le zone sono quelle dell'Agenzia e comprendono anche una parte dell'Arenella. Questi numeri riguardano tutto il mercato, non le vendite di FondoCasa Hub, e sono separati dai prezzi per strada qui sopra.
             </p>
             <p className="v-testo">
               La valutazione è gratuita. Puoi iniziare da qui sotto oppure dalla pagina <a href="/valuta-il-tuo-immobile">Valuta il tuo immobile</a>. Per capire il metodo, leggi <a href="/blog/valutazione-immobile-napoli">come si valuta una casa a Napoli</a>.

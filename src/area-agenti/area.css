@@ -804,3 +804,8 @@ a { color: inherit; }
 @media (max-width: 700px) { .aa-accordo-pdf { height: 60vh; } }
 .aa-accordo-budget { background: #F7F4EC; border: 1px solid #E6DFD2; border-radius: 8px; padding: 14px 16px; margin: 14px 0; }
 .aa-accordo-budget .aa-tabella td, .aa-accordo-budget .aa-tabella th { white-space: nowrap; }
+
+/* Richieste di recensione */
+.rr-riga { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; padding: 12px 0; border-top: 1px solid var(--linea); }
+.rr-riga small { display: block; color: var(--tenue); font-size: 13px; }
+.rr-anteprima { border-left: 3px solid var(--gold); background: var(--cream); padding: 12px 14px; margin: 16px 0; border-radius: 0 10px 10px 0; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }

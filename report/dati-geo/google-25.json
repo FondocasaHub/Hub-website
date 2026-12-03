@@ -1,0 +1,65 @@
+{
+ "piattaforma": "google",
+ "id": "25",
+ "domanda": "",
+ "data": "2026-12-02T10:35:21.117Z",
+ "condizioni": "browser integrato, senza login, hl=it gl=it, localita da IP (Lombardia)",
+ "panoramica_ai": true,
+ "testo": "Overview dell'AI\nPer comprare casa all'asta a Napoli \n[Inizio del testo evidenziato]\ndevi individuare l'immobile tramite i canali ufficiali del Tribunale di Napoli o il Portale delle Vendite Pubbliche, studiare la perizia, prenotare una visita con il custode giudiziario e presentare l'offerta (spesso telematica) versando la cauzione richiesta\n[Fine del testo evidenziato]\n. \nAste Florio\n +3\n1. Ricerca e analisi dell'immobile\nDove cercare: Controlla il Portale delle Vendite Pubbliche (PVP), il sito del Tribunale di Napoli e i portali autorizzati per le aste giudiziarie (come Aste Giudiziarie). Gli avvisi escono almeno 45 giorni prima della data d'asta. \nAstegiudiziarie.it\n +3\nLeggi la perizia: Analizza la relazione del CTU (consulente tecnico d'ufficio). Verifica valore stimato, offerta minima (spesso fino al 25% in meno rispetto al prezzo base), regolarità urbanistica/catastale, stato occupativo (libero o occupato) e spese condominiali arretrate. \nYouTube\n·Advisory Real Estate\n +2\n2. Visita con il custode giudiziario\nPrenota il sopralluogo tramite il custode nominato dal giudice seguendo le istruzioni nell'avviso di vendita.\nÈ un tuo diritto visitare l'immobile e chiedere chiarimenti sullo stato del bene e sulle tempistiche di rilascio. \nTribunale di Napoli\n +2\n3. Preparazione e presentazione dell'offerta\nRequisiti: Può partecipare chiunque (persona fisica o società), esclusi il debitore esecutato e i soggetti vietati dalla legge.\nModalità telematica: La maggior parte delle aste avviene online tramite il portale del gestore della vendita. Servono SPID o firma digitale, marca da bollo digitale (in genere 16 €), indirizzo PEC e il versamento della cauzione (spesso il 10% dell'offerta) tramite bonifico nei termini indicati.\nIn caso di mancata aggiudicazione: La cauzione ti viene restituita. \nYouTube\n·Valerio Pisano - Comprare casa all'asta\n +4\n4. Aggiudicazione, saldo e trasferimento\nSaldo del prezzo: Se vinci l'asta, devi versare il saldo entro il termine fissato nell'avviso (in genere tra 60 e 120 giorni). Puoi anche richiedere un mutuo bancario dedicato all'acquisto all'asta. \nYouTube\n·Valerio Pisano - Comprare casa all'asta\n +1\nCosti accessori: Oltre al prezzo di aggiudicazione, considera le imposte (es. registro con agevolazione prima casa al 2% o ordinaria al 9% per persone fisiche, o secondo i casi previsti) e il compenso del professionista delegato alla vendita. Non paghi l'onorario notarile per l'atto di trasferimento, perché la proprietà passa con il decreto di trasferimento firmato dal giudice, che cancella anche le ipoteche e i pignoramenti gravanti sull'immobile. \nMistercredit\n +2\nSe vuoi restringere il campo, indicami:\nIl budget massimo (inclusi costi accessori)\nLe zone di Napoli che ti interessano\nSe punti a una prima casa o a un investimento\nPosso aiutarti a valutare quali aspetti controllare prima di fare un'offerta.\nLe risposte dell'AI potrebbero contenere errori. Scopri di più",
+ "fonti_panoramica": [
+  "astegiudiziarie.it"
+ ],
+ "organici": [
+  {
+   "dominio": "avvocatoelioerrichiello.it",
+   "titolo": "ASTE IMMOBILIARI NAPOLI: ACQUISTARE CASA A NAPOLI",
+   "cite": "https://www.avvocatoelioerrichiello.it › aste-immobiliari..."
+  },
+  {
+   "dominio": "astafox.com",
+   "titolo": "Comprare casa all'asta a Napoli + 1 consiglio",
+   "cite": "https://astafox.com › Blog"
+  },
+  {
+   "dominio": "asteflorio.it",
+   "titolo": "Aste Immobiliari Campania: Guida Completa per Investire",
+   "cite": "https://asteflorio.it › Guide"
+  },
+  {
+   "dominio": "blog.leonardoimmobiliare.info",
+   "titolo": "Case all'asta a Napoli: come trovare occasioni vere",
+   "cite": "https://blog.leonardoimmobiliare.info › acquisto-casa › c..."
+  },
+  {
+   "dominio": "napolitoday.it",
+   "titolo": "Comprare case all'asta conviene: ecco come fare",
+   "cite": "https://www.napolitoday.it › Casa › Vendita e Affitto"
+  },
+  {
+   "dominio": "studiolegalescardino.com",
+   "titolo": "Come comprare casa all'asta in Campania: guida e rischi",
+   "cite": "https://www.studiolegalescardino.com › blog › comprar..."
+  },
+  {
+   "dominio": "tribunale-napoli.giustizia.it",
+   "titolo": "Aste Giudiziarie - Tribunale di Napoli",
+   "cite": "https://tribunale-napoli.giustizia.it › aste_giudiziarie"
+  },
+  {
+   "dominio": "ivgnapoli.fallcoaste.it",
+   "titolo": "IVG Napoli - Fallco Aste",
+   "cite": "https://ivgnapoli.fallcoaste.it"
+  },
+  {
+   "dominio": "astegiudiziarie.it",
+   "titolo": "Come partecipare ad un'asta giudiziaria",
+   "cite": "https://www.astegiudiziarie.it › come-partecipare-ad-un-a..."
+  }
+ ],
+ "pacchetto_locale": [
+  "Il mio centro per gli annunci",
+  "Aste giudiziarie Napoli - Immobiliare.it",
+  "Immobiliare.it",
+  "https://www.immobiliare.it"
+ ]
+}

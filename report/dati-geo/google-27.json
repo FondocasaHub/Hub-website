@@ -1,0 +1,69 @@
+{
+ "piattaforma": "google",
+ "id": "27",
+ "domanda": "",
+ "data": "2026-12-02T10:35:35.473Z",
+ "condizioni": "browser integrato, senza login, hl=it gl=it, localita da IP (Lombardia)",
+ "panoramica_ai": true,
+ "testo": "Overview dell'AI\n[Inizio del testo evidenziato]\nSì, è possibile ottenere un mutuo per acquistare un immobile all’asta, ma va richiesto e impostato prima di presentare l'offerta\n[Fine del testo evidenziato]\n. \nMutuiOnline.it\n +1\nCome funziona\nImporto finanziabile: di norma fino all'80% del valore di perizia (o del prezzo di aggiudicazione, se inferiore). Restano a tuo carico la cauzione iniziale (spesso il 10% del prezzo base), l'eventuale quota non coperta dal mutuo e le spese accessorie/fiscali. \nBPER Banca\n +3\nPre-delibera prima dell'asta: conviene chiedere una valutazione preventiva/pre-delibera alla banca prima di partecipare, portando avviso di vendita, perizia del CTU e documenti reddituali. \nAsteannunci.it\n +2\nErogazione e tempi: la banca subordina l'ok definitivo all'aggiudicazione e versa il saldo prezzo direttamente alla procedura esecutiva entro i termini fissati dal giudice (in genere 60, 90 o 120 giorni), con ipoteca sull'immobile. \nBPER Banca\n +1\nRischi principali: se ti aggiudichi l'immobile ma non riesci a ottenere il mutuo nei tempi stabiliti, rischi di perdere la cauzione e subire sanzioni previste dalla procedura. Inoltre, non tutte le banche o filiali trattano pratiche su aste e vanno verificate eventuali difformità urbanistiche o catastali indicate in perizia. \nCasa.it\n +2\nPer approfondire i passaggi operativi puoi consultare le guide di BPER Banca, Banco BPM e Astegiudiziarie.it. \nSe vuoi valutare l'operazione in modo concreto, indicami:\nIl valore di perizia e il prezzo base d'asta (o l'offerta prevista)\nSe si tratta di prima o seconda casa e la liquidità disponibile per cauzione e spese\nLa scadenza prevista per il versamento del saldo prezzo\nLe risposte dell'AI potrebbero contenere errori. Scopri di più",
+ "fonti_panoramica": [
+  "mutuionline.it",
+  "asteannunci.it",
+  "casa.it",
+  "astegiudiziarie.it"
+ ],
+ "organici": [
+  {
+   "dominio": "bper.it",
+   "titolo": "Acquistare casa all'asta con un mutuo come funziona",
+   "cite": "https://www.bper.it › magazine › articoli-guide › acquis..."
+  },
+  {
+   "dominio": "bancobpm.it",
+   "titolo": "Mutuo per asta giudiziaria: come funziona",
+   "cite": "https://www.bancobpm.it › ... › Realizza i tuoi progetti"
+  },
+  {
+   "dominio": "asteannunci.it",
+   "titolo": "Mutui aste: come funzionano e come aprirli",
+   "cite": "https://www.asteannunci.it › aste-giudiziarie › mutuo-aste"
+  },
+  {
+   "dominio": "assoaste.it",
+   "titolo": "Richiedere un mutuo per acquistare all'asta",
+   "cite": "https://www.assoaste.it › blog › detail › 942-Richiedere-..."
+  },
+  {
+   "dominio": "mutui.chebanca.it",
+   "titolo": "Mutuo per Asta Giudiziaria - Mutui CheBanca!",
+   "cite": "https://mutui.chebanca.it › online › finalita › mutuo-ast..."
+  },
+  {
+   "dominio": "mutuionline.24oreborsaonline.ilsole24ore.com",
+   "titolo": "Come acquistare casa all'asta con un mutuo?",
+   "cite": "https://mutuionline.24oreborsaonline.ilsole24ore.com › ..."
+  },
+  {
+   "dominio": "astegiudiziarie.it",
+   "titolo": "Mutuo per aste giudiziarie",
+   "cite": "https://www.astegiudiziarie.it › News"
+  },
+  {
+   "dominio": "mutuionline.it",
+   "titolo": "trova il mutuo per acquisto casa all'asta",
+   "cite": "https://www.mutuionline.it › mutuo-acquisto-casa-all-asta"
+  }
+ ],
+ "pacchetto_locale": [
+  "Aste giudiziarie: comprare casa all’asta con il mutuo",
+  "MutuiSupermarket.it",
+  "https://www.mutuisupermarket.it",
+  "Mutuo asta giudiziaria per acquisto casa all'asta",
+  "Mutui.it",
+  "https://www.mutui.it",
+  "Mutuo asta giudiziaria - Scopri le Offerte di 38 Banche",
+  "facile.it",
+  "https://www.facile.it › mutui › casa",
+  "Finanziamento Fino al 100% - Prima Rata Dopo 12 Mesi"
+ ]
+}

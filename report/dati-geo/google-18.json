@@ -1,0 +1,68 @@
+{
+ "piattaforma": "google",
+ "id": "18",
+ "domanda": "",
+ "data": "2026-12-02T10:33:57.056Z",
+ "condizioni": "browser integrato, senza login, hl=it gl=it, localita da IP (Lombardia)",
+ "panoramica_ai": true,
+ "testo": "Overview dell'AI\nPer ottenere una valutazione gratuita di un immobile a Napoli puoi rivolgerti ad \n[Inizio del testo evidenziato]\nagenzie immobiliari locali\n[Fine del testo evidenziato]\n o utilizzare strumenti di stima online. \nLeonardo Immobiliare\n +1\nTieni presente che le valutazioni gratuite hanno scopo indicativo o commerciale: se ti serve una perizia con valore legale o tecnico (ad esempio per mutui, successioni o contenziosi), devi incaricare un tecnico abilitato iscritto all'albo (geometra, architetto o ingegnere). \nImparato Case\n +1\nAgenzie immobiliari a Napoli\nAgenzie Leonardo – Offre consulenza e quotazione immobiliare gratuita a Napoli basata su posizione, metratura e stato di manutenzione.\nFondoCasa Hub – Permette di richiedere una valutazione gratuita a Napoli compilando un breve questionario con invio della stima entro 24 ore.\nTecnorete (es. sede Materdei) – Effettua valutazioni di mercato gratuite tramite agenzie territoriali.\n7Case Immobiliare – Propone valutazioni immobiliari gratuite a Napoli con contatto telefonico o WhatsApp.\nEngel & Völkers Napoli – Mette a disposizione una valutazione immobiliare digitale gratuita per case e appartamenti a Napoli.\nKey Immobiliare – Fornisce valutazioni gratuite su diverse tipologie di immobili. \nLeonardo Immobiliare\n +6\nStrumenti online rapidi\nidealista – Genera una stima automatica gratuita (valore minimo, medio e massimo) inserendo indirizzo e caratteristiche dell'immobile nella provincia di Napoli.\nImmobiliare.it – Consente di ottenere una fascia di valore indicativa inserendo indirizzo e dati principali della casa.\n360RES – Offre un modulo online per ricevere una stima gratuita in formato PDF. \nIdealista\n +2\nCanale\tModalità\tValore legale\tIdeale per\nAgenzie locali\tSopralluogo / consulenza\tNo (stima indicativa)\tVendita o locazione con supporto sul territorio\nPortali / tool online\tAlgoritmo / modulo web\tNo (stima indicativa)\tUna prima idea rapida del prezzo\nTecnico abilitato\tPerizia professionale\tSì (se perizia asseverata/giurata)\tMutui, pratiche legali o successioni\nSe mi indichi il quartiere di Napoli, la metratura approssimativa e lo stato di manutenzione, posso aiutarti a capire quali fattori incidono di più sul prezzo nella tua zona. Vuoi fare una stima orientativa per vendere, affittare o per una pratica formale?\nLe risposte dell'AI potrebbero contenere errori. Scopri di più",
+ "fonti_panoramica": [
+  "immobiliare.it"
+ ],
+ "organici": [
+  {
+   "dominio": "leonardoimmobiliare.info",
+   "titolo": "Consulenza immobiliare a Napoli gratuita",
+   "cite": "https://www.leonardoimmobiliare.info › valutazione-cas..."
+  },
+  {
+   "dominio": "fondocasahub.com",
+   "titolo": "Valuta il Tuo Immobile Gratis a Napoli - FondoCasa Hub",
+   "cite": "https://www.fondocasahub.com › valuta-il-tuo-immobile"
+  },
+  {
+   "dominio": "360res.it",
+   "titolo": "Valutazione Immobiliare On-Line gratuita a Napoli",
+   "cite": "https://www.360res.it › valutazione-immobiliare-on-line"
+  },
+  {
+   "dominio": "visit.hotelgallo.com",
+   "titolo": "Valutazione Immobile Napoli: A Chi Rivolgersi?",
+   "cite": "https://visit.hotelgallo.com › blog › napoli-na"
+  },
+  {
+   "dominio": "keyimmobiliare.com",
+   "titolo": "Valutazione Immobiliare Gratuita - Quarto",
+   "cite": "https://www.keyimmobiliare.com › valutazione-immobili..."
+  },
+  {
+   "dominio": "napoli33.tecnorete.it",
+   "titolo": "Contattaci per vendere il tuo immobile - Napoli - Tecnorete",
+   "cite": "https://napoli33.tecnorete.it › napoli › materdei › valuta-i..."
+  },
+  {
+   "dominio": "engelvoelkers.com",
+   "titolo": "Valutazione immobiliare e vendita a Napoli",
+   "cite": "https://www.engelvoelkers.com › vendere › campania"
+  },
+  {
+   "dominio": "idealista.it",
+   "titolo": "Valutazione immobili nella provincia di Napoli",
+   "cite": "https://www.idealista.it › idealista"
+  },
+  {
+   "dominio": "dove.it",
+   "titolo": "Agenzia Immobiliare Napoli: Zero Commissioni",
+   "cite": "https://www.dove.it › Agenzie immobiliari"
+  }
+ ],
+ "pacchetto_locale": [
+  "Il mio centro per gli annunci",
+  "Elenco dei migliori agenti immobiliari a Napoli | RealAdvisor",
+  "RealAdvisor",
+  "https://www.realadvisor.it",
+  "APE gratuita - Agenzia Immmobiliare Vomero",
+  "SMART ZERO SRL",
+  "https://venderecasanapoli.smartzero.it › vendere-casa › napoli"
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "piattaforma": "google",
+ "id": "26",
+ "domanda": "",
+ "data": "2026-12-02T10:35:28.295Z",
+ "condizioni": "browser integrato, senza login, hl=it gl=it, localita da IP (Lombardia)",
+ "panoramica_ai": true,
+ "testo": "Overview dell'AI\nPer un'asta immobiliare a Napoli puoi farti assistere da \n[Inizio del testo evidenziato]\navvocati esperti in esecuzioni immobiliari, consulenti tecnici (architetti, geometri o ingegneri) e consulenti specializzati o agenzie con servizio aste\n[Fine del testo evidenziato]\n. La partecipazione non è obbligatoriamente mediata da un professionista, ma un supporto aiuta a valutare i rischi della procedura. \nwww.fondocasahub.com\n +4\nFigure e servizi utili a Napoli\nAvvocati specializzati in aste giudiziarie: analizzano perizia e avviso di vendita, verificano gravami o criticità legali e possono presentare l'offerta o partecipare per tuo conto tramite procura. Tra i riferimenti a Napoli figurano lo Studio Legale Saltelli e elenchi locali come Iustlab e SostituzioniLegali. \nTecnici (geometri, architetti, ingegneri): controllano regolarità edilizia e urbanistica, eventuali abusi segnalati in perizia e costi di regolarizzazione o ristrutturazione. \nwww.gtstudiorossi.it\n +2\nConsulenti per aste e agenzie dedicate: affiancano nella ricerca dell'immobile, nella stima dei costi totali e nella gestione della pratica o del mutuo, come nel caso del servizio aste di FondoCasa Hub o di Astafox a Napoli. \nAstaFox\n +1\nCustode giudiziario e professionista delegato: non sono consulenti di parte, ma riferimenti della procedura a cui rivolgerti per fissare la visita dell'immobile o chiarire aspetti operativi sull'avviso di vendita. \nAsteannunci.it\n +1\nAccortezze pratiche\nNessuna esclusiva reale: le aste giudiziarie sono pubbliche; diffida da chi sostiene di avere l'esclusiva su un lotto all'asta. \nYouTube\n·Valerio Pisano - Comprare casa all'asta\nVerifica dei costi: oltre al prezzo di aggiudicazione, considera spese di trasferimento, eventuali oneri fiscali o condominiali e il compenso professionale (spesso legato all'aggiudicazione). \nAstalegale\n +2\nOfferta telematica: se partecipi in proprio, verifica i requisiti tecnici e formali richiesti dall'avviso di vendita (come PEC, firma digitale e regime patrimoniale). \nYouTube\n·Asta Semplice - Compra casa col massimo risparmio\nSe mi indichi il tipo di immobile, se hai già individuato un lotto o se prevedi di usare un mutuo, posso aiutarti a capire quali verifiche prioritarie fare e quale figura coinvolgere.\nLe risposte dell'AI potrebbero contenere errori. Scopri di più",
+ "fonti_panoramica": [
+  "fondocasahub.com",
+  "gtstudiorossi.it",
+  "asteannunci.it"
+ ],
+ "organici": [
+  {
+   "dominio": "astafox.com",
+   "titolo": "Assistenza Aste Immobiliari Napoli con Avvocati Esperti",
+   "cite": "https://astafox.com › assistenza-aste-immobiliari-napoli-..."
+  },
+  {
+   "dominio": "iustlab.org",
+   "titolo": "Avvocati per Aste Giudiziarie a Napoli",
+   "cite": "https://iustlab.org › Napoli"
+  },
+  {
+   "dominio": "edilnet.it",
+   "titolo": "Assistenza acquisto asta immobiliare a Napoli",
+   "cite": "https://www.edilnet.it › aziende › napoli › napoli"
+  },
+  {
+   "dominio": "studiolegalescardino.com",
+   "titolo": "Avvocato Aste Immobiliari a Napoli",
+   "cite": "https://www.studiolegalescardino.com › campania › avv..."
+  },
+  {
+   "dominio": "fondocasahub.com",
+   "titolo": "Aste Immobiliari Napoli: Assistenza Completa - FondoCasa Hub",
+   "cite": "https://www.fondocasahub.com › aste-immobiliari-napoli"
+  },
+  {
+   "dominio": "avvocatoelioerrichiello.it",
+   "titolo": "ASTE IMMOBILIARI NAPOLI: ACQUISTARE CASA A NAPOLI",
+   "cite": "https://www.avvocatoelioerrichiello.it › aste-immobiliari..."
+  },
+  {
+   "dominio": "sostituzionilegali.it",
+   "titolo": "Elenco Avvocati esperti di aste giudiziarie Napoli",
+   "cite": "https://sostituzionilegali.it › Avvocati › Napoli"
+  },
+  {
+   "dominio": "avvocato360.it",
+   "titolo": "Trova avvocati esperti in Aste giudiziarie a Napoli",
+   "cite": "https://avvocato360.it › avvocato-aste-giudiziarie › napoli"
+  },
+  {
+   "dominio": "napoli.entietribunali.it",
+   "titolo": "Le vendite giudiziarie - Tribunale di Napoli - Enti e Tribunali",
+   "cite": "https://napoli.entietribunali.it"
+  }
+ ],
+ "pacchetto_locale": [
+  "Il mio centro per gli annunci"
+ ]
+}

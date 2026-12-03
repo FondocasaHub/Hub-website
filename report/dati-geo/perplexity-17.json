@@ -1,0 +1,71 @@
+{
+ "piattaforma": "perplexity",
+ "id": "17",
+ "domanda": "Come faccio a sapere quanto vale la mia casa al Vomero?",
+ "data": "2026-12-02T11:55:23.212Z",
+ "condizioni": "Chrome del titolare, account collegato (piano gratuito), ricerca predefinita",
+ "url": "https://www.perplexity.ai/session/8c21b319-5aa8-4731-a9b8-769adf795f09",
+ "testo": "Per sapere quanto vale la tua casa al Vomero, parti dalle quotazioni ufficiali OMI per la tua microzona, poi fai fare una stima puntuale: i valori medi per metro quadro non sostituiscono la valutazione del singolo immobile.\nagenziaentrate.gov\n+1\n\n1. Consulta le quotazioni OMI\n\nVai sul portale dell’Agenzia delle Entrate, sezione Osservatorio del Mercato Immobiliare (OMI): la consultazione è gratuita e permette di selezionare provincia, comune, semestre, zona OMI e destinazione d’uso.\nagenziaentrate.gov\n+1\n\nPer il Vomero, individua la zona OMI corrispondente al tuo indirizzo — ad esempio C29 “Vomero Alto” oppure la zona relativa al tuo specifico quartiere. Per Vomero Alto, nell’ultimo semestre pubblicato le abitazioni civili in stato normale erano indicate tra 2.950 e 4.500 euro/mq; quelle di tipo economico tra 1.950 e 3.000 euro/mq.\nwww1.agenziaentrate.gov\n\n2. Fai una stima rapida\n\nMoltiplica la superficie commerciale della casa per il valore OMI della fascia più coerente con il tuo immobile:\n\nValore indicativo\n=\nsuperficie\n×\neuro/mq\nValore indicativo=superficie×euro/mq\n\nAd esempio, un appartamento civile di 90 mq in Vomero Alto, in condizioni normali, rientrerebbe indicativamente in un intervallo di circa 265.500–405.000 euro, prima di ogni correzione per piano, ascensore, ristrutturazione, esposizione, garage o vista.\nwww1.agenziaentrate.gov\n\n3. Correggi per le caratteristiche\n\nLa quotazione OMI è un intervallo di mercato, non il prezzo della tua abitazione. Fai pesare soprattutto:\n\nPiano e presenza di ascensore\n\nStato di conservazione e qualità delle finiture\n\nEsposizione, luminosità e vista\n\nPresenza di balcone, terrazzo, box o cantina\n\nEfficienza energetica e impianti\n\nVicinanza a metro, scuole, parchi e servizi\n\nEventuali lavori, abusi o difformità da regolarizzare\n\n4. Confronta annunci reali\n\nCerca vendite e annunci comparabili nella tua stessa via o microzona, privilegiando immobili con metratura, tipologia, piano e condizioni simili. I portali come Immobiliare.it offrono anche valutazioni online basate sulle rilevazioni OMI, utili come primo riferimento ma non come stima definitiva.\nimmobiliare\n\n5. Chiedi una stima professionale\n\nPer vendere, ottenere un mutuo, fare successione o definire il prezzo di vendita, richiedi una perizia estimativa a un geometra, perito o agente immobiliare locale. L’Agenzia delle Entrate precisa che solo la stima di un tecnico professionista può descrivere compiutamente l’immobile e motivarne il valore.\nagenziaentrate.gov\n+1\n\nUn’agenzia del Vomero può fare normalmente una valutazione gratuita con sopralluogo; per una stima indipendente, chiedi un preventivo a un perito abilitato.\nfondocasahub\n\nRegola pratica\n\nUsa OMI per un range di partenza, gli annunci comparabili per capire la domanda effettiva, e la perizia o più valutazioni di agenzie locali per fissare il prezzo. Se mi dici superficie, piano, numero di stanze, stato, ascensore e indirizzo approssimativo, posso aiutarti a costruire una stima più mirata.",
+ "fonti": [
+  {
+   "u": "https://www.agenziaentrate.gov.it/portale/-/i-servizi-dell-osservatorio-del-mercato-immobiliare-omi-",
+   "t": "agenziaentrate.gov https://www.agenziaentrate.gov.it/portale/-/i-servizi-dell-osservatorio-del-mercato-immobiliare-omi- I servizi dell'Osservatorio del mercato "
+  },
+  {
+   "u": "https://www.agenziaentrate.gov.it/portale/web/guest/schede/fabbricatiterreni/omi/forniture-dati-omi-cittadini",
+   "t": "agenziaentrate.gov https://www.agenziaentrate.gov.it/portale/web/guest/schede/fabbricatiterreni/omi/forniture-dati-omi-cittadini Forniture dati OMI - Portale Ag"
+  },
+  {
+   "u": "https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/omi/banche-dati/quotazioni-immobiliari",
+   "t": "agenziaentrate.gov https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/omi/banche-dati/quotazioni-immobiliari Schede - Osservatorio del Mercato I"
+  },
+  {
+   "u": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?F839/NA00005263/20252/R/C29/14.256/40.846",
+   "t": "www1.agenziaentrate.gov https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?F839/NA00005263/20252/R/C29/14.256/40.846 Consultazione quotazioni O"
+  },
+  {
+   "u": "https://www.immobiliare.it/mercato-immobiliare/campania/napoli/vomero/",
+   "t": "immobiliare https://www.immobiliare.it/mercato-immobiliare/campania/napoli/vomero/ Mercato immobiliare Vomero - Napoli - Immobiliare.it Mercato immobiliare a Na"
+  },
+  {
+   "u": "https://www.agenziaentrate.gov.it/portale/documents/d/guest/16_03-2026_guida_quotazioni_omi_web",
+   "t": "agenziaentrate.gov https://www.agenziaentrate.gov.it/portale/documents/d/guest/16_03-2026_guida_quotazioni_omi_web Guida alla Consultazione delle Quotazioni OMI"
+  },
+  {
+   "u": "https://www.fondocasahub.com/agenzia-immobiliare-vomero-napoli",
+   "t": "fondocasahub https://www.fondocasahub.com/agenzia-immobiliare-vomero-napoli Agenzia Immobiliare a Napoli, Vomero | FondoCasa Hub Compra o vendi casa al Vomero c"
+  },
+  {
+   "u": "https://www.agenziaentrate.gov.it/portale/it/web/guest/schede/fabbricatiterreni/omi/banche-dati/quotazioni-immobiliari-professionisti",
+   "t": "agenziaentrate.gov https://www.agenziaentrate.gov.it/portale/it/web/guest/schede/fabbricatiterreni/omi/banche-dati/quotazioni-immobiliari-professionisti Profess"
+  },
+  {
+   "u": "https://www.gromia.com/prezzi-case/napoli/c29/",
+   "t": "gromia https://www.gromia.com/prezzi-case/napoli/c29/ Prezzi case Vomero Alto, Napoli: quotazioni al m² | Gromia Nel 1° semestre 2026 le abitazioni civili in zo"
+  },
+  {
+   "u": "https://www.agenziaentrate.gov.it/portale/agenzia/amministrazione-trasparente/servizi-erogati/carta-servizi/contatta-agenzia/il-canale-internet-e-i-servizi-telematici/servizi-omi",
+   "t": "agenziaentrate.gov https://www.agenziaentrate.gov.it/portale/agenzia/amministrazione-trasparente/servizi-erogati/carta-servizi/contatta-agenzia/il-canale-intern"
+  },
+  {
+   "u": "https://www.fondocasahub.com/",
+   "t": "fondocasahub https://www.fondocasahub.com/ FondoCasa Hub: Agenzia Immobiliare e Mutui Napoli A Napoli immobiliare, mutuo e assicurazione con un solo interlocuto"
+  },
+  {
+   "u": "https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/omi/forniture-dati-omi-cittadini",
+   "t": "agenziaentrate.gov https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/omi/forniture-dati-omi-cittadini Cittadini - Osservatorio del Mercato Immo"
+  },
+  {
+   "u": "https://www.agenziaentrate.gov.it/portale/documents/20143/264034/guida_cons_quotOMI_Guida+alla+Consultazione+delle+Quotazioni+OMI.pdf",
+   "t": "agenziaentrate.gov https://www.agenziaentrate.gov.it/portale/documents/20143/264034/guida_cons_quotOMI_Guida+alla+Consultazione+delle+Quotazioni+OMI.pdf Guida a"
+  },
+  {
+   "u": "https://xn--casa-8oa.it/agenzia/napoli-na004i/",
+   "t": "xn--casa-8oa https://xn--casa-8oa.it/agenzia/napoli-na004i/ Agenzia immobiliare Zona NA Vomero (NA) - Casaè Agenzia Casaè Zona Napoli Vomero (NA): case e appart"
+  },
+  {
+   "u": "https://www.agenziaentrate.gov.it/portale/web/guest/schede/fabbricatiterreni/omi/banche-dati/quotazioni-immobiliari",
+   "t": "agenziaentrate.gov https://www.agenziaentrate.gov.it/portale/web/guest/schede/fabbricatiterreni/omi/banche-dati/quotazioni-immobiliari Schede - Osservatorio del"
+  }
+ ]
+}

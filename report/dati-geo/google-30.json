@@ -1,0 +1,62 @@
+{
+ "piattaforma": "google",
+ "id": "30",
+ "domanda": "",
+ "data": "2026-12-02T10:35:57.340Z",
+ "condizioni": "browser integrato, senza login, hl=it gl=it, localita da IP (Lombardia)",
+ "panoramica_ai": true,
+ "testo": "Overview dell'AI\nIn Italia, la vendita di appartamenti in costruzione (spesso definita vendita \"sulla carta\") per conto dei costruttori è gestita principalmente da \n[Inizio del testo evidenziato]\nagenzie immobiliari specializzate nelle nuove costruzioni e da società di commercializzazione immobiliare\n[Fine del testo evidenziato]\n. Esistono anche casi in cui l'impresa edile gestisce la vendita direttamente tramite un proprio ufficio vendite interno.\nI principali canali di vendita\nAgenzie immobiliari tradizionali e franchising: Molte imprese di costruzione affidano l'incarico di vendita (spesso in esclusiva) a reti nazionali note come Tecnocasa, Tempocasa, Gabetti, Engel & Völkers o RE/MAX. Queste agenzie hanno spesso divisioni dedicate ai cantieri.\nSocietà di commercializzazione (Advisor e General Contractor commerciali): Per grandi complessi residenziali o progetti di rigenerazione urbana, i costruttori si affidano a società specializzate (come Abitare Co., Sigest, Savills, JLL o CBRE). Queste realtà curano l'intero progetto di marketing, l'allestimento degli infopoint in cantiere e la vendita fino al rogito.\nUfficio vendite interno del costruttore: Le imprese edili più strutturate dispongono di un proprio team commerciale e di un ufficio direttamente presso il cantiere. Acquistare tramite questo canale permette spesso di evitare il pagamento delle provvigioni di agenzia.\nPortali immobiliari (sezione Nuove Costruzioni): Siti come Immobiliare.it e Idealista hanno sezioni dedicate esclusivamente ai cantieri. Qui pubblicano annunci sia le agenzie incaricate sia direttamente i costruttori.\nAspetti importanti per chi acquista\nProvvigioni: Se la vendita è gestita da un'agenzia esterna o da una società di commercializzazione, all'acquirente viene solitamente richiesta una provvigione. Se si tratta direttamente con l'ufficio interno del costruttore, non ci sono costi di intermediazione.\nTutele di legge (D.Lgs. 122/2005): Chiunque venda un immobile in costruzione è obbligato per legge a far rilasciare dal costruttore una fideiussione a garanzia di tutti gli acconti versati prima del rogito. Al momento dell'atto notarile, il costruttore deve inoltre fornire una polizza assicurativa decennale postuma contro eventuali vizi strutturali dell'edificio.\nPreliminare notarile: Per gli immobili in costruzione, il contratto preliminare (compromesso) deve essere obbligatoriamente stipulato tramite atto pubblico o scrittura privata autenticata da un notaio.\nSe stai valutando un acquisto o vuoi approfondire, fammi sapere:\nLa città o zona in cui stai cercando casa\nSe preferisci evitare le spese di agenzia trattando solo con i costruttori\nPosso aiutarti a individuare i portali o le società più attive in quell'area, oppure spiegarti come verificare l'affidabilità di un'impresa edile.\nLe risposte dell'AI potrebbero contenere errori. Scopri di più",
+ "fonti_panoramica": [
+  "immobiliare.it"
+ ],
+ "organici": [
+  {
+   "dominio": "trovacantieri.it",
+   "titolo": "Immobili di nuova costruzione direttamente dalle imprese",
+   "cite": "https://www.trovacantieri.it"
+  },
+  {
+   "dominio": "engelvoelkers.com",
+   "titolo": "Acquistare nuove costruzioni in Italia",
+   "cite": "https://www.engelvoelkers.com › res › vendita › sviluppo"
+  },
+  {
+   "dominio": "dalcostruttore.it",
+   "titolo": "Vendita Diretta per Costruttori Edili | Archivio Clienti",
+   "cite": "https://www.dalcostruttore.it"
+  },
+  {
+   "dominio": "canthiere.it",
+   "titolo": "Agenzia di Marketing Immobiliare per Cantieri",
+   "cite": "https://www.canthiere.it › chi-siamo"
+  },
+  {
+   "dominio": "savills.it",
+   "titolo": "Nuove Costruzioni",
+   "cite": "https://www.savills.it › settori › nuove-costruzioni"
+  },
+  {
+   "dominio": "gruppoturianocostruzioni.com",
+   "titolo": "nuove costruzioni direttamente dal costruttore",
+   "cite": "https://www.gruppoturianocostruzioni.com › nuove-abi..."
+  },
+  {
+   "dominio": "immobiliare.it",
+   "titolo": "Ance Associazione Nazionale Costruttori Edili",
+   "cite": "https://www.immobiliare.it › associazioni › ance"
+  },
+  {
+   "dominio": "idealista.it",
+   "titolo": "Vendita nuove costruzioni — idealista, N.1 in Italia",
+   "cite": "https://www.idealista.it › vendita-nuove_costruzioni"
+  },
+  {
+   "dominio": "genovesecostruzioni.it",
+   "titolo": "Acquistare casa dal costruttore",
+   "cite": "https://genovesecostruzioni.it › acquisto-dal-costruttore"
+  }
+ ],
+ "pacchetto_locale": [
+  "Il mio centro per gli annunci"
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "piattaforma": "google",
+ "id": "20",
+ "domanda": "",
+ "data": "2026-12-02T10:34:26.451Z",
+ "condizioni": "browser integrato, senza login, hl=it gl=it, localita da IP (Lombardia)",
+ "panoramica_ai": true,
+ "testo": "Overview dell'AI\nUna valutazione immobiliare fatta da un'agenzia \n[Inizio del testo evidenziato]\nstima il valore di mercato probabile di un immobile, partendo da un sopralluogo e dal confronto con compravendite recenti nella stessa zona\n[Fine del testo evidenziato]\n. \nTempocasa\n +2\nCome si svolge il processo\nRaccolta dati e documenti: l'agente chiede i dati identificativi (come i riferimenti catastali) e, se disponibili, planimetria, visura, attestato di prestazione energetica (APE), spese condominiali ed eventuali contratti di locazione o lavori svolti. \nYouTube\n·Gruppo Tecnocasa\n +1\nSopralluogo: un agente visita l'immobile (spesso in circa un'ora) per verificare spazi, luce, esposizione, piano, presenza di ascensore, pertinenze e stato di manutenzione. \nAbito Bologna\n +2\nAnalisi comparativa e calcolo: l'agente calcola la superficie commerciale e la incrocia con le quotazioni di zona (ad esempio i dati dell'Osservatorio del Mercato Immobiliare - OMI, borsini e banche dati sulle compravendite), applicando correttivi in base alle caratteristiche specifiche dell'immobile. \nRequot.com\n +3\nRestituzione della stima: viene fornita una valutazione (spesso un intervallo o un valore indicativo) utile a fissare il prezzo di vendita. \nImmobiliare.it\n +1\nQuesto video spiega in modo chiaro come viene calcolata una stima immobiliare partendo da superficie commerciale, quotazioni al metro quadro e coefficienti di merito:\n3m\nStima Immobiliare, come viene fatta ?\n4 anni fa\nYouTube · ANDREA RUOCCO - IMMOBILIARE\nCosa incide sul valore e sui costi\nFattori che alzano il valore: ristrutturazione recente, buona classe energetica, ottima esposizione e luminosità, spazi esterni vivibili (balconi, terrazzi, giardini), spese condominiali contenute. \nFacebook\n·Serve Casa\n +2\nFattori che riducono il valore: immobile da ristrutturare, piano alto senza ascensore o piano basso penalizzato, monoesposizione o scarsa luminosità, spese condominiali elevate, presenza di vincoli o locazioni in corso. \nYouTube\n·ANDREA RUOCCO - IMMOBILIARE\n +1\nCosti: per finalità di vendita, la valutazione in agenzia è generalmente gratuita e senza impegno (o legata all'eventuale incarico). Per finalità legali, fiscali, successioni o perizie tecniche formali, serve invece un tecnico abilitato o una perizia dedicata. \nNextCasa\n +3\nPer approfondire il confronto tra valutazione d'agenzia e perizia, puoi consultare la guida su Vistura. \nSe vuoi, indicami:\nIl motivo della valutazione (vendita, acquisto, successione o mutuo)\nZona e metratura indicativa dell'immobile\nStato di manutenzione (da ristrutturare, abitabile o ristrutturato)\nPosso aiutarti a capire quali documenti preparare o quali domande fare all'agenzia.\nLe risposte dell'AI potrebbero contenere errori. Scopri di più",
+ "fonti_panoramica": [
+  "requot.com",
+  "immobiliare.it"
+ ],
+ "organici": [
+  {
+   "dominio": "tempocasa.it",
+   "titolo": "Valutazione casa in agenzia",
+   "cite": "https://tempocasa.it › blog › valutazione-casa-in-agenzi..."
+  },
+  {
+   "dominio": "casaconvista.eu",
+   "titolo": "Valutazione Immobiliare: cos'è, come funziona e perchè è ...",
+   "cite": "https://www.casaconvista.eu › valutazione-immobiliare-..."
+  },
+  {
+   "dominio": "immobiliare.it",
+   "titolo": "Valutazione immobili: online o con agenzia",
+   "cite": "https://www.immobiliare.it › valutazione-immobiliare"
+  },
+  {
+   "dominio": "biblus.acca.it",
+   "titolo": "Perizia di stima immobile: cos'è e come si fa",
+   "cite": "https://biblus.acca.it › perizia-di-stima-immobile-cose-e-c..."
+  },
+  {
+   "dominio": "grandiagenzie.it",
+   "titolo": "Come distinguere una valutazione immobiliare di valore ...",
+   "cite": "https://grandiagenzie.it › Mercato Immobiliare"
+  },
+  {
+   "dominio": "abitobologna.it",
+   "titolo": "come funziona e come viene stabilito il prezzo dell'immobile?",
+   "cite": "https://www.abitobologna.it › blog › valutazione-casa-c..."
+  },
+  {
+   "dominio": "vistura.app",
+   "titolo": "Valutazione immobile: come la fa un agente, e la perizia",
+   "cite": "https://vistura.app › Home › Blog › Contatti e vendite"
+  },
+  {
+   "dominio": "nextcasa.it",
+   "titolo": "Quanto Costa Far Valutare una Casa da un'Agenzia ...",
+   "cite": "https://www.nextcasa.it › Blog"
+  }
+ ],
+ "pacchetto_locale": [
+  "Il mio centro per gli annunci",
+  "Le Chiavi di Casa. Vale tutto - Come funzionano le valutazioni ...",
+  "YouTube · Gruppo Tecnocasa",
+  "YouTube",
+  "· Gruppo Tecnocasa",
+  "·",
+  "28 mag 2025",
+  "Stima immobiliare: quanto vale davvero il tuo immobile?",
+  "YouTube · Studio Teorema Firenze",
+  "· Studio Teorema Firenze"
+ ]
+}

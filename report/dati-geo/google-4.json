@@ -1,0 +1,67 @@
+{
+ "piattaforma": "google",
+ "id": "4",
+ "domanda": "",
+ "data": "2026-12-02T10:31:33.343Z",
+ "condizioni": "browser integrato, senza login, hl=it gl=it, localita da IP (Lombardia)",
+ "panoramica_ai": true,
+ "testo": "Overview dell'AI\nA Napoli diverse agenzie immobiliari affiancano all'intermediazione la consulenza per il mutuo, spesso tramite consulenti dedicati o società di mediazione creditizia convenzionate. \nManna Immobiliare\n +1\nAgenzie immobiliari con consulenza mutui a Napoli\nToscano – Agenzia Immobiliare Centro Napoli (Via F. Caracciolo, 13)\nServizi: compravendita immobiliare, consulenza per finanziamenti, ristrutturazioni e assicurazioni.\nDettagli: dispone di consulente mutui dedicato all'interno del team. \nwww.toscano.it\nTempocasa Napoli (sedi al Vomero in Piazzetta Arenella, 6/E; San Ferdinando in Via Raffaele De Cesare, 9; Corso Vittorio Emanuele, 417/418)\nServizi: compravendita e valutazione immobiliare, mutui e finanziamenti, assicurazioni, calcolo rata mutuo e consulenze tecniche o legali. \nTempocasa\n +2\nTecnorete Napoli (sedi in Corso Amedeo di Savoia, 192; Via Foria, 109; C.so Umberto I, 85/87/89)\nServizi: intermediazione immobiliare e consulenza per il mutuo in sinergia con la rete del gruppo. \n7Case – Agenzia Immobiliare Napoli (Via Lepanto, 78)\nServizi: compravendita e assistenza nella richiesta di mutui per acquisto, liquidità e ristrutturazione (vedi 7Case - Agenzia Immobiliare Napoli). \nManna Immobiliare\nServizi: intermediazione immobiliare e consulenza mutui tramite partnership con società di mediazione creditizia per confronto tra istituti e assistenza fino al rogito (vedi Manna Immobiliare). \nManna Immobiliare\nDue A Consulenza Immobiliare (Via Giovanni Merliani, 156/A)\nServizi: compravendita immobiliare su Napoli e isole e consulenza mutui (vedi Due A Consulenza Immobiliare). \nFacebook\n·Due A Consulenza Immobiliare\nCasadream Group\nServizi: compravendita immobiliare e strumenti di stima/calcolo del mutuo sull'immobile di interesse (vedi Casadream Group). \nCasadream\n(Nota: esistono inoltre reti di mediazione creditizia sul territorio come Kìron, Euroansa, Millemutui.it, CLAAI Campania e SAGIFIN, che affiancano l'acquisto casa anche in collaborazione con agenti immobiliari). \nSagifin\n +3\nConfronto rapido\nAgenzia / Realtà\tZone principali a Napoli\tGestione mutuo\nToscano Centro Napoli\tCentro / Chiaia\tConsulente mutui interno\nTempocasa Napoli\tVomero, San Ferdinando, C.so V. Emanuele\tServizio mutui e calcolo rata in agenzia\nTecnorete Napoli\tAmedeo di Savoia, Foria, Duomo/Umberto\tConsulenza mutui tramite rete/partner\n7Case Immobiliare\tFuorigrotta\tAssistenza pratiche mutuo (acquisto, liquidità, ristrutturazione)\nManna Immobiliare\tNapoli\tPartnership con mediazione creditizia fino al rogito\nSe mi indichi il quartiere di Napoli che ti interessa, il budget indicativo e se si tratta di prima casa o ristrutturazione, posso aiutarti a restringere la scelta o a valutare come confrontare le offerte di mutuo.\nLe risposte dell'AI potrebbero contenere errori. Scopri di più",
+ "fonti_panoramica": [
+  "toscano.it",
+  "millemutui.it"
+ ],
+ "organici": [
+  {
+   "dominio": "euroansa.it",
+   "titolo": "Agenzia di Napoli | Mutui e Finanziamenti",
+   "cite": "https://www.euroansa.it › agenzia › agenzia-di-napoli"
+  },
+  {
+   "dominio": "toscano.it",
+   "titolo": "Agenzia Immobiliare Centro Napoli | Toscano",
+   "cite": "https://www.toscano.it › comune-napoli › agenzia-immo..."
+  },
+  {
+   "dominio": "empireimmobiliare.it",
+   "titolo": "mutui",
+   "cite": "http://www.empireimmobiliare.it › mutui"
+  },
+  {
+   "dominio": "dimorama.it",
+   "titolo": "Dimorama Napoli",
+   "cite": "https://dimorama.it › Agenzie"
+  },
+  {
+   "dominio": "napoli3.kiron.it",
+   "titolo": "kiron napoli",
+   "cite": "https://napoli3.kiron.it › ..."
+  },
+  {
+   "dominio": "iad-italia.it",
+   "titolo": "Consulenti immobiliari a Napoli",
+   "cite": "https://www.iad-italia.it › trova-agente-immobiliare › na..."
+  },
+  {
+   "dominio": "dimora.it",
+   "titolo": "Consulenza Mutui",
+   "cite": "https://www.dimora.it › mutui"
+  },
+  {
+   "dominio": "claaicampania.it",
+   "titolo": "Il tuo mutuo, senza stress – con CLAAI Campania",
+   "cite": "https://www.claaicampania.it › il-tuo-mutuo-senza-stress-..."
+  },
+  {
+   "dominio": "immobilmanna.it",
+   "titolo": "Mutui",
+   "cite": "https://www.immobilmanna.it › servizi › mutui"
+  }
+ ],
+ "pacchetto_locale": [
+  "Napoli NA",
+  "Il mio centro per gli annunci",
+  "Agenzia Immobiliare Tempocasa Napoli - Vittorio Emanuele",
+  "Euroansa Napoli",
+  "Team Egizzo immobiliare"
+ ]
+}

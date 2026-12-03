@@ -1,0 +1,66 @@
+{
+ "piattaforma": "google",
+ "id": "22",
+ "domanda": "",
+ "data": "2026-12-02T10:34:42.331Z",
+ "condizioni": "browser integrato, senza login, hl=it gl=it, localita da IP (Lombardia)",
+ "panoramica_ai": true,
+ "testo": "Overview dell'AI\nPer ottenere un mutuo prima casa a Napoli con il Fondo di Garanzia Prima Casa Consap (attivo fino al 31 dicembre 2027) come under 36, devi verificare i requisiti personali e dell'immobile, presentare domanda tramite una banca aderente e completare perizia e rogito. \nConsap\n +2\n1. Requisiti principali\nEtà: non aver compiuto 36 anni (nell'anno solare del rogito o al momento della domanda, a seconda della banca); per le coppie coniugate o conviventi da almeno 2 anni basta che almeno uno dei due abbia meno di 36 anni. \nConsap\n +3\nISEE: fino a 40.000 euro annui per accedere alla garanzia statale fino all'80% della quota capitale (che permette di richiedere mutui anche fino al 100% del valore/prezzo dell'immobile). \nMutuiOnline.it\n +2\nProprietà: non essere proprietari di altri immobili ad uso abitativo, nemmeno all'estero (salvo eccezioni specifiche previste da Consap, come quote ereditate/successione). \nCrédit Agricole Italia\n +1\nImmobile a Napoli e dintorni: deve essere adibito ad abitazione principale, non deve superare i 250.000 euro di importo mutuo e non deve rientrare nelle categorie catastali di lusso (A/1, A/8, A/9). \nCatastoinrete\n +1\n2. Procedura passo dopo passo\nCalcola l'ISEE e verifica la sostenibilità della rata: ottieni un'attestazione ISEE in corso di validità e controlla che il rapporto rata/reddito sia sostenibile per la banca. \nCrédit Agricole Italia\n +1\nScegli una banca aderente: puoi rivolgerti alle filiali a Napoli o ai canali online di istituti convenzionati con il Fondo Consap, come Crédit Agricole, Intesa Sanpaolo o Banca Sella. \nPresenta domanda e modulo Consap: compila l'apposito modulo per il Fondo Prima Casa (disponibile anche su Consap o direttamente tramite la banca) allegando documenti d'identità, reddituali e preliminari dell'immobile. \nYouTube\n·VD\nDelibera, perizia e rogito: la banca invia la richiesta a Consap, esegue la perizia sull'immobile a Napoli e, ottenuta l'approvazione, procede alla stipula del mutuo e del rogito notarile.\n3. Aspetti pratici da considerare\nSpese extra mutuo: anche con un mutuo al 100% del valore dell'immobile, restano a tuo carico le spese notarili, le imposte, l'eventuale compenso dell'agenzia immobiliare e gli oneri accessori non coperti dal finanziamento. \nConsap\nAgevolazioni fiscali: le specifiche agevolazioni fiscali under 36 non sono più in vigore dal 2024, mentre resta attiva la garanzia statale Consap. \nMutuiOnline.it\nSe mi indichi il valore stimato dell'immobile, il tuo ISEE e il reddito netto mensile, posso aiutarti a stimare l'importo del mutuo e la rata indicativa.\nLe risposte dell'AI potrebbero contenere errori. Per una consulenza finanziaria, rivolgiti a un professionista. Scopri di più",
+ "fonti_panoramica": [
+  "mutuionline.it"
+ ],
+ "organici": [
+  {
+   "dominio": "consap.it",
+   "titolo": "Fondo prima casa",
+   "cite": "https://www.consap.it › fondo-prima-casa"
+  },
+  {
+   "dominio": "mutuionline.it",
+   "titolo": "Mutuo under 36: guida alla prima casa per i giovani nel 2026",
+   "cite": "https://www.mutuionline.it › guide e strumenti"
+  },
+  {
+   "dominio": "credit-agricole.it",
+   "titolo": "Fondo Consap Agevolazioni Casa Giovani | Crédit Agricole",
+   "cite": "https://www.credit-agricole.it › privati › mutui › fondo-..."
+  },
+  {
+   "dominio": "facile.it",
+   "titolo": "Mutuo Prima Casa Under 36: richiedi il mutuo Consap",
+   "cite": "https://www.facile.it › Mutui on line"
+  },
+  {
+   "dominio": "credit-one.it",
+   "titolo": "Mutuo under 36 e Fondo Consap: requisiti, garanzia, come ...",
+   "cite": "https://www.credit-one.it › media-center › articoli › mutu..."
+  },
+  {
+   "dominio": "blog.catastoinrete.it",
+   "titolo": "Mutuo Prima Casa: guida all'accesso al fondo di garanzia",
+   "cite": "https://blog.catastoinrete.it › mutuo-prima-casa-guida-al..."
+  },
+  {
+   "dominio": "vivererealestate.it",
+   "titolo": "Fondo garanzia prima casa: mutuo Consap, requisiti 2026",
+   "cite": "https://www.vivererealestate.it › fondo-garanzia-prima-ca..."
+  },
+  {
+   "dominio": "consap.it",
+   "titolo": "FAQ Fondo Prima Casa",
+   "cite": "https://www.consap.it › fondo-prima-casa › faq"
+  },
+  {
+   "dominio": "intesasanpaolo.com",
+   "titolo": "Fondo di garanzia mutui prima casa Consap",
+   "cite": "https://www.intesasanpaolo.com › Home › Mutui"
+  }
+ ],
+ "pacchetto_locale": [
+  "Il mio centro per gli annunci",
+  "Mutuo Consap simulazione",
+  "Mutuo Consap banche aderenti 2026",
+  "Simulazione mutuo Consap Intesa san paolo",
+  "Simulazione mutuo prima casa under 36"
+ ]
+}

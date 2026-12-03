@@ -1,0 +1,77 @@
+{
+ "piattaforma": "google",
+ "id": "2",
+ "domanda": "",
+ "data": "2026-12-02T10:31:18.719Z",
+ "condizioni": "browser integrato, senza login, hl=it gl=it, localita da IP (Lombardia)",
+ "panoramica_ai": true,
+ "testo": "Overview dell'AI\nNon esiste un'unica agenzia migliore in assoluto a Napoli: \n[Inizio del testo evidenziato]\nla scelta dipende soprattutto dal quartiere\n[Fine del testo evidenziato]\n (i prezzi variano molto, ad esempio tra aree periferiche e zone come Posillipo, Vomero o Centro) e dal tipo di servizio che cerchi. \nwww.toscano.it\n +2\nAlcune realtà attive su Napoli\nReti e agenzie tradizionali / locali: Tra i nomi presenti sul territorio figurano Grimaldi Immobiliare Vomero (segnalata su RealAdvisor), Toscano (sede in Via F. Caracciolo), Tecnorete (con punti vendita in città, come Via Toledo), Casaè Vomero, Marinelli & Balzerano e realtà locali come Leonardo Immobiliare o Retecasa Napoli. \nIdealista\n +4\nModelli digitali / ibridi: Dove.it Napoli propone un modello con zero commissioni per chi vende e servizi come shooting fotografico e agente dedicato; RockAgent Napoli opera con agenti dedicati per zona. \nRockAgent\n +1\nConfronto incarichi: Puoi confrontare più proposte tramite piattaforme come PCase.it o consultare panorami e dati di mercato su RealDigitale. \nCome scegliere quella giusta\nPresenza nel quartiere: Scegli chi conosce davvero la micro-zona e ha già acquirenti attivi in quell'area.\nValutazione motivata: Confronta almeno 2–3 stime scritte basate su compravendite reali simili, non sul valore più alto per strappare l'incarico.\nCondizioni chiare: Verifica durata dell'esclusiva, penali, piano marketing (foto, portali, visite) e provvigioni prima di firmare.\nRequisiti di legge: Controlla che l'agente/società sia regolarmente abilitato e iscritto all'apposito registro/REA. \nErre G. Immobiliare Alessandria\n +3\nSe mi indichi il quartiere, la metratura e se l'immobile è da ristrutturare o già abitabile, posso aiutarti a restringere i criteri di ricerca e le domande da fare in fase di valutazione.\nLe risposte dell'AI potrebbero contenere errori. Scopri di più",
+ "fonti_panoramica": [
+  "toscano.it",
+  "dove.it",
+  "pcase.it"
+ ],
+ "organici": [
+  {
+   "dominio": "realadvisor.it",
+   "titolo": "Elenco delle migliori agenzie immobiliari a Napoli - RealAdvisor",
+   "cite": "https://realadvisor.it › ... › Provincia di Napoli"
+  },
+  {
+   "dominio": "edilnet.it",
+   "titolo": "Le migliori agenzie immobiliari per vendere casa di Napoli",
+   "cite": "https://www.edilnet.it › ... › Vendere casa"
+  },
+  {
+   "dominio": "idealista.it",
+   "titolo": "Agenzie immobiliari a Napoli",
+   "cite": "https://www.idealista.it › provincia di Napoli"
+  },
+  {
+   "dominio": "immobiliare.it",
+   "titolo": "Agenzie immobiliari a Napoli",
+   "cite": "https://www.immobiliare.it › Provincia di Napoli"
+  },
+  {
+   "dominio": "rockagent.it",
+   "titolo": "Agenzia Immobiliare RockAgent a Napoli",
+   "cite": "https://www.rockagent.it › agenzie-immobiliari › napoli"
+  },
+  {
+   "dominio": "realdigitale.it",
+   "titolo": "Migliori agenzie immobiliari a Napoli: guida e prezzi 2026",
+   "cite": "https://realdigitale.it › Magazine"
+  },
+  {
+   "dominio": "sindrhome.it",
+   "titolo": "agenzia immobiliare napoli per vendita di case",
+   "cite": "https://www.sindrhome.it › Servizi"
+  },
+  {
+   "dominio": "dove.it",
+   "titolo": "Agenzia Immobiliare Napoli: Zero Commissioni",
+   "cite": "https://www.dove.it › Agenzie immobiliari"
+  },
+  {
+   "dominio": "paginebianche.it",
+   "titolo": "Agenzie Immobiliari a Napoli e dintorni",
+   "cite": "https://www.paginebianche.it › Campania › Napoli"
+  },
+  {
+   "dominio": "engelvoelkers.com",
+   "titolo": "Agenzia immobiliare Napoli",
+   "cite": "https://www.engelvoelkers.com › campania › napoli"
+  }
+ ],
+ "pacchetto_locale": [
+  "Napoli NA",
+  "Il mio centro per gli annunci",
+  "Agenzia immobiliare Vomero CasaManager s.n.c",
+  "Gruppo Casadream Immobiliare - Vomero",
+  "Agenzia Immobiliare Tempocasa Napoli - Vittorio Emanuele",
+  "SmartZero Digital & Green Real Estate",
+  "Studiomnia Immobiliare Posillipo - Dr. Luigi Chiavarone",
+  "Advisor S.r.l.",
+  "Studio Immobiliare Neapolis"
+ ]
+}

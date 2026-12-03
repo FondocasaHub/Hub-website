@@ -11,9 +11,9 @@ const styles = `
   .c-root { font-family: 'Jost', sans-serif; background: #0A1628; color: #F8F8F8; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 
   /* NAV */
-  .c-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 18px 48px; background: rgba(10,22,40,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(201,168,76,0.2); }
-  .c-nav-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: #C9A84C; letter-spacing: 0.04em; text-decoration: none; }
-  .c-nav-logo span { color: #F8F8F8; font-weight: 400; }
+  .c-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 11px 48px; background: rgba(10,22,40,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(201,168,76,0.2); }
+  .c-nav-logo { display: block; line-height: 0; }
+  .c-nav-logo img { display: block; }
   .c-nav-badge { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(248,248,248,0.6); border: 1px solid rgba(201,168,76,0.2); padding: 4px 12px; border-radius: 2px; }
   .c-nav-cta, .c-btn-primary, .c-btn-secondary { text-align: center; }
   .c-nav-cta { background: #C9A84C; color: #0A1628; font-family: 'Jost', sans-serif; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; padding: 10px 24px; border-radius: 2px; transition: background 0.2s; }
@@ -100,8 +100,8 @@ const styles = `
 
   /* FOOTER */
   .c-footer { background: #060e1a; padding: 40px 80px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; border-top: 1px solid rgba(201,168,76,0.2); }
-  .c-footer-brand { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: #C9A84C; }
-  .c-footer-brand span { color: #F8F8F8; font-weight: 400; }
+  .c-footer-brand { display: block; }
+  #consulenza { scroll-margin-top: 24px; }
   .c-footer-info { font-size: 0.78rem; color: rgba(248,248,248,0.6); line-height: 1.6; }
 
   /* BREADCRUMB */
@@ -144,7 +144,7 @@ const styles = `
   .c-reveal.visible { opacity: 1; transform: translateY(0); }
 
   @media (max-width: 900px) {
-    .c-nav { padding: 14px 20px; gap: 16px; }
+    .c-nav { padding: 8px 20px; gap: 16px; }
     .c-nav-cta { padding: 10px 16px; font-size: 0.72rem; }
     .c-title br { display: none; }
     .c-hero-btns a { width: 100%; justify-content: center; }
@@ -249,7 +249,13 @@ export default function Costruttori() {
     );
     reveals.forEach(r => obs.observe(r));
 
-    return () => { document.head.removeChild(style); obs.disconnect(); };
+    // App riporta la pagina in cima al caricamento: con un'ancora nel link
+    // (es. /costruttori#consulenza dalle email) si torna alla sezione richiesta
+    const ancora = window.location.hash.slice(1);
+    const vaiAllaSezione = () => document.getElementById(ancora)?.scrollIntoView({ behavior: "instant" });
+    const timer = ancora ? setTimeout(vaiAllaSezione, 150) : null;
+
+    return () => { clearTimeout(timer); document.head.removeChild(style); obs.disconnect(); };
   }, []);
 
   const set = (k) => (e) => setForm(f => ({ ...f, [k]: e.target.value }));
@@ -296,7 +302,7 @@ export default function Costruttori() {
 
       {/* NAV */}
       <nav className="c-nav" aria-label="Costruttori">
-        <a href="/" className="c-nav-logo">FondoCasa<span>Hub</span></a>
+        <a href="/" className="c-nav-logo"><img src="/images/logo-hub-inline.png" alt="FondoCasa Hub, torna alla home" width="52" height="51" /></a>
         <span className="c-nav-badge">Costruttori</span>
         <a href="#consulenza" className="c-nav-cta">Presenta il cantiere</a>
       </nav>
@@ -508,7 +514,7 @@ export default function Costruttori() {
       {/* FOOTER */}
       <footer className="c-footer">
         <div>
-          <div className="c-footer-brand">FondoCasa<span>Hub</span></div>
+          <img className="c-footer-brand" src="/images/logo-hub-inline.png" alt="FondoCasa Hub" width="64" height="62" loading="lazy" />
           <div className="c-footer-info" style={{marginTop:"8px"}}>FondoCasa Hub Costruttori<br/>Il partner commerciale dei tuoi progetti immobiliari.</div>
         </div>
         <div className="c-footer-info" style={{textAlign:"right"}}>

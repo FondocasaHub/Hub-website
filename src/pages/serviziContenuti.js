@@ -5,7 +5,7 @@ export const ASTE = {
   slug: 'aste-immobiliari-napoli',
   servizio: 'Servizio Aste immobiliari',
   title: 'Aste Immobiliari Napoli: Assistenza Completa | FondoCasa Hub',
-  desc: "Compra casa all'asta a Napoli senza rischi: selezioniamo l'immobile giusto e, con il team legale, ti seguiamo fino all'aggiudicazione, anche con mutuo.",
+  desc: "Vuoi comprare casa all'asta a Napoli? Ti aiutiamo a scegliere l'immobile, leggere perizia e avviso, verificare il mutuo e preparare l'offerta.",
   descrizioneSchema: "Assistenza nell'acquisto di immobili all'asta a Napoli: selezione dell'immobile, verifiche legali e tecniche, mutuo per l'asta e accompagnamento fino al decreto di trasferimento.",
   occhiello: 'Servizio Aste · Napoli',
   h1: "Aste immobiliari a Napoli: dall'immobile giusto all'aggiudicazione",

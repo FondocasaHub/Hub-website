@@ -52,7 +52,7 @@ export default function AgenziaImmobiliareColliAmineiNapoli() {
         "Per chi vende casa ai Colli Aminei, la documentazione richiesta riguarda soprattutto la regolarità catastale e urbanistica dei condomini più datati. Un immobile ben posizionato rispetto alla fermata metro e con documentazione in ordine si distingue rapidamente dalla concorrenza, in una zona dove il collegamento ai trasporti pesa molto sulle scelte degli acquirenti. Anche lo stato delle parti comuni del condominio — ascensore, facciata, impianti — incide in modo significativo sulla velocità di vendita, più che in edifici di pregio dove prevale il valore della singola unità.",
       ]}
       priceTableTitle="Valori del venduto per strada"
-      priceTableNote="Valori indicativi, in corso di aggiornamento. Non sostituiscono la valutazione del singolo immobile: per una stima riferita al tuo serve un sopralluogo."
+      priceTableNote="Fonte: euromq. Valori indicativi, pubblicati qui ad agosto 2026 e in corso di aggiornamento. Non sostituiscono la valutazione del singolo immobile: per una stima riferita al tuo serve un sopralluogo."
       priceTable={[
         { via: "Via Nicolardi", tipico: "2.898 €/mq", massimo: "3.300 €/mq" },
         { via: "Viale Colli Aminei", tipico: "2.864 €/mq", massimo: "3.157 €/mq" },
@@ -61,7 +61,7 @@ export default function AgenziaImmobiliareColliAmineiNapoli() {
       faq={[
         {
           q: "Quanto vale un appartamento ai Colli Aminei?",
-          a: "I Colli Aminei sono generalmente più accessibili rispetto a Vomero, Chiaia e Posillipo. Come valori indicativi, in via Nicolardi siamo intorno a 2.898 €/mq con punte fino a 3.300, in viale Colli Aminei intorno a 2.864 €/mq con punte fino a 3.157, in viale Farnese intorno a 2.800 €/mq con punte fino a 3.200. Richiedi una valutazione gratuita per una stima riferita al tuo immobile.",
+          a: "I Colli Aminei sono generalmente più accessibili rispetto a Vomero, Chiaia e Posillipo. Secondo i dati euromq, come valori indicativi, in via Nicolardi siamo intorno a 2.898 €/mq con punte fino a 3.300, in viale Colli Aminei intorno a 2.864 €/mq con punte fino a 3.157, in viale Farnese intorno a 2.800 €/mq con punte fino a 3.200. Richiedi una valutazione gratuita per una stima riferita al tuo immobile.",
         },
         {
           q: "I Colli Aminei sono ben collegati al centro di Napoli?",

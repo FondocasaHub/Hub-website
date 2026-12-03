@@ -54,7 +54,7 @@ export default function AgenziaImmobiliareCentroStoricoNapoli() {
         "Per chi vende nel Centro Storico, la parte più delicata è quasi sempre documentale: provenienze successorie non aggiornate, difformità catastali accumulate nel tempo, sanatorie mai completate. Sono situazioni frequenti nel tessuto storico e non necessariamente bloccanti, ma vanno affrontate all'inizio dell'incarico: scoprirle a trattativa avviata è ciò che fa saltare i rogiti o costringe a rinegoziare il prezzo.",
       ]}
       priceTableTitle="Valori del venduto per strada"
-      priceTableNote="Valori indicativi, in corso di aggiornamento. Non sostituiscono la valutazione del singolo immobile: per una stima riferita al tuo serve un sopralluogo."
+      priceTableNote="Fonte: euromq. Valori indicativi, pubblicati qui ad agosto 2026 e in corso di aggiornamento. Non sostituiscono la valutazione del singolo immobile: per una stima riferita al tuo serve un sopralluogo."
       priceTable={[
         { via: "Piazza San Domenico Maggiore", tipico: "2.610 €/mq", massimo: "2.954 €/mq" },
         { via: "Via San Gregorio Armeno", tipico: "2.335 €/mq", massimo: "2.791 €/mq" },
@@ -63,7 +63,7 @@ export default function AgenziaImmobiliareCentroStoricoNapoli() {
       faq={[
         {
           q: "Quanto vale un appartamento nel Centro Storico di Napoli?",
-          a: "Dipende molto dalla strada. Come valori indicativi, a Piazza San Domenico Maggiore siamo intorno a 2.610 €/mq con punte fino a 2.954, in via San Gregorio Armeno intorno a 2.335 €/mq con punte fino a 2.791, in via Duomo intorno a 1.734 €/mq con punte fino a 3.070. Per una stima sul tuo immobile serve un sopralluogo: richiedi una valutazione gratuita.",
+          a: "Dipende molto dalla strada. Secondo i dati euromq, come valori indicativi, a Piazza San Domenico Maggiore siamo intorno a 2.610 €/mq con punte fino a 2.954, in via San Gregorio Armeno intorno a 2.335 €/mq con punte fino a 2.791, in via Duomo intorno a 1.734 €/mq con punte fino a 3.070. Per una stima sul tuo immobile serve un sopralluogo: richiedi una valutazione gratuita.",
         },
         {
           q: "Perché in via Duomo la differenza tra valore ricorrente e massimo è così ampia?",

@@ -331,7 +331,7 @@ export default function App() {
     'privacy': { title: 'Informativa sulla Privacy | FondoCasa Hub', desc: 'Scopri come FondoCasa Hub tratta i tuoi dati personali nel rispetto del GDPR: raccolta, uso e conservazione delle informazioni. Leggi l\'informativa completa.' },
     'cookie': { title: 'Cookie Policy del Sito | FondoCasa Hub', desc: 'Informazioni sui cookie tecnici e di terze parti utilizzati dal sito fondocasahub.com e su come gestire le tue preferenze. Consulta i dettagli completi.' },
     'note-legali': { title: 'Note Legali e Dati Societari | FondoCasa Hub', desc: 'Informazioni societarie, condizioni d\'uso e avvertenze legali di FC Punto Hub Srl, titolare del sito FondoCasa Hub. Consulta tutti i dettagli societari.' },
-    'zero-vincoli-60': { title: 'Zero Vincoli 60: Vendi Casa Senza Vincoli | FondoCasa Hub', desc: 'Vendi casa a Napoli con Zero Vincoli 60: metodo e processo garantiti da capitolato e recesso senza penali dopo 60 giorni. Promo fino al 31/12/2026.' },
+    'zero-vincoli-60': { title: 'Zero Vincoli 60: Vendi Casa Senza Vincoli | FondoCasa Hub', desc: 'Vendi casa a Napoli con Zero Vincoli 60: metodo e processo garantiti da capitolato e recesso senza penali dopo 60 giorni. Promo per i primi 100 clienti.' },
     'grazie': { title: 'Richiesta Ricevuta | FondoCasa Hub', desc: 'Grazie per averci contattato: un consulente FondoCasa Hub ti richiamerà entro 24 ore per la tua richiesta su casa, mutuo o assicurazione a Napoli.' },
     'vomero': { title: 'Agenzia Immobiliare Vomero Napoli | FondoCasa Hub', desc: 'Compra o vendi casa al Vomero con FondoCasa Hub: sede nel quartiere, valutazioni gratuite e consulenza su mutuo e assicurazione. Contattaci.' },
     'posillipo': { title: 'Agenzia Immobiliare Posillipo Napoli | FondoCasa Hub', desc: 'Vuoi comprare o vendere casa a Posillipo? FondoCasa Hub conosce il mercato locale e offre valutazioni gratuite con consulenza su mutuo e assicurazione.' },
@@ -865,7 +865,7 @@ function PromoZeroVincoli() {
           borderRadius: 2,
           marginBottom: 28,
           fontWeight: 600,
-        }}>◆ Promo esclusiva · Valida fino al 31 dicembre 2026 ◆</span>
+        }}>◆ Promo esclusiva · Riservata ai primi 100 clienti ◆</span>
 
         <h2 className="serif" style={{
           fontSize: "3.2rem", fontWeight: 700, color: CREAM,

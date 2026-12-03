@@ -252,13 +252,13 @@ export const ARTICLES = [
   },
   {
     slug: "zero-vincoli-60-prorogata-31-dicembre-2026",
-    title: "Zero Vincoli 60 è prorogata fino al 31 dicembre 2026",
-    excerpt: "Vendi casa a Napoli senza restare vincolato: Zero Vincoli 60 è prorogata fino al 31 dicembre 2026. Recesso senza penali dopo 60 giorni.",
+    title: "Zero Vincoli 60 è riservata ai primi 100 clienti",
+    excerpt: "Vendi casa a Napoli senza restare vincolato: Zero Vincoli 60 è riservata ai primi 100 clienti. Recesso senza penali dopo 60 giorni.",
     date: "2026-09-23",
     category: "Vendere Casa",
     readTime: "3 min",
     content: `
-      <p>Zero Vincoli 60 doveva chiudersi il 30 settembre. Visto il riscontro ricevuto dai proprietari di Napoli, abbiamo deciso di prolungarla di tre mesi: chi vuole vendere casa può aderire fino al 31 dicembre 2026, alle stesse condizioni.</p>
+      <p><strong>Aggiornamento di dicembre 2026:</strong> Zero Vincoli 60 non ha più la scadenza del 31 dicembre 2026 annunciata a settembre. Ora è riservata ai primi 100 clienti, sempre per gli immobili idonei.</p>
 
       <h2>Perché l'abbiamo creata</h2>
       <p>Il motivo principale per cui molti proprietari non firmano un incarico in esclusiva è la paura di restare bloccati per mesi con un'agenzia che non lavora davvero sull'immobile. <a href="/zero-vincoli-60">Zero Vincoli 60</a> nasce per togliere questo rischio: ti chiediamo l'esclusiva, ma ti diamo 60 giorni per giudicare il nostro lavoro.</p>
@@ -284,7 +284,7 @@ export const ARTICLES = [
       <p>L'accesso dipende dalle caratteristiche dell'immobile: non tutti rientrano. Lo verifichiamo durante la <a href="/comincia">valutazione gratuita</a> e te lo diciamo subito, prima di qualsiasi firma. Operiamo su Napoli e provincia, con sede in Via Pietro Mascagni 35 al Vomero; la fase iniziale si può gestire anche da remoto.</p>
 
       <h2>Come richiederla</h2>
-      <p>Compila la richiesta su <a href="/zero-vincoli-60">/zero-vincoli-60</a> oppure chiamaci allo <a href="tel:+3908118653202">081 18653202</a> o scrivici su WhatsApp al <a href="https://wa.me/393924579047">392 457 9047</a>. Hai tempo fino al 31 dicembre 2026.</p>
+      <p>Compila la richiesta su <a href="/zero-vincoli-60">/zero-vincoli-60</a> oppure chiamaci allo <a href="tel:+3908118653202">081 18653202</a> o scrivici su WhatsApp al <a href="https://wa.me/393924579047">392 457 9047</a>. La promozione è riservata ai primi 100 clienti.</p>
     `
   },
   {

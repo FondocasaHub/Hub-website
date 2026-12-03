@@ -95,7 +95,7 @@ const PAGE_META = {
   },
   'zero-vincoli-60': {
     title: 'Zero Vincoli 60: Vendi Casa Senza Vincoli | FondoCasa Hub',
-    desc: "Vendi casa a Napoli con Zero Vincoli 60: metodo e processo garantiti da capitolato e recesso senza penali dopo 60 giorni. Promo fino al 31/12/2026.",
+    desc: "Vendi casa a Napoli con Zero Vincoli 60: metodo e processo garantiti da capitolato e recesso senza penali dopo 60 giorni. Promo per i primi 100 clienti.",
     canonical: 'https://www.fondocasahub.com/zero-vincoli-60'
   },
   'blog-come-vendere-casa-napoli-guida-completa': {
@@ -154,8 +154,8 @@ const PAGE_META = {
     canonical: 'https://www.fondocasahub.com/blog/vendere-casa-senza-agenzia-napoli'
   },
   'blog-zero-vincoli-60-prorogata-31-dicembre-2026': {
-    title: 'Zero Vincoli 60 prorogata al 31 dicembre 2026 | HUB Napoli',
-    desc: 'Vendi casa a Napoli senza restare vincolato: Zero Vincoli 60 è prorogata fino al 31 dicembre 2026. Recesso senza penali dopo 60 giorni.',
+    title: 'Zero Vincoli 60 per i primi 100 clienti | HUB Napoli',
+    desc: 'Vendi casa a Napoli senza restare vincolato: Zero Vincoli 60 è riservata ai primi 100 clienti. Recesso senza penali dopo 60 giorni.',
     canonical: 'https://www.fondocasahub.com/blog/zero-vincoli-60-prorogata-31-dicembre-2026'
   },
   'blog-bce-ferma-tassi-ottobre-2026-cosa-cambia-mutui-napoli': {

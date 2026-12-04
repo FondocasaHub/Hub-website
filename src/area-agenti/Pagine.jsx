@@ -3,6 +3,7 @@ import { supabase, BUCKET, CARTELLE, SOTTOCARTELLE } from "./supabase";
 import { BoxComunicazioni } from "./Comunicazioni.jsx";
 import { BoxAccordo } from "./Accordi.jsx";
 import { quantiCopioniDaFare } from "./Copioni.jsx";
+import { quantiPromemoriaRecensione } from "./RichiesteRecensione.jsx";
 import { PIANO_INSERIMENTO, AGENDA, GIORNI, ROUTINE_LISTING, OBIETTIVI_LISTING } from "./contenuti";
 
 const NOMI_RUOLO = { admin: "Admin", manager: "Manager", agente: "Agente", credito: "Consulente del credito", staff: "Staff" };
@@ -48,6 +49,8 @@ export function Home({ profilo, vai, isManager, vedeUtility }) {
   const nome = (profilo.nome || "").split(" ")[0];
   const [daLeggere, setDaLeggere] = useState(0);
   useEffect(() => { quantiCopioniDaFare().then(setDaLeggere); }, []);
+  const [promemoria, setPromemoria] = useState(0);
+  useEffect(() => { quantiPromemoriaRecensione(profilo.id).then(setPromemoria); }, [profilo.id]);
 
   const riquadri = [
     { id: "documenti", titolo: "Documenti", testo: "Modulistica, procedure e materiali del tuo ruolo", icona: "documenti" },
@@ -56,6 +59,7 @@ export function Home({ profilo, vai, isManager, vedeUtility }) {
     { id: "richieste", titolo: "Ingaggio Marketing", testo: "Richiedi foto, video e descrizione immobile al Marketing Hub", icona: "richieste" },
     { id: "social", titolo: "Social", testo: "I tuoi copioni, immagini e testi pronti per immobili e auguri, video su come lavoriamo", icona: "openhouse" },
     { id: "immobili", titolo: "Immobili", testo: "Scheda di ogni incarico: check-list della procedura, numeri, Open House e report per la proprietà", icona: "valutazione" },
+    { id: "richieste-recensione", titolo: "Richieste di recensione", testo: "Messaggio e link personale pronti per i clienti conclusi: registro e promemoria automatici", icona: "richieste" },
     { id: "compensi", titolo: "Report compensi", testo: "Invia il report provvigioni con la pro-forma all'Amministrazione", icona: "compensi" },
     { id: "valutazioni", titolo: "Valutazione immobile", testo: "Compila online la scheda di valutazione: superfici, domande al proprietario, prezzi e PDF", icona: "valutazione" },
     { id: "revisione-prezzo", titolo: "Revisione prezzo", testo: "Listing Agent: riduzione del prezzo e rinnovo della scadenza dell'incarico, da stampare e far firmare", icona: "valutazione" },
@@ -88,7 +92,7 @@ export function Home({ profilo, vai, isManager, vedeUtility }) {
         {riquadri.map((r) => (
           <button key={r.id} className="aa-riquadro" onClick={() => vai(r.id === "social" && daLeggere > 0 ? "copioni" : r.id)}>
             <span className="aa-riquadro-icona"><Icona nome={r.icona} /></span>
-            <strong>{r.titolo}{r.id === "social" && daLeggere > 0 && <em className="cp-bollino">{daLeggere} da leggere</em>}</strong>
+            <strong>{r.titolo}{r.id === "social" && daLeggere > 0 && <em className="cp-bollino">{daLeggere} da leggere</em>}{r.id === "richieste-recensione" && promemoria > 0 && <em className="cp-bollino">{promemoria} da ricordare</em>}</strong>
             <span>{r.testo}</span>
           </button>
         ))}
@@ -333,7 +337,7 @@ export function Istruzioni({ strumenti }) {
 export function Crm({ strumenti }) {
   return (
     <>
-      <Intestazione occhiello="CRM" titolo="Vendilo CRM" testo="Ogni contatto, notizia e immobile va inserito in Vendilo. Ogni giorno alle 19:00 aggiorna i dati della giornata." />
+      <Intestazione occhiello="CRM" titolo="Vendilo CRM" testo="Ogni contatto, notizia e immobile va inserito in Vendilo. Ogni giorno entro le 22:00 aggiorna i dati della giornata." />
       {strumenti.map((s) => (
         <section key={s.id} className="aa-card aa-crm">
           <div>

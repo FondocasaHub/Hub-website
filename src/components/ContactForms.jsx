@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Trappola, sembraBot } from "../utils/antispam";
 
 const NAVY = "#0A1F3D";
 const NAVY_DEEP = "#061229";
@@ -19,7 +20,7 @@ const CATEGORIE = [
   { id: "lavora", label: "Lavora con noi",   icon: "🤝", endpoint: WEBHOOK_LAVORA },
 ];
 
-const EMPTY_FORM = { nome: "", email: "", telefono: "", note: "", budget: "", mq: "", indirizzo: "", privacy: false };
+const EMPTY_FORM = { nome: "", email: "", telefono: "", note: "", budget: "", mq: "", indirizzo: "", privacy: false, marketing: false };
 
 export default function ContactForms() {
   const [active, setActive] = useState(null); // id categoria aperta
@@ -48,6 +49,7 @@ export default function ContactForms() {
   const handleSend = async (e) => {
     e.preventDefault();
     if (!canSend) return;
+    if (sembraBot()) { setSent(true); return; }
     setSending(true);
     setError("");
     try {
@@ -59,6 +61,7 @@ export default function ContactForms() {
           nome:      form.nome,
           email:     form.email,
           telefono:  form.telefono,
+          marketing_consent: active !== "lavora" && form.marketing ? "Sì" : "No",
           note:      form.note || "—",
           budget:    active !== "lavora" ? (form.budget || "—") : "—",
           zona_operativa: active === "lavora" ? (form.budget || "—") : "—",
@@ -270,11 +273,25 @@ export default function ContactForms() {
                       Acconsento al trattamento dei miei dati personali ai sensi del GDPR per essere ricontattato da FondoCasa Hub. *
                     </span>
                   </label>
+                  {active !== "lavora" && (
+                    <label style={{ display: "flex", gap: 12, alignItems: "flex-start", cursor: "pointer", marginTop: -12, marginBottom: 24 }}>
+                      <input
+                        type="checkbox"
+                        checked={form.marketing}
+                        onChange={set("marketing")}
+                        style={{ marginTop: 3, accentColor: GOLD, flexShrink: 0 }}
+                      />
+                      <span style={{ fontSize: 13, color: "rgba(245,239,228,0.65)", lineHeight: 1.5 }}>
+                        Voglio ricevere novità e proposte di FCpuntoHUB per email e WhatsApp (facoltativo).
+                      </span>
+                    </label>
+                  )}
 
                   {error && (
                     <div style={{ color: "#e07070", fontSize: 13, marginBottom: 16 }}>{error}</div>
                   )}
 
+                  <Trappola />
                   <button
                     type="submit"
                     disabled={!canSend}

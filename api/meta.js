@@ -23,7 +23,7 @@ const PAGE_META = {
   },
   '/comincia': {
     title: 'Comincia da Qui | HUB – Valutazione Gratuita Immobile Napoli',
-    desc: 'Richiedi una valutazione gratuita del tuo immobile a Napoli. HUB ti risponde entro 24h con una stima precisa basata sul mercato locale.',
+    desc: 'Richiedi una valutazione gratuita del tuo immobile a Napoli. HUB ti risponde entro 24 ore lavorative con una stima precisa basata sul mercato locale.',
     canonical: 'https://www.fondocasahub.com/comincia'
   },
   '/lavora-con-noi': {

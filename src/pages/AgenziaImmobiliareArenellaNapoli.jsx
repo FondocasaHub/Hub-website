@@ -13,8 +13,8 @@ export default function AgenziaImmobiliareArenellaNapoli() {
       slug="arenella"
       heroEyebrow="Agenzia Immobiliare a Napoli, Arenella"
       heroTitle={<>Agenzia immobiliare a Napoli,<br/>zona <span className="accent">Arenella</span>.</>}
-      heroSubtitle="Compra o vendi casa all'Arenella con un'agenzia radicata sulla collina del Vomero da 27 anni. Valutazione gratuita e servizio integrato immobiliare, mutuo e assicurazione."
-      heroPills={["27 anni di esperienza", "Valutazione gratuita", "Via Pietro Mascagni 35"]}
+      heroSubtitle="Compra o vendi casa all'Arenella con un'agenzia che ha sede sulla collina del Vomero, guidata da un titolare attivo dal 1999. Valutazione gratuita e servizio integrato immobiliare, mutuo e assicurazione."
+      heroPills={["Esperienza dal 1999", "Valutazione gratuita", "Via Pietro Mascagni 35"]}
       alsoServesAreas={["Vomero", "Chiaia", "Posillipo", "Fuorigrotta", "Colli Aminei"]}
       nearbyAreas={[
         { name: "Vomero", slug: "vomero" },
@@ -25,7 +25,7 @@ export default function AgenziaImmobiliareArenellaNapoli() {
       whyUsPoints={[
         {
           icon: "🏠",
-          title: "27 anni sulla collina del Vomero",
+          title: "Sede sulla collina del Vomero",
           desc: "Sede in Via Pietro Mascagni 35, a pochi passi dall'Arenella: conosciamo i valori reali della zona, non le medie cittadine.",
         },
         {
@@ -52,7 +52,7 @@ export default function AgenziaImmobiliareArenellaNapoli() {
         "Per chi vende, la preparazione documentale resta il passaggio più delicato, specialmente negli edifici più datati dove nel tempo possono essersi accumulate difformità catastali minori. Verificare la regolarità urbanistica prima di mettere l'immobile sul mercato evita rallentamenti in fase di rogito e rafforza la posizione negoziale del venditore, soprattutto in una zona dove il confronto con altre proposte simili è frequente.",
       ]}
       priceTableTitle="Valori del venduto per strada"
-      priceTableNote="Valori rilevati sul venduto reale seguito e monitorato dalla nostra agenzia, non su stime da portale. Il valore ricorrente è quello a cui si chiude circa il 70% delle compravendite della strada; la punta massima è il valore più alto registrato. Per una stima riferita al tuo immobile serve un sopralluogo."
+      priceTableNote="Valori indicativi, in corso di aggiornamento. Non sostituiscono la valutazione del singolo immobile: per una stima riferita al tuo serve un sopralluogo."
       priceTable={[
         { via: "Via Piscicelli", tipico: "3.415 €/mq", massimo: "4.078 €/mq" },
         { via: "Via San Giacomo dei Capri", tipico: "3.300 €/mq", massimo: "4.079 €/mq" },
@@ -61,7 +61,7 @@ export default function AgenziaImmobiliareArenellaNapoli() {
       faq={[
         {
           q: "Quanto vale un appartamento all'Arenella?",
-          a: "Generalmente meno del Vomero centrale, ma comunque in una fascia medio-alta per Napoli. Sul venduto che seguiamo, in via Piscicelli circa il 70% delle compravendite si chiude intorno a 3.415 €/mq, in via San Giacomo dei Capri intorno a 3.300 e in via Domenico Fontana intorno a 3.066, con punte che in tutte e tre superano i 4.000. Richiedi una valutazione gratuita per una stima riferita al tuo immobile.",
+          a: "Generalmente meno del Vomero centrale, ma comunque in una fascia medio-alta per Napoli. Come valori indicativi, in via Piscicelli siamo intorno a 3.415 €/mq, in via San Giacomo dei Capri intorno a 3.300 e in via Domenico Fontana intorno a 3.066, con punte che in tutte e tre superano i 4.000. Richiedi una valutazione gratuita per una stima riferita al tuo immobile.",
         },
         {
           q: "L'Arenella è considerata parte del Vomero?",
@@ -69,7 +69,7 @@ export default function AgenziaImmobiliareArenellaNapoli() {
         },
         {
           q: "Quanto tempo serve per vendere casa all'Arenella?",
-          a: "Dipende soprattutto dal prezzo di partenza, dalla documentazione e dal marketing dell'immobile. Con il programma Zero Vincoli 60 i primi 60 giorni seguono un piano di attività definito da contratto: se al termine non sei soddisfatto del servizio, o se non abbiamo svolto tutte le attività previste, puoi recedere dall'incarico senza penali. Un immobile con carte in regola e prezzo in linea con il mercato si vende generalmente più rapidamente.",
+          a: "Dipende soprattutto dal prezzo di partenza, dalla documentazione e dal marketing dell'immobile. Con Zero Vincoli 60, riservata ai primi 100 clienti a partire dal 3 dicembre 2026 e agli immobili idonei valutati dal nostro team vendita, pubblichiamo l'annuncio entro 15 giorni dalla firma e dopo 60 giorni dalla pubblicazione puoi recedere dall'incarico senza penali se non sei soddisfatto del servizio o se non abbiamo svolto le attività previste. Non è una garanzia di vendita in 60 giorni. Un immobile con carte in regola e prezzo in linea con il mercato si vende generalmente più rapidamente.",
         },
         {
           q: "Come si raggiunge l'Arenella dal centro di Napoli?",
@@ -78,7 +78,7 @@ export default function AgenziaImmobiliareArenellaNapoli() {
       ]}
       seo={{
         title: "Agenzia Immobiliare a Napoli, Arenella | FondoCasa Hub",
-        description: "Compra o vendi casa a Napoli, zona Arenella, con FondoCasa Hub: 27 anni di esperienza e conoscenza diretta del quartiere. Richiedi una valutazione gratuita.",
+        description: "Compra o vendi casa a Napoli, zona Arenella, con FondoCasa Hub: titolare nel settore dal 1999 e conoscenza diretta del quartiere. Richiedi una valutazione gratuita.",
       }}
     />
   );

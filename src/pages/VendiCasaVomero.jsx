@@ -1,10 +1,16 @@
 import { HelmetProvider, Helmet } from 'react-helmet-async';
+import RegaloVendo from '../components/RegaloVendo';
+import { Trappola, sembraBot } from '../utils/antispam';
+import { PREZZI, TITOLO_PREZZI, NOTA_PREZZI } from '../utils/prezziVomero';
+
+const STILE_TH = (colore, bordo) => ({ textAlign: 'left', padding: '12px 14px', borderBottom: `2px solid ${bordo}`, color: colore, fontSize: 12, letterSpacing: 1, textTransform: 'uppercase' });
+const STILE_TD = { padding: '12px 14px', borderBottom: '1px solid #e2e2e2' };
 
 const FAQ_VENDI = [
-  { q: "Quanto vale il mio appartamento al Vomero?", a: "Dipende soprattutto dalla strada, dal piano e dallo stato dell'immobile. Sul venduto che seguiamo, in via Luca Giordano circa il 70% delle compravendite si chiude intorno a 4.724 €/mq, in piazza Vanvitelli intorno a 4.450, in via Cilea intorno a 3.800. Per una stima riferita al tuo immobile serve un sopralluogo: la valutazione è gratuita." },
+  { q: "Quanto vale il mio appartamento al Vomero?", a: "Dipende soprattutto dalla strada, dal piano e dallo stato dell'immobile. Nelle 40 compravendite che abbiamo esaminato, da gennaio 2025 a settembre 2026, il valore centrale è circa 5.000 €/mq in via Luca Giordano, 4.480 in piazza Vanvitelli e 4.200 in via Cilea, con differenze ampie tra una casa e l'altra. Per una stima riferita al tuo immobile serve un sopralluogo: la valutazione è gratuita." },
   { q: "Quanto costa la valutazione?", a: "Niente. La valutazione è gratuita e non ti vincola a darci l'incarico. Facciamo un sopralluogo, confrontiamo il tuo immobile con le vendite reali della tua zona e ti consegniamo un prezzo motivato, con i dati su cui è costruito. Poi decidi tu se procedere." },
   { q: "Quali documenti servono per vendere casa al Vomero?", a: "Servono l'atto di provenienza, la visura e la planimetria catastale, l'attestato di prestazione energetica e la verifica di conformità urbanistica e catastale. Se l'immobile arriva da una successione o da una donazione, va sistemata anche quella parte. Ce ne occupiamo noi all'inizio dell'incarico, prima di mettere l'immobile sul mercato." },
-  { q: "Posso cambiare idea se non sono soddisfatto?", a: "Sì. Con il programma Zero Vincoli 60 i primi 60 giorni seguono un piano di attività definito da contratto: se al termine non sei soddisfatto del servizio, o se non abbiamo svolto tutte le attività previste, puoi recedere dall'incarico senza penali e senza costi." },
+  { q: "Posso cambiare idea se non sono soddisfatto?", a: "Sì, se il tuo incarico rientra in Zero Vincoli 60, il programma riservato ai primi 100 clienti a partire dal 3 dicembre 2026 e agli immobili idonei. I 60 giorni dalla pubblicazione dell'annuncio seguono un piano di attività definito da contratto: se al termine non sei soddisfatto del servizio, o se non abbiamo svolto tutte le attività previste, puoi recedere dall'incarico senza penali e senza costi. Non è una garanzia di vendita in 60 giorni. Prima della firma il nostro team vendita valuta prezzo, condizioni manutentive, esposizione e zona e ti dice se il tuo immobile è idoneo." },
   { q: "In quanto tempo si vende un appartamento al Vomero?", a: "I tempi dipendono dal prezzo di partenza, dallo stato dell'immobile e dalla documentazione. Un immobile con le carte in regola e un prezzo in linea con le vendite reali della zona si colloca generalmente più in fretta. Non promettiamo una data: lavoriamo su un piano di attività verificabile." },
   { q: "Chi segue il mutuo di chi compra?", a: "Lo seguiamo noi. WeUnit è il ramo creditizio di HUB: confronta le offerte di oltre 20 banche e accompagna l'acquirente fino all'erogazione. Avere il mutuo gestito internamente riduce i tempi morti tra proposta e rogito e il rischio che la trattativa si blocchi per un finanziamento non concesso." },
 ];
@@ -14,6 +20,8 @@ export default function VendiCasaVomeroPage({ navigate, colors }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    // Bot: nessun invio e nessuna pagina /grazie (che registrerebbe la conversione)
+    if (sembraBot()) return;
     const formData = new FormData(e.target);
     const data = {
       nome: formData.get('nome'),
@@ -22,6 +30,7 @@ export default function VendiCasaVomeroPage({ navigate, colors }) {
       zona: formData.get('indirizzo'),
       note: formData.get('messaggio') || '—',
       categoria: 'Vendi Casa Vomero',
+      marketing_consent: formData.get('marketing') ? 'Sì' : 'No',
     };
     try {
       const res = await fetch('https://hook.eu1.make.com/7fqc30vc6gfaqi4vgsi9neyrwijpxg1d', {
@@ -41,9 +50,9 @@ export default function VendiCasaVomeroPage({ navigate, colors }) {
     <>
       <Helmet>
         <title>Vendi Casa al Vomero Napoli | FondoCasa Hub</title>
-        <meta name="description" content="Vuoi vendere casa al Vomero? FondoCasa Hub offre valutazione gratuita e un piano di marketing dedicato, con 27 anni di esperienza nel quartiere. Contattaci." />
+        <meta name="description" content="Vuoi vendere casa al Vomero? FondoCasa Hub offre valutazione gratuita e un piano di marketing dedicato, con un titolare nel settore dal 1999. Contattaci." />
         <meta property="og:title" content="Vendi Casa al Vomero Napoli | FondoCasa Hub" />
-        <meta property="og:description" content="Vuoi vendere casa al Vomero? FondoCasa Hub offre valutazione gratuita e un piano di marketing dedicato, con 27 anni di esperienza nel quartiere. Contattaci." />
+        <meta property="og:description" content="Vuoi vendere casa al Vomero? FondoCasa Hub offre valutazione gratuita e un piano di marketing dedicato, con un titolare nel settore dal 1999. Contattaci." />
         <meta property="og:url" content="https://www.fondocasahub.com/vendi-casa-vomero" />
       </Helmet>
 
@@ -51,7 +60,7 @@ export default function VendiCasaVomeroPage({ navigate, colors }) {
         {/* Hero Section */}
         <section style={{ background: `linear-gradient(135deg, ${NAVY} 0%, ${NAVY_DEEP} 100%)`, color: CREAM, padding: '100px 20px', textAlign: 'center' }}>
           <h1 style={{ fontSize: '42px', fontWeight: 700, marginBottom: 20, fontFamily: 'Jost' }}>Vendi Casa al Vomero con FondoCasa Hub</h1>
-          <p style={{ fontSize: '18px', maxWidth: 600, margin: '0 auto', opacity: 0.9 }}>Valutazione gratuita, piano marketing dedicato e la sicurezza di 27 anni di esperienza nel quartiere.</p>
+          <p style={{ fontSize: '18px', maxWidth: 600, margin: '0 auto', opacity: 0.9 }}>Valutazione gratuita, piano marketing dedicato e l'esperienza di un titolare nel settore dal 1999.</p>
         </section>
 
         {/* Perché scegliere FondoCasa Hub */}
@@ -59,9 +68,9 @@ export default function VendiCasaVomeroPage({ navigate, colors }) {
           <h2 style={{ fontSize: '32px', fontWeight: 700, textAlign: 'center', marginBottom: 60, color: NAVY, fontFamily: 'Jost' }}>Perché scegliere FondoCasa Hub</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 40 }}>
             {[
-              { icon: '📅', title: '26 Anni di Esperienza', desc: 'Dal 1998 aiutiamo i venditori al Vomero. Conosciamo il mercato, i prezzi e le migliori strategie di vendita.' },
+              { icon: '📅', title: 'Esperienza dal 1999', desc: 'Il titolare Nicola Nigido lavora nel settore immobiliare e creditizio dal 1999. Conosciamo il mercato, i prezzi e le migliori strategie di vendita.' },
               { icon: '💳', title: 'Mutui Integrati con WeUnit', desc: 'Se l\'acquirente ha bisogno di un mutuo, WeUnit lo supporta. Tutto in un unico ecosistema integrato.' },
-              { icon: '⚡', title: 'Zero Vincoli 60', desc: 'Metodo e processo garantiti da capitolato: se dopo 60 giorni non sei soddisfatto, o se non abbiamo svolto le attività previste, recedi senza penali.' },
+              { icon: '⚡', title: 'Zero Vincoli 60', desc: 'Per i primi 100 clienti dal 3 dicembre 2026, con un immobile idoneo: se dopo 60 giorni non sei soddisfatto del servizio, o se non abbiamo svolto le attività previste, recedi senza penali. Non è una garanzia di vendita in 60 giorni.' },
             ].map((item, i) => (
               <div key={i} style={{ background: 'white', padding: 40, borderRadius: 8, boxShadow: '0 4px 20px rgba(13,27,62,0.08)', textAlign: 'center' }}>
                 <div style={{ fontSize: 48, marginBottom: 20 }}>{item.icon}</div>
@@ -77,7 +86,7 @@ export default function VendiCasaVomeroPage({ navigate, colors }) {
           <h2 style={{ fontSize: '32px', fontWeight: 700, marginBottom: 60, fontFamily: 'Jost' }}>Come Funziona la Vendita</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 40, maxWidth: 1200, margin: '0 auto' }}>
             {[
-              { num: '1', title: 'Valutazione Gratuita', desc: 'Ti contatteremo entro 24h per una valutazione precisa, senza impegni.' },
+              { num: '1', title: 'Valutazione Gratuita', desc: 'Ti contatteremo entro 24 ore lavorative per una valutazione precisa, senza impegni.' },
               { num: '2', title: 'Piano Marketing Dedicato', desc: 'Fotografie professionali, annuncio scritto per farsi trovare sui motori, pubblicazione multicanale.' },
               { num: '3', title: 'Vendita', desc: 'Negoziazione, documenti, visure catastali, rogito notarile — ce ne occupiamo noi.' },
             ].map((item, i) => (
@@ -101,37 +110,34 @@ export default function VendiCasaVomeroPage({ navigate, colors }) {
             realmente concluse nella tua via.
           </p>
           <p style={{ fontSize: 16, lineHeight: 1.9, marginBottom: 24 }}>
-            Questi sono i valori che rileviamo sul venduto che seguiamo direttamente, non stime da portale. Il valore
-            ricorrente è quello a cui si chiude circa il 70% delle compravendite della strada.
+            Per darti un riferimento abbiamo esaminato 40 compravendite di appartamenti in tre strade del quartiere. Il
+            valore centrale è quello che divide a metà le vendite: metà si è chiusa sopra, metà sotto.
           </p>
 
           <div style={{ overflowX: 'auto', marginBottom: 16 }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15 }}>
+              <caption style={{ textAlign: 'left', fontWeight: 600, paddingBottom: 10 }}>{TITOLO_PREZZI}</caption>
               <thead>
                 <tr>
-                  <th scope="col" style={{ textAlign: 'left', padding: '12px 14px', borderBottom: `2px solid ${GOLD}`, color: NAVY, fontSize: 12, letterSpacing: 1, textTransform: 'uppercase' }}>Strada</th>
-                  <th scope="col" style={{ textAlign: 'left', padding: '12px 14px', borderBottom: `2px solid ${GOLD}`, color: NAVY, fontSize: 12, letterSpacing: 1, textTransform: 'uppercase' }}>Valore ricorrente</th>
-                  <th scope="col" style={{ textAlign: 'left', padding: '12px 14px', borderBottom: `2px solid ${GOLD}`, color: NAVY, fontSize: 12, letterSpacing: 1, textTransform: 'uppercase' }}>Punta massima</th>
+                  {['Strada', 'Vendite rilevate', 'Valore centrale', 'Dal più basso al più alto'].map((h) => (
+                    <th key={h} scope="col" style={STILE_TH(NAVY, GOLD)}>{h}</th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
-                {[
-                  ['Piazza Vanvitelli', '4.450 €/mq', '5.400 €/mq'],
-                  ['Via Luca Giordano', '4.724 €/mq', '5.384 €/mq'],
-                  ['Via Cilea', '3.800 €/mq', '4.300 €/mq'],
-                ].map((r) => (
-                  <tr key={r[0]}>
-                    <td style={{ padding: '12px 14px', borderBottom: '1px solid #e2e2e2', fontWeight: 600 }}>{r[0]}</td>
-                    <td style={{ padding: '12px 14px', borderBottom: '1px solid #e2e2e2' }}>{r[1]}</td>
-                    <td style={{ padding: '12px 14px', borderBottom: '1px solid #e2e2e2' }}>{r[2]}</td>
+                {PREZZI.map(([via, v2025, v2026, centrale, intervallo]) => (
+                  <tr key={via}>
+                    <th scope="row" style={{ ...STILE_TD, textAlign: 'left', fontWeight: 600 }}>{via}</th>
+                    <td style={STILE_TD}>{`${v2025} nel 2025, ${v2026} nel 2026`}</td>
+                    <td style={STILE_TD}>{centrale}</td>
+                    <td style={STILE_TD}>{intervallo}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
           <p style={{ fontSize: 13, lineHeight: 1.7, color: '#6b6b6b', marginBottom: 48 }}>
-            Valori rilevati sul venduto reale seguito e monitorato dalla nostra agenzia. Per una stima riferita al tuo
-            immobile serve un sopralluogo.
+            {NOTA_PREZZI}
           </p>
 
           <h2 style={{ fontSize: '32px', fontWeight: 700, marginBottom: 24, color: NAVY, fontFamily: 'Jost' }}>I documenti da sistemare prima di vendere</h2>
@@ -151,6 +157,8 @@ export default function VendiCasaVomeroPage({ navigate, colors }) {
             l'incarico, puoi passare in agenzia o chiamarci al 081 18653202.
           </p>
         </section>
+
+        <div style={{ padding: '0 20px' }}><RegaloVendo pagina="vendi-casa-vomero" /></div>
 
         {/* FAQ visibili — le stesse marcate in FAQPage */}
         <section style={{ background: '#f7f4ee', padding: '80px 20px' }}>
@@ -187,6 +195,12 @@ export default function VendiCasaVomeroPage({ navigate, colors }) {
             <input type="tel" name="telefono" placeholder="Telefono (es. 333 1234567)" inputMode="tel" pattern="^\+?3?9?[ ]?3\d{2}[ ]?\d{6,7}$" title="Inserisci un numero di cellulare italiano, es. 333 1234567 oppure +39 333 1234567" required style={{ padding: '14px 18px', border: `1px solid ${NAVY}20`, borderRadius: 4, fontSize: 15, fontFamily: 'Jost' }} />
             <input type="text" name="indirizzo" placeholder="Indirizzo Immobile" required style={{ padding: '14px 18px', border: `1px solid ${NAVY}20`, borderRadius: 4, fontSize: 15, fontFamily: 'Jost' }} />
             <textarea name="messaggio" placeholder="Messaggio (opzionale)" rows="4" style={{ padding: '14px 18px', border: `1px solid ${NAVY}20`, borderRadius: 4, fontSize: 15, fontFamily: 'Jost', resize: 'vertical' }} />
+            <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 13, lineHeight: 1.5, cursor: 'pointer' }}>
+              <input type="checkbox" name="marketing" style={{ marginTop: 3 }} />
+              <span>Voglio ricevere novità e proposte di FCpuntoHUB per email e WhatsApp (facoltativo).</span>
+            </label>
+            <p style={{ fontSize: 13, lineHeight: 1.5, margin: 0, opacity: 0.8 }}>Inviando il modulo ci chiedi di ricontattarti: usiamo i tuoi dati solo per questa richiesta. <a href="/privacy">Privacy Policy</a></p>
+            <Trappola />
             <button type="submit" style={{ padding: '16px 32px', background: GOLD, color: NAVY, border: 'none', borderRadius: 4, fontSize: 16, fontWeight: 700, cursor: 'pointer', fontFamily: 'Jost' }}>Richiedi Valutazione Gratuita</button>
           </form>
         </section>

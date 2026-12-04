@@ -13,8 +13,8 @@ export default function AgenziaImmobiliareFuorigrottaNapoli() {
       slug="fuorigrotta"
       heroEyebrow="Agenzia Immobiliare a Napoli, Fuorigrotta"
       heroTitle={<>Agenzia immobiliare a Napoli,<br/>zona <span className="accent">Fuorigrotta</span>.</>}
-      heroSubtitle="Compra o vendi casa a Fuorigrotta con un'agenzia con 27 anni di esperienza sul mercato immobiliare di Napoli. Valutazione gratuita e servizio integrato immobiliare, mutuo e assicurazione."
-      heroPills={["27 anni di esperienza", "Valutazione gratuita", "Via Pietro Mascagni 35"]}
+      heroSubtitle="Compra o vendi casa a Fuorigrotta con un'agenzia guidata da un titolare attivo dal 1999 sul mercato immobiliare di Napoli. Valutazione gratuita e servizio integrato immobiliare, mutuo e assicurazione."
+      heroPills={["Esperienza dal 1999", "Valutazione gratuita", "Via Pietro Mascagni 35"]}
       alsoServesAreas={["Vomero", "Chiaia", "Posillipo", "Arenella", "Colli Aminei"]}
       nearbyAreas={[
         { name: "Posillipo", slug: "posillipo" },
@@ -25,8 +25,8 @@ export default function AgenziaImmobiliareFuorigrottaNapoli() {
       whyUsPoints={[
         {
           icon: "🏠",
-          title: "27 anni sul mercato di Napoli",
-          desc: "Dalla sede di Via Pietro Mascagni 35 seguiamo compravendite anche a Fuorigrotta, con un metodo collaudato in 27 anni di attività.",
+          title: "Esperienza dal 1999 sul mercato di Napoli",
+          desc: "Dalla sede di Via Pietro Mascagni 35 seguiamo compravendite anche a Fuorigrotta, con il metodo costruito sull'esperienza del titolare, nel settore dal 1999.",
         },
         {
           icon: "📊",
@@ -52,7 +52,7 @@ export default function AgenziaImmobiliareFuorigrottaNapoli() {
         "Per chi vende casa a Fuorigrotta, la preparazione documentale riguarda soprattutto la conformità catastale degli edifici del dopoguerra, spesso oggetto nel tempo di piccole modifiche interne. Un immobile con carte in ordine e un prezzo allineato al mercato si posiziona meglio rispetto alla concorrenza di annunci nella stessa zona, particolarmente numerosi vista l'estensione del quartiere.",
       ]}
       priceTableTitle="Valori del venduto per zona"
-      priceTableNote="Valori rilevati sul venduto reale seguito e monitorato dalla nostra agenzia, non su stime da portale. Il valore ricorrente è quello a cui si chiude circa il 70% delle compravendite della zona; la punta massima è il valore più alto registrato. Per una stima riferita al tuo immobile serve un sopralluogo."
+      priceTableNote="Fonte: euromq. Valori indicativi, pubblicati qui ad agosto 2026 e in corso di aggiornamento. Non sostituiscono la valutazione del singolo immobile: per una stima riferita al tuo serve un sopralluogo."
       priceTable={[
         { via: "Piazzale Tecchio (zona stadio Maradona)", tipico: "2.900 €/mq", massimo: "3.200 €/mq" },
         { via: "Via Giulio Cesare", tipico: "2.866 €/mq", massimo: "3.166 €/mq" },
@@ -61,7 +61,7 @@ export default function AgenziaImmobiliareFuorigrottaNapoli() {
       faq={[
         {
           q: "Quanto vale un appartamento a Fuorigrotta?",
-          a: "Fuorigrotta è generalmente più accessibile rispetto a Vomero, Chiaia e Posillipo. Sul venduto che seguiamo, in piazzale Tecchio circa il 70% delle compravendite si chiude intorno a 2.900 €/mq con punte fino a 3.200, in via Giulio Cesare intorno a 2.866 €/mq con punte fino a 3.166, in via Consalvo intorno a 2.500 €/mq con punte fino a 3.100. Richiedi una valutazione gratuita per una stima riferita al tuo immobile.",
+          a: "Fuorigrotta è generalmente più accessibile rispetto a Vomero, Chiaia e Posillipo. Secondo i dati euromq, come valori indicativi, in piazzale Tecchio siamo intorno a 2.900 €/mq con punte fino a 3.200, in via Giulio Cesare intorno a 2.866 €/mq con punte fino a 3.166, in via Consalvo intorno a 2.500 €/mq con punte fino a 3.100. Richiedi una valutazione gratuita per una stima riferita al tuo immobile.",
         },
         {
           q: "Fuorigrotta è una buona zona per investire in affitto?",
@@ -69,7 +69,7 @@ export default function AgenziaImmobiliareFuorigrottaNapoli() {
         },
         {
           q: "Quanto tempo serve per vendere casa a Fuorigrotta?",
-          a: "Dipende soprattutto dal prezzo di partenza, dalla documentazione e dal marketing dell'immobile. Con il programma Zero Vincoli 60 i primi 60 giorni seguono un piano di attività definito da contratto: se al termine non sei soddisfatto del servizio, o se non abbiamo svolto tutte le attività previste, puoi recedere dall'incarico senza penali. Un immobile con carte in regola e prezzo di mercato si vende generalmente più rapidamente.",
+          a: "Dipende soprattutto dal prezzo di partenza, dalla documentazione e dal marketing dell'immobile. Con Zero Vincoli 60, riservata ai primi 100 clienti a partire dal 3 dicembre 2026 e agli immobili idonei valutati dal nostro team vendita, pubblichiamo l'annuncio entro 15 giorni dalla firma e dopo 60 giorni dalla pubblicazione puoi recedere dall'incarico senza penali se non sei soddisfatto del servizio o se non abbiamo svolto le attività previste. Non è una garanzia di vendita in 60 giorni. Un immobile con carte in regola e prezzo di mercato si vende generalmente più rapidamente.",
         },
         {
           q: "Come si raggiunge Fuorigrotta dal centro di Napoli?",
@@ -78,7 +78,7 @@ export default function AgenziaImmobiliareFuorigrottaNapoli() {
       ]}
       seo={{
         title: "Agenzia Immobiliare a Napoli, Fuorigrotta | FondoCasa Hub",
-        description: "Compra o vendi casa a Napoli, zona Fuorigrotta, con FondoCasa Hub: 27 anni di esperienza e conoscenza del quartiere. Richiedi una valutazione gratuita.",
+        description: "Compra o vendi casa a Napoli, zona Fuorigrotta, con FondoCasa Hub: titolare nel settore dal 1999 e conoscenza del quartiere. Richiedi una valutazione gratuita.",
       }}
     />
   );

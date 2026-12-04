@@ -13,8 +13,8 @@ export default function AgenziaImmobiliareChiaiaNapoli() {
       slug="chiaia"
       heroEyebrow="Agenzia Immobiliare a Napoli, Chiaia"
       heroTitle={<>Agenzia immobiliare a Napoli,<br/>zona <span className="accent">Chiaia</span>.</>}
-      heroSubtitle="Compra o vendi casa a Chiaia con un'agenzia con 27 anni di esperienza sul mercato immobiliare di Napoli. Valutazione gratuita e servizio integrato immobiliare, mutuo e assicurazione."
-      heroPills={["27 anni di esperienza", "Valutazione gratuita", "Via Pietro Mascagni 35"]}
+      heroSubtitle="Compra o vendi casa a Chiaia con un'agenzia guidata da un titolare attivo dal 1999 sul mercato immobiliare di Napoli. Valutazione gratuita e servizio integrato immobiliare, mutuo e assicurazione."
+      heroPills={["Esperienza dal 1999", "Valutazione gratuita", "Via Pietro Mascagni 35"]}
       alsoServesAreas={["Vomero", "Posillipo", "Fuorigrotta", "Arenella", "Colli Aminei"]}
       nearbyAreas={[
         { name: "Posillipo", slug: "posillipo" },
@@ -25,8 +25,8 @@ export default function AgenziaImmobiliareChiaiaNapoli() {
       whyUsPoints={[
         {
           icon: "🏠",
-          title: "27 anni sul mercato di Napoli",
-          desc: "Dalla sede di Via Pietro Mascagni 35 seguiamo compravendite anche a Chiaia, con un metodo collaudato in 27 anni di attività.",
+          title: "Esperienza dal 1999 sul mercato di Napoli",
+          desc: "Dalla sede di Via Pietro Mascagni 35 seguiamo compravendite anche a Chiaia, con il metodo costruito sull'esperienza del titolare, nel settore dal 1999.",
         },
         {
           icon: "📊",
@@ -52,7 +52,7 @@ export default function AgenziaImmobiliareChiaiaNapoli() {
         "Per chi vende un immobile a Chiaia, la documentazione storica dell'edificio richiede spesso un'attenzione particolare, trattandosi in molti casi di palazzi vincolati o con vincoli paesaggistici legati alla vicinanza al lungomare. Un'agenzia con esperienza specifica nella gestione di questi aspetti riduce i tempi di due diligence e protegge sia il venditore sia l'acquirente da sorprese in fase di rogito.",
       ]}
       priceTableTitle="Valori del venduto per strada"
-      priceTableNote="Valori rilevati sul venduto reale seguito e monitorato dalla nostra agenzia, non su stime da portale. Il valore ricorrente è quello a cui si chiude circa il 70% delle compravendite della strada; la punta massima è il valore più alto registrato. Per una stima riferita al tuo immobile serve un sopralluogo."
+      priceTableNote="Fonte: euromq. Valori indicativi, pubblicati qui ad agosto 2026 e in corso di aggiornamento. Non sostituiscono la valutazione del singolo immobile: per una stima riferita al tuo serve un sopralluogo."
       priceTable={[
         { via: "Via dei Mille", tipico: "4.802 €/mq", massimo: "7.153 €/mq" },
         { via: "Piazza dei Martiri", tipico: "4.500 €/mq", massimo: "6.000 €/mq" },
@@ -61,7 +61,7 @@ export default function AgenziaImmobiliareChiaiaNapoli() {
       faq={[
         {
           q: "Quanto vale un appartamento a Chiaia?",
-          a: "Dipende molto dalla strada, dalla vista e dal piano. Sul venduto che seguiamo, in via dei Mille circa il 70% delle compravendite si chiude intorno a 4.802 €/mq con punte fino a 7.153, in piazza dei Martiri intorno a 4.500 €/mq con punte fino a 6.000, in via Mergellina intorno a 4.293 €/mq con punte fino a 5.862. Richiedi una valutazione gratuita per una stima riferita al tuo immobile.",
+          a: "Dipende molto dalla strada, dalla vista e dal piano. Secondo i dati euromq, come valori indicativi, in via dei Mille siamo intorno a 4.802 €/mq con punte fino a 7.153, in piazza dei Martiri intorno a 4.500 €/mq con punte fino a 6.000, in via Mergellina intorno a 4.293 €/mq con punte fino a 5.862. Richiedi una valutazione gratuita per una stima riferita al tuo immobile.",
         },
         {
           q: "Qual è la differenza tra Chiaia e Riviera di Chiaia?",
@@ -78,7 +78,7 @@ export default function AgenziaImmobiliareChiaiaNapoli() {
       ]}
       seo={{
         title: "Agenzia Immobiliare a Napoli, Chiaia | FondoCasa Hub",
-        description: "Compra o vendi casa a Napoli, zona Chiaia, con FondoCasa Hub: 27 anni di esperienza e valutazioni su dati reali di mercato. Richiedi una consulenza gratuita.",
+        description: "Compra o vendi casa a Napoli, zona Chiaia, con FondoCasa Hub: titolare nel settore dal 1999 e valutazioni su dati reali di mercato. Richiedi una consulenza.",
       }}
     />
   );

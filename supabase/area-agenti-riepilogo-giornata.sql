@@ -28,3 +28,14 @@ select cron.schedule('riepilogo-giornata-21', '0 19,20 * * 1-5', $$
     timeout_milliseconds := 120000)
 $$);
 -- Per sospendere: select cron.unschedule('riepilogo-giornata-21');
+
+-- 30/11/2026 (Nicola): scadenza dei dati spostata alle 22:00, riepilogo e sollecito alle 22 di Roma.
+-- Le 22 di Roma sono le 21 UTC con l'ora solare e le 20 UTC con l'ora legale.
+select cron.unschedule('riepilogo-giornata-21');
+select cron.schedule('riepilogo-giornata-22', '0 20,21 * * 1-5', $$
+  select net.http_post(
+    url := 'https://iymxkvrgkhfaqcyxjsyz.supabase.co/functions/v1/riepilogo-giornata',
+    headers := '{"Content-Type":"application/json"}'::jsonb,
+    body := '{"azione":"invia"}'::jsonb,
+    timeout_milliseconds := 120000)
+$$);

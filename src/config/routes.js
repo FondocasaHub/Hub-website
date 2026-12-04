@@ -1,0 +1,38 @@
+// Mappa chiave pagina -> URL pulito. Unica fonte per navigate() di App.jsx
+// e per il componente NavLink (link veri <a href> anche nell'HTML prerenderizzato).
+export const PAGE_URLS = {
+  'home': '/',
+  'chi-siamo': '/chi-siamo',
+  'metodo': '/il-nostro-metodo',
+  'contatti': '/contatti',
+  'comincia': '/comincia',
+  'carriera': '/lavora-con-noi',
+  'privacy': '/privacy',
+  'cookie': '/cookie',
+  'note-legali': '/note-legali',
+  'zero-vincoli-60': '/zero-vincoli-60',
+  'costruttori': '/costruttori',
+  'partner-weunit': '/partner-weunit',
+  'vendi-casa-vomero': '/vendi-casa-vomero',
+  'consulente-mutuo-napoli': '/consulente-mutuo-napoli',
+  'aste-immobiliari-napoli': '/aste-immobiliari-napoli',
+  'ristruttura-e-rivendi': '/ristruttura-e-rivendi',
+  'agenzia-immobiliare-vomero-napoli': '/agenzia-immobiliare-vomero-napoli',
+  'agenzia-immobiliare-arenella-napoli': '/agenzia-immobiliare-arenella-napoli',
+  'agenzia-immobiliare-chiaia-napoli': '/agenzia-immobiliare-chiaia-napoli',
+  'agenzia-immobiliare-posillipo-napoli': '/agenzia-immobiliare-posillipo-napoli',
+  'agenzia-immobiliare-fuorigrotta-napoli': '/agenzia-immobiliare-fuorigrotta-napoli',
+  'agenzia-immobiliare-colli-aminei-napoli': '/agenzia-immobiliare-colli-aminei-napoli',
+  'agenzia-immobiliare-centro-storico-napoli': '/agenzia-immobiliare-centro-storico-napoli',
+  'agenzia-immobiliare-soccavo-napoli': '/agenzia-immobiliare-soccavo-napoli',
+  'valuta-il-tuo-immobile': '/valuta-il-tuo-immobile',
+  'grazie': '/grazie',
+  'vomero': '/vomero',
+  'posillipo': '/posillipo',
+  'chiaia': '/chiaia',
+  'centro-storico': '/centro-storico',
+  'blog': '/blog',
+  'affitti-vomero-napoli': '/affitti-vomero-napoli',
+};
+
+export const urlDiPagina = (p) => PAGE_URLS[p] || '/' + p;

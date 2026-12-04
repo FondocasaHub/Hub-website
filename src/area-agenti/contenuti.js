@@ -49,7 +49,7 @@ export const AGENDA = [
   { giorno: 1, ora: "11:00–13:00", cosa: "Riunione di team: dati, immobili e gestioni" },
   { giorno: 3, ora: "12:00–13:00", cosa: "Formazione Agente Strategico" },
   { giorno: 5, ora: "15:00–16:00", cosa: "Formazione Agente Strategico" },
-  { giorno: 0, ora: "19:00", cosa: "Inserimento dati in Vendilo CRM" },
+  { giorno: 0, ora: "entro le 22:00", cosa: "Inserimento dati in Vendilo CRM e in \"La mia giornata\"" },
 ];
 
 export const GIORNI = ["", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì"];

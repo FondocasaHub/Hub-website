@@ -13,8 +13,8 @@ export default function AgenziaImmobiliareColliAmineiNapoli() {
       slug="colli-aminei"
       heroEyebrow="Agenzia Immobiliare a Napoli, Colli Aminei"
       heroTitle={<>Agenzia immobiliare a Napoli,<br/>zona <span className="accent">Colli Aminei</span>.</>}
-      heroSubtitle="Compra o vendi casa ai Colli Aminei con un'agenzia con 27 anni di esperienza sul mercato immobiliare di Napoli. Valutazione gratuita e servizio integrato immobiliare, mutuo e assicurazione."
-      heroPills={["27 anni di esperienza", "Valutazione gratuita", "Via Pietro Mascagni 35"]}
+      heroSubtitle="Compra o vendi casa ai Colli Aminei con un'agenzia guidata da un titolare attivo dal 1999 sul mercato immobiliare di Napoli. Valutazione gratuita e servizio integrato immobiliare, mutuo e assicurazione."
+      heroPills={["Esperienza dal 1999", "Valutazione gratuita", "Via Pietro Mascagni 35"]}
       alsoServesAreas={["Vomero", "Chiaia", "Posillipo", "Fuorigrotta", "Arenella"]}
       nearbyAreas={[
         { name: "Arenella", slug: "arenella" },
@@ -25,8 +25,8 @@ export default function AgenziaImmobiliareColliAmineiNapoli() {
       whyUsPoints={[
         {
           icon: "🏠",
-          title: "27 anni sul mercato di Napoli",
-          desc: "Dalla sede di Via Pietro Mascagni 35 seguiamo compravendite anche ai Colli Aminei, con un metodo collaudato in 27 anni di attività.",
+          title: "Esperienza dal 1999 sul mercato di Napoli",
+          desc: "Dalla sede di Via Pietro Mascagni 35 seguiamo compravendite anche ai Colli Aminei, con il metodo costruito sull'esperienza del titolare, nel settore dal 1999.",
         },
         {
           icon: "📊",
@@ -52,7 +52,7 @@ export default function AgenziaImmobiliareColliAmineiNapoli() {
         "Per chi vende casa ai Colli Aminei, la documentazione richiesta riguarda soprattutto la regolarità catastale e urbanistica dei condomini più datati. Un immobile ben posizionato rispetto alla fermata metro e con documentazione in ordine si distingue rapidamente dalla concorrenza, in una zona dove il collegamento ai trasporti pesa molto sulle scelte degli acquirenti. Anche lo stato delle parti comuni del condominio — ascensore, facciata, impianti — incide in modo significativo sulla velocità di vendita, più che in edifici di pregio dove prevale il valore della singola unità.",
       ]}
       priceTableTitle="Valori del venduto per strada"
-      priceTableNote="Valori rilevati sul venduto reale seguito e monitorato dalla nostra agenzia, non su stime da portale. Il valore ricorrente è quello a cui si chiude circa il 70% delle compravendite della strada; la punta massima è il valore più alto registrato. Per una stima riferita al tuo immobile serve un sopralluogo."
+      priceTableNote="Fonte: euromq. Valori indicativi, pubblicati qui ad agosto 2026 e in corso di aggiornamento. Non sostituiscono la valutazione del singolo immobile: per una stima riferita al tuo serve un sopralluogo."
       priceTable={[
         { via: "Via Nicolardi", tipico: "2.898 €/mq", massimo: "3.300 €/mq" },
         { via: "Viale Colli Aminei", tipico: "2.864 €/mq", massimo: "3.157 €/mq" },
@@ -61,7 +61,7 @@ export default function AgenziaImmobiliareColliAmineiNapoli() {
       faq={[
         {
           q: "Quanto vale un appartamento ai Colli Aminei?",
-          a: "I Colli Aminei sono generalmente più accessibili rispetto a Vomero, Chiaia e Posillipo. Sul venduto che seguiamo, in via Nicolardi circa il 70% delle compravendite si chiude intorno a 2.898 €/mq con punte fino a 3.300, in viale Colli Aminei intorno a 2.864 €/mq con punte fino a 3.157, in viale Farnese intorno a 2.800 €/mq con punte fino a 3.200. Richiedi una valutazione gratuita per una stima riferita al tuo immobile.",
+          a: "I Colli Aminei sono generalmente più accessibili rispetto a Vomero, Chiaia e Posillipo. Secondo i dati euromq, come valori indicativi, in via Nicolardi siamo intorno a 2.898 €/mq con punte fino a 3.300, in viale Colli Aminei intorno a 2.864 €/mq con punte fino a 3.157, in viale Farnese intorno a 2.800 €/mq con punte fino a 3.200. Richiedi una valutazione gratuita per una stima riferita al tuo immobile.",
         },
         {
           q: "I Colli Aminei sono ben collegati al centro di Napoli?",
@@ -69,7 +69,7 @@ export default function AgenziaImmobiliareColliAmineiNapoli() {
         },
         {
           q: "Quanto tempo serve per vendere casa ai Colli Aminei?",
-          a: "Dipende soprattutto dal prezzo di partenza, dalla documentazione e dal marketing dell'immobile. Con il programma Zero Vincoli 60 i primi 60 giorni seguono un piano di attività definito da contratto: se al termine non sei soddisfatto del servizio, o se non abbiamo svolto tutte le attività previste, puoi recedere dall'incarico senza penali. La vicinanza alla metro tende a facilitare la vendita rispetto a zone meno servite.",
+          a: "Dipende soprattutto dal prezzo di partenza, dalla documentazione e dal marketing dell'immobile. Con Zero Vincoli 60, riservata ai primi 100 clienti a partire dal 3 dicembre 2026 e agli immobili idonei valutati dal nostro team vendita, pubblichiamo l'annuncio entro 15 giorni dalla firma e dopo 60 giorni dalla pubblicazione puoi recedere dall'incarico senza penali se non sei soddisfatto del servizio o se non abbiamo svolto le attività previste. Non è una garanzia di vendita in 60 giorni. La vicinanza alla metro tende a facilitare la vendita rispetto a zone meno servite.",
         },
         {
           q: "Perché i Colli Aminei sono richiesti da chi lavora in ambito sanitario?",
@@ -78,7 +78,7 @@ export default function AgenziaImmobiliareColliAmineiNapoli() {
       ]}
       seo={{
         title: "Agenzia Immobiliare a Napoli, Colli Aminei | FondoCasa Hub",
-        description: "Compra o vendi casa a Napoli, zona Colli Aminei, con FondoCasa Hub: 27 anni di esperienza al servizio del quartiere. Richiedi una valutazione gratuita.",
+        description: "Compra o vendi casa a Napoli, zona Colli Aminei, con FondoCasa Hub: titolare nel settore dal 1999, al servizio del quartiere. Richiedi una valutazione gratuita.",
       }}
     />
   );

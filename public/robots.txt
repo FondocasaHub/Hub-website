@@ -15,34 +15,26 @@ Crawl-delay: 5
 User-agent: SemrushBot
 Crawl-delay: 5
 
-# AI answer engine / assistenti — accesso esplicitamente consentito
-User-agent: GPTBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-# Il crawler che alimenta i risultati della ricerca web di ChatGPT
-# (diverso da GPTBot, usato per il training, e da ChatGPT-User, usato
-# quando un utente chiede a ChatGPT di visitare una pagina specifica).
+# AI answer engine / assistenti — accesso esplicitamente consentito.
+# Un gruppo con User-agent specifico sostituisce quello "*": per questo i
+# blocchi delle risorse interne (es. /formazione/, materiale per gli agenti)
+# sono ripetuti qui, altrimenti questi bot potrebbero leggerle.
 User-agent: OAI-SearchBot
-Allow: /
-
+User-agent: GPTBot
+User-agent: ChatGPT-User
 User-agent: ClaudeBot
-Allow: /
-
 User-agent: anthropic-ai
-Allow: /
-
 User-agent: PerplexityBot
-Allow: /
-
 User-agent: Google-Extended
 Allow: /
+Disallow: /src/
+Disallow: /*.json$
+Disallow: /*.jsx$
+Disallow: /node_modules/
+Disallow: /formazione/
 
 User-agent: Bingbot
 Allow: /
 
 # Sitemap
 Sitemap: https://www.fondocasahub.com/sitemap.xml
-LLM: https://www.fondocasahub.com/llms.txt

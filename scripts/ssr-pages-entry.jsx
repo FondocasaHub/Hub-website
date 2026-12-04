@@ -35,6 +35,7 @@ import ServizioLanding from "../src/pages/ServizioLanding.jsx";
 import { ASTE, RISTRUTTURA } from "../src/pages/serviziContenuti.js";
 import VendiCasaVomeroPage from "../src/pages/VendiCasaVomero.jsx";
 import BlogPage from "../src/pages/BlogPage.jsx";
+import AffittiVomeroNapoli from "../src/pages/AffittiVomeroNapoli.jsx";
 import ValutaIlTuoImmobile from "../src/pages/ValutaIlTuoImmobile.jsx";
 
 const PAGES = {
@@ -55,6 +56,7 @@ const PAGES = {
   "costruttori": Costruttori,
   "zero-vincoli-60": ZeroVincoli60Page,
   "consulente-mutuo-napoli": ConsulenteMutuoNapoliPage,
+  "affitti-vomero-napoli": AffittiVomeroNapoli,
   "aste-immobiliari-napoli": ServizioLanding,
   "ristruttura-e-rivendi": ServizioLanding,
   "il-nostro-metodo": MetodoPage,
@@ -79,6 +81,7 @@ const PAGES = {
   "blog-bce-ferma-tassi-ottobre-2026-cosa-cambia-mutui-napoli": BlogPage,
   "blog-cedolare-secca-5-canone-concordato-2027-napoli": BlogPage,
   "blog-condono-edilizio-2027-manovra-napoli": BlogPage,
+  "blog-mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli": BlogPage,
 };
 
 // navigate() e' gestito da App.jsx lato client: in prerender e' un no-op,
@@ -90,7 +93,7 @@ const CON_FOOTER = new Set([
   'index', 'comincia', 'chi-siamo', 'contatti', 'lavora-con-noi',
   'vomero', 'chiaia', 'posillipo', 'centro-storico',
   'zero-vincoli-60', 'consulente-mutuo-napoli', 'vendi-casa-vomero',
-  'aste-immobiliari-napoli', 'ristruttura-e-rivendi', 'il-nostro-metodo',
+  'aste-immobiliari-napoli', 'ristruttura-e-rivendi', 'il-nostro-metodo', 'affitti-vomero-napoli',
   'costruttori', 'valuta-il-tuo-immobile', 'blog',
   'blog-come-vendere-casa-napoli-guida-completa',
   'blog-tasse-costi-vendita-casa-napoli-2026',
@@ -107,6 +110,7 @@ const CON_FOOTER = new Set([
   'blog-bce-ferma-tassi-ottobre-2026-cosa-cambia-mutui-napoli',
   'blog-cedolare-secca-5-canone-concordato-2027-napoli',
   'blog-condono-edilizio-2027-manovra-napoli',
+  'blog-mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli',
 ]);
 const PAGE_PROPS = {
   "vomero": { navigate: noop, colors: COLORS },
@@ -117,6 +121,7 @@ const PAGE_PROPS = {
   // Costruttori non riceve props.
   "zero-vincoli-60": { navigate: noop, colors: COLORS },
   "consulente-mutuo-napoli": { navigate: noop, colors: COLORS },
+  "affitti-vomero-napoli": { navigate: noop, colors: COLORS },
   "aste-immobiliari-napoli": { navigate: noop, colors: COLORS, dati: ASTE },
   "ristruttura-e-rivendi": { navigate: noop, colors: COLORS, dati: RISTRUTTURA },
   "il-nostro-metodo": { navigate: noop, colors: COLORS },
@@ -141,6 +146,7 @@ const PAGE_PROPS = {
   "blog-bce-ferma-tassi-ottobre-2026-cosa-cambia-mutui-napoli": { navigate: noop, colors: COLORS, initialSlug: "bce-ferma-tassi-ottobre-2026-cosa-cambia-mutui-napoli" },
   "blog-cedolare-secca-5-canone-concordato-2027-napoli": { navigate: noop, colors: COLORS, initialSlug: "cedolare-secca-5-canone-concordato-2027-napoli" },
   "blog-condono-edilizio-2027-manovra-napoli": { navigate: noop, colors: COLORS, initialSlug: "condono-edilizio-2027-manovra-napoli" },
+  "blog-mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli": { navigate: noop, colors: COLORS, initialSlug: "mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli" },
 };
 
 export function renderSsrPage(slug) {

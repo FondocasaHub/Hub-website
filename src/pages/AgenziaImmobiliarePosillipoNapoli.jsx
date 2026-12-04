@@ -13,8 +13,8 @@ export default function AgenziaImmobiliarePosillipoNapoli() {
       slug="posillipo"
       heroEyebrow="Agenzia Immobiliare a Napoli, Posillipo"
       heroTitle={<>Agenzia immobiliare a Napoli,<br/>zona <span className="accent">Posillipo</span>.</>}
-      heroSubtitle="Compra o vendi casa a Posillipo con un'agenzia con 27 anni di esperienza su Napoli e riservatezza nella gestione degli immobili di pregio. Valutazione gratuita e servizio integrato."
-      heroPills={["27 anni di esperienza", "Valutazione gratuita", "Via Pietro Mascagni 35"]}
+      heroSubtitle="Compra o vendi casa a Posillipo con un'agenzia guidata da un titolare attivo dal 1999 su Napoli, con riservatezza nella gestione degli immobili di pregio. Valutazione gratuita e servizio integrato."
+      heroPills={["Esperienza dal 1999", "Valutazione gratuita", "Via Pietro Mascagni 35"]}
       alsoServesAreas={["Vomero", "Chiaia", "Fuorigrotta", "Arenella", "Colli Aminei"]}
       nearbyAreas={[
         { name: "Chiaia", slug: "chiaia" },
@@ -25,8 +25,8 @@ export default function AgenziaImmobiliarePosillipoNapoli() {
       whyUsPoints={[
         {
           icon: "🏠",
-          title: "27 anni sul mercato di Napoli",
-          desc: "Dalla sede di Via Pietro Mascagni 35 seguiamo anche le compravendite di pregio a Posillipo, con un metodo collaudato in 27 anni.",
+          title: "Esperienza dal 1999 sul mercato di Napoli",
+          desc: "Dalla sede di Via Pietro Mascagni 35 seguiamo anche le compravendite di pregio a Posillipo, con il metodo costruito sull'esperienza del titolare, nel settore dal 1999.",
         },
         {
           icon: "📊",
@@ -47,12 +47,12 @@ export default function AgenziaImmobiliarePosillipoNapoli() {
       marketText={[
         "Posillipo è la collina che si affaccia sul golfo di Napoli tra Mergellina e Capo Posillipo, storicamente uno dei quartieri più prestigiosi della città. La sua conformazione — strade panoramiche, ville immerse nel verde e scorci sul mare — la distingue nettamente dal resto di Napoli, tanto da essere considerata una delle zone residenziali più esclusive del capoluogo campano, insieme a Chiaia mare. Il Parco Virgiliano, con la sua vista sul golfo e sulle isole, e la vicinanza a Capo Posillipo contribuiscono a un'immagine del quartiere che va oltre il semplice valore immobiliare, diventando parte dell'identità stessa di Napoli.",
         "Il patrimonio immobiliare è dominato da ville storiche e palazzine signorili, spesso con giardino privato, terrazza panoramica o accesso diretto o agevolato al mare, in particolare nella zona di Marechiaro. Non mancano complessi residenziali più moderni, generalmente con piscina condominiale o ampi spazi comuni, che offrono un'alternativa alla villa indipendente mantenendo comunque un elevato standard qualitativo. Molte di queste ville risalgono a inizio Novecento e conservano parchi e giardini storici, un elemento che ne fa spesso immobili unici, difficilmente comparabili tra loro con i metodi di valutazione standard.",
-        "Sul fronte dei prezzi, Posillipo è tra le zone più costose non solo di Napoli ma dell'intera Campania: sul venduto che seguiamo il valore ricorrente si colloca tra 4.500 e 5.100 €/mq a seconda della zona, con punte oltre i 6.900. Le ville con vista mare diretta si trattano fuori mercato, caso per caso. La presenza di vista mare, il livello di privacy e le dimensioni del giardino o della terrazza sono i fattori che incidono maggiormente sul valore finale, spesso più della semplice metratura interna.",
+        "Sul fronte dei prezzi, Posillipo è tra le zone più costose non solo di Napoli ma dell'intera Campania: secondo i dati euromq il valore indicativo si colloca tra 4.500 e 5.100 €/mq a seconda della zona, con punte oltre i 6.900. Le ville con vista mare diretta si trattano fuori mercato, caso per caso. La presenza di vista mare, il livello di privacy e le dimensioni del giardino o della terrazza sono i fattori che incidono maggiormente sul valore finale, spesso più della semplice metratura interna.",
         "La domanda per questa zona arriva soprattutto da un pubblico di fascia alta, sia napoletano sia proveniente da fuori regione, interessato a una seconda casa o a una residenza di rappresentanza. Il mercato è meno liquido rispetto ad altre zone della città: gli immobili di pregio richiedono spesso tempi di vendita più lunghi e un lavoro di marketing mirato verso un pubblico specifico, non generalista. Anche il canale della locazione di pregio, di breve o medio periodo, è attivo su questa zona, soprattutto per le ville con accesso al mare o vista panoramica.",
         "Per chi vende a Posillipo, la due diligence documentale è particolarmente delicata: molte ville storiche presentano vincoli paesaggistici o architettonici legati alla posizione panoramica, e verificarne la compatibilità con eventuali interventi futuri dell'acquirente è un passaggio che richiede competenza specifica. Un'agenzia con esperienza reale su questo segmento evita ritardi e tutela sia il venditore sia l'acquirente, gestendo con discrezione anche gli aspetti più delicati della trattativa, dalla riservatezza sui dati dell'immobile alla selezione degli acquirenti realmente interessati e qualificati.",
       ]}
       priceTableTitle="Valori del venduto per zona"
-      priceTableNote="Valori rilevati sul venduto reale seguito e monitorato dalla nostra agenzia, non su stime da portale. Il valore ricorrente è quello a cui si chiude circa il 70% delle compravendite della zona; la punta massima è il valore più alto registrato. Per una stima riferita al tuo immobile serve un sopralluogo."
+      priceTableNote="Fonte: euromq. Valori indicativi, pubblicati qui ad agosto 2026 e in corso di aggiornamento. Non sostituiscono la valutazione del singolo immobile: per una stima riferita al tuo serve un sopralluogo."
       priceTable={[
         { via: "Marechiaro", tipico: "5.100 €/mq", massimo: "6.700 €/mq" },
         { via: "Via Orazio", tipico: "4.992 €/mq", massimo: "6.900 €/mq" },
@@ -61,11 +61,11 @@ export default function AgenziaImmobiliarePosillipoNapoli() {
       faq={[
         {
           q: "Quanto vale una villa o un appartamento a Posillipo?",
-          a: "Posillipo è tra le zone più costose di Napoli e il valore cambia molto in base a vista mare, giardino e tipologia. Sul venduto che seguiamo, a Marechiaro circa il 70% delle compravendite si chiude intorno a 5.100 €/mq con punte fino a 6.700, in via Orazio intorno a 4.992 €/mq con punte fino a 6.900, in via Posillipo intorno a 4.500 €/mq con punte fino a 5.900. Le ville con affaccio diretto sul mare si trattano fuori mercato, caso per caso. Richiedi una valutazione gratuita e riservata.",
+          a: "Posillipo è tra le zone più costose di Napoli e il valore cambia molto in base a vista mare, giardino e tipologia. Secondo i dati euromq, come valori indicativi, a Marechiaro siamo intorno a 5.100 €/mq con punte fino a 6.700, in via Orazio intorno a 4.992 €/mq con punte fino a 6.900, in via Posillipo intorno a 4.500 €/mq con punte fino a 5.900. Le ville con affaccio diretto sul mare si trattano fuori mercato, caso per caso. Richiedi una valutazione gratuita e riservata.",
         },
         {
           q: "Quanto tempo serve per vendere un immobile a Posillipo?",
-          a: "Il mercato degli immobili di pregio è meno liquido rispetto ad altre zone e i tempi sono in genere più lunghi. Un marketing mirato verso il pubblico giusto li riduce sensibilmente. Con il programma Zero Vincoli 60 non resti comunque vincolato: se entro 60 giorni non sei soddisfatto del servizio, o se non abbiamo svolto tutte le attività previste dal contratto, puoi recedere senza penali.",
+          a: "Il mercato degli immobili di pregio è meno liquido rispetto ad altre zone e i tempi sono in genere più lunghi. Un marketing mirato verso il pubblico giusto li riduce sensibilmente. Con Zero Vincoli 60, riservata ai primi 100 clienti a partire dal 3 dicembre 2026 e agli immobili idonei valutati dal nostro team vendita, pubblichiamo l'annuncio entro 15 giorni dalla firma e dopo 60 giorni dalla pubblicazione puoi recedere dall'incarico senza penali se non sei soddisfatto del servizio o se non abbiamo svolto le attività previste. Non è una garanzia di vendita in 60 giorni.",
         },
         {
           q: "Cos'è Marechiaro?",
@@ -78,7 +78,7 @@ export default function AgenziaImmobiliarePosillipoNapoli() {
       ]}
       seo={{
         title: "Agenzia Immobiliare a Napoli, Posillipo | FondoCasa Hub",
-        description: "Compra o vendi casa a Napoli, zona Posillipo, con FondoCasa Hub: 27 anni di esperienza in vendite di pregio. Richiedi una valutazione gratuita e riservata.",
+        description: "Compra o vendi casa a Napoli, zona Posillipo, con FondoCasa Hub: titolare nel settore dal 1999 e vendite di pregio. Richiedi una valutazione gratuita e riservata.",
       }}
     />
   );

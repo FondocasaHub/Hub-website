@@ -33,5 +33,8 @@ Disallow: /*.jsx$
 Disallow: /node_modules/
 Disallow: /formazione/
 
+User-agent: Bingbot
+Allow: /
+
 # Sitemap
 Sitemap: https://www.fondocasahub.com/sitemap.xml

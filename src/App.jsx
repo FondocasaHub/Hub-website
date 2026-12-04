@@ -1363,16 +1363,15 @@ function FAQSection({ colors }) {
                 <span style={{ color: GOLD, fontSize: 22, flexShrink: 0, transition: "transform 0.3s",
                   transform: open === i ? "rotate(45deg)" : "rotate(0deg)" }}>+</span>
               </button>
-              {open === i && (
-                <div itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
-                  <p itemProp="text" style={{
-                    color: "rgba(245,239,228,0.8)", fontSize: 15, lineHeight: 1.8,
-                    paddingBottom: 28, margin: 0
-                  }}>
-                    {faq.a}
-                  </p>
-                </div>
-              )}
+              <div itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer"
+                style={{ maxHeight: open === i ? "600px" : "0px", overflow: "hidden", transition: "max-height 0.3s ease" }}>
+                <p itemProp="text" style={{
+                  color: "rgba(245,239,228,0.8)", fontSize: 15, lineHeight: 1.8,
+                  paddingBottom: 28, margin: 0
+                }}>
+                  {faq.a}
+                </p>
+              </div>
             </div>
           ))}
         </div>
@@ -1388,6 +1387,22 @@ function FAQSection({ colors }) {
           </a>
         </div>
       </div>
+
+      {/* JSON-LD FAQPage — stesse domande/risposte del blocco visibile sopra,
+          generate dallo stesso array FAQS parola per parola. Questa sezione
+          non passa da <Helmet> (è parte dello switch di pagina di App.jsx),
+          quindi serve dangerouslySetInnerHTML: passando il JSON come
+          children di testo React lo escaperebbe (le virgolette diventerebbero
+          &quot;), rompendo il parsing JSON. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": FAQS.map(faq => ({
+          "@type": "Question",
+          "name": faq.q,
+          "acceptedAnswer": { "@type": "Answer", "text": faq.a }
+        }))
+      }) }} />
     </section>
   );
 }

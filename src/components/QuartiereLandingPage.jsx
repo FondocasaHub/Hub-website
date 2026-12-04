@@ -313,6 +313,20 @@ export default function QuartiereLandingPage({
     })),
   };
 
+  // "Quartieri" non ha una propria pagina hub sul sito: è un livello di
+  // categoria puramente informativo, quindi il suo ListItem non ha "item"
+  // (nessun URL da linkare) — coerente con la versione visibile poco sotto,
+  // dove "Quartieri" è testo semplice, non un link.
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.fondocasahub.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Quartieri" },
+      { "@type": "ListItem", "position": 3, "name": quartiere, "item": canonicalUrl },
+    ],
+  };
+
   return (
     <div className="q-root">
       <Helmet>
@@ -341,6 +355,7 @@ export default function QuartiereLandingPage({
 
         <script type="application/ld+json">{JSON.stringify(quartiereSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
       </Helmet>
 
       {/* NAV */}
@@ -355,6 +370,13 @@ export default function QuartiereLandingPage({
         <div className="q-hero-bg" />
         <div className="q-hero-grid" />
         <div className="q-hero-left">
+          <nav aria-label="breadcrumb" style={{ fontSize: '0.8rem', color: 'rgba(248,248,248,0.55)', marginBottom: 18, fontFamily: "'Jost', sans-serif" }}>
+            <a href="/" style={{ color: 'rgba(248,248,248,0.55)', textDecoration: 'none' }}>Home</a>
+            <span style={{ margin: '0 8px' }}>›</span>
+            <span>Quartieri</span>
+            <span style={{ margin: '0 8px' }}>›</span>
+            <span style={{ color: '#C9A84C' }}>{quartiere}</span>
+          </nav>
           <p className="q-hero-eyebrow">{heroEyebrow || `Agenzia Immobiliare a Napoli, ${quartiere}`}</p>
           <h1 className="q-hero-title">{heroTitle}</h1>
           <p className="q-hero-sub">{heroSubtitle}</p>
@@ -439,6 +461,15 @@ export default function QuartiereLandingPage({
         </div>
       </section>
 
+      {/* RISORSE UTILI — link interni contestuali, non CTA di form */}
+      <section className="q-section q-reveal">
+        <div className="q-eyebrow">Risorse utili</div>
+        <h2 className="q-title">Continua a informarti</h2>
+        <p style={{ fontSize: '1rem', lineHeight: 1.9, color: 'rgba(248,248,248,0.7)', maxWidth: 780 }}>
+          Vuoi sapere quanto vale il tuo immobile a {quartiere}? Richiedi una <a href="/valuta-il-tuo-immobile" style={{ color: '#C9A84C' }}>valutazione gratuita online</a>. Se vuoi vendere con la garanzia di un mandato a risultato, scopri <a href="/zero-vincoli-60" style={{ color: '#C9A84C' }}>Zero Vincoli 60</a>. Per capire come lavoriamo dalla valutazione al rogito, leggi <a href="/il-nostro-metodo" style={{ color: '#C9A84C' }}>il nostro metodo dei 7 Pilastri</a>. Sul blog trovi anche una <a href="/blog/come-vendere-casa-napoli-guida-completa" style={{ color: '#C9A84C' }}>guida completa per vendere casa a Napoli</a> e un'analisi aggiornata dei <a href="/blog/prezzi-case-napoli-2026" style={{ color: '#C9A84C' }}>prezzi delle case a Napoli nel 2026</a>.
+        </p>
+      </section>
+
       {/* FAQ */}
       <section className="q-section q-section-dark q-reveal">
         <div className="q-eyebrow">Domande frequenti</div>
@@ -450,7 +481,9 @@ export default function QuartiereLandingPage({
                 <span className="q-faq-q-text">{q}</span>
                 <span className={`q-faq-icon ${openFaq === i ? "open" : ""}`}>+</span>
               </button>
-              {openFaq === i && <p className="q-faq-answer">{a}</p>}
+              <div style={{ maxHeight: openFaq === i ? '400px' : '0px', overflow: 'hidden', transition: 'max-height 0.3s ease' }}>
+                <p className="q-faq-answer">{a}</p>
+              </div>
             </div>
           ))}
         </div>

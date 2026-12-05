@@ -8,6 +8,7 @@ import {
 } from "./produttivita";
 import { PercorsoOggi, PercorsiTeam } from "./Percorso.jsx";
 import { CompitiAssegnati, CancelloTeam, RoutineGiorno } from "./Cancello.jsx";
+import RubricaHub24 from "./RubricaHub24.jsx";
 
 const NUMERI = [
   ["appuntamenti", "Appuntamenti di acquisizione"],
@@ -16,7 +17,12 @@ const NUMERI = [
   ["proposte", "Proposte raccolte"],
   ["ore", "Ore lavorate"],
 ];
-const VUOTO = { contatti: 0, appuntamenti: 0, incarichi: 0, visite: 0, proposte: 0, ore: 0, focus: "", piano: {} };
+// Numeri di ruolo per la rubrica HUB 24: richieste lavorate (Buyer Agent) e consulenze del credito (consulenti).
+const NUMERI_RUOLO = [
+  ["richieste_lavorate", "Richieste lavorate (con esito)", (p) => p.livello === "buyer" || (p.ruoli_extra || []).includes("buyer")],
+  ["consulenze", "Consulenze del credito svolte", (p) => (p.ruoli_extra || []).includes("credito")],
+];
+const VUOTO = { contatti: 0, appuntamenti: 0, incarichi: 0, visite: 0, proposte: 0, ore: 0, richieste_lavorate: 0, consulenze: 0, focus: "", piano: {} };
 
 const giorniLavorati = (dal, al) => {
   let c = 0;
@@ -49,6 +55,7 @@ export default function MiaGiornata({ profilo }) {
   const [modObiettivi, setModObiettivi] = useState(false);
   const timer = useRef(null);
   const isManager = profilo.ruolo === "manager" || profilo.ruolo === "admin";
+  const numeriRuolo = NUMERI_RUOLO.filter(([, , vale]) => vale(profilo));
 
   const inizioMese = `${oggi.slice(0, 8)}01`;
   const caricaStorico = useCallback(async () => {
@@ -86,13 +93,14 @@ export default function MiaGiornata({ profilo }) {
         user_id: profilo.id, data,
         contatti: nuovo.contatti, appuntamenti: nuovo.appuntamenti, incarichi: nuovo.incarichi,
         visite: nuovo.visite, proposte: nuovo.proposte, ore: nuovo.ore,
+        ...(numeriRuolo.length ? { richieste_lavorate: nuovo.richieste_lavorate || 0, consulenze: nuovo.consulenze || 0 } : {}),
         focus: nuovo.focus, piano: nuovo.piano, aggiornato_il: new Date().toISOString(),
       };
       const { error } = await supabase.from("produttivita_giorno").upsert(riga, { onConflict: "user_id,data" });
       setStato(error ? `Non salvato: ${error.message}` : "Salvato ✓");
       if (!error) caricaStorico();
     }, 700);
-  }, [profilo.id, data, caricaStorico]);
+  }, [profilo.id, data, caricaStorico, numeriRuolo.length]);
 
   const modifica = (campi) => {
     setGiorno((g) => { const nuovo = { ...g, ...campi }; salva(nuovo); return nuovo; });
@@ -126,6 +134,7 @@ export default function MiaGiornata({ profilo }) {
         <p className="aa-sottotitolo">Il Modulo Giornaliero Contatti in digitale: compilalo durante la giornata. Vendilo resta il CRM ufficiale, da aggiornare entro le 22:00.</p>
       </div>
 
+      <RubricaHub24 profilo={profilo} />
       <PercorsoOggi profilo={profilo} oggi={oggi} aggiornato={storico} />
       <CompitiAssegnati profilo={profilo} />
       {isManager && <CancelloTeam profilo={profilo} />}
@@ -158,10 +167,10 @@ export default function MiaGiornata({ profilo }) {
       <section className="aa-card">
         <h2 className="aa-h2">Numeri della giornata</h2>
         <div className="mg-numeri">
-          {NUMERI.map(([k, etichetta]) => (
+          {[...numeriRuolo, ...NUMERI].map(([k, etichetta]) => (
             <label key={k} className="aa-campo">
               <span>{etichetta}</span>
-              <input type="number" min="0" step={k === "ore" ? "0.5" : "1"} inputMode="decimal" value={giorno[k]}
+              <input type="number" min="0" step={k === "ore" ? "0.5" : "1"} inputMode="decimal" value={giorno[k] ?? 0}
                 onChange={(e) => modifica({ [k]: Math.max(0, Number(e.target.value) || 0) })} />
             </label>
           ))}

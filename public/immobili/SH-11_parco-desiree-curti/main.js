@@ -193,7 +193,7 @@
   };
   addEventListener('scroll', seguiFine, { passive: true }); seguiFine();
 
-  // modulo: invio al webhook n8n dei contatti degli immobili (come gli altri siti FC), senza cambiare pagina
+  // modulo: invio alla porta dei contatti di FC (funzione «contatti» di Supabase, come gli altri siti FC), senza cambiare pagina
   const q = new URLSearchParams(location.search);
   const modulo = $('#modulo'), esito = $('#esito'), f = modulo.elements;
   const metti = () => {
@@ -216,7 +216,7 @@
     const bottone = $('button[type=submit]', modulo);
     bottone.disabled = true; esito.textContent = 'Invio…';
     try {
-      const r = await fetch('https://n8n.sensoriaspace.com/webhook/lead-immobili', { method: 'POST', mode: 'cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(v).toString() });
+      const r = await fetch('https://iymxkvrgkhfaqcyxjsyz.supabase.co/functions/v1/contatti', { method: 'POST', mode: 'cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(v).toString() });
       if (!r.ok) throw new Error(r.status);
       modulo.reset(); metti();
       esito.textContent = 'Grazie! Ti richiamiamo noi per fissare la visita.';

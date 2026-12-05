@@ -117,18 +117,18 @@ returns table (
 language plpgsql stable security definer set search_path = public as $$
 declare
   imp public.rubrica_impostazioni;
-  dal date := date_trunc('month', p_mese)::date;
-  fine date := (date_trunc('month', p_mese) + interval '1 month - 1 day')::date;
-  oggi date := (now() at time zone 'Europe/Rome')::date;
-  al date;
+  v_dal date := date_trunc('month', p_mese)::date;
+  v_fine date := (date_trunc('month', p_mese) + interval '1 month - 1 day')::date;
+  v_oggi date := (now() at time zone 'Europe/Rome')::date;
+  v_al date;
   feriali_mese int;
   vendilo_attivo boolean;
 begin
   select * into imp from public.rubrica_impostazioni where id = 1;
-  al := least(fine, oggi);
-  if al < dal then al := dal; end if;
-  select count(*) into feriali_mese from public.rubrica_feriali(dal, fine);
-  select exists (select 1 from public.vendilo_attivita_giorno v where v.data between dal and al) into vendilo_attivo;
+  v_al := least(v_fine, v_oggi);
+  if v_al < v_dal then v_al := v_dal; end if;
+  select count(*) into feriali_mese from public.rubrica_feriali(v_dal, v_fine);
+  select exists (select 1 from public.vendilo_attivita_giorno v where v.data between v_dal and v_al) into vendilo_attivo;
 
   return query
   with persone as (
@@ -140,10 +140,10 @@ begin
     from public.profiles p
     where p.attivo and p.ruolo = 'agente' and public.vedo_produttivita(p.id)
   ),
-  feriali as (select d from public.rubrica_feriali(dal, al) d),
+  feriali as (select d from public.rubrica_feriali(v_dal, v_al) d),
   assenze as (
     select gp.user_id as uid, gp.data from public.giornata_presenze gp
-    where gp.assenza is not null and gp.data between dal and al
+    where gp.assenza is not null and gp.data between v_dal and v_al
   ),
   operativi as (
     select pe.id as uid, f.d from persone pe cross join feriali f
@@ -159,23 +159,23 @@ begin
       coalesce(sum(g.consulenze) filter (where o.d is not null), 0)::int as consulenze
     from public.produttivita_giorno g
     left join operativi o on o.uid = g.user_id and o.d = g.data
-    where g.data between dal and al group by g.user_id
+    where g.data between v_dal and v_al group by g.user_id
   ),
   compiti as (
     select c.user_id as uid, count(*)::int as tot,
       count(*) filter (where c.fatto_il is not null and (c.fatto_il at time zone 'Europe/Rome')::date <= c.scadenza)::int as fatti
     from public.compiti_assegnati c
-    where not coalesce(c.annullato, false) and c.scadenza between dal and al and c.scadenza <= oggi
+    where not coalesce(c.annullato, false) and c.scadenza between v_dal and v_al and c.scadenza <= v_oggi
     group by c.user_id
   ),
   blocchi as (
     select gp.user_id as uid, count(*)::int as n from public.giornata_presenze gp
-    where gp.sblocco_il is not null and gp.data between dal and al group by gp.user_id
+    where gp.sblocco_il is not null and gp.data between v_dal and v_al group by gp.user_id
   ),
   riunioni as (
     select pr.user_id as uid, count(*)::int as n
     from public.presenze pr join public.presenze_eventi e on e.id = pr.evento_id
-    where e.tipo in ('settimanale', 'one_to_one') and pr.stato = 'assente' and e.data between dal and al
+    where e.tipo in ('settimanale', 'one_to_one') and pr.stato = 'assente' and e.data between v_dal and v_al
     group by pr.user_id
   ),
   crm as (
@@ -183,7 +183,7 @@ begin
     from operativi o left join public.vendilo_attivita_giorno v on v.user_id = o.uid and v.data = o.d
     group by o.uid
   ),
-  rat as (select r.user_id as uid, r.rating from public.rating_agenti(dal, al) r),
+  rat as (select r.user_id as uid, r.rating from public.rating_agenti(v_dal, v_al) r),
   base as (
     select pe.id, pe.nome, pe.team, pe.ruolo_r,
       (select count(*)::int from feriali) as fer,
@@ -253,7 +253,7 @@ begin
       'appuntamenti', t.appuntamenti, 'richieste', t.richieste, 'consulenze', t.consulenze,
       'ob_acquisizioni', round(t.ob_acq, 1), 'ob_richieste', round(t.ob_rich), 'ob_appuntamenti_buyer', round(t.ob_app_buyer, 1),
       'ob_consulenze', round(t.ob_cons, 1), 'ob_contatti', round(t.ob_contatti), 'vendilo_attivo', vendilo_attivo,
-      'dal', dal, 'al', al),
+      'dal', v_dal, 'al', v_al),
     t.pc, t.pg, t.pk, t.pr, t.pt, t.rating,
     round(coalesce(t.pc, 0) + coalesce(t.pg, 0) + coalesce(t.pk, 0), 1),
     case when t.pesi_attivi > 0 then round(100 * t.somma / t.pesi_attivi, 1) else 0 end,

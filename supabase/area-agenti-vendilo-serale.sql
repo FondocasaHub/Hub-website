@@ -1,0 +1,8 @@
+-- Collegamento serale Vendilo -> Area Agenti (05/12/2026), applicato come migrazione "vendilo_snapshot_serale".
+-- Ogni sera (lun-ven, circa 22:15 di Roma) un'attività programmata di Claude legge da Vendilo i totali della settimana
+-- per agente (numeri_del_team, periodo settimana) e chiama:
+--   select * from public.vendilo_registra_snapshot(current_date, '<elenco agenti JSON>'::jsonb);
+-- La differenza con la sera prima (chiamate + notizie + incarichi) diventa vendilo_attivita_giorno, che alimenta la
+-- voce "Utilizzo CRM" della rubrica HUB 24. Appuntamenti esclusi finché Vendilo non chiarisce il dato.
+-- Tabelle: vendilo_agenti (agenteId Vendilo -> profilo Area Agenti), vendilo_snapshot (totali di ogni sera).
+-- Il testo completo è nella cronologia delle migrazioni Supabase (vendilo_snapshot_serale).

@@ -101,7 +101,7 @@ export function Home({ profilo, vai, isManager, vedeUtility }) {
       <BoxAccordo profilo={profilo} vai={vai} />
 
       <div className="aa-due-colonne">
-      <BoxComunicazioni vai={vai} />
+      <BoxComunicazioni profilo={profilo} vai={vai} />
       <section className="aa-card">
         <h2 className="aa-h2">Oggi in agenda</h2>
         {agendaOggi.length === 0 ? (

@@ -12,6 +12,71 @@ const isNuova = (iso) => Date.now() - new Date(iso).getTime() < 7 * 24 * 3600 * 
 const inEvidenza = (c) => !c.scade_il || c.scade_il >= oggiISO();
 const nomeSicuro = (n) => n.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^\w.\- ()]/g, "_");
 
+/* ---------- Ricevute di lettura (tabella "avvisi_letture") ---------- */
+// Valgono dalla comunicazione del 3/12/2026 sera in poi: le precedenti non chiedono conferma.
+const RICEVUTE_DAL = Date.parse("2026-12-03T20:00:00Z");
+const chiedeRicevuta = (c) => Date.parse(c.pubblicato_il) >= RICEVUTE_DAL;
+const oraBreve = (iso) => new Date(iso).toLocaleString("it-IT", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+
+// null = ricevute non disponibili (in caricamento o errore): in quel caso non si chiede nulla.
+function useRicevute() {
+  const [righe, setRighe] = useState(null);
+  const carica = useCallback(async () => {
+    const tutte = [];
+    for (let da = 0; ; da += 1000) { // Supabase restituisce al massimo 1000 righe per volta
+      const { data, error } = await supabase.from("avvisi_letture").select("avviso_id, user_id, letta_il")
+        .order("avviso_id").order("user_id").range(da, da + 999);
+      if (error) return setRighe(null);
+      tutte.push(...data);
+      if (data.length < 1000) return setRighe(tutte);
+    }
+  }, []);
+  useEffect(() => { carica(); }, [carica]);
+  return [righe, carica];
+}
+const miaRicevuta = (righe, c, profilo) => righe?.find((r) => r.avviso_id === c.id && r.user_id === profilo.id);
+const daConfermare = (righe, c, profilo) => !!righe && profilo.ruolo !== "admin" && chiedeRicevuta(c) && !miaRicevuta(righe, c, profilo);
+
+function ConfermaLettura({ c, righe, ricarica, profilo }) {
+  const [stato, setStato] = useState({ invio: false, errore: "" });
+  if (!righe || profilo.ruolo === "admin" || !chiedeRicevuta(c)) return null;
+  const mia = miaRicevuta(righe, c, profilo);
+  if (mia) return <p className="aa-ricevuta-ok" role="status">✓ Lettura confermata il {oraBreve(mia.letta_il)}</p>;
+  const conferma = async () => {
+    setStato({ invio: true, errore: "" });
+    const { error } = await supabase.from("avvisi_letture").insert({ avviso_id: c.id });
+    // 23505 = già confermata da un altro dispositivo
+    if (error && error.code !== "23505") return setStato({ invio: false, errore: "Conferma non registrata. Riprova." });
+    await ricarica();
+    setStato({ invio: false, errore: "" });
+  };
+  return (
+    <div className="aa-ricevuta">
+      <button className="aa-btn aa-btn-pieno" onClick={conferma} disabled={stato.invio}>{stato.invio ? "Registrazione…" : "Confermo di aver letto"}</button>
+      {stato.errore && <p className="aa-errore" role="alert">{stato.errore}</p>}
+    </div>
+  );
+}
+
+// Solo Admin: chi ha letto e chi manca, tra i collaboratori attivi che vedono la comunicazione.
+function RiepilogoRicevute({ c, righe, profili }) {
+  if (!righe || !profili.length || !chiedeRicevuta(c)) return null;
+  const attesi = profili.filter((p) => p.attivo && p.ruolo !== "admin" && c.ruoli.includes(p.ruolo)
+    && (!c.destinatari?.length || c.destinatari.includes(p.id)));
+  if (!attesi.length) return null;
+  const nome = (p) => p.nome || p.email;
+  const quando = Object.fromEntries(righe.filter((r) => r.avviso_id === c.id).map((r) => [r.user_id, r.letta_il]));
+  const letti = attesi.filter((p) => quando[p.id]).sort((a, b) => quando[a.id].localeCompare(quando[b.id]));
+  const mancano = attesi.filter((p) => !quando[p.id]).sort((a, b) => nome(a).localeCompare(nome(b)));
+  return (
+    <details className="aa-ricevute">
+      <summary>Letta da {letti.length} su {attesi.length}</summary>
+      {mancano.length > 0 && <p><strong>Mancano:</strong> {mancano.map(nome).join(", ")}</p>}
+      {letti.length > 0 && <p><strong>Hanno confermato:</strong> {letti.map((p) => `${nome(p)} (${oraBreve(quando[p.id])})`).join(", ")}</p>}
+    </details>
+  );
+}
+
 async function apriAllegato(percorso) {
   const w = window.open("", "_blank");
   const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(percorso, 300);
@@ -33,7 +98,8 @@ function Allegati({ lista }) {
 }
 
 /* ---------- Riquadro in home (come "Oggi in agenda") ---------- */
-export function BoxComunicazioni({ vai }) {
+export function BoxComunicazioni({ profilo, vai }) {
+  const [righe] = useRicevute();
   const [lista, setLista] = useState(null);
   useEffect(() => {
     // In home ognuno vede le comunicazioni generali e quelle riservate a sé (l'admin non vede quelle personali degli altri)
@@ -45,8 +111,10 @@ export function BoxComunicazioni({ vai }) {
     });
   }, []);
   if (lista === null) return null;
+  const aperte = lista.filter((c) => daConfermare(righe, c, profilo));
   const evidenza = lista.filter(inEvidenza).slice(0, 4);
-  const mostra = evidenza.length ? evidenza : lista.slice(0, 3);
+  // Quelle da confermare stanno sempre in cima, anche se non sono più in evidenza
+  const mostra = [...aperte, ...(evidenza.length ? evidenza : lista.slice(0, 3)).filter((c) => !aperte.includes(c))].slice(0, Math.max(4, aperte.length));
 
   return (
     <section className="aa-card">
@@ -54,6 +122,7 @@ export function BoxComunicazioni({ vai }) {
         <h2 className="aa-h2">Comunicazioni</h2>
         <button className="aa-link" onClick={() => vai("comunicazioni")}>Vedi tutte →</button>
       </div>
+      {aperte.length > 0 && <p className="aa-ricevuta-avviso">{aperte.length === 1 ? "Hai 1 comunicazione da leggere e confermare." : `Hai ${aperte.length} comunicazioni da leggere e confermare.`}</p>}
       {mostra.length === 0 ? <p className="aa-nota">Nessuna comunicazione.</p> : (
         <ul className="aa-agenda aa-com-lista">
           {mostra.map((c) => (
@@ -61,7 +130,7 @@ export function BoxComunicazioni({ vai }) {
               <span>{dataBreve(c.pubblicato_il)}</span>
               <div>
                 <strong>{c.titolo}</strong>
-                {isNuova(c.pubblicato_il) && <em className="aa-nuova">Nuova</em>}
+                {aperte.includes(c) ? <em className="aa-nuova aa-da-leggere">Da confermare</em> : isNuova(c.pubblicato_il) && <em className="aa-nuova">Nuova</em>}
                 {c.allegati?.length > 0 && <small className="aa-nota"> · 📎 {c.allegati.length}</small>}
                 {c.testo && <p className="aa-com-anteprima">{c.testo}</p>}
               </div>
@@ -74,13 +143,14 @@ export function BoxComunicazioni({ vai }) {
 }
 
 /* ---------- Archivio ---------- */
-export function PaginaComunicazioni({ id }) {
+export function PaginaComunicazioni({ profilo, id }) {
   const [lista, setLista] = useState(null);
-  const [nomi, setNomi] = useState({});
+  const [righe, ricarica] = useRicevute();
+  const [profili, setProfili] = useState([]);
   useEffect(() => {
-    supabase.from("profiles").select("id, nome, email").then(({ data }) =>
-      setNomi(Object.fromEntries((data || []).map((p) => [p.id, p.nome || p.email]))));
+    supabase.from("profiles").select("id, nome, email, ruolo, attivo").then(({ data }) => setProfili(data || []));
   }, []);
+  const nomi = Object.fromEntries(profili.map((p) => [p.id, p.nome || p.email]));
   const riservata = (c) => {
     if (!c.destinatari?.length) return "";
     if (c.destinatari.length === 1) return ` · riservata a ${nomi[c.destinatari[0]] || "un collaboratore"}`;
@@ -112,6 +182,7 @@ export function PaginaComunicazioni({ id }) {
           <h2 className="aa-h2">{c.titolo}</h2>
           {c.testo && <p className="aa-com-testo">{c.testo}</p>}
           <Allegati lista={c.allegati} />
+          {profilo.ruolo === "admin" ? <RiepilogoRicevute c={c} righe={righe} profili={profili} /> : <ConfermaLettura c={c} righe={righe} ricarica={ricarica} profilo={profilo} />}
         </article>
       ))}
     </>
@@ -123,11 +194,12 @@ const VUOTA = () => ({ titolo: "", testo: "", scade_il: "", ruoli: RUOLI.map((r)
 
 export function GestioneComunicazioni({ profilo }) {
   const [lista, setLista] = useState([]);
-  const [nomi, setNomi] = useState({});
+  const [righe] = useRicevute();
+  const [profili, setProfili] = useState([]);
   useEffect(() => {
-    supabase.from("profiles").select("id, nome, email").then(({ data }) =>
-      setNomi(Object.fromEntries((data || []).map((p) => [p.id, p.nome || p.email]))));
+    supabase.from("profiles").select("id, nome, email, ruolo, attivo").then(({ data }) => setProfili(data || []));
   }, []);
+  const nomi = Object.fromEntries(profili.map((p) => [p.id, p.nome || p.email]));
   const [nuova, setNuova] = useState(VUOTA());
   const [file, setFile] = useState([]);
   const [stato, setStato] = useState({ invio: false, msg: "", errore: false });
@@ -196,7 +268,7 @@ export function GestioneComunicazioni({ profilo }) {
   };
 
   const elimina = async (c) => {
-    if (!window.confirm(`Eliminare la comunicazione "${c.titolo}" e i suoi allegati?`)) return;
+    if (!window.confirm(`Eliminare la comunicazione "${c.titolo}", i suoi allegati e le conferme di lettura?`)) return;
     if (c.allegati?.length) await supabase.storage.from(BUCKET).remove(c.allegati.map((a) => a.percorso));
     const { error } = await supabase.from("avvisi").delete().eq("id", c.id);
     if (error) return avvisa(error.message, true);
@@ -205,7 +277,7 @@ export function GestioneComunicazioni({ profilo }) {
 
   return (
     <section className="aa-card">
-      <p className="aa-nota">La comunicazione compare subito nel riquadro Comunicazioni della home di chi ha uno dei ruoli scelti, fino alla data "In evidenza fino al". Dopo resta nell'archivio Comunicazioni. Gli allegati confluiscono nella cartella Comunicazioni.</p>
+      <p className="aa-nota">La comunicazione compare subito nel riquadro Comunicazioni della home di chi ha uno dei ruoli scelti, fino alla data "In evidenza fino al". Dopo resta nell'archivio Comunicazioni. Gli allegati confluiscono nella cartella Comunicazioni. A ogni destinatario viene chiesta la conferma di lettura: qui sotto vedi chi ha confermato e chi manca.</p>
       {stato.msg && <p className={stato.errore ? "aa-errore" : "aa-info"}>{stato.msg}</p>}
       <form className="aa-form" onSubmit={pubblica}>
         <label>Titolo<input value={nuova.titolo} onChange={(e) => setNuova({ ...nuova, titolo: e.target.value })} required /></label>
@@ -257,6 +329,7 @@ export function GestioneComunicazioni({ profilo }) {
                 {c.allegati?.length ? ` · 📎 ${c.allegati.length}` : ""}
                 {c.email_inviata_il ? ` · ✉ email inviata il ${new Date(c.email_inviata_il).toLocaleDateString("it-IT")} a ${c.email_destinatari ?? "?"}` : " · ✉ email non inviata"}
               </span>
+              <RiepilogoRicevute c={c} righe={righe} profili={profili} />
             </div>
             <div>
               <button className="aa-link" onClick={() => reinvia(c)} disabled={stato.invio}>{c.email_inviata_il ? "Reinvia email" : "Invia email"}</button>

@@ -215,7 +215,7 @@ le aste). Questa sezione spiega cosa aggiunge la PR «Regali e porta dei contatt
 ### 8.1 Cosa c'è
 | Percorso | Cos'è |
 |---|---|
-| `public/vendo/` | **Pagina del regalo VENDO**: chi commenta VENDO sotto i video riceve il link, lascia nome e numero WhatsApp e riceve in chat il PDF «Vendere casa da solo a Napoli: la lista completa». Statica, come `/hub24`. Le prossime CTA con un regalo (AGENZIA, ZERO…) useranno la stessa pagina e lo stesso modulo, con un altro PDF |
+| `public/vendo/` | **Pagina del regalo VENDO**: chi commenta VENDO sotto i video riceve il link, lascia l'email, si iscrive a HUB 24 e scarica subito il PDF «Vendere casa da solo a Napoli: la lista completa» (dal 30/11 sera, v3: niente WhatsApp finché non c'è l'API; nome e cellulare facoltativi, valutazione facoltativa). Statica, come `/hub24`. Le prossime CTA con un regalo (AGENZIA, ZERO…) useranno la stessa pagina e lo stesso modulo, con un altro PDF |
 | `supabase/contatti.sql` | Tabella `contatti` e due viste: `contatti_da_chiamare` e `contatti_marketing` |
 | `supabase/functions/contatti/` | **Porta dei contatti**: una funzione sola per regali, moduli dei siti degli immobili (prima FC 7 sul nostro n8n), ManyChat Instagram/Facebook (prima FC 8) e WhatsApp |
 | `supabase/functions/_shared/email.ts` | Gli aiuti email di `hub24-newsletter` (copiati, `hub24-newsletter` non cambia) |
@@ -228,8 +228,11 @@ Ogni contatto finisce in una o due liste:
 - **da chiamare**: ha chiesto di essere richiamato (casella «Chiamatemi per una valutazione», modulo di un immobile,
   numero lasciato in chat su ManyChat, risposta SÌ su WhatsApp). L'ufficio riceve un'email «Da chiamare: …».
 
-Chi ha chiesto solo il regalo riceve il regalo e basta: niente email, WhatsApp o chiamate commerciali. Il consenso non è
-mai condizione per avere il regalo.
+Chi ha chiesto solo il regalo riceve il regalo e basta: niente chiamate commerciali. **Cambiato il 30/11 sera (v3 di
+`/vendo`, decisione di Jgio):** per scaricare la lista servono l'email e l'iscrizione a HUB 24 con le proposte, scritte
+chiare sopra il bottone (la casella non è spuntata in partenza) e con il doppio opt-in. Senza valutazione la pagina chiama
+direttamente `hub24-newsletter` («iscrivi», `origine: "regalo-vendo"`); con la valutazione chiama `contatti` («richiedi»),
+che salva il contatto da chiamare e iscrive a HUB 24. Nessuna funzione cambia.
 
 ### 8.3 Cosa ti chiediamo
 1. Esegui `supabase/contatti.sql` nel SQL Editor.

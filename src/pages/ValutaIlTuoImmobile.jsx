@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
+import { Trappola, sembraBot } from "../utils/antispam";
+import { ORG_REF } from '../config/azienda';
 
 /*
  * Landing "/valuta-il-tuo-immobile" — strumento di valutazione a step.
@@ -186,6 +188,7 @@ export default function ValutaIlTuoImmobile() {
   };
 
   const handleSubmit = async () => {
+    if (sembraBot()) { setStatus("success"); return; }
     setStatus("sending");
     try {
       await fetch(MAKE_WEBHOOK_VENDITORI, {
@@ -221,26 +224,12 @@ export default function ValutaIlTuoImmobile() {
     "@context": "https://schema.org",
     "@type": "Service",
     "name": "Valutazione Immobiliare Gratuita Napoli",
-    "description": "Strumento gratuito per richiedere la valutazione del proprio immobile a Napoli: tipologia, indirizzo, metratura e stato di conservazione, con stima inviata da un consulente entro 24 ore.",
-    "provider": {
-      "@type": "RealEstateAgent",
-      "name": "FondoCasa Hub",
-      "url": "https://www.fondocasahub.com",
-      "telephone": "+3908118653202",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Via Pietro Mascagni, 35",
-        "addressLocality": "Napoli",
-        "addressRegion": "NA",
-        "postalCode": "80128",
-        "addressCountry": "IT",
-      },
-      "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJ9QSKiKcJOxMRO3--jorfbQw",
-    },
+    "description": "Strumento gratuito per richiedere la valutazione del proprio immobile a Napoli: tipologia, indirizzo, metratura e stato di conservazione, con stima inviata da un consulente entro 24 ore lavorative.",
+    "provider": ORG_REF,
     "areaServed": { "@type": "City", "name": "Napoli" },
     "offers": {
       "@type": "Offer",
-      "description": "Valutazione immobiliare gratuita con risposta entro 24 ore",
+      "description": "Valutazione immobiliare gratuita con risposta entro 24 ore lavorative",
       "price": "0",
       "priceCurrency": "EUR",
     },
@@ -262,13 +251,13 @@ export default function ValutaIlTuoImmobile() {
     <div className="v-root">
       <Helmet>
         <title>Valuta il Tuo Immobile Gratis a Napoli | FondoCasa Hub</title>
-        <meta name="description" content="Scopri il valore del tuo immobile a Napoli in pochi minuti: rispondi a 5 domande e ricevi una stima reale entro 24 ore. Inizia la valutazione gratuita." />
+        <meta name="description" content="Scopri il valore del tuo immobile a Napoli in pochi minuti: rispondi a 5 domande e ricevi una stima reale entro 24 ore lavorative. Inizia la valutazione gratuita." />
         <link rel="canonical" href={canonicalUrl} />
 
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonicalUrl} />
         <meta property="og:title" content="Valuta il Tuo Immobile Gratis a Napoli | FondoCasa Hub" />
-        <meta property="og:description" content="Scopri il valore del tuo immobile a Napoli in pochi minuti: rispondi a 5 domande e ricevi una stima reale entro 24 ore. Inizia la valutazione gratuita." />
+        <meta property="og:description" content="Scopri il valore del tuo immobile a Napoli in pochi minuti: rispondi a 5 domande e ricevi una stima reale entro 24 ore lavorative. Inizia la valutazione gratuita." />
         <meta property="og:image" content="https://www.fondocasahub.com/og-image.jpg" />
         <meta property="og:locale" content="it_IT" />
         <meta property="og:site_name" content="FondoCasa Hub" />
@@ -276,7 +265,7 @@ export default function ValutaIlTuoImmobile() {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:image" content="https://www.fondocasahub.com/og-image.jpg" />
         <meta name="twitter:title" content="Valuta il Tuo Immobile Gratis a Napoli | FondoCasa Hub" />
-        <meta name="twitter:description" content="Scopri il valore del tuo immobile a Napoli in pochi minuti: rispondi a 5 domande e ricevi una stima reale entro 24 ore. Inizia la valutazione gratuita." />
+        <meta name="twitter:description" content="Scopri il valore del tuo immobile a Napoli in pochi minuti: rispondi a 5 domande e ricevi una stima reale entro 24 ore lavorative. Inizia la valutazione gratuita." />
 
         <meta name="robots" content="index, follow" />
         <meta name="author" content="FondoCasa Hub" />
@@ -296,14 +285,14 @@ export default function ValutaIlTuoImmobile() {
             <div className="v-success">
               <div className="v-success-icon">✓</div>
               <h2>Richiesta ricevuta!</h2>
-              <p>Un nostro valutatore ti invia la stima completa entro 24 ore, basata sui prezzi reali di compravendita della tua zona.</p>
+              <p>Un nostro valutatore ti invia la stima completa entro 24 ore lavorative, basata sui prezzi reali di compravendita della tua zona.</p>
             </div>
           </div>
         ) : (
           <>
             <div className="v-eyebrow">Valutazione Immobiliare Gratuita</div>
             <h1 className="v-h1">Valuta il tuo immobile a Napoli.</h1>
-            <p className="v-sub">5 semplici domande, risposta di un consulente entro 24 ore. Nessun prezzo automatico: una stima vera, basata su vendite reali della tua zona.</p>
+            <p className="v-sub">5 semplici domande, risposta di un consulente entro 24 ore lavorative. Nessun prezzo automatico: una stima vera, basata su vendite reali della tua zona.</p>
 
             <div className="v-progress-track"><div className="v-progress-fill" style={{ width: `${((step + 1) / STEP_LABELS.length) * 100}%` }} /></div>
             <div className="v-progress-label">
@@ -411,6 +400,7 @@ export default function ValutaIlTuoImmobile() {
                     <label>Email *</label>
                     <input type="email" value={form.email} onChange={(e) => set("email")(e.target.value)} placeholder="mario@email.it" />
                   </div>
+                  <Trappola />
                   <div className="v-privacy-row">
                     <input type="checkbox" checked={form.privacy} onChange={(e) => set("privacy")(e.target.checked)} />
                     <span>Acconsento al trattamento dei dati personali ai sensi del GDPR per essere ricontattato da FondoCasa Hub. <a href="/privacy">Privacy Policy</a> *</span>
@@ -434,7 +424,7 @@ export default function ValutaIlTuoImmobile() {
             <div className="v-trust-row">
               <span className="v-trust-pill">✓ Nessun costo</span>
               <span className="v-trust-pill">✓ Nessun impegno</span>
-              <span className="v-trust-pill">✓ Risposta entro 24 ore</span>
+              <span className="v-trust-pill">✓ Risposta entro 24 ore lavorative</span>
             </div>
           </>
         )}

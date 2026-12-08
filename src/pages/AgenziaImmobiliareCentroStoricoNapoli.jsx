@@ -16,8 +16,8 @@ export default function AgenziaImmobiliareCentroStoricoNapoli() {
       slug="centro-storico"
       heroEyebrow="Agenzia Immobiliare a Napoli, Centro Storico"
       heroTitle={<>Agenzia immobiliare a Napoli,<br/>zona <span className="accent">Centro Storico</span>.</>}
-      heroSubtitle="Compra o vendi casa nel Centro Storico di Napoli con un'agenzia con 27 anni di esperienza sul mercato cittadino. Valutazione gratuita su dati reali del venduto e servizio integrato immobiliare, mutuo e assicurazione."
-      heroPills={["27 anni di esperienza", "Valutazione gratuita", "Via Pietro Mascagni 35"]}
+      heroSubtitle="Compra o vendi casa nel Centro Storico di Napoli con un'agenzia guidata da un titolare attivo dal 1999 sul mercato cittadino. Valutazione gratuita su dati reali del venduto e servizio integrato immobiliare, mutuo e assicurazione."
+      heroPills={["Esperienza dal 1999", "Valutazione gratuita", "Via Pietro Mascagni 35"]}
       alsoServesAreas={["Vomero", "Chiaia", "Posillipo", "Arenella", "Fuorigrotta", "Colli Aminei"]}
       nearbyAreas={[
         { name: "Chiaia", slug: "chiaia" },
@@ -28,8 +28,8 @@ export default function AgenziaImmobiliareCentroStoricoNapoli() {
       whyUsPoints={[
         {
           icon: "🏠",
-          title: "27 anni sul mercato di Napoli",
-          desc: "Dalla sede di Via Pietro Mascagni 35 seguiamo compravendite anche nel Centro Storico, con un metodo collaudato in 27 anni di attività.",
+          title: "Esperienza dal 1999 sul mercato di Napoli",
+          desc: "Dalla sede di Via Pietro Mascagni 35 seguiamo compravendite anche nel Centro Storico, con il metodo costruito sull'esperienza del titolare, nel settore dal 1999.",
         },
         {
           icon: "📊",
@@ -54,7 +54,7 @@ export default function AgenziaImmobiliareCentroStoricoNapoli() {
         "Per chi vende nel Centro Storico, la parte più delicata è quasi sempre documentale: provenienze successorie non aggiornate, difformità catastali accumulate nel tempo, sanatorie mai completate. Sono situazioni frequenti nel tessuto storico e non necessariamente bloccanti, ma vanno affrontate all'inizio dell'incarico: scoprirle a trattativa avviata è ciò che fa saltare i rogiti o costringe a rinegoziare il prezzo.",
       ]}
       priceTableTitle="Valori del venduto per strada"
-      priceTableNote="Valori rilevati sul venduto reale seguito e monitorato dalla nostra agenzia, non su stime da portale. Il valore ricorrente è quello a cui si chiude circa il 70% delle compravendite della strada; la punta massima è il valore più alto registrato. Per una stima riferita al tuo immobile serve un sopralluogo."
+      priceTableNote="Fonte: euromq. Valori indicativi, pubblicati qui ad agosto 2026 e in corso di aggiornamento. Non sostituiscono la valutazione del singolo immobile: per una stima riferita al tuo serve un sopralluogo."
       priceTable={[
         { via: "Piazza San Domenico Maggiore", tipico: "2.610 €/mq", massimo: "2.954 €/mq" },
         { via: "Via San Gregorio Armeno", tipico: "2.335 €/mq", massimo: "2.791 €/mq" },
@@ -63,7 +63,7 @@ export default function AgenziaImmobiliareCentroStoricoNapoli() {
       faq={[
         {
           q: "Quanto vale un appartamento nel Centro Storico di Napoli?",
-          a: "Dipende molto dalla strada. Sul venduto che seguiamo, a Piazza San Domenico Maggiore circa il 70% delle compravendite si chiude intorno a 2.610 €/mq con punte fino a 2.954, in via San Gregorio Armeno intorno a 2.335 €/mq con punte fino a 2.791, in via Duomo intorno a 1.734 €/mq con punte fino a 3.070. Per una stima sul tuo immobile serve un sopralluogo: richiedi una valutazione gratuita.",
+          a: "Dipende molto dalla strada. Secondo i dati euromq, come valori indicativi, a Piazza San Domenico Maggiore siamo intorno a 2.610 €/mq con punte fino a 2.954, in via San Gregorio Armeno intorno a 2.335 €/mq con punte fino a 2.791, in via Duomo intorno a 1.734 €/mq con punte fino a 3.070. Per una stima sul tuo immobile serve un sopralluogo: richiedi una valutazione gratuita.",
         },
         {
           q: "Perché in via Duomo la differenza tra valore ricorrente e massimo è così ampia?",
@@ -80,7 +80,7 @@ export default function AgenziaImmobiliareCentroStoricoNapoli() {
       ]}
       seo={{
         title: "Agenzia Immobiliare a Napoli, Centro Storico | FondoCasa Hub",
-        description: "Compra o vendi casa nel Centro Storico di Napoli con FondoCasa Hub: 27 anni di esperienza e valori del venduto reale per strada. Richiedi una consulenza gratuita.",
+        description: "Compra o vendi casa nel Centro Storico di Napoli con FondoCasa Hub: titolare nel settore dal 1999 e valori del venduto reale. Richiedi una consulenza.",
       }}
     />
   );

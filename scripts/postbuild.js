@@ -12,7 +12,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PAGE_META = {
   'chi-siamo': {
     title: 'Team Immobiliare Vomero Napoli | FondoCasa Hub',
-    desc: 'Scopri il team FondoCasa Hub: 27 anni di esperienza tra immobiliare, mutui e assicurazioni al Vomero di Napoli. Contattaci per un servizio su misura.',
+    desc: 'Scopri il team FondoCasa Hub: 21 professionisti e collaboratori tra immobiliare, credito, legale, marketing e amministrazione, al Vomero di Napoli.',
     canonical: 'https://www.fondocasahub.com/chi-siamo'
   },
   'il-nostro-metodo': {
@@ -22,12 +22,12 @@ const PAGE_META = {
   },
   'contatti': {
     title: 'Contatti Agenzia Immobiliare Vomero | FondoCasa Hub',
-    desc: 'Vieni in Via Pietro Mascagni 35 al Vomero o scrivici: rispondiamo entro 24 ore. Aperti lun-ven 9-19, sab 9:30-13. Richiedi una consulenza gratuita.',
+    desc: 'Vieni in Via Pietro Mascagni 35 al Vomero o scrivici: rispondiamo entro 24 ore lavorative. Aperti lun-ven 9-19, sab 9:30-13. Richiedi una consulenza gratuita.',
     canonical: 'https://www.fondocasahub.com/contatti'
   },
   'comincia': {
     title: 'Valutazione Gratuita Immobile Napoli | FondoCasa Hub',
-    desc: 'Richiedi la valutazione gratuita del tuo immobile a Napoli: analisi di mercato precisa e risposta entro 24 ore dal team FondoCasa Hub. Inizia subito.',
+    desc: 'Richiedi la valutazione gratuita del tuo immobile a Napoli: analisi di mercato precisa e risposta entro 24 ore lavorative dal team FondoCasa Hub. Inizia subito.',
     canonical: 'https://www.fondocasahub.com/comincia'
   },
   'lavora-con-noi': {
@@ -50,26 +50,6 @@ const PAGE_META = {
     desc: "Informazioni societarie, condizioni d'uso e avvertenze legali di FC Punto Hub Srl, titolare del sito FondoCasa Hub. Consulta tutti i dettagli societari.",
     canonical: 'https://www.fondocasahub.com/note-legali'
   },
-  'vomero': {
-    title: 'Agenzia Immobiliare Vomero Napoli | FondoCasa Hub',
-    desc: 'Compra o vendi casa al Vomero con FondoCasa Hub: 27 anni di esperienza nel quartiere, valutazioni gratuite e consulenza su mutuo e assicurazione. Contattaci.',
-    canonical: 'https://www.fondocasahub.com/vomero'
-  },
-  'posillipo': {
-    title: 'Agenzia Immobiliare Posillipo Napoli | FondoCasa Hub',
-    desc: 'Vuoi comprare o vendere casa a Posillipo? FondoCasa Hub conosce il mercato locale e offre valutazioni gratuite con consulenza su mutuo e assicurazione.',
-    canonical: 'https://www.fondocasahub.com/posillipo'
-  },
-  'chiaia': {
-    title: 'Agenzia Immobiliare Chiaia Napoli | FondoCasa Hub',
-    desc: 'FondoCasa Hub segue compravendite immobiliari a Chiaia, Napoli: valutazione gratuita del tuo immobile e assistenza fino al rogito. Richiedi una consulenza.',
-    canonical: 'https://www.fondocasahub.com/chiaia'
-  },
-  'centro-storico': {
-    title: 'Agenzia Immobiliare Centro Storico Napoli | FondoCasa Hub',
-    desc: 'Acquista o vendi casa nel Centro Storico di Napoli con FondoCasa Hub: consulenza immobiliare, mutuo e assicurazione integrati. Richiedi info gratuite.',
-    canonical: 'https://www.fondocasahub.com/centro-storico'
-  },
   'blog': {
     title: 'Blog Immobiliare Napoli | FondoCasa Hub',
     desc: 'Guide pratiche su casa, mutui e mercato immobiliare a Napoli: consigli per vendere, comprare o scegliere il quartiere giusto. Leggi gli articoli del blog.',
@@ -77,12 +57,17 @@ const PAGE_META = {
   },
   'vendi-casa-vomero': {
     title: 'Vendi Casa al Vomero Napoli | FondoCasa Hub',
-    desc: 'Vuoi vendere casa al Vomero? FondoCasa Hub offre valutazione gratuita e un piano di marketing dedicato, con 27 anni di esperienza nel quartiere. Contattaci.',
+    desc: 'Vuoi vendere casa al Vomero? FondoCasa Hub offre valutazione gratuita e un piano di marketing dedicato, con un titolare nel settore dal 1999. Contattaci.',
     canonical: 'https://www.fondocasahub.com/vendi-casa-vomero'
+  },
+  'affitti-vomero-napoli': {
+    title: 'Affitti al Vomero e a Napoli | FondoCasa Hub',
+    desc: 'Affitti di case e locali commerciali al Vomero e a Napoli: FondoCasa Hub segue la locazione dalla promozione dell\'immobile alla firma del contratto.',
+    canonical: 'https://www.fondocasahub.com/affitti-vomero-napoli'
   },
   'aste-immobiliari-napoli': {
     title: 'Aste Immobiliari Napoli: Assistenza Completa | FondoCasa Hub',
-    desc: "Compra casa all'asta a Napoli senza rischi: selezioniamo l'immobile giusto e, con il team legale, ti seguiamo fino all'aggiudicazione, anche con mutuo.",
+    desc: "Vuoi comprare casa all'asta a Napoli? Ti aiutiamo a scegliere l'immobile, leggere perizia e avviso, verificare il mutuo e preparare l'offerta.",
     canonical: 'https://www.fondocasahub.com/aste-immobiliari-napoli'
   },
   'ristruttura-e-rivendi': {
@@ -104,13 +89,13 @@ const PAGE_META = {
     robots: 'noindex, follow'
   },
   'costruttori': {
-    title: 'Vendi Immobili in Costruzione in Italia | FondoCasa Hub',
-    desc: 'Vendi appartamenti in costruzione in tutta Italia senza anticipo: FondoCasa Hub gestisce marketing, prequalifica acquirenti e rogito. Consulenza gratuita.',
+    title: 'Commercializzazione cantieri a Napoli | FondoCasa Hub',
+    desc: 'FondoCasa Hub Costruttori affianca imprese edili e sviluppatori a Napoli e provincia: analisi del progetto, marketing, vendita delle unità e supporto sul mutuo.',
     canonical: 'https://www.fondocasahub.com/costruttori'
   },
   'zero-vincoli-60': {
     title: 'Zero Vincoli 60: Vendi Casa Senza Vincoli | FondoCasa Hub',
-    desc: "Vendi casa a Napoli con Zero Vincoli 60: metodo di vendita garantito e recesso senza penali dopo 60 giorni. Promo valida fino al 31 dicembre 2026.",
+    desc: "Vendi casa a Napoli con Zero Vincoli 60: metodo e processo garantiti da capitolato e recesso senza penali dopo 60 giorni. Promo per i primi 100 clienti.",
     canonical: 'https://www.fondocasahub.com/zero-vincoli-60'
   },
   'blog-come-vendere-casa-napoli-guida-completa': {
@@ -153,16 +138,6 @@ const PAGE_META = {
     desc: 'Dalla ricerca al rogito: tutto quello che devi sapere per comprare la prima casa a Napoli. La guida passo dopo passo di FondoCasa Hub per non sbagliare.',
     canonical: 'https://www.fondocasahub.com/blog/acquisto-prima-casa-napoli-guida'
   },
-  'blog-agenzia-immobiliare-napoli-come-scegliere': {
-    title: "Scegliere l'Agenzia Immobiliare a Napoli | FondoCasa Hub",
-    desc: "I 7 criteri per scegliere l'agenzia immobiliare giusta a Napoli: esperienza, trasparenza e servizi integrati. Scopri come valutarli con FondoCasa Hub.",
-    canonical: 'https://www.fondocasahub.com/blog/agenzia-immobiliare-napoli-come-scegliere'
-  },
-  'blog-come-vendere-casa-napoli': {
-    title: 'Vendere Casa a Napoli: la Guida Pratica | FondoCasa Hub',
-    desc: 'Documentazione, valutazione, marketing e negoziazione: gli aspetti pratici per vendere casa a Napoli spiegati passo dopo passo dal team FondoCasa Hub.',
-    canonical: 'https://www.fondocasahub.com/blog/come-vendere-casa-napoli'
-  },
   'blog-mutuo-prima-casa-napoli': {
     title: 'Mutuo Prima Casa a Napoli: la Guida | FondoCasa Hub',
     desc: 'Tassi, requisiti e documenti per ottenere il mutuo prima casa a Napoli. La guida aggiornata di WeUnit e FondoCasa Hub per scegliere la banca giusta.',
@@ -179,8 +154,8 @@ const PAGE_META = {
     canonical: 'https://www.fondocasahub.com/blog/vendere-casa-senza-agenzia-napoli'
   },
   'blog-zero-vincoli-60-prorogata-31-dicembre-2026': {
-    title: 'Zero Vincoli 60 prorogata al 31 dicembre 2026 | HUB Napoli',
-    desc: 'Vendi casa a Napoli senza restare vincolato: Zero Vincoli 60 è prorogata fino al 31 dicembre 2026. Recesso senza penali dopo 60 giorni.',
+    title: 'Zero Vincoli 60 per i primi 100 clienti | HUB Napoli',
+    desc: 'Vendi casa a Napoli senza restare vincolato: Zero Vincoli 60 è riservata ai primi 100 clienti. Recesso senza penali dopo 60 giorni.',
     canonical: 'https://www.fondocasahub.com/blog/zero-vincoli-60-prorogata-31-dicembre-2026'
   },
   'blog-bce-ferma-tassi-ottobre-2026-cosa-cambia-mutui-napoli': {
@@ -203,6 +178,13 @@ const PAGE_META = {
     canonical: 'https://www.fondocasahub.com/blog/condono-edilizio-2027-manovra-napoli',
     image: 'https://www.fondocasahub.com/images/blog/condono-edilizio-2027-manovra-napoli.jpg',
     imageAlt: 'Copertina: condono edilizio 2027 nella Manovra, cosa cambia per chi vende casa a Napoli'
+  },
+  'blog-mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli': {
+    title: 'Mutuo fisso o variabile? Il rialzo BCE di dicembre',
+    desc: 'La BCE verso il rialzo al 2,75% il 17 dicembre: quanto sale la rata del variabile, quanto costa il fisso e cosa conviene a chi compra casa a Napoli.',
+    canonical: 'https://www.fondocasahub.com/blog/mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli',
+    image: 'https://www.fondocasahub.com/images/blog/mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli.jpg',
+    imageAlt: 'Copertina: mutuo fisso o variabile prima del rialzo BCE di dicembre 2026, cosa conviene a Napoli'
   }
 };
 
@@ -217,8 +199,13 @@ if (!fs.existsSync(templatePath)) {
 const template = fs.readFileSync(templatePath, 'utf8');
 let count = 0;
 
+// Il blocco JSON-LD WebPage della home (id="ld-home-webpage") vale solo per la
+// home: nelle altre pagine dichiarerebbe url "/" e nome della home.
+const HOME_WEBPAGE_LD = /\s*<script type="application\/ld\+json" id="ld-home-webpage">[\s\S]*?<\/script>/;
+
 for (const [slug, meta] of Object.entries(PAGE_META)) {
   let html = template
+    .replace(HOME_WEBPAGE_LD, '')
     .replace(/<title>[^<]*<\/title>/, `<title>${meta.title}</title>`)
     .replace(/(<meta name="description" content=")[^"]*(")/g, `$1${meta.desc}$2`)
     .replace(/(<link rel="canonical" href=")[^"]*(")/g, `$1${meta.canonical}$2`)

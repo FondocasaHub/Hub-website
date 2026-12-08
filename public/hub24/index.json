@@ -1,11 +1,19 @@
 [
   {
+    "numero": 7,
+    "data": "2026-12-06",
+    "file": "2026-12-06.html",
+    "pdf": "2026-12-06.pdf",
+    "titolo": "Rogiti, stretta sul prezzo nell'atto: sanzioni fino al 100% a chi lo nasconde",
+    "sommario": "Correttivo fiscale con sanzioni fino al 100% per il prezzo nascosto nel rogito, condono verso l'intesa, inflazione al 5,5% e spread sotto 100, bonifici istantanei e la nuova rubrica Prezzi con il Vomero strada per strada. Dall'Hub: Zero Vincoli 60 con nuove condizioni e Voucher Mutuo."
+  },
+  {
     "numero": 6,
     "data": "2026-11-29",
     "file": "2026-11-29.html",
     "pdf": "2026-11-29.pdf",
     "titolo": "Manovra, 700 emendamenti al voto dal 3 dicembre: sul condono si tratta",
-    "sommario": "Manovra verso il voto con 700 emendamenti e il nodo condono, BCE verso il rialzo, spread a 105, mutui con Eurirs in calo e il piano casa di Napoli. Dall'Hub: ZV60 fino al 31/12 e Voucher Mutuo."
+    "sommario": "Manovra verso il voto con 700 emendamenti e il nodo condono, BCE verso il rialzo, spread a 105, mutui con Eurirs in calo e il piano casa di Napoli. Dall'Hub: Zero Vincoli 60 e Voucher Mutuo."
   },
   {
     "numero": 5,
@@ -13,7 +21,7 @@
     "file": "2026-11-22.html",
     "pdf": "2026-11-22.pdf",
     "titolo": "Manovra, record di emendamenti: sulla casa spunta il condono",
-    "sommario": "Manovra con quasi 7.000 emendamenti e l'ipotesi condono, inflazione al 5,5%, mutui al 3,67% medio, prezzi fermi per Bankitalia e quartieri di Napoli. Dall'Hub: ZV60 fino al 31/12, un anno di Hub e Voucher Mutuo."
+    "sommario": "Manovra con quasi 7.000 emendamenti e l'ipotesi condono, inflazione al 5,5%, mutui al 3,67% medio, prezzi fermi per Bankitalia e quartieri di Napoli. Dall'Hub: Zero Vincoli 60, un anno di Hub e Voucher Mutuo."
   },
   {
     "numero": 4,
@@ -21,7 +29,7 @@
     "file": "2026-11-15.html",
     "pdf": "2026-11-15.pdf",
     "titolo": "Manovra, la casa supera le audizioni: emendamenti entro il 17 novembre",
-    "sommario": "Audizioni sulla Manovra e misure casa, BCE e successione a Lagarde, mutui variabili dal 2,55%, prezzi delle case, affitti brevi a Napoli e controlli sul CIN. Dall'Hub: ZV60 fino al 31/12, un anno di Hub e Voucher Mutuo."
+    "sommario": "Audizioni sulla Manovra e misure casa, BCE e successione a Lagarde, mutui variabili dal 2,55%, prezzi delle case, affitti brevi a Napoli e controlli sul CIN. Dall'Hub: Zero Vincoli 60, un anno di Hub e Voucher Mutuo."
   },
   {
     "numero": 3,
@@ -29,7 +37,7 @@
     "file": "2026-11-08.html",
     "pdf": "2026-11-08.pdf",
     "titolo": "Bonus casa al 50% anche nel 2027, negozi al 10% a Napoli: la Manovra nei dettagli",
-    "sommario": "Manovra nei dettagli (bonus casa, cedolare sui negozi, garanzia Consap), tassi in calo e mutui dal 2,99%, successione alla BCE, affitti brevi a Napoli e prezzi al Vomero. Dall'Hub: ZV60 fino al 31/12, Voucher Mutuo e il terzo team."
+    "sommario": "Manovra nei dettagli (bonus casa, cedolare sui negozi, garanzia Consap), tassi in calo e mutui dal 2,99%, successione alla BCE, affitti brevi a Napoli e prezzi al Vomero. Dall'Hub: Zero Vincoli 60, Voucher Mutuo e il terzo team."
   },
   {
     "numero": 2,
@@ -37,14 +45,14 @@
     "file": "2026-11-01.html",
     "pdf": "2026-11-01.pdf",
     "titolo": "Manovra alla Camera: negozi al 10% a Napoli, garanzia prima casa fino al 2029",
-    "sommario": "Testo bollinato della Manovra, inflazione al 5,4% e Pil fermo, mutui e garanzia Consap, mercato di Napoli e Vomero, affitti e cedolare. Dall'Hub: ZV60 fino al 31/12 e torna il Voucher Mutuo."
+    "sommario": "Testo bollinato della Manovra, inflazione al 5,4% e Pil fermo, mutui e garanzia Consap, mercato di Napoli e Vomero, affitti e cedolare. Dall'Hub: Zero Vincoli 60 e torna il Voucher Mutuo."
   },
   {
     "numero": 1,
     "data": "2026-10-30",
     "file": "2026-10-30.html",
     "titolo": "Manovra 2027: cedolare al 5% sul concordato, BCE ferma al 2,50%",
-    "sommario": "Legge di Bilancio, tassi e mutui, OMI II trimestre, prezzi a Napoli, fisco sugli affitti, tecnologia. Dall'Hub: ZV60 prorogata al 31/12 e il primo anno dello store.",
+    "sommario": "Legge di Bilancio, tassi e mutui, OMI II trimestre, prezzi a Napoli, fisco sugli affitti, tecnologia. Dall'Hub: Zero Vincoli 60 e il primo anno dello store.",
     "pdf": "2026-10-30.pdf"
   }
 ]

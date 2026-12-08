@@ -167,7 +167,7 @@ export function vociBriefing({ profilo, stato, obiettivoOggi, allarmi = [] }) {
   }
   const aperti = stato.compiti.filter((c) => c.scadenza >= stato.oggi);
   if (aperti.length) voci.push({ titolo: "Compiti assegnati", righe: aperti.map((c) => `${ORIGINI[c.origine]} (entro ${dataBreve(c.scadenza)}): ${c.testo}`) });
-  if (obiettivoOggi) voci.push({ titolo: "Numeri di oggi", righe: [`Obiettivo contatti: ${obiettivoOggi}.`, "Segna i contatti in \"La mia giornata\" durante il giorno e aggiorna Vendilo entro le 19:00."] });
+  if (obiettivoOggi) voci.push({ titolo: "Numeri di oggi", righe: [`Obiettivo contatti: ${obiettivoOggi}.`, "Segna i contatti in \"La mia giornata\" durante il giorno e aggiorna Vendilo entro le 22:00."] });
   if (allarmi.length) voci.push({ titolo: "Attenzione", righe: allarmi.map((a) => a.testo), rosso: allarmi.some((a) => a.grave) });
   if (stato.mancanze.length) voci.push({ titolo: "Da completare prima di tutto", righe: stato.mancanze.map((m) => m.testo), rosso: true });
   voci.push({ titolo: "Stasera", righe: ["Compila il diario della giornata e spunta i compiti fatti: domani, se manca qualcosa, l'area resta bloccata finché non completi."] });

@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import RegaloVendo from "./RegaloVendo";
+import { Trappola, sembraBot } from "../utils/antispam";
+import { ORG_REF, WEBSITE_ID } from '../config/azienda';
 
 /*
  * Componente di pagina riutilizzabile per le landing "agenzia immobiliare
@@ -238,6 +240,7 @@ export default function QuartiereLandingPage({
       alert("Compila i campi obbligatori: Nome, Telefono ed Email.");
       return;
     }
+    if (sembraBot()) { setStatus("success"); return; }
     setStatus("sending");
     try {
       await fetch(MAKE_WEBHOOK_VENDITORI, {
@@ -266,26 +269,39 @@ export default function QuartiereLandingPage({
   // Immagine di anteprima social (WhatsApp, Facebook, LinkedIn): una per quartiere in public/images/og/
   const ogImage = seo.ogImage || `https://www.fondocasahub.com/images/og/quartiere-${slug}.jpg`;
 
-  const realEstateAgentSchema = {
-    "@context": "https://schema.org",
-    "@type": "RealEstateAgent",
-    "name": `FondoCasa Hub – Agenzia Immobiliare ${quartiere}`,
-    "url": canonicalUrl,
-    "telephone": PHONE,
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": ADDRESS,
-      "addressLocality": CITY,
-      "addressRegion": "NA",
-      "postalCode": POSTAL_CODE,
-      "addressCountry": "IT",
+  // La landing non dichiara una nuova agenzia: descrive la pagina e il servizio
+  // nel quartiere, e rimanda all'unica entità aziendale (index.html) tramite @id.
+  // Il quartiere target è sempre il primo elemento di areaServed; le altre zone
+  // realmente coperte seguono via alsoServesAreas.
+  const quartiereSchema = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${canonicalUrl}#pagina`,
+      "url": canonicalUrl,
+      "name": seo.title,
+      "description": seo.description,
+      "inLanguage": "it-IT",
+      "isPartOf": { "@id": WEBSITE_ID },
+      "about": ORG_REF,
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.fondocasahub.com/" },
+          { "@type": "ListItem", "position": 2, "name": `Agenzia immobiliare ${quartiere}`, "item": canonicalUrl },
+        ],
+      },
     },
-    "geo": { "@type": "GeoCoordinates", "latitude": geo.lat, "longitude": geo.lng },
-    "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJ9QSKiKcJOxMRO3--jorfbQw",
-    // Il quartiere target della pagina è sempre il primo elemento (massima rilevanza SEO
-    // per questa landing); le altre zone realmente coperte seguono via alsoServesAreas.
-    "areaServed": [quartiere, ...alsoServesAreas].map((name) => ({ "@type": "Place", name })),
-  };
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": `Compravendita immobiliare – ${quartiere}, Napoli`,
+      "serviceType": "Intermediazione immobiliare",
+      "url": canonicalUrl,
+      "provider": ORG_REF,
+      "areaServed": [quartiere, ...alsoServesAreas].map((name) => ({ "@type": "Place", name })),
+    },
+  ];
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -323,7 +339,7 @@ export default function QuartiereLandingPage({
         <meta name="robots" content="index, follow" />
         <meta name="author" content="FondoCasa Hub" />
 
-        <script type="application/ld+json">{JSON.stringify(realEstateAgentSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(quartiereSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
@@ -346,7 +362,7 @@ export default function QuartiereLandingPage({
             <p className="q-hero-areas">Operativi anche a {alsoServesAreas.join(", ")}.</p>
           )}
           <div className="q-pills">
-            {(heroPills || ["27 anni di esperienza", "Valutazione gratuita", quartiere]).map((p, i) => (
+            {(heroPills || ["Esperienza dal 1999", "Valutazione gratuita", quartiere]).map((p, i) => (
               <span key={i} className={`q-pill ${i === 0 ? "q-pill-gold" : ""}`}>{p}</span>
             ))}
           </div>
@@ -449,7 +465,7 @@ export default function QuartiereLandingPage({
         <div className="q-cons-inner">
           <div>
             <p style={{fontSize:"1rem",lineHeight:1.7,color:"rgba(248,248,248,0.6)",marginBottom:"40px"}}>
-              Vuoi vendere o comprare casa a {quartiere}? Richiedi una valutazione gratuita: un consulente FondoCasa Hub ti risponde entro 24 ore.
+              Vuoi vendere o comprare casa a {quartiere}? Richiedi una valutazione gratuita: un consulente FondoCasa Hub ti risponde entro 24 ore lavorative.
             </p>
             {[
               ["📍", `Conoscenza diretta di ${quartiere}`, "Analisi di mercato basata su vendite comparabili reali della zona, non su stime generiche."],
@@ -486,6 +502,7 @@ export default function QuartiereLandingPage({
                   <span>Voglio ricevere novità e proposte di FCpuntoHUB per email e WhatsApp (facoltativo).</span>
                 </label>
                 <p className="q-privacy">Inviando il modulo ci chiedi di ricontattarti: usiamo i tuoi dati solo per questa richiesta. <a href="/privacy">Privacy Policy</a></p>
+                <Trappola />
                 <button className="q-btn-submit" onClick={handleSubmit} disabled={status==="sending"}>
                   {status==="sending" ? "⏳ Invio in corso..." : "→ Richiedi Valutazione Gratuita"}
                 </button>

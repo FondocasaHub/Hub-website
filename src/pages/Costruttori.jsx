@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
+import { Trappola, sembraBot } from '../utils/antispam';
+import { ANNO_INIZIO_TITOLARE, DATA_COSTITUZIONE_TESTO, ORG_REF, RAGIONE_SOCIALE, SITE, TEAM, TITOLARE } from '../config/azienda';
 
 const MAKE_WEBHOOK = "https://hook.eu1.make.com/f5y10qwk1czp77a9vbgk9e2vxqpoyycg";
 
@@ -9,54 +11,37 @@ const styles = `
   .c-root { font-family: 'Jost', sans-serif; background: #0A1628; color: #F8F8F8; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 
   /* NAV */
-  .c-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 18px 48px; background: rgba(10,22,40,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(201,168,76,0.2); }
-  .c-nav-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: #C9A84C; letter-spacing: 0.04em; text-decoration: none; }
-  .c-nav-logo span { color: #F8F8F8; font-weight: 400; }
+  .c-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 11px 48px; background: rgba(10,22,40,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(201,168,76,0.2); }
+  .c-nav-logo { display: block; line-height: 0; }
+  .c-nav-logo img { display: block; }
   .c-nav-badge { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(248,248,248,0.6); border: 1px solid rgba(201,168,76,0.2); padding: 4px 12px; border-radius: 2px; }
+  .c-nav-cta, .c-btn-primary, .c-btn-secondary { text-align: center; }
   .c-nav-cta { background: #C9A84C; color: #0A1628; font-family: 'Jost', sans-serif; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; padding: 10px 24px; border-radius: 2px; transition: background 0.2s; }
   .c-nav-cta:hover { background: #E2C97E; }
 
-  /* TICKER */
-  .c-ticker { position: fixed; top: 61px; left: 0; right: 0; z-index: 99; background: #C9A84C; overflow: hidden; height: 36px; display: flex; align-items: center; }
-  .c-ticker-track { display: flex; animation: cticker 28s linear infinite; white-space: nowrap; }
-  .c-ticker-item { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #0A1628; padding: 0 48px; }
-  @keyframes cticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-
   /* HERO */
-  .c-hero { min-height: 100vh; padding-top: 97px; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; }
+  .c-hero { min-height: 100vh; padding-top: 61px; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; }
   .c-hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 80% at 70% 50%, rgba(201,168,76,0.06) 0%, transparent 70%), linear-gradient(135deg, #0A1628 0%, #0d1f3a 100%); }
   .c-hero-grid { position: absolute; inset: 0; opacity: 0.04; background-image: linear-gradient(#C9A84C 1px, transparent 1px), linear-gradient(90deg, #C9A84C 1px, transparent 1px); background-size: 60px 60px; }
   .c-hero-left { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; padding: 80px 64px 80px 80px; }
   .c-hero-eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #C9A84C; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
   .c-hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: #C9A84C; }
   .c-hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.6rem, 4vw, 3.8rem); font-weight: 900; line-height: 1.12; margin-bottom: 28px; }
-  .c-hero-title .accent { color: #C9A84C; display: block; }
-  .c-hero-sub { font-size: 1.05rem; font-weight: 300; line-height: 1.7; color: rgba(248,248,248,0.6); margin-bottom: 44px; max-width: 480px; }
-  .c-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 44px; }
-  .c-pill { border: 1px solid rgba(201,168,76,0.2); padding: 7px 18px; border-radius: 2px; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; color: rgba(248,248,248,0.6); }
-  .c-pill-gold { border-color: #C9A84C; color: #C9A84C; }
+  .c-hero-title .accent { color: #C9A84C; }
+  .c-hero-sub { font-size: 1.05rem; font-weight: 400; line-height: 1.7; color: rgba(248,248,248,0.78); margin-bottom: 44px; max-width: 480px; }
   .c-hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
   .c-btn-primary { background: #C9A84C; color: #0A1628; font-family: 'Jost', sans-serif; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 16px 36px; border-radius: 2px; text-decoration: none; transition: background 0.2s; display: inline-flex; align-items: center; gap: 10px; }
   .c-btn-primary:hover { background: #E2C97E; }
-  .c-btn-secondary { border: 1px solid rgba(201,168,76,0.2); color: #F8F8F8; font-family: 'Jost', sans-serif; font-weight: 500; font-size: 0.85rem; padding: 16px 36px; border-radius: 2px; text-decoration: none; transition: border-color 0.2s, color 0.2s; display: inline-flex; align-items: center; gap: 10px; }
+  .c-btn-secondary { border: 1px solid rgba(201,168,76,0.2); color: #F8F8F8; font-family: 'Jost', sans-serif; font-weight: 600; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 16px 36px; border-radius: 2px; text-decoration: none; transition: border-color 0.2s, color 0.2s; display: inline-flex; align-items: center; gap: 10px; }
   .c-btn-secondary:hover { border-color: #C9A84C; color: #C9A84C; }
   .c-hero-right { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; padding: 80px 80px 80px 40px; }
-  .c-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; width: 100%; max-width: 420px; }
-  .c-stat { background: rgba(30,45,69,0.7); border: 1px solid rgba(201,168,76,0.2); padding: 32px 28px; transition: border-color 0.3s; backdrop-filter: blur(8px); }
-  .c-stat:hover { border-color: #C9A84C; }
-  .c-stat-feat { background: #C9A84C; border-color: #C9A84C; grid-column: span 2; }
-  .c-stat-feat .c-stat-num { color: #0A1628; }
-  .c-stat-feat .c-stat-lbl { color: rgba(10,22,40,0.7); }
-  .c-stat-num { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 900; color: #C9A84C; line-height: 1; margin-bottom: 6px; }
-  .c-stat-lbl { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(248,248,248,0.6); }
-
   /* SECTIONS */
   .c-section { padding: 100px 80px; }
   .c-section-dark { background: #1E2D45; }
   .c-eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #C9A84C; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
   .c-eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: #C9A84C; }
   .c-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 700; line-height: 1.2; margin-bottom: 16px; }
-  .c-sub { font-size: 1rem; font-weight: 300; line-height: 1.7; color: rgba(248,248,248,0.6); max-width: 640px; margin-bottom: 56px; }
+  .c-sub { font-size: 1.05rem; font-weight: 400; line-height: 1.7; color: rgba(248,248,248,0.78); max-width: 640px; margin-bottom: 56px; }
 
   /* PROBLEMA */
   .c-prob-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 2px; margin-bottom: 48px; }
@@ -64,24 +49,9 @@ const styles = `
   .c-prob-card:hover { border-color: #C9A84C; }
   .c-prob-icon { width: 40px; height: 40px; border-radius: 2px; background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.2); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; font-size: 1.1rem; }
   .c-prob-card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 600; margin-bottom: 12px; }
-  .c-prob-card p { font-size: 0.9rem; line-height: 1.65; color: rgba(248,248,248,0.6); }
+  .c-prob-card p { font-size: 0.95rem; line-height: 1.65; color: rgba(248,248,248,0.75); }
   .c-quote { border-left: 3px solid #C9A84C; padding: 20px 28px; background: rgba(201,168,76,0.15); border-radius: 0 2px 2px 0; }
   .c-quote p { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-style: italic; }
-
-  /* SOLUZIONE */
-  .c-sol-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
-  .c-sol-list { list-style: none; margin-bottom: 36px; }
-  .c-sol-list li { display: flex; align-items: flex-start; gap: 16px; padding: 18px 0; border-bottom: 1px solid rgba(201,168,76,0.2); font-size: 0.95rem; line-height: 1.55; }
-  .c-sol-list li:last-child { border-bottom: none; }
-  .c-check { width: 22px; height: 22px; background: #C9A84C; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; font-size: 0.7rem; color: #0A1628; font-weight: 700; }
-  .c-zercoss { background: linear-gradient(135deg, #1E2D45, #253650); border: 1px solid rgba(201,168,76,0.2); padding: 48px 40px; border-radius: 2px; text-align: center; position: relative; overflow: hidden; }
-  .c-zercoss::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(201,168,76,0.1) 0%, transparent 70%); }
-  .c-zercoss-lbl { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #C9A84C; margin-bottom: 10px; position: relative; }
-  .c-zercoss-title { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; color: #F8F8F8; letter-spacing: -0.02em; position: relative; line-height: 1; margin-bottom: 8px; }
-  .c-zercoss-sub { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(248,248,248,0.6); margin-bottom: 32px; position: relative; }
-  .c-zercoss-items { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; position: relative; }
-  .c-zercoss-val { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; color: #C9A84C; margin-bottom: 4px; }
-  .c-zercoss-desc { font-size: 0.7rem; letter-spacing: 0.08em; color: rgba(248,248,248,0.6); }
 
   /* MARKETING */
   .c-mkt-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; margin-bottom: 48px; }
@@ -89,7 +59,7 @@ const styles = `
   .c-mkt-card:hover { border-color: #C9A84C; }
   .c-mkt-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; color: rgba(201,168,76,0.2); margin-bottom: 16px; line-height: 1; }
   .c-mkt-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 10px; }
-  .c-mkt-card p { font-size: 0.88rem; line-height: 1.6; color: rgba(248,248,248,0.6); }
+  .c-mkt-card p { font-size: 0.95rem; line-height: 1.6; color: rgba(248,248,248,0.75); }
 
   /* PREQUALIFICA */
   .c-pre-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
@@ -98,40 +68,14 @@ const styles = `
   .c-step:not(:last-child)::before { content: ''; position: absolute; left: 23px; top: 52px; bottom: 0; width: 1px; background: rgba(201,168,76,0.2); }
   .c-step-num { width: 48px; height: 48px; border: 1px solid #C9A84C; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: #C9A84C; flex-shrink: 0; background: #0A1628; position: relative; z-index: 1; }
   .c-step h3 { font-size: 1rem; font-weight: 600; margin-bottom: 8px; padding-top: 12px; }
-  .c-step p { font-size: 0.88rem; line-height: 1.6; color: rgba(248,248,248,0.6); }
-  .c-rid-box { background: rgba(30,45,69,0.7); border: 1px solid rgba(201,168,76,0.2); padding: 40px 36px; backdrop-filter: blur(8px); }
-  .c-rid-box h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 24px; color: #C9A84C; }
-  .c-rid-list { list-style: none; }
-  .c-rid-list li { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(201,168,76,0.2); font-size: 0.9rem; }
-  .c-rid-list li:last-child { border-bottom: none; }
-  .c-x { width: 20px; height: 20px; background: rgba(255,60,60,0.15); border: 1px solid rgba(255,60,60,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; color: #ff6b6b; flex-shrink: 0; }
-  .c-tip { margin-top: 24px; background: rgba(201,168,76,0.15); border-left: 3px solid #C9A84C; padding: 20px 24px; }
-  .c-tip p { font-size: 0.88rem; line-height: 1.6; font-style: italic; }
-
-  /* PER CHI */
-  .c-perchi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
-  .c-perchi-col { background: #0A1628; padding: 48px 40px; }
-  .c-perchi-good { border-top: 3px solid #C9A84C; }
-  .c-perchi-bad { border-top: 3px solid rgba(255,100,100,0.4); }
-  .c-perchi-col h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 28px; display: flex; align-items: center; gap: 12px; }
-  .c-perchi-items { list-style: none; }
-  .c-perchi-items li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(201,168,76,0.2); font-size: 0.88rem; line-height: 1.55; }
-  .c-perchi-items li:last-child { border-bottom: none; }
-
-  /* PDF STRIP */
-  .c-pdf-strip { background: linear-gradient(135deg, #1E2D45, #253650); border-top: 1px solid rgba(201,168,76,0.2); border-bottom: 1px solid rgba(201,168,76,0.2); padding: 56px 80px; display: flex; align-items: center; justify-content: space-between; gap: 40px; }
-  .c-pdf-strip h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 8px; }
-  .c-pdf-strip p { font-size: 0.9rem; color: rgba(248,248,248,0.6); }
-  .c-btn-pdf { background: transparent; border: 1px solid #C9A84C; color: #C9A84C; font-family: 'Jost', sans-serif; font-weight: 600; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 16px 32px; border-radius: 2px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: background 0.2s, color 0.2s; white-space: nowrap; }
-  .c-btn-pdf:hover { background: #C9A84C; color: #0A1628; }
-
+  .c-step p { font-size: 0.95rem; line-height: 1.6; color: rgba(248,248,248,0.75); }
   /* CONSULENZA / FORM */
   .c-cons-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
   .c-benefit { display: flex; align-items: flex-start; gap: 18px; padding: 20px 0; border-bottom: 1px solid rgba(201,168,76,0.2); }
   .c-benefit:last-child { border-bottom: none; }
   .c-benefit-icon { width: 44px; height: 44px; background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.2); border-radius: 2px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
   .c-benefit h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; }
-  .c-benefit p { font-size: 0.85rem; color: rgba(248,248,248,0.6); line-height: 1.5; }
+  .c-benefit p { font-size: 0.95rem; color: rgba(248,248,248,0.75); line-height: 1.5; }
   .c-form-wrap { background: rgba(30,45,69,0.7); border: 1px solid rgba(201,168,76,0.2); padding: 44px 40px; backdrop-filter: blur(10px); }
   .c-form-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 6px; }
   .c-form-note { font-size: 0.82rem; color: rgba(248,248,248,0.6); margin-bottom: 28px; }
@@ -156,39 +100,136 @@ const styles = `
 
   /* FOOTER */
   .c-footer { background: #060e1a; padding: 40px 80px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; border-top: 1px solid rgba(201,168,76,0.2); }
-  .c-footer-brand { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: #C9A84C; }
-  .c-footer-brand span { color: #F8F8F8; font-weight: 400; }
+  .c-footer-brand { display: block; }
+  #consulenza { scroll-margin-top: 24px; }
   .c-footer-info { font-size: 0.78rem; color: rgba(248,248,248,0.6); line-height: 1.6; }
+
+  /* BREADCRUMB */
+  .c-crumb { font-size: 0.78rem; color: rgba(248,248,248,0.7); margin-bottom: 28px; }
+  .c-crumb a { color: #C9A84C; text-decoration: none; }
+
+  /* INDICE SERVIZI (hero) */
+  .c-index { width: 100%; max-width: 440px; list-style: none; border: 1px solid rgba(201,168,76,0.2); background: rgba(30,45,69,0.7); }
+  .c-index li + li { border-top: 1px solid rgba(201,168,76,0.2); }
+  .c-index a { display: flex; gap: 20px; align-items: baseline; padding: 22px 28px; color: #F8F8F8; text-decoration: none; transition: background 0.2s; }
+  .c-index a:hover { background: rgba(201,168,76,0.1); }
+  .c-index span { font-family: 'Playfair Display', serif; font-weight: 700; color: #C9A84C; }
+
+  /* CINQUE AREE */
+  .c-area { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; padding: 36px 0; border-top: 1px solid rgba(201,168,76,0.2); scroll-margin-top: 80px; }
+  .c-area h3 { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 700; line-height: 1.3; }
+  .c-area h3 span { display: block; color: #C9A84C; font-size: 0.95rem; margin-bottom: 8px; }
+  .c-area-items { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; }
+  .c-area-items li { font-size: 0.95rem; line-height: 1.5; color: rgba(248,248,248,0.8); padding-left: 18px; position: relative; }
+  .c-area-items li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 7px; height: 1px; background: #C9A84C; }
+
+  /* SQUADRA */
+  .c-team-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 2px; }
+  .c-team-card { background: #0A1628; padding: 28px 24px; }
+  .c-team-card h3 { font-size: 1rem; font-weight: 600; color: #C9A84C; margin-bottom: 8px; }
+  .c-team-card p { font-size: 0.88rem; line-height: 1.55; color: rgba(248,248,248,0.7); }
+  .c-link { color: #C9A84C; }
+  .c-note { font-size: 0.85rem; line-height: 1.6; color: rgba(248,248,248,0.7); max-width: 720px; }
+
+  /* FAQ */
+  .c-faq { max-width: 860px; }
+  .c-faq details { border-top: 1px solid rgba(201,168,76,0.2); }
+  .c-faq details:last-child { border-bottom: 1px solid rgba(201,168,76,0.2); }
+  .c-faq summary { cursor: pointer; padding: 22px 0; font-size: 1.05rem; font-weight: 600; }
+  .c-faq h3 { display: inline; font: inherit; }
+  .c-faq p { padding: 0 0 24px; font-size: 0.95rem; line-height: 1.7; color: rgba(248,248,248,0.75); }
 
   /* REVEAL */
   .c-reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
   .c-reveal.visible { opacity: 1; transform: translateY(0); }
 
   @media (max-width: 900px) {
-    .c-nav { padding: 16px 24px; }
+    .c-nav { padding: 8px 20px; gap: 16px; }
+    .c-nav-cta { padding: 10px 16px; font-size: 0.72rem; }
+    .c-title br { display: none; }
+    .c-hero-btns a { width: 100%; justify-content: center; }
+    .c-footer-info { text-align: center !important; }
     .c-nav-badge { display: none; }
     .c-section { padding: 72px 24px; }
     .c-hero { grid-template-columns: 1fr; }
     .c-hero-left { padding: 56px 24px 32px; }
-    .c-hero-right { display: none; }
-    .c-sol-inner, .c-pre-inner, .c-cons-inner { grid-template-columns: 1fr; gap: 48px; }
-    .c-mkt-grid, .c-prob-grid, .c-perchi-grid { grid-template-columns: 1fr; }
+    .c-hero-right { padding: 0 24px 56px; }
+    .c-hero { min-height: 0; }
+    .c-pre-inner, .c-cons-inner { grid-template-columns: 1fr; gap: 48px; }
+    .c-mkt-grid, .c-prob-grid, .c-area, .c-team-grid { grid-template-columns: 1fr; }
+    .c-area { gap: 20px; }
+    .c-area-items { grid-template-columns: 1fr; }
     .c-form-grid { grid-template-columns: 1fr; }
     .c-form-full { grid-column: span 1; }
-    .c-pdf-strip { flex-direction: column; padding: 48px 24px; text-align: center; }
     .c-footer { padding: 32px 24px; flex-direction: column; text-align: center; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .c-ticker-track { animation: none; }
     .c-reveal { opacity: 1; transform: none; transition: none; }
   }
 `;
 
-const TICKER_ITEMS = [
-  "Zero Anticipo","Zero Rischio","Solo Risultati",
-  "Marketing Avanzato","Prequalifica Finanziaria",
-  "Vendita Strutturata","Modello Success Based","Divisione Cantieri"
+const URL_PAGINA = `${SITE}/costruttori`;
+const TITOLO = "Commercializzazione cantieri a Napoli | FondoCasa Hub";
+const DESCRIZIONE = "FondoCasa Hub Costruttori affianca imprese edili e sviluppatori a Napoli e provincia: analisi del progetto, marketing, vendita delle unità e supporto sul mutuo.";
+
+// Le condizioni economiche (percentuale, maturazione, durata dell'esclusiva)
+// non vanno pubblicate finché non c'è la validazione legale.
+const AREE = [
+  { id: "analisi", titolo: "Analisi e acquisizione del cantiere", voci: ["Analisi dell'iniziativa immobiliare", "Numero e caratteristiche delle unità", "Mercato di riferimento", "Concorrenza nella zona", "Posizionamento commerciale", "Piano preliminare di commercializzazione"] },
+  { id: "prodotto", titolo: "Costruzione del prodotto commerciale", voci: ["Nome del progetto", "Rendering e presentazioni", "Fotografie e video", "Brochure commerciale", "Schede delle singole unità", "Listino concordato con il costruttore"] },
+  { id: "marketing", titolo: "Marketing e generazione dei contatti", voci: ["Landing page dedicata al cantiere", "Campagne Meta e Google", "Pubblicazione sui portali immobiliari", "Database clienti FondoCasa Hub", "Campagne di remarketing", "Video e contenuti social"] },
+  { id: "vendita", titolo: "Commercializzazione e vendita", voci: ["Gestione dei contatti", "Qualificazione degli acquirenti", "Organizzazione degli appuntamenti", "Visite in cantiere e showroom", "Gestione delle trattative", "Raccolta e gestione delle proposte", "Assistenza nella compravendita"] },
+  { id: "credito", titolo: "Supporto creditizio", voci: ["Analisi preliminare della sostenibilità finanziaria", "Prequalifica dei potenziali acquirenti", "Consulenza sul mutuo", "Accompagnamento nella richiesta di finanziamento", "Coordinamento con il costruttore"] },
 ];
+
+const METODO = [
+  ["Incontro e analisi", "Guardiamo insieme progetto, unità, stato dei lavori e documenti disponibili."],
+  ["Piano di commercializzazione", "Definiamo posizionamento, materiali, canali e calendario. Il listino si concorda con te."],
+  ["Incarico in esclusiva", "L'incarico riguarda l'intero intervento. Attività, durata e condizioni sono scritte nel contratto, prima di iniziare."],
+  ["Preparazione e lancio", "Prepariamo immagini, schede delle unità e landing page, poi avviamo la promozione."],
+  ["Vendita e aggiornamenti", "Gestiamo contatti, visite e proposte. Ogni mese ricevi un report sull'andamento del cantiere."],
+];
+
+const FAQ = [
+  ["Di cosa si occupa FondoCasa Hub Costruttori?", "È la divisione di FondoCasa Hub dedicata a imprese edili, costruttori e sviluppatori. Segue la commercializzazione di interi cantieri: analisi del progetto, materiali di vendita, marketing, gestione degli acquirenti e supporto sul mutuo."],
+  ["In quali zone lavorate?", "A Napoli e provincia. La sede è in Via Pietro Mascagni 35, al Vomero."],
+  ["L'incarico è in esclusiva?", "Sì, in esclusiva sull'intero intervento. Così listino, disponibilità e trattative hanno un solo riferimento commerciale. Durata e condizioni sono definite nel contratto d'incarico."],
+  ["Quando conviene coinvolgervi?", "Anche prima di mettere in vendita le unità. In quella fase si possono preparare con più calma posizionamento, listino e materiali. Possiamo analizzare anche un cantiere già avviato o con unità ancora disponibili."],
+  ["Come verificate la capacità di spesa degli acquirenti?", "Con un'analisi preliminare della sostenibilità finanziaria e, se serve un mutuo, con una prequalifica. È un'indicazione e non un'approvazione: la decisione sul finanziamento spetta sempre alla banca."],
+  ["Come vengo aggiornato sull'andamento delle vendite?", "Con un report mensile sul cantiere: unità disponibili, contatti, visite, proposte e vendite, insieme alle attività di marketing svolte."],
+  ["Quali informazioni servono per presentare un cantiere?", "Per iniziare bastano la località, il numero di unità previste e lo stato del progetto. Planimetrie, capitolato, titoli edilizi e listino, se già disponibili, si vedono durante l'analisi."],
+];
+
+const JSON_LD = [
+    {
+      "@type": "Service",
+      "@id": `${URL_PAGINA}#servizio`,
+      name: "FondoCasa Hub Costruttori",
+      serviceType: "Commercializzazione di cantieri e nuove costruzioni",
+      description: DESCRIZIONE,
+      provider: ORG_REF,
+      areaServed: { "@type": "AdministrativeArea", name: "Città metropolitana di Napoli" },
+      audience: { "@type": "BusinessAudience", audienceType: "Imprese edili, costruttori e sviluppatori immobiliari" },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Servizi per i costruttori",
+        itemListElement: AREE.map((a) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: a.titolo } })),
+      },
+      url: URL_PAGINA,
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${URL_PAGINA}#faq`,
+      mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+        { "@type": "ListItem", position: 2, name: "Costruttori", item: URL_PAGINA },
+      ],
+    },
+].map((x) => ({ "@context": "https://schema.org", ...x }));
 
 export default function Costruttori() {
   const [form, setForm] = useState({ nome:"", telefono:"", email:"", cantiere:"", unita:"", zona:"", messaggio:"", marketing:false });
@@ -208,7 +249,13 @@ export default function Costruttori() {
     );
     reveals.forEach(r => obs.observe(r));
 
-    return () => { document.head.removeChild(style); obs.disconnect(); };
+    // App riporta la pagina in cima al caricamento: con un'ancora nel link
+    // (es. /costruttori#consulenza dalle email) si torna alla sezione richiesta
+    const ancora = window.location.hash.slice(1);
+    const vaiAllaSezione = () => document.getElementById(ancora)?.scrollIntoView({ behavior: "instant" });
+    const timer = ancora ? setTimeout(vaiAllaSezione, 150) : null;
+
+    return () => { clearTimeout(timer); document.head.removeChild(style); obs.disconnect(); };
   }, []);
 
   const set = (k) => (e) => setForm(f => ({ ...f, [k]: e.target.value }));
@@ -218,6 +265,7 @@ export default function Costruttori() {
       alert("Compila i campi obbligatori: Nome, Telefono ed Email.");
       return;
     }
+    if (sembraBot()) { setStatus("success"); return; }
     setStatus("sending");
     try {
       await fetch(MAKE_WEBHOOK, {
@@ -231,374 +279,193 @@ export default function Costruttori() {
     }
   };
 
-  const tickerDouble = [...TICKER_ITEMS, ...TICKER_ITEMS];
-
   return (
     <div className="c-root">
-      {/* SEO */}
       <Helmet>
-        {/* ── TITLE & DESCRIPTION ── */}
-        <title>Vendi Immobili in Costruzione in Italia | FondoCasa Hub</title>
-        <meta name="description" content="Vendi appartamenti in costruzione in tutta Italia senza anticipo: FondoCasa Hub gestisce marketing, prequalifica acquirenti e rogito. Consulenza gratuita." />
-        <link rel="canonical" href="https://www.fondocasahub.com/costruttori" />
-
-        {/* ── OPEN GRAPH ── */}
+        <title>{TITOLO}</title>
+        <meta name="description" content={DESCRIZIONE} />
+        <link rel="canonical" href={URL_PAGINA} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.fondocasahub.com/costruttori" />
-        <meta property="og:title" content="Vendi Immobili in Costruzione in Italia | FondoCasa Hub" />
-        <meta property="og:description" content="Vendi appartamenti in costruzione in tutta Italia senza anticipo: FondoCasa Hub gestisce marketing, prequalifica acquirenti e rogito. Consulenza gratuita." />
-        <meta property="og:image" content="https://www.fondocasahub.com/og-costruttori.jpg" />
+        <meta property="og:url" content={URL_PAGINA} />
+        <meta property="og:title" content={TITOLO} />
+        <meta property="og:description" content={DESCRIZIONE} />
+        <meta property="og:image" content={`${SITE}/og-image.jpg`} />
         <meta property="og:locale" content="it_IT" />
         <meta property="og:site_name" content="FondoCasa Hub" />
-
-        {/* ── TWITTER CARD ── */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Vendi Immobili in Costruzione in Italia | FondoCasa Hub" />
-        <meta name="twitter:description" content="Vendi appartamenti in costruzione in tutta Italia senza anticipo: FondoCasa Hub gestisce marketing, prequalifica acquirenti e rogito. Consulenza gratuita." />
-        <meta name="twitter:image" content="https://www.fondocasahub.com/og-costruttori.jpg" />
-
-        {/* ── KEYWORDS & ROBOTS ── */}
-        <meta name="keywords" content="vendita immobili costruzione italia, agenzia immobiliare cantieri italia, vendere appartamenti nuova costruzione, prequalifica acquirenti mutuo, divisione cantieri italia, fondocasa hub costruttori, marketing immobiliare cantieri, zercoss, vendita immobili su progetto, grandi cantieri immobiliari, costruttori immobiliari italia, agenzia cantieri napoli milano roma torino bologna" />
+        <meta name="twitter:title" content={TITOLO} />
+        <meta name="twitter:description" content={DESCRIZIONE} />
+        <meta name="twitter:image" content={`${SITE}/og-image.jpg`} />
         <meta name="robots" content="index, follow" />
-        <meta name="author" content="FondoCasa Hub" />
-
-        {/* ── GEO TAGS ── */}
-        <meta name="geo.region" content="IT-NA" />
-        <meta name="geo.placename" content="Napoli, Vomero" />
-        <meta name="geo.position" content="40.8446157;14.2207702" />
-        <meta name="ICBM" content="40.8446157, 14.2207702" />
-
-        {/* ── JSON-LD: Service ── */}
-        <script type="application/ld+json">{JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Service",
-          "name": "Divisione Cantieri – Vendita Immobili in Costruzione",
-          "description": "Servizio specializzato per costruttori e sviluppatori immobiliari a Napoli. FondoCasa Hub gestisce marketing avanzato, prequalifica finanziaria degli acquirenti, trattativa e rogito. Zero anticipo, zero rischio.",
-          "provider": {
-            "@type": "RealEstateAgent",
-            "name": "FondoCasa Hub",
-            "url": "https://www.fondocasahub.com",
-            "logo": "https://www.fondocasahub.com/logo-hub.png",
-            "telephone": "+3908118653202",
-            "address": {
-              "@type": "PostalAddress",
-              "streetAddress": "Via Pietro Mascagni, 35",
-              "addressLocality": "Napoli",
-              "addressRegion": "NA",
-              "postalCode": "80128",
-              "addressCountry": "IT"
-            },
-            "geo": {
-              "@type": "GeoCoordinates",
-              "latitude": 40.8446157,
-              "longitude": 14.2207702
-            },
-            "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJ9QSKiKcJOxMRO3--jorfbQw",
-            "areaServed": [
-              {"@type": "Country", "name": "Italia", "identifier": "IT"},
-              {"@type": "City", "name": "Napoli"},
-              {"@type": "City", "name": "Milano"},
-              {"@type": "City", "name": "Roma"},
-              {"@type": "City", "name": "Torino"},
-              {"@type": "City", "name": "Bologna"},
-              {"@type": "City", "name": "Firenze"},
-              {"@type": "City", "name": "Bari"},
-              {"@type": "City", "name": "Caserta"}
-            ],
-            "sameAs": [
-              "https://www.fondocasa.it",
-              "https://www.facebook.com/fcpuntohub",
-              "https://www.instagram.com/fcpuntohub",
-              "https://www.linkedin.com/company/fc-punto-hub-srl",
-              "https://www.youtube.com/@FondoCasaHub"
-            ]
-          },
-          "serviceType": "Vendita Immobili in Costruzione",
-          "areaServed": {
-            "@type": "Country",
-            "name": "Italia",
-            "identifier": "IT"
-          },
-          "offers": {
-            "@type": "Offer",
-            "description": "Consulenza gratuita per costruttori – Metodo ZERCOSS: Zero Anticipo, Zero Rischio, Solo Risultati",
-            "price": "0",
-            "priceCurrency": "EUR"
-          },
-          "url": "https://www.fondocasahub.com/costruttori"
-        })}</script>
-
-        {/* ── JSON-LD: FAQPage GEO ── */}
-        <script type="application/ld+json">{JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Come vendere appartamenti in costruzione a Napoli?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "FondoCasa Hub offre un metodo strutturato: mini sito dedicato al cantiere, rendering professionali, campagne ADV, prequalifica finanziaria degli acquirenti e gestione completa fino al rogito. Zero anticipo per il costruttore."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Cos'è il metodo ZERCOSS di FondoCasa Hub?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "ZERCOSS è il metodo proprietario di FondoCasa Hub: Zero Anticipo, Zero Rischio, Solo Risultati. Il costruttore non paga nulla finché l'appartamento non è venduto. FondoCasa anticipa il marketing e recupera l'investimento solo a rogito avvenuto."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "FondoCasa Hub lavora con costruttori su tutto il territorio italiano?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Sì, la Divisione Cantieri di FondoCasa Hub è operativa su tutto il territorio nazionale. Serviamo grandi cantieri immobiliari da Nord a Sud: Milano, Torino, Bologna, Firenze, Roma, Napoli, Bari e oltre. Il servizio ZERCOSS è sottoscrivibile in qualsiasi regione italiana. Contattaci per una consulenza gratuita."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Quali servizi offre FondoCasa Hub per la vendita di nuove costruzioni?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Mini sito dedicato, rendering 3D, video e contenuti multimediali, analisi di mercato, campagne Meta e Google Ads, prequalifica mutuo degli acquirenti, voucher mutuo, gestione trattativa e rogito. Il tutto con la formula success-based."
-              }
-            }
-          ]
-        })}</script>
-
-        {/* ── JSON-LD: BreadcrumbList ── */}
-        <script type="application/ld+json">{JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.fondocasahub.com"},
-            {"@type": "ListItem", "position": 2, "name": "Costruttori", "item": "https://www.fondocasahub.com/costruttori"}
-          ]
-        })}</script>
+        {JSON_LD.map((x) => <script key={x["@type"]} type="application/ld+json">{JSON.stringify(x)}</script>)}
       </Helmet>
 
       {/* NAV */}
-      <nav className="c-nav">
-        <a href="/" className="c-nav-logo">FondoCasa<span>Hub</span></a>
-        <span className="c-nav-badge">Divisione Cantieri</span>
-        <a href="#consulenza" className="c-nav-cta">Richiedi Consulenza</a>
+      <nav className="c-nav" aria-label="Costruttori">
+        <a href="/" className="c-nav-logo"><img src="/images/logo-hub-inline.png" alt="FondoCasa Hub, torna alla home" width="52" height="51" /></a>
+        <span className="c-nav-badge">Costruttori</span>
+        <a href="#consulenza" className="c-nav-cta">Presenta il cantiere</a>
       </nav>
-
-      {/* TICKER */}
-      <div className="c-ticker" aria-hidden="true">
-        <div className="c-ticker-track">
-          {tickerDouble.map((item, i) => (
-            <span key={i} className="c-ticker-item">{item} <span style={{opacity:0.4}}>◆</span> </span>
-          ))}
-        </div>
-      </div>
 
       {/* HERO */}
       <section className="c-hero">
         <div className="c-hero-bg" />
         <div className="c-hero-grid" />
         <div className="c-hero-left">
-          <p className="c-hero-eyebrow">Speciale Costruttori 2026</p>
+          <p className="c-crumb"><a href="/">Home</a> / Costruttori</p>
+          <p className="c-hero-eyebrow">FondoCasa Hub Costruttori</p>
           <h1 className="c-hero-title">
-            Il metodo evoluto<br/>
-            per vendere<br/>
-            <span className="accent">immobili in costruzione.</span>
+            Il partner commerciale per la vendita <span className="accent">dei tuoi progetti immobiliari.</span>
           </h1>
-          <p className="c-hero-sub">
-            Zero anticipo. Zero improvvisazione. Un hub specializzato che integra marketing avanzato, vendita strutturata e prequalifica finanziaria per trasformare il tuo cantiere in un progetto di successo.
+          <p className="c-hero-sub" style={{ marginBottom: 18 }}>
+            Realizzare un cantiere è un investimento importante. Commercializzarlo richiede competenze, organizzazione e una strategia precisa.
           </p>
-          <div className="c-pills">
-            <span className="c-pill c-pill-gold">€0 di anticipo</span>
-            <span className="c-pill">Provvigioni al 1,5%</span>
-            <span className="c-pill">Success Based</span>
-            <span className="c-pill">Esclusiva Strategica</span>
-          </div>
+          <p className="c-hero-sub" style={{ marginBottom: 18 }}>
+            FondoCasa Hub mette a disposizione dei costruttori una divisione dedicata alla promozione e alla commercializzazione di nuove iniziative immobiliari.
+          </p>
+          <p className="c-hero-sub">
+            Uniamo competenze immobiliari, marketing digitale, strumenti tecnologici e consulenza creditizia per accompagnare il progetto lungo tutto il percorso commerciale.
+          </p>
           <div className="c-hero-btns">
-            <a href="#consulenza" className="c-btn-primary">→ Consulenza Gratuita</a>
-            <a href="#soluzione" className="c-btn-secondary">+ Scopri il metodo</a>
+            <a href="#consulenza" className="c-btn-primary">Presenta il tuo cantiere</a>
+            <a href="#consulenza" className="c-btn-secondary">Richiedi una consulenza</a>
           </div>
         </div>
         <div className="c-hero-right">
-          <div className="c-stats-grid">
-            <div className="c-stat c-stat-feat">
-              <div className="c-stat-num">€ 0</div>
-              <div className="c-stat-lbl">Costo anticipato per il costruttore</div>
-            </div>
-            {[["1,5%","Provvigione agevolata"],["100%","Success Based"],["360°","Gestione trattativa"],["27+","Anni di esperienza"]].map(([v,l]) => (
-              <div key={l} className="c-stat">
-                <div className="c-stat-num">{v}</div>
-                <div className="c-stat-lbl">{l}</div>
-              </div>
+          <ol className="c-index" aria-label="Le cinque aree di servizio">
+            {AREE.map((a, i) => (
+              <li key={a.id}><a href={`#${a.id}`}><span>{i + 1}</span> {a.titolo}</a></li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      {/* PROBLEMA */}
+      {/* LA DIVISIONE */}
       <section className="c-section c-section-dark c-reveal">
-        <div className="c-eyebrow">Il contesto di mercato</div>
-        <h2 className="c-title">Vendere il nuovo oggi<br/>è più complesso che mai.</h2>
-        <p className="c-sub">Il mercato immobiliare è cambiato radicalmente. I costruttori si trovano ad affrontare sfide sempre più impegnative che mettono a rischio la redditività dei progetti.</p>
-        <div className="c-prob-grid">
-          {[
-            ["👥","Acquirenti Evoluti","Clienti più informati, consapevoli e diffidenti. Confrontano decine di proposte e richiedono trasparenza totale."],
-            ["🏦","Credito Selettivo","L'accesso al mutuo è sempre più complesso. Le banche applicano criteri rigorosi che escludono molti potenziali acquirenti."],
-            ["📉","Invenduto Cronico","Cantieri che restano invenduti per mesi o anni, bloccando capitali e generando costi passivi insostenibili."],
-            ["📢","Marketing Inefficace","Investimenti anticipati in comunicazione senza garanzie di risultato, costi che si accumulano senza generare vendite."],
-          ].map(([icon, title, desc]) => (
-            <div key={title} className="c-prob-card">
-              <div className="c-prob-icon">{icon}</div>
-              <h3>{title}</h3>
-              <p>{desc}</p>
-            </div>
-          ))}
-        </div>
-        <div className="c-quote">
-          <p>Il vero rischio non è il prezzo. È l'invenduto che paralizza il tuo business.</p>
-        </div>
+        <div className="c-eyebrow">La divisione</div>
+        <h2 className="c-title">Una divisione dedicata solo <br/>a costruttori e sviluppatori.</h2>
+        <p className="c-sub" style={{ marginBottom: 20 }}>
+          FondoCasa Hub Costruttori lavora a Napoli e provincia con imprese edili, costruttori e sviluppatori. Non segue il singolo appartamento da rivendere: segue la commercializzazione dell'intero cantiere, con incarico in esclusiva.
+        </p>
+        <p className="c-sub" style={{ marginBottom: 0 }}>
+          Entriamo nel progetto dall'analisi iniziale e restiamo fino alla compravendita delle singole unità.
+        </p>
       </section>
 
-      {/* SOLUZIONE */}
-      <section className="c-section c-reveal" id="soluzione">
-        <div className="c-eyebrow">La soluzione</div>
-        <h2 className="c-title">Un unico partner.<br/>Un unico metodo.</h2>
-        <div className="c-sol-inner">
-          <div>
-            <p className="c-sub">Non siamo una semplice agenzia immobiliare. Siamo un hub specializzato che combina marketing avanzato, vendita strutturata, prequalifica finanziaria e supporto creditizio in un'unica soluzione coordinata.</p>
-            <ul className="c-sol-list">
-              {["Marketing immobiliare avanzato e multicanale","Vendita strutturata direttamente sui cantieri","Prequalifica finanziaria reale degli acquirenti","Supporto creditizio e notarile completo","Gestione trattativa fino al rogito"].map(item => (
-                <li key={item}><span className="c-check">✓</span>{item}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="c-zercoss">
-            <div className="c-zercoss-lbl">Zero-Cost Business Model</div>
-            <div className="c-zercoss-title">ZERCOSS</div>
-            <div className="c-zercoss-sub">Business Model</div>
-            <div className="c-zercoss-items">
-              {[["€0","Costo\nAnticipato"],["1,5%","Provvigione\nAgevolata"],["∞","Impegno\nTotale"]].map(([v,d]) => (
-                <div key={v}><div className="c-zercoss-val">{v}</div><div className="c-zercoss-desc" style={{whiteSpace:"pre-line"}}>{d}</div></div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* MARKETING */}
-      <section className="c-section c-section-dark c-reveal">
-        <div className="c-eyebrow">Marketing di nuova generazione</div>
-        <h2 className="c-title">Non pubblichiamo annunci.<br/>Costruiamo domanda qualificata.</h2>
-        <p className="c-sub">Un pacchetto completo ad alto valore aggiunto che trasforma il tuo progetto in un brand desiderabile.</p>
-        <div className="c-mkt-grid">
-          {[
-            ["01","Mini Sito Dedicato","Vetrina digitale professionale dedicata al tuo cantiere con sistema di lead generation integrato."],
-            ["02","Rendering Professionali","Visualizzazioni fotorealistiche che permettono di percepire il valore del prodotto finito prima che sia costruito."],
-            ["03","Contenuti Multimediali","Foto, video emozionali, virtual tour 360° e riprese drone per mostrare il cantiere e il contesto urbano."],
-            ["04","Analisi di Mercato","Studio dettagliato della zona, analisi della concorrenza e identificazione del target ideale."],
-            ["05","Campagne ADV Mirate","Pubblicità su Facebook, Instagram, Google e TikTok con targeting avanzato per acquirenti reali."],
-            ["06","Vetrina TOP Portali","Presenza premium sui principali portali immobiliari con posizionamento prioritario nelle ricerche."],
-          ].map(([n,t,d]) => (
-            <div key={n} className="c-mkt-card">
-              <div className="c-mkt-num">{n}</div>
-              <h3>{t}</h3>
-              <p>{d}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* PREQUALIFICA */}
+      {/* PERCHÉ */}
       <section className="c-section c-reveal">
-        <div className="c-eyebrow">La differenza che fa la vendita</div>
-        <h2 className="c-title">Non portiamo curiosi.<br/>Portiamo acquirenti idonei.</h2>
-        <div className="c-pre-inner">
-          <div className="c-steps">
-            {[
-              ["01","Prequalifica Finanziaria","Analisi della situazione creditizia e patrimoniale di ogni potenziale acquirente prima di coinvolgerti."],
-              ["02","Voucher Mutuo Dedicato","Sistema di pre-approvazione che garantisce l'accesso al credito, eliminando l'incertezza sul finanziamento."],
-              ["03","Filtraggio Professionale","Selezione rigorosa che ti porta solo clienti con capacità di acquisto reale e motivazione concreta."],
-              ["04","Gestione fino al Rogito","Trattativa, documentazione notarile e affiancamento costante fino alla firma definitiva."],
-            ].map(([n,t,d]) => (
-              <div key={n} className="c-step">
-                <div className="c-step-num">{n}</div>
-                <div><h3>{t}</h3><p>{d}</p></div>
-              </div>
-            ))}
-          </div>
-          <div className="c-rid-box">
-            <h3>Riduciamo drasticamente:</h3>
-            <ul className="c-rid-list">
-              {["Proposte economicamente non sostenibili","Perdite di tempo con clienti non qualificati","Vendite saltate all'ultimo momento","Stress e incertezza nel processo"].map(item => (
-                <li key={item}><span className="c-x">✕</span>{item}</li>
-              ))}
-            </ul>
-            <div className="c-tip">
-              <p>Vendere bene significa vendere a chi può davvero comprare. La qualifica finanziaria è il nostro standard, non un'opzione.</p>
-            </div>
-          </div>
+        <div className="c-eyebrow">Perché FondoCasa Hub</div>
+        <h2 className="c-title">Un cantiere non si vende <br/>come un singolo appartamento.</h2>
+        <p className="c-sub">Ci sono più unità, un listino da governare e acquirenti che scelgono qualcosa che spesso non è ancora finito.</p>
+        <div className="c-prob-grid" style={{ marginBottom: 0 }}>
+          {[
+            ["Un solo riferimento", "Analisi, marketing, visite, trattative e credito sono coordinati dalla stessa squadra. Tu hai un solo interlocutore."],
+            ["Un piano prima degli annunci", "Si parte da mercato, concorrenza e posizionamento. La pubblicazione sui portali è solo uno dei passaggi."],
+            ["Acquirenti qualificati", "Raccogliamo esigenze e capacità di spesa prima delle visite, per concentrare il tempo su chi può essere interessato davvero."],
+            ["Informazioni chiare", "Ogni mese un report riepiloga disponibilità, contatti, visite, proposte e attività di marketing."],
+          ].map(([t, d]) => (
+            <div key={t} className="c-prob-card" style={{ background: "#1E2D45" }}><h3>{t}</h3><p>{d}</p></div>
+          ))}
         </div>
       </section>
 
-      {/* PER CHI */}
+      {/* CINQUE AREE */}
+      <section className="c-section c-section-dark" id="servizi">
+        <div className="c-eyebrow">I servizi</div>
+        <h2 className="c-title" style={{ marginBottom: 48 }}>Cinque aree di servizio, <br/>un solo percorso.</h2>
+        {AREE.map((a, i) => (
+          <div key={a.id} id={a.id} className="c-area">
+            <h3><span>{i + 1}</span> {a.titolo}</h3>
+            <ul className="c-area-items">{a.voci.map((v) => <li key={v}>{v}</li>)}</ul>
+          </div>
+        ))}
+        <p className="c-note">Le attività comprese nel singolo incarico si scelgono in base al progetto e sono elencate nel contratto.</p>
+      </section>
+
+      {/* METODO */}
+      <section className="c-section c-reveal" id="metodo">
+        <div className="c-eyebrow">Il metodo</div>
+        <h2 className="c-title" style={{ marginBottom: 48 }}>Dal primo incontro <br/>alla vendita delle unità.</h2>
+        <ol className="c-steps" style={{ listStyle: "none", maxWidth: 760 }}>
+          {METODO.map(([t, d], i) => (
+            <li key={t} className="c-step">
+              <div className="c-step-num">{i + 1}</div>
+              <div><h3>{t}</h3><p>{d}</p></div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* MARKETING E TECNOLOGIA */}
       <section className="c-section c-section-dark c-reveal">
-        <div className="c-eyebrow">Per chi è questo servizio</div>
-        <h2 className="c-title">Lavoriamo con costruttori<br/>che credono nella professionalità.</h2>
-        <p className="c-sub" style={{marginBottom:"40px"}}>Se il tuo obiettivo è vendere velocemente, bene e al giusto prezzo, questo è il metodo giusto per te.</p>
-        <div className="c-perchi-grid">
-          <div className="c-perchi-col c-perchi-good">
-            <h3>✓ Ideale per costruttori che vogliono:</h3>
-            <ul className="c-perchi-items">
-              {[
-                [<><strong>Velocizzare l'assorbimento</strong> delle unità riducendo drasticamente i tempi di vendita</>],
-                [<><strong>Ridurre il rischio di invenduto</strong> che blocca capitali e genera costi passivi</>],
-                [<><strong>Vendere a valori corretti</strong> senza svendere o compromettere i margini</>],
-                [<><strong>Delegare la vendita</strong> a professionisti senza perdere il controllo</>],
-                [<><strong>Un interlocutore unico</strong> che coordina tutte le attività commerciali</>],
-              ].map(([t],i) => (
-                <li key={i}><span className="c-check">✓</span><span>{t}</span></li>
-              ))}
-            </ul>
-          </div>
-          <div className="c-perchi-col c-perchi-bad">
-            <h3 style={{color:"rgba(255,100,100,0.7)"}}>✕ Non adatto a chi cerca:</h3>
-            <ul className="c-perchi-items">
-              {["Solo un'agenzia che pubblichi annunci sui portali tradizionali","Soluzioni low-cost senza investimenti in marketing professionale","Libertà di gestire contemporaneamente decine di agenzie diverse","Risultati immediati senza un piano strategico strutturato"].map(item => (
-                <li key={item}><span className="c-x">✕</span>{item}</li>
-              ))}
-            </ul>
-          </div>
+        <div className="c-eyebrow">Marketing e tecnologia</div>
+        <h2 className="c-title">Marketing immobiliare <br/>per imprese edili.</h2>
+        <p className="c-sub">Chi compra su progetto deve poter capire che cosa acquista. Per questo i materiali vengono prima delle campagne.</p>
+        <div className="c-mkt-grid" style={{ marginBottom: 0 }}>
+          {[
+            ["Far vedere il progetto", "Rendering, fotografie, video e schede delle unità raccontano spazi, finiture e contesto."],
+            ["Raggiungere gli acquirenti", "Landing page del cantiere, campagne Meta e Google, portali immobiliari e contatti del nostro database che hanno dato il consenso."],
+            ["Seguire ogni contatto", "Richieste, appuntamenti, visite e proposte vengono registrati, così si vede da dove arrivano i contatti e a che punto sono."],
+          ].map(([t, d]) => (
+            <div key={t} className="c-mkt-card"><h3>{t}</h3><p>{d}</p></div>
+          ))}
         </div>
       </section>
 
-      {/* PDF STRIP */}
-      <div className="c-pdf-strip c-reveal">
-        <div>
-          <h3>Scarica la presentazione completa</h3>
-          <p>Il dossier "Speciale Costruttori 2026" con tutti i dettagli del metodo, dei servizi e del modello economico.</p>
-        </div>
-        <a href="/Speciale-Costruttori-2026.pdf" download className="c-btn-pdf">
-          ↓ Scarica PDF Gratuito
-        </a>
-      </div>
+      {/* CREDITO */}
+      <section className="c-section c-reveal">
+        <div className="c-eyebrow">Consulenza creditizia</div>
+        <h2 className="c-title">Il mutuo si affronta prima, <br/>non a trattativa chiusa.</h2>
+        <p className="c-sub" style={{ marginBottom: 20 }}>
+          Gli acquirenti interessati possono chiedere un'analisi preliminare della sostenibilità finanziaria e una prequalifica. La consulenza sul mutuo è curata con WeUnit, mediazione creditizia iscritta all'OAM con il numero M28. Se vuoi sapere come funziona, leggi la pagina sul <a className="c-link" href="/consulente-mutuo-napoli">consulente per il mutuo a Napoli</a>.
+        </p>
+        <p className="c-note">La prequalifica è un'indicazione preliminare e non garantisce il finanziamento. La decisione finale spetta alla banca. L'acquirente resta libero di rivolgersi alla banca o al consulente che preferisce.</p>
+      </section>
 
-      {/* CONSULENZA / FORM */}
-      <section className="c-section c-reveal" id="consulenza">
+      {/* ORGANIZZAZIONE */}
+      <section className="c-section c-section-dark c-reveal">
+        <div className="c-eyebrow">Organizzazione e competenze</div>
+        <h2 className="c-title">Chi lavora al tuo progetto.</h2>
+        <p className="c-sub">
+          FondoCasa Hub riunisce {TEAM.totale} professionisti e collaboratori. Il titolare, {TITOLARE}, opera nel settore immobiliare e creditizio dal {ANNO_INIZIO_TITOLARE}; la società {RAGIONE_SOCIALE} è stata costituita il {DATA_COSTITUZIONE_TESTO}. <a className="c-link" href="/chi-siamo">Scopri chi siamo</a>.
+        </p>
+        <div className="c-team-grid">
+          {[
+            ["Direzione", "Rapporti con i costruttori e acquisizione dei cantieri."],
+            ["Team commerciale", "Acquirenti, visite e trattative."],
+            ["Marketing", "Campagne, contenuti, foto e video."],
+            ["Credito", "Prequalifica e consulenza finanziaria."],
+            ["Area legale", "Verifica degli incarichi e della documentazione."],
+          ].map(([t, d]) => (
+            <div key={t} className="c-team-card"><h3>{t}</h3><p>{d}</p></div>
+          ))}
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="c-section" id="domande">
+        <div className="c-eyebrow">Domande frequenti</div>
+        <h2 className="c-title" style={{ marginBottom: 40 }}>Vendere un cantiere a Napoli: <br/>le domande dei costruttori.</h2>
+        <div className="c-faq">
+          {FAQ.map(([q, a]) => (
+            <details key={q}><summary><h3>{q}</h3></summary><p>{a}</p></details>
+          ))}
+        </div>
+      </section>
+
+      {/* CONSULENZA / FORM — modulo e invio invariati */}
+      <section className="c-section c-section-dark" id="consulenza">
         <div className="c-eyebrow">Parliamo del tuo cantiere</div>
-        <h2 className="c-title">Consulenza gratuita<br/>senza impegno.</h2>
+        <h2 className="c-title">Presenta il tuo cantiere.</h2>
         <div className="c-cons-inner">
           <div>
-            <p style={{fontSize:"1rem",lineHeight:1.7,color:"rgba(248,248,248,0.6)",marginBottom:"40px"}}>Il tuo progetto merita un'analisi professionale e una strategia commerciale su misura. Ti offriamo una valutazione iniziale completamente gratuita.</p>
+            <p style={{fontSize:"1rem",lineHeight:1.7,color:"rgba(248,248,248,0.75)",marginBottom:"32px"}}>Raccontaci il progetto. Nel primo incontro guardiamo insieme:</p>
             {[
-              ["🔍","Analisi Gratuita","Valutazione completa del progetto, posizionamento competitivo e potenziale di mercato senza alcun impegno."],
-              ["📊","Studio Posizionamento","Definizione della strategia di prezzo ottimale e identificazione del target di acquirenti ideale."],
-              ["📈","Simulazione Vendita","Proiezione realistica dei tempi di assorbimento e pianificazione delle azioni commerciali necessarie."],
-            ].map(([icon,title,desc]) => (
-              <div key={title} className="c-benefit">
-                <div className="c-benefit-icon">{icon}</div>
-                <div><h4>{title}</h4><p>{desc}</p></div>
-              </div>
+              ["Il progetto", "Località, numero e tipologia delle unità, stato dei lavori."],
+              ["Il mercato", "Domanda nella zona, nuove costruzioni concorrenti e acquirenti a cui rivolgersi."],
+              ["Il percorso commerciale", "Materiali da preparare, canali da usare e passaggi successivi."],
+            ].map(([t, d]) => (
+              <div key={t} className="c-benefit"><div><h3 style={{fontSize:"0.95rem",fontWeight:600,marginBottom:4}}>{t}</h3><p>{d}</p></div></div>
             ))}
           </div>
 
@@ -634,6 +501,7 @@ export default function Costruttori() {
                   <span>Voglio ricevere novità e proposte di FCpuntoHUB per email e WhatsApp (facoltativo).</span>
                 </label>
                 <p className="c-privacy">Inviando il modulo ci chiedi di ricontattarti: usiamo i tuoi dati solo per questa richiesta. <a href="/privacy">Privacy Policy</a></p>
+                <Trappola />
                 <button className="c-btn-submit" onClick={handleSubmit} disabled={status==="sending"}>
                   {status==="sending" ? "⏳ Invio in corso..." : "→ Richiedi Consulenza Gratuita"}
                 </button>
@@ -646,11 +514,11 @@ export default function Costruttori() {
       {/* FOOTER */}
       <footer className="c-footer">
         <div>
-          <div className="c-footer-brand">FondoCasa<span>Hub</span></div>
-          <div className="c-footer-info" style={{marginTop:"8px"}}>Divisione Cantieri — Speciale Costruttori 2026</div>
+          <img className="c-footer-brand" src="/images/logo-hub-inline.png" alt="FondoCasa Hub" width="64" height="62" loading="lazy" />
+          <div className="c-footer-info" style={{marginTop:"8px"}}>FondoCasa Hub Costruttori<br/>Il partner commerciale dei tuoi progetti immobiliari.</div>
         </div>
         <div className="c-footer-info" style={{textAlign:"right"}}>
-          Via Pietro Mascagni 35, Vomero – Napoli<br/>
+          {RAGIONE_SOCIALE} · Via Pietro Mascagni 35, Vomero – Napoli<br/>
           fondocasahub.com | WeUnit – OAM M28
         </div>
       </footer>

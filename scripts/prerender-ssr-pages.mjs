@@ -33,14 +33,14 @@ if (!fs.existsSync(templatePath)) {
 // Slug -> tipi JSON-LD attesi nel proprio blocco pagina (usato solo per la
 // validazione del report finale, non incide sul rendering).
 export const SSR_PAGES = [
-  { slug: 'agenzia-immobiliare-vomero-napoli', expectTypes: ['RealEstateAgent', 'FAQPage'] },
-  { slug: 'agenzia-immobiliare-arenella-napoli', expectTypes: ['RealEstateAgent', 'FAQPage'] },
-  { slug: 'agenzia-immobiliare-chiaia-napoli', expectTypes: ['RealEstateAgent', 'FAQPage'] },
-  { slug: 'agenzia-immobiliare-posillipo-napoli', expectTypes: ['RealEstateAgent', 'FAQPage'] },
-  { slug: 'agenzia-immobiliare-fuorigrotta-napoli', expectTypes: ['RealEstateAgent', 'FAQPage'] },
-  { slug: 'agenzia-immobiliare-colli-aminei-napoli', expectTypes: ['RealEstateAgent', 'FAQPage'] },
-  { slug: 'agenzia-immobiliare-centro-storico-napoli', expectTypes: ['RealEstateAgent', 'FAQPage'] },
-  { slug: 'agenzia-immobiliare-soccavo-napoli', expectTypes: ['RealEstateAgent', 'FAQPage'] },
+  { slug: 'agenzia-immobiliare-vomero-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
+  { slug: 'agenzia-immobiliare-arenella-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
+  { slug: 'agenzia-immobiliare-chiaia-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
+  { slug: 'agenzia-immobiliare-posillipo-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
+  { slug: 'agenzia-immobiliare-fuorigrotta-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
+  { slug: 'agenzia-immobiliare-colli-aminei-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
+  { slug: 'agenzia-immobiliare-centro-storico-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
+  { slug: 'agenzia-immobiliare-soccavo-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
   { slug: 'valuta-il-tuo-immobile', expectTypes: ['Service', 'BreadcrumbList'] },
   // Le vecchie pagine /vomero, /chiaia, /posillipo, /centro-storico sono
   // reindirizzate alle landing corrispondenti: non vanno piu' prerenderizzate.
@@ -54,6 +54,7 @@ export const SSR_PAGES = [
   // postbuild.js, che il canonical ce l'ha, e si inietta solo il contenuto.
   { slug: 'zero-vincoli-60', contentOnly: true, expectTypes: ['RealEstateAgent'] },
   { slug: 'consulente-mutuo-napoli', contentOnly: true, expectTypes: ['RealEstateAgent'] },
+  { slug: 'affitti-vomero-napoli', contentOnly: true, expectTypes: ['Service', 'FAQPage', 'BreadcrumbList'] },
   { slug: 'aste-immobiliari-napoli', contentOnly: true, expectTypes: ['RealEstateAgent'] },
   { slug: 'ristruttura-e-rivendi', contentOnly: true, expectTypes: ['RealEstateAgent'] },
   { slug: 'il-nostro-metodo', contentOnly: true, expectTypes: ['RealEstateAgent'] },
@@ -63,7 +64,7 @@ export const SSR_PAGES = [
   { slug: 'comincia', contentOnly: true, expectTypes: ['RealEstateAgent'] },
   { slug: 'contatti', contentOnly: true, expectTypes: ['RealEstateAgent'] },
   { slug: 'lavora-con-noi', contentOnly: true, expectTypes: ['RealEstateAgent'] },
-  // Blog: l'elenco e i 15 articoli, ognuno col proprio BlogPosting
+  // Blog: l'elenco e i 16 articoli, ognuno col proprio BlogPosting
   { slug: 'blog', contentOnly: true, expectTypes: ['Blog'] },
   { slug: 'blog-come-vendere-casa-napoli-guida-completa', contentOnly: true, expectTypes: ['BlogPosting'] },
   { slug: 'blog-tasse-costi-vendita-casa-napoli-2026', contentOnly: true, expectTypes: ['BlogPosting'] },
@@ -80,6 +81,7 @@ export const SSR_PAGES = [
   { slug: 'blog-bce-ferma-tassi-ottobre-2026-cosa-cambia-mutui-napoli', contentOnly: true, expectTypes: ['BlogPosting'] },
   { slug: 'blog-cedolare-secca-5-canone-concordato-2027-napoli', contentOnly: true, expectTypes: ['BlogPosting', 'FAQPage'] },
   { slug: 'blog-condono-edilizio-2027-manovra-napoli', contentOnly: true, expectTypes: ['BlogPosting', 'FAQPage'] },
+  { slug: 'blog-mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli', contentOnly: true, expectTypes: ['BlogPosting', 'FAQPage'] },
 
 ];
 
@@ -111,7 +113,9 @@ function stripExistingSeoTags(html, { stripGlobalFaqPage }) {
     .replace(/\s*<link rel="canonical"[^>]*\/>/, '')
     .replace(/\s*<meta property="og:[^"]*"[^>]*\/>/g, '')
     .replace(/\s*<meta property="twitter:[^"]*"[^>]*\/>/g, '')
-    .replace(/\s*<meta name="twitter:[^"]*"[^>]*\/>/g, '');
+    .replace(/\s*<meta name="twitter:[^"]*"[^>]*\/>/g, '')
+    // WebPage della home: solo in dist/index.html (vedi postbuild.js)
+    .replace(/\s*<script type="application\/ld\+json" id="ld-home-webpage">[\s\S]*?<\/script>/, '');
 
   if (stripGlobalFaqPage) {
     // Il FAQPage globale (domande generiche sul sito) non deve comparire

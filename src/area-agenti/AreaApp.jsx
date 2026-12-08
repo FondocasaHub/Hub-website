@@ -23,6 +23,7 @@ import OneToOne from "./OneToOne.jsx";
 import AppChirone from "./AppChirone.jsx";
 import { SchedaCopione } from "./Copioni.jsx";
 import FirmaEmail from "./FirmaEmail.jsx";
+import RichiesteRecensione from "./RichiesteRecensione.jsx";
 import { useCancello, BriefingMattino, PaginaBloccata, AvvisoBlocco } from "./Cancello.jsx";
 import { PAGINE_APERTE } from "./cancello-regole.js";
 
@@ -136,7 +137,7 @@ export default function AreaApp() {
   let contenuto;
   switch (pagina) {
     case "documenti": contenuto = <Documenti vai={vai} isManager={isManager} />; break;
-    case "comunicazioni": contenuto = <PaginaComunicazioni />; break;
+    case "comunicazioni": contenuto = <PaginaComunicazioni profilo={profilo} />; break;
     case "accordo": contenuto = <PaginaAccordo profilo={profilo} />; break;
     // Stesso indirizzo per tutti: SM e Amministrazione vedono la gestione, il collaboratore il suo accordo da firmare
     case "accordi": contenuto = (isAdmin || (profilo.ruolo === "staff" && profilo.reparto === "amministrazione")) ? <GestioneAccordi profilo={profilo} /> : <PaginaAccordo profilo={profilo} />; break;
@@ -149,6 +150,7 @@ export default function AreaApp() {
     case "assistente-log": contenuto = isAdmin ? <AssistenteLog /> : <NonAutorizzato vai={vai} />; break;
     case "giornata": contenuto = ["agente", "manager", "admin", "credito"].includes(profilo.ruolo) ? <MiaGiornata profilo={profilo} /> : <NonAutorizzato vai={vai} />; break;
     case "one-to-one": contenuto = <OneToOne profilo={profilo} />; break;
+    case "richieste-recensione": contenuto = <RichiesteRecensione profilo={profilo} />; break;
     case "app": contenuto = <AppChirone profilo={profilo} vai={vai} />; break;
     case "copioni": contenuto = <Social key="copioni" vai={vai} iniziale="copioni" />; break;
     case "formazione": contenuto = <Social key="formazione" vai={vai} iniziale="formazione" />; break;
@@ -173,7 +175,7 @@ export default function AreaApp() {
       if (/^incarichi-ricerca\/\d+$/.test(pagina)) { contenuto = <SchedaIncaricoRicerca id={pagina.split("/")[1]} profilo={profilo} vai={vai} />; break; }
       if (/^compensi\/\d+$/.test(pagina)) { contenuto = <DettaglioReport id={pagina.split("/")[1]} profilo={profilo} vai={vai} />; break; }
       if (/^copioni\/[a-z0-9][a-z0-9-]{1,80}$/.test(pagina)) { contenuto = <SchedaCopione id={pagina.split("/")[1]} profilo={profilo} vai={vai} />; break; }
-      if (/^comunicazioni\/\d+$/.test(pagina)) { contenuto = <PaginaComunicazioni id={pagina.split("/")[1]} />; break; }
+      if (/^comunicazioni\/\d+$/.test(pagina)) { contenuto = <PaginaComunicazioni profilo={profilo} id={pagina.split("/")[1]} />; break; }
       if (/^richieste\/\d+$/.test(pagina)) { contenuto = <DettaglioRichiesta id={pagina.split("/")[1]} vai={vai} gestore={gestoreMarketing} />; break; }
       contenuto = <Home profilo={profilo} vai={vai} isManager={isManager} vedeUtility={vedeUtility} />;
   }

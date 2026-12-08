@@ -9,6 +9,11 @@
   },
   "redirects": [
     {
+      "source": "/Speciale-Costruttori-2026.pdf",
+      "destination": "/costruttori",
+      "permanent": false
+    },
+    {
       "source": "/30min",
       "destination": "https://calendly.com/fondocasahub",
       "permanent": false
@@ -55,6 +60,10 @@
       "destination": "/hub24/index.html"
     },
     {
+      "source": "/hub24/prezzi-case-vomero",
+      "destination": "/hub24/prezzi-case-vomero.html"
+    },
+    {
       "source": "/vendo",
       "destination": "/vendo/index.html"
     },
@@ -80,6 +89,14 @@
     {
       "source": "/resta-informato/",
       "destination": "/resta-informato/pagina.html"
+    },
+    {
+      "source": "/recensione",
+      "destination": "/recensione/pagina.html"
+    },
+    {
+      "source": "/recensione/:collaboratore",
+      "destination": "/recensione/pagina.html"
     },
     {
       "source": "/",
@@ -124,6 +141,10 @@
     {
       "source": "/consulente-mutuo-napoli",
       "destination": "/consulente-mutuo-napoli.html"
+    },
+    {
+      "source": "/affitti-vomero-napoli",
+      "destination": "/affitti-vomero-napoli.html"
     },
     {
       "source": "/aste-immobiliari-napoli",
@@ -236,6 +257,10 @@
     {
       "source": "/blog/condono-edilizio-2027-manovra-napoli",
       "destination": "/blog-condono-edilizio-2027-manovra-napoli.html"
+    },
+    {
+      "source": "/blog/mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli",
+      "destination": "/blog-mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli.html"
     },
     {
       "source": "/cercacasa",

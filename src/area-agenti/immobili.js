@@ -59,6 +59,14 @@ export function avanzamento(catalogo, attivita) {
 
 const somma = (righe, k) => righe.reduce((t, r) => t + (r[k] || 0), 0);
 
+// Ruoli mancanti sulla scheda: li vedono solo Team Manager e Store Manager, che possono assegnarli.
+export function avvisiAssegnazione(i) {
+  const avvisi = [];
+  if (!i.buyer_id) avvisi.push({ grave: true, testo: "Buyer non assegnata" });
+  if (!i.consulente_credito_id) avvisi.push({ grave: true, testo: "Credito non assegnato" });
+  return avvisi;
+}
+
 // Avvisi della sezione "Obiettivi minimi e avvisi" della specifica: solo per gli immobili attivi.
 export function avvisiImmobile({ immobile: i, attivita, kpi, documenti, pubblicazioni }, oggi = oggiISO()) {
   if (i.stato !== "attivo") return [];

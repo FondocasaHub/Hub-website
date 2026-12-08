@@ -1,6 +1,78 @@
 import React, { useState, useEffect } from "react";
+import { ORG_AUTORE } from '../config/azienda';
+import NavLink from '../components/NavLink';
 
 export const ARTICLES = [
+  {
+    slug: "mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli",
+    title: "Mutuo fisso o variabile prima del rialzo BCE di dicembre: cosa conviene a Napoli",
+    excerpt: "La BCE verso il rialzo al 2,75% il 17 dicembre: quanto sale la rata del variabile, quanto costa il fisso e cosa conviene a chi compra casa a Napoli.",
+    date: "2026-12-01",
+    publishedAt: "2026-12-01T08:30:00+01:00",
+    category: "Mutui & Credito",
+    readTime: "5 min",
+    image: "https://www.fondocasahub.com/images/blog/mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli.jpg",
+    imageAlt: "Copertina: mutuo fisso o variabile prima del rialzo BCE di dicembre 2026, cosa conviene a Napoli",
+    keywords: "mutuo fisso o variabile, rialzo BCE dicembre 2026, tassi mutui dicembre 2026, BCE 17 dicembre, Euribor oggi, Eurirs oggi, rata mutuo variabile, surroga mutuo, mutuo Napoli, mutuo Vomero",
+    luoghi: [
+      "Napoli",
+      "Vomero",
+      "Arenella"
+    ],
+    content: "<p><strong>In breve:</strong> il 17 dicembre 2026 la BCE dovrebbe alzare il tasso sui depositi dal 2,50% al 2,75%, un rialzo che i mercati danno al 91%. Chi sceglie oggi un mutuo variabile deve mettere in conto una rata più alta già dai primi mesi del 2027, mentre il fisso costa solo pochi decimali in più. Per chi compra a Napoli con un budget stretto il fisso resta la scelta più prudente; il variabile ha senso solo con margini di reddito ampi.</p>\n<h2>Cosa decide la BCE il 17 dicembre 2026?</h2>\n<p>Dopo i due rialzi di giugno e settembre, il 29 ottobre la Banca centrale europea ha lasciato il tasso sui depositi al 2,50%. Per la riunione del 17 dicembre le rilevazioni LSEG sui mercati monetari, riportate da Money.it il 1° dicembre, indicano una probabilità del 91% di un aumento di 25 punti base, al 2,75%. Nel sondaggio Reuters di metà novembre tutti i 71 economisti interpellati si aspettano la stessa mossa.</p>\n<p>Il motivo è l'inflazione, ancora lontana dall'obiettivo del 2%: nell'area euro era al 4% a ottobre (Eurostat) e in Italia la stima preliminare Istat di novembre, diffusa il 30 novembre, la conferma al 5,5% annuo. Sul 2027 gli analisti sono divisi: la maggioranza vede il 2,75% come punto d'arrivo, una parte (tra cui Nordea) prevede un ultimo ritocco al 3% a marzo. A febbraio, intanto, Christine Lagarde lascerà la presidenza allo spagnolo Pablo Hernández de Cos.</p>\n<h2>Quanto sale la rata di un mutuo variabile?</h2>\n<p>Il variabile segue l'Euribor, che a sua volta si muove con i tassi BCE. Il 30 novembre l'Euribor a 1 mese era al 2,45% e quello a 3 mesi al 2,79% (MutuiOnline): una parte del rialzo è quindi già nei prezzi, ma se la BCE conferma la stretta gli indici tenderanno a salire ancora.</p>\n<p>Un esempio concreto con le offerte censite da Facile.it a inizio dicembre, calcolato su 170.000 euro in 30 anni:</p>\n<ul>\n<li>variabile al 2,74% (Banco BPM, Euribor 1 mese + 0,30%): rata di circa <strong>693 euro</strong>;</li>\n<li>lo stesso mutuo dopo un aumento dell'Euribor di 0,25 punti, al 2,99%: circa <strong>716 euro</strong>, 23 euro in più al mese;</li>\n<li>fisso al 3,20% (Banco Desio, offerta green): circa <strong>735 euro</strong>, bloccati per 30 anni.</li>\n</ul>\n<p>In altre parole, con un solo rialzo il variabile di oggi si avvicina molto al fisso; con un secondo ritocco nel 2027 lo supererebbe.</p>\n<h2>Il mutuo a tasso fisso conviene ancora?</h2>\n<p>I fissi dipendono dall'Eurirs, che riflette le attese sui tassi a lungo termine. Il 30 novembre l'Eurirs a 20 anni era al 3,39% e quello a 30 anni al 3,26%, in leggero calo rispetto a una settimana prima (3,43% e 3,28% il 20 novembre). Per questo le migliori offerte a tasso fisso di inizio dicembre restano tra il 3,1% e il 3,2% di Tan (Facile.it, 1° dicembre), con una differenza rispetto al variabile di circa 35-45 centesimi.</p>\n<p>Il tasso medio dei nuovi mutui per la casa, secondo l'ABI, era al 3,67% a ottobre: le offerte più basse sono spesso legate a classe energetica alta, under 36 o polizze abbinate. Conviene sempre confrontare il Taeg, che include le spese, e non solo il Tan.</p>\n<h2>Cosa significa per chi compra a Napoli?</h2>\n<p>A ottobre 2026 il prezzo medio richiesto a Napoli era di 3.044 euro al metro quadro, mentre nella zona Vomero-Arenella si arrivava a 4.436 euro (Immobiliare.it). Un appartamento di 80 mq al Vomero vale quindi intorno ai 355.000 euro: con un mutuo all'80%, circa 284.000 euro in 30 anni, la rata passa da circa 1.158 euro al 2,74% a circa 1.196 euro al 2,99%. Sono circa 455 euro in più all'anno per ogni quarto di punto.</p>\n<p>Per chi vende, un rialzo dei tassi riduce il budget di chi compra: prezzi realistici fin dall'inizio e acquirenti con un mutuo già valutato dalla banca accorciano i tempi. Per chi affitta, il mercato resta teso: a Napoli i canoni richiesti sono saliti dell'8% in un anno.</p>\n<h2>Cosa fare prima del 17 dicembre?</h2>\n<ul>\n<li>Chi deve ancora chiedere il mutuo può farsi fare subito una simulazione con fisso e variabile e verificare quale rata regge anche con tassi più alti di mezzo punto.</li>\n<li>Chi ha già un variabile e una rata pesante può valutare la surroga verso un fisso, che non costa nulla in commissioni bancarie.</li>\n<li>Chi vende può far partire la vendita con una <a href=\"/valuta-il-tuo-immobile\">valutazione gratuita dell'immobile</a>, per fissare un prezzo coerente con quanto le banche finanziano oggi.</li>\n</ul>\n<p>Per confrontare le offerte di più banche puoi chiedere una consulenza gratuita al nostro <a href=\"/consulente-mutuo-napoli\">consulente mutuo a Napoli</a> o passare in agenzia al Vomero, in via Pietro Mascagni 35 (<a href=\"/agenzia-immobiliare-vomero-napoli\">agenzia immobiliare Vomero</a>). E se vuoi ricevere ogni domenica tassi, prezzi e novità fiscali sulla casa, iscriviti gratis a <a href=\"/hub24\">HUB 24</a>, il settimanale dell'Hub.</p>",
+    faq: [
+      {
+        "q": "La BCE alzerà i tassi il 17 dicembre 2026?",
+        "a": "È lo scenario più probabile ma non è ancora deciso. Al 1° dicembre i mercati monetari stimano al 91% un rialzo del tasso sui depositi dal 2,50% al 2,75%, e tutti gli economisti del sondaggio Reuters di novembre lo prevedono."
+      },
+      {
+        "q": "Quanto aumenta la rata del mutuo variabile con un rialzo di 0,25 punti?",
+        "a": "Su un mutuo di 170.000 euro in 30 anni la rata sale da circa 693 a circa 716 euro al mese. Su 284.000 euro, l'importo tipico per un appartamento di 80 mq al Vomero, l'aumento è di circa 38 euro al mese."
+      },
+      {
+        "q": "Meglio il mutuo fisso o variabile a dicembre 2026?",
+        "a": "Con tassi BCE in salita e una differenza di soli 35-45 centesimi, il fisso è la scelta più prudente per chi ha un budget stretto. Il variabile può avere senso per chi ha margini di reddito ampi e conta su un calo dei tassi nei prossimi anni."
+      },
+      {
+        "q": "Il rialzo BCE fa salire anche i mutui a tasso fisso già firmati?",
+        "a": "No. La rata di un mutuo a tasso fisso resta la stessa per tutta la durata. Il rialzo può invece rendere più care le nuove offerte a tasso fisso, se salgono anche gli indici Eurirs."
+      },
+      {
+        "q": "Posso passare da un mutuo variabile a uno fisso?",
+        "a": "Sì, con la surroga si trasferisce il mutuo a un'altra banca a condizioni diverse, senza commissioni né spese notarili a carico del cliente. In alternativa si può chiedere una rinegoziazione alla propria banca."
+      }
+    ],
+    fonti: [
+      {
+        "titolo": "Money.it – Tassi BCE verso il 2,75% a dicembre (01/12/2026)",
+        "url": "https://www.money.it/tassi-bce-verso-il-275-a-dicembre-conviene-restare-corti-o-bloccare-i-rendimenti-dei-btp"
+      },
+      {
+        "titolo": "MutuiOnline – Aggiornamento tassi Euribor e IRS del 30/11/2026",
+        "url": "https://www.mutuionline.it/news/aggiornamento-tassi/00049030-aggiornamento-tassi-lunedi-30-novembre-2026.asp"
+      },
+      {
+        "titolo": "Facile.it – Mutui prima casa dicembre 2026: fisso e variabile a confronto (01/12/2026)",
+        "url": "https://www.facile.it/mutui/news/mutui-prima-casa-dicembre-2026.html"
+      },
+      {
+        "titolo": "Facile.it – Tassi dei mutui a fine novembre 2026",
+        "url": "https://www.facile.it/mutui/news/mutui-tassi-fine-novembre-2026.html"
+      },
+      {
+        "titolo": "ANSA – Istat, l'inflazione a novembre stabile al 5,5% (30/11/2026)",
+        "url": "https://www.ansa.it/sito/notizie/economia/pmi/2026/11/30/-istat-linflazione-a-novembre-stabile-al-55-_4bc4003e-0bbe-4b4a-b893-ba780795ef6b.html"
+      },
+      {
+        "titolo": "Immobiliare.it – Mercato immobiliare Vomero-Arenella, Napoli",
+        "url": "https://www.immobiliare.it/mercato-immobiliare/campania/napoli/vomero-arenella/"
+      },
+      {
+        "titolo": "Immobiliare.it – Mercato immobiliare Napoli",
+        "url": "https://www.immobiliare.it/mercato-immobiliare/campania/napoli/"
+      }
+    ],
+  },
   {
     slug: "condono-edilizio-2027-manovra-napoli",
     title: "Condono edilizio 2027 nella Manovra: cosa cambia per chi vende casa a Napoli",
@@ -176,7 +248,7 @@ export const ARTICLES = [
       </ol>
       <p>Il nostro <strong>consulente del credito WeUnit</strong> lavora con <strong>20 banche partner</strong> e confronta per te le offerte reali, non le vetrine. Se vuoi sapere quanto costa davvero il mutuo che puoi ottenere oggi, la consulenza è gratuita.</p>
       <p><a href="/consulente-mutuo-napoli">Prenota la consulenza mutuo gratuita →</a></p>
-      <p>Se invece devi <strong>vendere</strong> per poi ricomprare, parti dalla valutazione del tuo immobile attuale: in 5 domande ti diamo una stima reale basata sulle vendite comparabili della tua zona, entro 24 ore.</p>
+      <p>Se invece devi <strong>vendere</strong> per poi ricomprare, parti dalla valutazione del tuo immobile attuale: in 5 domande ti diamo una stima reale basata sulle vendite comparabili della tua zona, entro 24 ore lavorative.</p>
       <p><a href="/valuta-il-tuo-immobile">Valuta il tuo immobile gratis →</a></p>
 
       <p>La prossima riunione BCE è fissata per il <strong>17 dicembre 2026</strong>. Fino ad allora, la finestra è aperta. In <a href="/chi-siamo">HUB</a> siamo qui per aiutarti a leggere i numeri e trasformarli in una decisione di cui non ti pentirai.</p>
@@ -184,19 +256,19 @@ export const ARTICLES = [
   },
   {
     slug: "zero-vincoli-60-prorogata-31-dicembre-2026",
-    title: "Zero Vincoli 60 è prorogata fino al 31 dicembre 2026",
-    excerpt: "Vendi casa a Napoli senza restare vincolato: Zero Vincoli 60 è prorogata fino al 31 dicembre 2026. Recesso senza penali dopo 60 giorni.",
+    title: "Zero Vincoli 60 è riservata ai primi 100 clienti",
+    excerpt: "Vendi casa a Napoli senza restare vincolato: Zero Vincoli 60 è riservata ai primi 100 clienti. Recesso senza penali dopo 60 giorni.",
     date: "2026-09-23",
     category: "Vendere Casa",
     readTime: "3 min",
     content: `
-      <p>Zero Vincoli 60 doveva chiudersi il 30 settembre. Visto il riscontro ricevuto dai proprietari di Napoli, abbiamo deciso di prolungarla di tre mesi: chi vuole vendere casa può aderire fino al 31 dicembre 2026, alle stesse condizioni.</p>
+      <p><strong>Aggiornamento di dicembre 2026:</strong> Zero Vincoli 60 non ha più la scadenza del 31 dicembre 2026 annunciata a settembre. Ora è riservata ai primi 100 clienti che aderiscono a partire dal 3 dicembre 2026, se l'immobile ha le caratteristiche richieste.</p>
 
       <h2>Perché l'abbiamo creata</h2>
       <p>Il motivo principale per cui molti proprietari non firmano un incarico in esclusiva è la paura di restare bloccati per mesi con un'agenzia che non lavora davvero sull'immobile. <a href="/zero-vincoli-60">Zero Vincoli 60</a> nasce per togliere questo rischio: ti chiediamo l'esclusiva, ma ti diamo 60 giorni per giudicare il nostro lavoro.</p>
 
       <h2>Come funziona</h2>
-      <p>Firmi un mandato in esclusiva con una clausola di uscita anticipata. Nei primi 60 giorni dal lancio dell'annuncio seguiamo un piano di attività scritto nel contratto:</p>
+      <p>Firmi un mandato in esclusiva con una clausola di uscita anticipata. Pubblichiamo l'annuncio entro 15 giorni dalla firma. Nei 60 giorni dalla pubblicazione seguiamo un piano di attività scritto nel contratto:</p>
       <ul>
         <li>verifica documentale dell'immobile prima della pubblicazione;</li>
         <li>valutazione basata sulle vendite reali della zona, non sulle quotazioni medie;</li>
@@ -204,19 +276,19 @@ export const ARTICLES = [
         <li>annuncio pubblicato sui principali portali;</li>
         <li>piano di promozione dedicato.</li>
       </ul>
-      <p>Al termine dei 60 giorni decidi tu. Se sei soddisfatto proseguiamo fino alla vendita alle stesse condizioni. Se non lo sei, o se non abbiamo svolto tutte le attività previste, recedi senza penali e senza costi, senza dover giustificare la scelta.</p>
+      <p>Al termine dei 60 giorni decidi tu. Se sei soddisfatto proseguiamo fino alla vendita alle stesse condizioni. Se non lo sei, o se non abbiamo svolto tutte le attività previste, puoi recedere senza penali, come scritto nell'allegato all'incarico.</p>
 
       <h2>Cosa non promettiamo</h2>
       <p>Non garantiamo la vendita in 60 giorni: nessuna agenzia seria può farlo, perché dipende da mercato, prezzo e immobile. Garantiamo per iscritto una cosa diversa e verificabile: l'applicazione completa del nostro metodo e del nostro processo, come da capitolato, e la libertà di andartene se il servizio non è all'altezza.</p>
 
       <h2>Quanto costa</h2>
-      <p>Nulla fino al rogito. Nessuna spesa anticipata, nessun costo di attivazione, nessuna penale in caso di recesso nei termini. La provvigione si paga solo a vendita conclusa.</p>
+      <p>Non ci sono costi di attivazione né penali in caso di recesso nei termini previsti. Le condizioni economiche sono scritte nell'incarico: te le spieghiamo prima della firma.</p>
 
       <h2>Chi può aderire</h2>
-      <p>L'accesso dipende dalle caratteristiche dell'immobile: non tutti rientrano. Lo verifichiamo durante la <a href="/comincia">valutazione gratuita</a> e te lo diciamo subito, prima di qualsiasi firma. Operiamo su Napoli e provincia, con sede in Via Pietro Mascagni 35 al Vomero; la fase iniziale si può gestire anche da remoto.</p>
+      <p>L'accesso dipende dall'immobile: non tutti rientrano. Il nostro team vendita valuta prezzo, condizioni manutentive, esposizione e zona. Lo facciamo durante la <a href="/comincia">valutazione gratuita</a> e te lo diciamo subito, prima di qualsiasi firma. Lavoriamo in tutta Napoli, con sede in Via Pietro Mascagni 35 al Vomero; la fase iniziale si può gestire anche da remoto.</p>
 
       <h2>Come richiederla</h2>
-      <p>Compila la richiesta su <a href="/zero-vincoli-60">/zero-vincoli-60</a> oppure chiamaci allo <a href="tel:+3908118653202">081 18653202</a> o scrivici su WhatsApp al <a href="https://wa.me/393924579047">392 457 9047</a>. Hai tempo fino al 31 dicembre 2026.</p>
+      <p>Compila la richiesta su <a href="/zero-vincoli-60">/zero-vincoli-60</a> oppure chiamaci allo <a href="tel:+3908118653202">081 18653202</a> o scrivici su WhatsApp al <a href="https://wa.me/393924579047">392 457 9047</a>. La promozione è riservata ai primi 100 clienti a partire dal 3 dicembre 2026, per gli immobili idonei.</p>
     `
   },
   {
@@ -229,7 +301,7 @@ export const ARTICLES = [
     content: `
       <h2>Come vendere casa a Napoli: la guida definitiva</h2>
       <p>Vendere una casa a Napoli non è solo una questione di prezzo. È una strategia che richiede preparazione, conoscenza del mercato locale e decisioni intelligenti in ogni fase. Questa guida ti porterà passo dopo passo attraverso il processo di vendita, dalle scelte iniziali fino al rogito.</p>
-      <p>HUB, con 27 anni di esperienza nel mercato napoletano, ha aiutato migliaia di famiglie a vendere le loro case velocemente e al giusto prezzo. Ecco il metodo dei 7 pilastri che abbiamo sviluppato.</p>
+      <p>HUB, guidata da un titolare nel mercato napoletano dal 1999, ha assistito 3.500 famiglie. Ecco il metodo dei 7 pilastri che abbiamo sviluppato.</p>
 
       <h3>Fase 1: La preparazione - Rendere la casa pronta alla vendita</h3>
       <p>La prima impressione è cruciale. Gli acquirenti decidono se una casa "piace" nei primi 15 secondi di visita. Prima di metterla sul mercato:</p>
@@ -245,7 +317,7 @@ export const ARTICLES = [
       <p>L'errore più comune è sopravvalutare la casa per "avere margine di trattativa". Non funziona così:</p>
       <ul>
         <li><strong>Un prezzo gonfiato allontana gli acquirenti reali</strong> dal primo annuncio. Le visite diminuiscono, la casa rimane in vendita più a lungo e alla fine la abbassi comunque.</li>
-        <li><strong>A Napoli, le case ben prezzate si vendono in 30-60 giorni.</strong> Le case sopravvalutate restano sul mercato 6-12 mesi, abbattendo ulteriormente il valore percepito.</li>
+        <li><strong>Una casa con il prezzo giusto tende a vendersi prima.</strong> Una casa sopravvalutata tende a restare più a lungo sul mercato, e questo può abbassarne il valore percepito.</li>
         <li><strong>Come calcolare il prezzo giusto:</strong> non usare annunci gonfiati sui portali. Usa comparabili recenti di vendite reali (negli ultimi 6 mesi) nella tua zona, in condizioni simili alla tua casa.</li>
       </ul>
       <p><strong>Consiglio:</strong> HUB offre valutazioni gratuite basate su dati reali di vendita nel tuo quartiere e nel tuo mese. Richiedi una stima senza impegno.</p>
@@ -271,7 +343,7 @@ export const ARTICLES = [
         <li><strong>Foto professionali:</strong> foto scattate con smartphone non vendono case. Foto professionali, ben illuminate e ben inquadrate, possono aumentare l'interesse del 40%. Vale la pena investirci.</li>
         <li><strong>Descrizione accurata:</strong> non dire "comodo" o "ben tenuto" (parole vuote). Descrivi specificamente: "Vomero, via XX, piano 4°, 120mq, 4 camere, ristrutturato 2020, affaccio su parco, parcheggio in garage".</li>
         <li><strong>Multichannel:</strong> non affidarti a un solo portale (Immobiliare.it, Subito, ecc.). Sii su tutti, e aggiorna frequentemente gli annunci.</li>
-        <li><strong>Video virtuale o tour 3D:</strong> i video aumentano le visite del 50-70%. Un tour 3D attira visitatori seri, non curiosi.</li>
+        <li><strong>Video virtuale o tour 3D:</strong> aiutano chi cerca casa a capire gli spazi prima della visita, così arrivano persone più interessate.</li>
         <li><strong>Annunci locali e circoli di vicini:</strong> molti venditori trovano acquirenti tra amici e circoli. Comunica che stai vendendo.</li>
       </ul>
 
@@ -303,7 +375,7 @@ export const ARTICLES = [
       </ul>
 
       <h3>Gli errori più comuni che rallentano la vendita</h3>
-      <p>Basandoci su 27 anni di esperienza, ecco i 5 errori che le persone commettono più spesso:</p>
+      <p>In base all'esperienza maturata dal 1999, ecco i 5 errori che le persone commettono più spesso:</p>
       <ol>
         <li><strong>Prezzo non realistico:</strong> il 40% delle case che restano sul mercato sono sopravvalutate di 10-20%.</li>
         <li><strong>Documentazione incompleta:</strong> un documento mancante può bloccare tutto per mesi.</li>
@@ -326,11 +398,11 @@ export const ARTICLES = [
 
       <h3>Zero Vincoli 60: se vuoi vendere senza restare vincolato</h3>
       <p>Se temi di restare bloccato per mesi con un'agenzia che non lavora davvero sull'immobile, abbiamo una soluzione specifica:</p>
-      <p><strong>Zero Vincoli 60:</strong> non garantiamo la vendita in 60 giorni, ma garantiamo l'applicazione completa del nostro metodo e del nostro processo, come da capitolato. Se al termine dei 60 giorni non sei soddisfatto, o se non abbiamo svolto tutte le attività previste, recedi senza penali e senza costi. Come funziona? Lo spieghiamo di persona.</p>
+      <p><a href="/zero-vincoli-60">Zero Vincoli 60</a> è riservata ai primi 100 clienti a partire dal 3 dicembre 2026 e agli immobili idonei. Non garantiamo la vendita in 60 giorni, ma garantiamo l'applicazione completa del nostro metodo e del nostro processo, come da capitolato. Se al termine dei 60 giorni dalla pubblicazione dell'annuncio non sei soddisfatto del servizio, o se non abbiamo svolto tutte le attività previste, recedi senza penali e senza costi. Come funziona? Lo spieghiamo di persona.</p>
 
       <h3>Domande frequenti</h3>
-      <p><strong>Quanto tempo ci vuole a vendere una casa a Napoli?</strong><br/>In media, 45-90 giorni se il prezzo è realistico e la documentazione è completa. Sopravvalutate o con difetti: 6-12 mesi o più.</p>
-      <p><strong>Posso vendere senza agenzia?</strong><br/>Sì, ma le statistiche mostrano che le case vendute senza agente impiegano 3 volte più a lungo e spesso finiscono per meno soldi (perché l'agente dell'acquirente negozia con più forza quando il venditore è non professionista).</p>
+      <p><strong>Quanto tempo ci vuole a vendere una casa a Napoli?</strong><br/>Dipende da prezzo, zona, condizioni dell'immobile e documenti. Un prezzo realistico e una documentazione completa aumentano le probabilità di vendere prima. Nessuna agenzia può garantire una data.</p>
+      <p><strong>Posso vendere senza agenzia?</strong><br/>Sì. In quel caso valutazione, documenti, visite e trattativa restano a tuo carico. Trovi vantaggi e rischi nell'articolo su come <a href="/blog/vendere-casa-senza-agenzia-napoli">vendere casa senza agenzia a Napoli</a>.</p>
       <p><strong>Che documenti devo avere?</strong><br/>Leggi la sezione Fase 3. Se manca anche uno, risolvi prima.</p>
       <p><strong>Se ho una casa con difformità catastale, posso venderla?</strong><br/>Sì, ma sarà più complicato e potrai vendere solo a chi non ha bisogno di mutuo (contanti). Meglio regularizzarla prima se è semplice.</p>
 
@@ -339,12 +411,12 @@ export const ARTICLES = [
       <p><strong>Via Pietro Mascagni 35 - Vomero, Napoli</strong><br/>
       <strong>Tel. 081 18653202</strong><br/>
       <strong>WhatsApp</strong> - scrivici direttamente per una risposta veloce</p>
-      <p>Siamo qui da 27 anni. Aiutiamo le famiglie napoletane a vendere velocemente, proteggendo i loro diritti ogni passo del cammino.</p>
+      <p>Il nostro titolare segue compravendite a Napoli dal 1999. Aiutiamo le famiglie napoletane a vendere proteggendo i loro diritti ogni passo del cammino.</p>
       <div style="background:#0A1628;color:#F5EFE4;border-radius:16px;padding:24px;margin:36px 0 8px">
-        <p style="margin:0 0 6px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#C9A15A;font-weight:600">Gratis, su WhatsApp</p>
-        <p style="margin:0 0 8px;font-size:20px;font-weight:700;line-height:1.3;color:#F5EFE4">Vuoi provarci da solo? Ricevi la lista completa per vendere casa a Napoli</p>
+        <p style="margin:0 0 6px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#C9A15A;font-weight:600">Gratis, in PDF</p>
+        <p style="margin:0 0 8px;font-size:20px;font-weight:700;line-height:1.3;color:#F5EFE4">Vuoi provarci da solo? Scarica la lista completa per vendere casa a Napoli</p>
         <p style="margin:0 0 16px;color:#F5EFE4;opacity:.85">Sette cose in ordine, dalla planimetria al rogito: 39 controlli da spuntare e le domande da fare a chi chiama.</p>
-        <a href="/vendo?utm_source=sito&amp;utm_medium=riquadro&amp;utm_campaign=regalo-vendo&amp;utm_content=blog-come-vendere-casa-napoli-guida-completa" style="display:inline-block;background:#C9A15A;color:#0A1628;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none">Ricevi la lista</a>
+        <a href="/vendo?utm_source=sito&amp;utm_medium=riquadro&amp;utm_campaign=regalo-vendo&amp;utm_content=blog-come-vendere-casa-napoli-guida-completa" style="display:inline-block;background:#C9A15A;color:#0A1628;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none">Scarica la lista</a>
       </div>
     `
   },
@@ -560,7 +632,7 @@ export const ARTICLES = [
       <p>Quando parli con un agente, fai queste domande:</p>
       <ol>
         <li><strong>"Quante case avete venduto nel mio quartiere negli ultimi 12 mesi?"</strong> → Vuoi sentire numeri concreti, non "molte".</li>
-        <li><strong>"Qual è il tempo medio di vendita per case come la mia?"</strong> → Deve darti un range (45-90 giorni se ben prezzata).</li>
+        <li><strong>"Qual è il tempo medio di vendita per case come la mia?"</strong> → Deve dirti su quante vendite e su quale periodo si basa la sua risposta.</li>
         <li><strong>"Come determinate il prezzo di un immobile?"</strong> → Se dicono "al feeling" o "decidiamo noi", passa oltre. Deve basarsi su comparabili recenti.</li>
         <li><strong>"Come vi comunico feedback durante il processo?"</strong> → Devono offrire comunicazione frequente (almeno settimanale).</li>
         <li><strong>"Se la casa non si vende entro 90 giorni, qual è il piano B?"</strong> → Se non hanno un piano B, non sono professionisti.</li>
@@ -610,10 +682,10 @@ export const ARTICLES = [
         <li><strong>Commissione:</strong> solitamente 2-4% condiviso tra agente del venditore e agente dell'acquirente. Che sia scritto in nero su bianco.</li>
       </ul>
 
-      <h3>HUB: 27 anni di esperienza nel tuo quartiere</h3>
-      <p>HUB ha 10 professionisti che vivono e lavorano a Napoli dal 1999. Conosciamo ogni microzona, ogni costruttore, ogni tipo di immobile.</p>
+      <h3>HUB: esperienza dal 1999 nel tuo quartiere</h3>
+      <p>Il team di HUB riunisce 21 professionisti e collaboratori che vivono e lavorano a Napoli, guidati da Nicola Nigido, nel settore dal 1999. Conosciamo ogni microzona, ogni costruttore, ogni tipo di immobile.</p>
       <p>Se cerchi un agente che conosce davvero il tuo quartiere e sa come vendere velocemente, contattaci per una consulenza gratuita. Ti spiegheremo come funzioniamo e cosa faremo per la TUA casa specifica.</p>
-      <p>Non promettiamo miracoli. Promettiamo trasparenza, professionalità e risultati basati su 27 anni di mercato napoletano.</p>
+      <p>Non promettiamo miracoli. Promettiamo trasparenza, professionalità e risultati basati sull'esperienza nel mercato napoletano maturata dal 1999.</p>
     `
   },
   {
@@ -764,13 +836,13 @@ export const ARTICLES = [
       <p><strong>Consiglio:</strong> Non aspettare il momento della vendita per raccogliere documenti. Raccoglili oggi, verifica con un geometra, risolvi i problemi. Quando deciderai di vendere, sarai pronto in 24 ore.</p>
 
       <h3>HUB ti aiuta nella documentazione</h3>
-      <p>La documentazione è il nostro pane quotidiano. In 27 anni, abbiamo risolto migliaia di irregolarità immobiliari a Napoli. Se hai domande su quali documenti servono per la TUA casa specifica, contattaci per una consulenza gratuita.</p>
+      <p>La documentazione è il nostro pane quotidiano. Dal 1999 il nostro titolare segue anche pratiche con irregolarità documentali a Napoli. Se hai domande su quali documenti servono per la TUA casa specifica, contattaci per una consulenza gratuita.</p>
       <p>Non sottovalutare questa fase: una vendita veloce parte da una documentazione completa e regolare.</p>
       <div style="background:#0A1628;color:#F5EFE4;border-radius:16px;padding:24px;margin:36px 0 8px">
-        <p style="margin:0 0 6px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#C9A15A;font-weight:600">Gratis, su WhatsApp</p>
-        <p style="margin:0 0 8px;font-size:20px;font-weight:700;line-height:1.3;color:#F5EFE4">Vuoi provarci da solo? Ricevi la lista completa per vendere casa a Napoli</p>
+        <p style="margin:0 0 6px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#C9A15A;font-weight:600">Gratis, in PDF</p>
+        <p style="margin:0 0 8px;font-size:20px;font-weight:700;line-height:1.3;color:#F5EFE4">Vuoi provarci da solo? Scarica la lista completa per vendere casa a Napoli</p>
         <p style="margin:0 0 16px;color:#F5EFE4;opacity:.85">Sette cose in ordine, dalla planimetria al rogito: 39 controlli da spuntare e le domande da fare a chi chiama.</p>
-        <a href="/vendo?utm_source=sito&amp;utm_medium=riquadro&amp;utm_campaign=regalo-vendo&amp;utm_content=blog-documenti-vendita-immobile-napoli" style="display:inline-block;background:#C9A15A;color:#0A1628;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none">Ricevi la lista</a>
+        <a href="/vendo?utm_source=sito&amp;utm_medium=riquadro&amp;utm_campaign=regalo-vendo&amp;utm_content=blog-documenti-vendita-immobile-napoli" style="display:inline-block;background:#C9A15A;color:#0A1628;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none">Scarica la lista</a>
       </div>
     `
   },
@@ -912,7 +984,7 @@ export const ARTICLES = [
       <p>Gli annunci pubblicati sui portali riflettono il <em>prezzo richiesto</em>, non quello di vendita. In media, in Italia, lo scarto tra prezzo richiesto e prezzo di vendita è del 10-20%. A Napoli, nelle zone più liquide come il Vomero, lo scarto è più contenuto (5-12%), mentre in zone con meno transazioni può essere superiore.</p>
 
       <h3>La valutazione gratuita di HUB</h3>
-      <p>HUB offre valutazioni gratuite e senza impegno per immobili a Napoli. La valutazione viene elaborata dai nostri agenti con accesso ai dati reali di vendita del quartiere, non da algoritmi automatici. Contattaci per ricevere una stima precisa entro 24 ore.</p>
+      <p>HUB offre valutazioni gratuite e senza impegno per immobili a Napoli. La valutazione viene elaborata dai nostri agenti con accesso ai dati reali di vendita del quartiere, non da algoritmi automatici. Contattaci per ricevere una stima precisa entro 24 ore lavorative.</p>
     `
   },
   {
@@ -1067,16 +1139,16 @@ export const ARTICLES = [
         <li>Assistenza legale e notarile</li>
       </ul>
 
-      <h3>La garanzia Zero Vincoli 60 di HUB</h3>
-      <p>HUB offre una soluzione che nella vendita privata non esiste: Zero Vincoli 60. Affidi l'incarico e resti libero: se entro 60 giorni non sei soddisfatto del servizio, o se non abbiamo svolto tutte le attività previste dal contratto, puoi recedere senza penali e senza costi.</p>
+      <h3>Zero Vincoli 60 di HUB</h3>
+      <p><a href="/zero-vincoli-60">Zero Vincoli 60</a> è riservata ai primi 100 clienti a partire dal 3 dicembre 2026 e agli immobili idonei. Affidi l'incarico in esclusiva e, al termine dei 60 giorni dalla pubblicazione dell'annuncio, se non sei soddisfatto del servizio o se non abbiamo svolto tutte le attività previste dal contratto, puoi recedere senza penali e senza costi. Non è una garanzia di vendita in 60 giorni.</p>
 
       <h3>Conclusione</h3>
       <p>La vendita privata può sembrare conveniente sulla carta, ma i rischi e il tempo richiesto spesso superano il risparmio sulla provvigione. Con HUB hai la certezza di un metodo applicato per intero, come da capitolato, e la tranquillità di un servizio professionale.</p>
       <div style="background:#0A1628;color:#F5EFE4;border-radius:16px;padding:24px;margin:36px 0 8px">
-        <p style="margin:0 0 6px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#C9A15A;font-weight:600">Gratis, su WhatsApp</p>
-        <p style="margin:0 0 8px;font-size:20px;font-weight:700;line-height:1.3;color:#F5EFE4">Vuoi provarci da solo? Ricevi la lista completa per vendere casa a Napoli</p>
+        <p style="margin:0 0 6px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#C9A15A;font-weight:600">Gratis, in PDF</p>
+        <p style="margin:0 0 8px;font-size:20px;font-weight:700;line-height:1.3;color:#F5EFE4">Vuoi provarci da solo? Scarica la lista completa per vendere casa a Napoli</p>
         <p style="margin:0 0 16px;color:#F5EFE4;opacity:.85">Sette cose in ordine, dalla planimetria al rogito: 39 controlli da spuntare e le domande da fare a chi chiama.</p>
-        <a href="/vendo?utm_source=sito&amp;utm_medium=riquadro&amp;utm_campaign=regalo-vendo&amp;utm_content=blog-vendere-casa-senza-agenzia-napoli" style="display:inline-block;background:#C9A15A;color:#0A1628;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none">Ricevi la lista</a>
+        <a href="/vendo?utm_source=sito&amp;utm_medium=riquadro&amp;utm_campaign=regalo-vendo&amp;utm_content=blog-vendere-casa-senza-agenzia-napoli" style="display:inline-block;background:#C9A15A;color:#0A1628;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none">Scarica la lista</a>
       </div>
     `
   }
@@ -1086,7 +1158,31 @@ export default function BlogPage({ navigate, colors, initialSlug = null }) {
   const { NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM } = colors;
   const [selectedArticle, setSelectedArticle] = useState(initialSlug);
 
-  const AUTORE = { "@type": "Organization", "name": "FC Punto Hub Srl", "url": "https://www.fondocasahub.com" };
+  // Ogni articolo ha il suo URL (/blog/<slug>): i link sono <a href> veri,
+  // il click normale resta navigazione interna e aggiorna la barra degli indirizzi.
+  const isClickNormale = (e) => e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+  const apriArticolo = (e, slug) => {
+    if (e && !isClickNormale(e)) return;
+    if (e) e.preventDefault();
+    setSelectedArticle(slug);
+    const url = slug ? `/blog/${slug}` : '/blog';
+    if (typeof window !== 'undefined') {
+      if (window.location.pathname !== url) window.history.pushState({ page: 'blog' }, '', url);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  };
+  useEffect(() => {
+    // Indietro/avanti del browser tra /blog e /blog/<slug>
+    const onPop = () => {
+      const path = window.location.pathname;
+      if (path.startsWith('/blog/')) setSelectedArticle(path.replace('/blog/', '').replace(/\/$/, ''));
+      else if (path === '/blog') setSelectedArticle(null);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  const AUTORE = ORG_AUTORE;
 
   const articoloCorrente = ARTICLES.find((a) => a.slug === selectedArticle);
   const schema = articoloCorrente
@@ -1098,11 +1194,7 @@ export default function BlogPage({ navigate, colors, initialSlug = null }) {
         "datePublished": articoloCorrente.publishedAt || articoloCorrente.date,
         "dateModified": articoloCorrente.dateModified || articoloCorrente.publishedAt || articoloCorrente.date,
         "author": AUTORE,
-        "publisher": {
-          "@type": "Organization",
-          "name": "FC Punto Hub Srl",
-          "logo": { "@type": "ImageObject", "url": "https://www.fondocasahub.com/logo-hub.png" },
-        },
+        "publisher": ORG_AUTORE,
         "mainEntityOfPage": `https://www.fondocasahub.com/blog/${articoloCorrente.slug}`,
         "articleSection": articoloCorrente.category,
         ...(articoloCorrente.image && { "image": articoloCorrente.image }),
@@ -1121,7 +1213,7 @@ export default function BlogPage({ navigate, colors, initialSlug = null }) {
         "name": "Blog Immobiliare HUB Napoli",
         "description": "Articoli e guide pratiche sul mercato immobiliare di Napoli: vendere casa, mutui, quartieri e molto altro.",
         "url": "https://www.fondocasahub.com/blog",
-        "publisher": { "@type": "Organization", "name": "FC Punto Hub Srl", "url": "https://www.fondocasahub.com" },
+        "publisher": ORG_AUTORE,
         "blogPost": ARTICLES.map((a) => ({
           "@type": "BlogPosting",
           "headline": a.title,
@@ -1160,12 +1252,13 @@ export default function BlogPage({ navigate, colors, initialSlug = null }) {
           />
         )}
         <div style={{ maxWidth: 800, margin: "0 auto", padding: "64px 32px" }}>
-          <button
-            onClick={() => setSelectedArticle(null)}
-            style={{ background: "none", border: "none", color: GOLD, cursor: "pointer", fontSize: 14, letterSpacing: 1, fontWeight: 600, marginBottom: 32, display: "flex", alignItems: "center", gap: 8 }}
+          <a
+            href="/blog"
+            onClick={(e) => apriArticolo(e, null)}
+            style={{ background: "none", border: "none", color: GOLD, cursor: "pointer", fontSize: 14, letterSpacing: 1, fontWeight: 600, marginBottom: 32, display: "inline-flex", alignItems: "center", gap: 8, textDecoration: "none" }}
           >
             ← Torna al blog
-          </button>
+          </a>
           <div style={{ fontSize: 12, letterSpacing: 2, color: GOLD, textTransform: "uppercase", fontWeight: 600, marginBottom: 8 }}>{art.category} · {art.readTime} di lettura</div>
           <h1 style={{ fontSize: "clamp(1.6rem,4vw,2.4rem)", fontWeight: 700, color: NAVY, lineHeight: 1.3, marginBottom: 16 }}>{art.title}</h1>
           {art.image && (
@@ -1210,10 +1303,25 @@ export default function BlogPage({ navigate, colors, initialSlug = null }) {
           <div style={{ marginTop: 48, padding: 32, background: NAVY_DEEP, borderRadius: 4, color: CREAM, textAlign: "center" }}>
             <div style={{ fontSize: 12, letterSpacing: 2, color: GOLD, textTransform: "uppercase", fontWeight: 600, marginBottom: 12 }}>Hai bisogno di una consulenza?</div>
             <p style={{ marginBottom: 24, opacity: 0.85 }}>HUB offre consulenze gratuite per vendere, comprare o trovare il mutuo giusto a Napoli.</p>
-            <button onClick={() => navigate("comincia")} style={{ background: GOLD, color: NAVY, border: "none", padding: "14px 32px", fontWeight: 700, cursor: "pointer", borderRadius: 3, fontSize: 14, letterSpacing: 1, textTransform: "uppercase" }}>
+            <NavLink to="comincia" navigate={navigate} style={{ display: "inline-block", background: GOLD, color: NAVY, border: "none", padding: "14px 32px", fontWeight: 700, cursor: "pointer", borderRadius: 3, fontSize: 14, letterSpacing: 1, textTransform: "uppercase" }}>
               Consulenza gratuita
-            </button>
+            </NavLink>
           </div>
+          {/* Altri articoli: i 3 successivi nell'elenco (circolare), così ogni
+              articolo riceve link interni anche dagli altri articoli. */}
+          <nav aria-label="Altri articoli del blog" style={{ marginTop: 48 }}>
+            <div style={{ fontSize: 12, letterSpacing: 2, color: GOLD, textTransform: "uppercase", fontWeight: 600, marginBottom: 16 }}>Altri articoli</div>
+            <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
+              {(() => {
+                const i = ARTICLES.findIndex(a => a.slug === art.slug);
+                return [1, 2, 3].map(k => ARTICLES[(i + k) % ARTICLES.length]).filter(a => a.slug !== art.slug);
+              })().map(a => (
+                <li key={a.slug} style={{ borderBottom: "1px solid rgba(10,31,61,0.1)", padding: "12px 0" }}>
+                  <a href={`/blog/${a.slug}`} onClick={(e) => apriArticolo(e, a.slug)} style={{ color: NAVY, fontWeight: 600, textDecoration: "none", fontSize: 16, lineHeight: 1.4 }}>{a.title}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
     );
@@ -1245,7 +1353,7 @@ export default function BlogPage({ navigate, colors, initialSlug = null }) {
           {ARTICLES.map(art => (
             <article
               key={art.slug}
-              onClick={() => setSelectedArticle(art.slug)}
+              onClick={(e) => apriArticolo(e, art.slug)}
               style={{
                 background: "#fff",
                 borderRadius: 4,
@@ -1264,13 +1372,15 @@ export default function BlogPage({ navigate, colors, initialSlug = null }) {
                   <span style={{ fontSize: 11, letterSpacing: 1.5, color: GOLD, textTransform: "uppercase", fontWeight: 600 }}>{art.category}</span>
                   <span style={{ fontSize: 12, color: "rgba(10,31,61,0.45)" }}>{art.readTime}</span>
                 </div>
-                <h2 style={{ fontSize: "1.1rem", fontWeight: 700, color: NAVY, lineHeight: 1.4, marginBottom: 12 }}>{art.title}</h2>
+                <h2 style={{ fontSize: "1.1rem", fontWeight: 700, color: NAVY, lineHeight: 1.4, marginBottom: 12 }}>
+                  <a href={`/blog/${art.slug}`} onClick={(e) => { e.stopPropagation(); apriArticolo(e, art.slug); }} style={{ color: "inherit", textDecoration: "none" }}>{art.title}</a>
+                </h2>
                 <p style={{ fontSize: 14, lineHeight: 1.7, color: "rgba(10,31,61,0.7)", marginBottom: 20 }}>{art.excerpt}</p>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <span style={{ fontSize: 12, color: "rgba(10,31,61,0.45)" }}>
                     {new Date(art.date).toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' })}
                   </span>
-                  <span style={{ fontSize: 13, color: GOLD, fontWeight: 600 }}>Leggi →</span>
+                  <a href={`/blog/${art.slug}`} onClick={(e) => { e.stopPropagation(); apriArticolo(e, art.slug); }} aria-label={`Leggi: ${art.title}`} style={{ fontSize: 13, color: GOLD, fontWeight: 600, textDecoration: "none" }}>Leggi →</a>
                 </div>
               </div>
             </article>
@@ -1283,8 +1393,8 @@ export default function BlogPage({ navigate, colors, initialSlug = null }) {
           <h2 style={{ fontSize: "1.6rem", fontWeight: 700, marginBottom: 16, lineHeight: 1.3 }}>Parla con un consulente HUB Napoli</h2>
           <p style={{ opacity: 0.8, marginBottom: 32, maxWidth: 500, margin: "0 auto 32px" }}>Ogni situazione è unica. I nostri consulenti rispondono alle tue domande gratuitamente, senza impegno.</p>
           <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
-            <button onClick={() => navigate("comincia")} style={{ background: GOLD, color: NAVY, border: "none", padding: "14px 32px", fontWeight: 700, cursor: "pointer", borderRadius: 3, fontSize: 14, letterSpacing: 1, textTransform: "uppercase" }}>Consulenza gratuita</button>
-            <button onClick={() => navigate("contatti")} style={{ background: "transparent", color: CREAM, border: `2px solid rgba(255,255,255,0.3)`, padding: "14px 32px", fontWeight: 700, cursor: "pointer", borderRadius: 3, fontSize: 14, letterSpacing: 1, textTransform: "uppercase" }}>Contattaci</button>
+            <NavLink to="comincia" navigate={navigate} style={{ display: "inline-block", background: GOLD, color: NAVY, border: "none", padding: "14px 32px", fontWeight: 700, cursor: "pointer", borderRadius: 3, fontSize: 14, letterSpacing: 1, textTransform: "uppercase" }}>Consulenza gratuita</NavLink>
+            <NavLink to="contatti" navigate={navigate} style={{ display: "inline-block", background: "transparent", color: CREAM, border: `2px solid rgba(255,255,255,0.3)`, padding: "14px 32px", fontWeight: 700, cursor: "pointer", borderRadius: 3, fontSize: 14, letterSpacing: 1, textTransform: "uppercase" }}>Contattaci</NavLink>
           </div>
         </div>
       </section>

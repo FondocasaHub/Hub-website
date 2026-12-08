@@ -1,4 +1,6 @@
 import { Helmet } from 'react-helmet-async';
+import { Trappola, sembraBot } from '../utils/antispam';
+import { ORG_REF } from '../config/azienda';
 
 const FAQ_MUTUO = [
   { q: "Quanto costa la consulenza WeUnit?", a: "La consulenza e la prequalifica sono gratuite: analizziamo il tuo profilo e confrontiamo le offerte senza costi. Solo a mutuo erogato è previsto un compenso di mediazione dall'1% al 3% dell'importo erogato, in base all'istituto e alla tipologia di pratica, che ti comunichiamo per iscritto prima di procedere. Lavorando sul risultato, abbiamo interesse a chiudere in fretta e bene." },
@@ -17,6 +19,8 @@ export default function ConsulenteMutuoNapoliPage({ navigate, colors }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    // Bot: nessun invio e nessuna pagina /grazie (che registrerebbe la conversione)
+    if (sembraBot()) return;
     const formData = new FormData(e.target);
     const data = {
       nome: formData.get('nome'),
@@ -49,16 +53,18 @@ export default function ConsulenteMutuoNapoliPage({ navigate, colors }) {
     })),
   };
 
+  // Servizio di consulenza mutui offerto dall'azienda (entità unica in index.html)
+  // con il marchio WeUnit: non è un'attività separata con sede e telefono propri.
   const financialServiceSchema = {
     '@context': 'https://schema.org',
-    '@type': 'FinancialService',
-    'name': 'WeUnit',
+    '@type': 'Service',
+    'name': 'Consulenza mutui a Napoli – mediazione creditizia WeUnit',
     'description': 'Mediazione creditizia per mutui, surroghe, prestiti personali',
     'url': 'https://www.fondocasahub.com/consulente-mutuo-napoli',
-    'telephone': '+3908118653202',
+    'provider': ORG_REF,
+    'brand': { '@type': 'Brand', 'name': 'WeUnit' },
     'areaServed': 'Campania',
     'serviceType': ['Mutuo', 'Surroga', 'Mutuo acquisto e ristrutturazione', 'Cessione del quinto', 'Prestito Personale'],
-    'founder': { '@type': 'Organization', 'name': 'FondoCasa Hub' },
     'hasOfferCatalog': {
       '@type': 'OfferCatalog',
       'name': 'Mutui e finanziamenti WeUnit',
@@ -203,6 +209,7 @@ export default function ConsulenteMutuoNapoliPage({ navigate, colors }) {
               <span>Voglio ricevere novità e proposte di FCpuntoHUB per email e WhatsApp (facoltativo).</span>
             </label>
             <p style={{ fontSize: 13, lineHeight: 1.5, margin: 0, opacity: 0.8 }}>Inviando il modulo ci chiedi di ricontattarti: usiamo i tuoi dati solo per questa richiesta. <a href="/privacy">Privacy Policy</a></p>
+            <Trappola />
             <button type="submit" style={{ padding: '16px 32px', background: GOLD, color: NAVY, border: 'none', borderRadius: 4, fontSize: 16, fontWeight: 700, cursor: 'pointer', fontFamily: 'Jost' }}>Richiedi Consulenza Gratuita</button>
           </form>
         </section>

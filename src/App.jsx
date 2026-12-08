@@ -27,6 +27,11 @@ import AgenziaImmobiliareCentroStoricoNapoli from "./pages/AgenziaImmobiliareCen
 import AgenziaImmobiliareSoccavoNapoli from "./pages/AgenziaImmobiliareSoccavoNapoli";
 import ValutaIlTuoImmobile from "./pages/ValutaIlTuoImmobile";
 import PartnerWeUnit from "./pages/PartnerWeUnit";
+import { Trappola, sembraBot } from "./utils/antispam";
+import { TEAM as TEAM_COMPOSIZIONE, TEAM_AREE, TITOLARE, TITOLARE_ID, ANNO_INIZIO_TITOLARE, RAGIONE_SOCIALE, NOME_PUBBLICO, DATA_COSTITUZIONE_TESTO, ORG_REF, SITE } from './config/azienda';
+import { PAGE_URLS, urlDiPagina } from './config/routes';
+import NavLink from './components/NavLink';
+import AffittiVomeroNapoli from './pages/AffittiVomeroNapoli';
 
 // === LOGO HUB ===
 const HUB_LOGO = "/images/logo-hub-inline.png";
@@ -259,6 +264,7 @@ const URL_TO_PAGE = {
   '/chiaia': 'chiaia',
   '/centro-storico': 'centro-storico',
   '/blog': 'blog',
+  '/affitti-vomero-napoli': 'affitti-vomero-napoli',
 };
 
 // Pagine standalone con la propria navbar/footer: non devono ricevere anche
@@ -316,63 +322,31 @@ export default function App() {
 
   // SEO: sync browser URL and meta tags with current page
   const PAGE_META = {
-    'home': { title: 'Agenzia Immobiliare e Mutui Napoli | FondoCasa Hub', desc: 'A Napoli, immobiliare, mutuo e assicurazione con un solo interlocutore: 27 anni di esperienza al Vomero. Richiedi una valutazione gratuita del tuo immobile.' },
-    'chi-siamo': { title: 'Team Immobiliare Vomero Napoli | FondoCasa Hub', desc: 'Scopri il team FondoCasa Hub: 27 anni di esperienza tra immobiliare, mutui e assicurazioni al Vomero di Napoli. Contattaci per un servizio su misura.' },
+    'home': { title: 'Agenzia Immobiliare e Mutui Napoli | FondoCasa Hub', desc: 'A Napoli immobiliare, mutuo e assicurazione con un solo interlocutore, al Vomero, con un titolare nel settore dal 1999. Richiedi una valutazione gratuita.' },
+    'chi-siamo': { title: 'Team Immobiliare Vomero Napoli | FondoCasa Hub', desc: 'Scopri il team FondoCasa Hub: 21 professionisti e collaboratori tra immobiliare, credito, legale, marketing e amministrazione, al Vomero di Napoli.' },
     'metodo': { title: 'Metodo dei 7 Pilastri per Vendere Casa | FondoCasa Hub', desc: 'Vendi casa senza sorprese con il Metodo dei 7 Pilastri: due diligence, marketing dedicato e gestione di mutuo e assicurazione. Scopri come funziona.' },
-    'contatti': { title: 'Contatti Agenzia Immobiliare Vomero | FondoCasa Hub', desc: 'Vieni in Via Pietro Mascagni 35 al Vomero o scrivici: rispondiamo entro 24 ore. Aperti lun-ven 9-19, sab 9:30-13. Richiedi una consulenza gratuita.' },
-    'comincia': { title: 'Valutazione Gratuita Immobile Napoli | FondoCasa Hub', desc: 'Richiedi la valutazione gratuita del tuo immobile a Napoli: analisi di mercato precisa e risposta entro 24 ore dal team FondoCasa Hub. Inizia subito.' },
+    'contatti': { title: 'Contatti Agenzia Immobiliare Vomero | FondoCasa Hub', desc: 'Vieni in Via Pietro Mascagni 35 al Vomero o scrivici: rispondiamo entro 24 ore lavorative. Aperti lun-ven 9-19, sab 9:30-13. Richiedi una consulenza gratuita.' },
+    'comincia': { title: 'Valutazione Gratuita Immobile Napoli | FondoCasa Hub', desc: 'Richiedi la valutazione gratuita del tuo immobile a Napoli: analisi di mercato precisa e risposta entro 24 ore lavorative dal team FondoCasa Hub. Inizia subito.' },
     'carriera': { title: 'Lavora con Noi: Agenti Immobiliari Napoli | FondoCasa Hub', desc: 'Cerchi lavoro nel settore immobiliare a Napoli? Candidati come agente, consulente creditizio o assicurativo nel team FondoCasa Hub. Posizioni aperte.' },
     'privacy': { title: 'Informativa sulla Privacy | FondoCasa Hub', desc: 'Scopri come FondoCasa Hub tratta i tuoi dati personali nel rispetto del GDPR: raccolta, uso e conservazione delle informazioni. Leggi l\'informativa completa.' },
     'cookie': { title: 'Cookie Policy del Sito | FondoCasa Hub', desc: 'Informazioni sui cookie tecnici e di terze parti utilizzati dal sito fondocasahub.com e su come gestire le tue preferenze. Consulta i dettagli completi.' },
     'note-legali': { title: 'Note Legali e Dati Societari | FondoCasa Hub', desc: 'Informazioni societarie, condizioni d\'uso e avvertenze legali di FC Punto Hub Srl, titolare del sito FondoCasa Hub. Consulta tutti i dettagli societari.' },
-    'zero-vincoli-60': { title: 'Zero Vincoli 60: Vendi Casa Senza Vincoli | FondoCasa Hub', desc: 'Vendi casa a Napoli con Zero Vincoli 60: metodo di vendita garantito e recesso senza penali dopo 60 giorni. Promo valida fino al 31 dicembre 2026.' },
-    'grazie': { title: 'Richiesta Ricevuta | FondoCasa Hub', desc: 'Grazie per averci contattato: un consulente FondoCasa Hub ti richiamerà entro 24 ore per la tua richiesta su casa, mutuo o assicurazione a Napoli.' },
-    'vomero': { title: 'Agenzia Immobiliare Vomero Napoli | FondoCasa Hub', desc: 'Compra o vendi casa al Vomero con FondoCasa Hub: 27 anni di esperienza nel quartiere, valutazioni gratuite e consulenza su mutuo e assicurazione. Contattaci.' },
+    'zero-vincoli-60': { title: 'Zero Vincoli 60: Vendi Casa Senza Vincoli | FondoCasa Hub', desc: 'Vendi casa a Napoli con Zero Vincoli 60: metodo e processo garantiti da capitolato e recesso senza penali dopo 60 giorni. Promo per i primi 100 clienti.' },
+    'grazie': { title: 'Richiesta Ricevuta | FondoCasa Hub', desc: 'Grazie per averci contattato: un consulente FondoCasa Hub ti richiamerà entro 24 ore lavorative per la tua richiesta su casa, mutuo o assicurazione a Napoli.' },
+    'vomero': { title: 'Agenzia Immobiliare Vomero Napoli | FondoCasa Hub', desc: 'Compra o vendi casa al Vomero con FondoCasa Hub: sede nel quartiere, valutazioni gratuite e consulenza su mutuo e assicurazione. Contattaci.' },
     'posillipo': { title: 'Agenzia Immobiliare Posillipo Napoli | FondoCasa Hub', desc: 'Vuoi comprare o vendere casa a Posillipo? FondoCasa Hub conosce il mercato locale e offre valutazioni gratuite con consulenza su mutuo e assicurazione.' },
     'chiaia': { title: 'Agenzia Immobiliare Chiaia Napoli | FondoCasa Hub', desc: 'FondoCasa Hub segue compravendite immobiliari a Chiaia, Napoli: valutazione gratuita del tuo immobile e assistenza fino al rogito. Richiedi una consulenza.' },
     'centro-storico': { title: 'Agenzia Immobiliare Centro Storico Napoli | FondoCasa Hub', desc: 'Acquista o vendi casa nel Centro Storico di Napoli con FondoCasa Hub: consulenza immobiliare, mutuo e assicurazione integrati. Richiedi info gratuite.' },
     'blog': { title: 'Blog Immobiliare Napoli | FondoCasa Hub', desc: 'Guide pratiche su casa, mutui e mercato immobiliare a Napoli: consigli per vendere, comprare o scegliere il quartiere giusto. Leggi gli articoli del blog.' },
   };
 
-  const PAGE_URLS = {
-    'home': '/',
-    'chi-siamo': '/chi-siamo',
-    'metodo': '/il-nostro-metodo',
-    'contatti': '/contatti',
-    'comincia': '/comincia',
-    'carriera': '/lavora-con-noi',
-    'privacy': '/privacy',
-    'cookie': '/cookie',
-    'note-legali': '/note-legali',
-    'zero-vincoli-60': '/zero-vincoli-60',
-    'costruttori': '/costruttori',
-    'partner-weunit': '/partner-weunit',
-    'vendi-casa-vomero': '/vendi-casa-vomero',
-    'consulente-mutuo-napoli': '/consulente-mutuo-napoli',
-    'aste-immobiliari-napoli': '/aste-immobiliari-napoli',
-    'ristruttura-e-rivendi': '/ristruttura-e-rivendi',
-    'agenzia-immobiliare-vomero-napoli': '/agenzia-immobiliare-vomero-napoli',
-    'agenzia-immobiliare-arenella-napoli': '/agenzia-immobiliare-arenella-napoli',
-    'agenzia-immobiliare-chiaia-napoli': '/agenzia-immobiliare-chiaia-napoli',
-    'agenzia-immobiliare-posillipo-napoli': '/agenzia-immobiliare-posillipo-napoli',
-    'agenzia-immobiliare-fuorigrotta-napoli': '/agenzia-immobiliare-fuorigrotta-napoli',
-    'agenzia-immobiliare-colli-aminei-napoli': '/agenzia-immobiliare-colli-aminei-napoli',
-    'agenzia-immobiliare-centro-storico-napoli': '/agenzia-immobiliare-centro-storico-napoli',
-    'agenzia-immobiliare-soccavo-napoli': '/agenzia-immobiliare-soccavo-napoli',
-    'valuta-il-tuo-immobile': '/valuta-il-tuo-immobile',
-    'grazie': '/grazie',
-    'vomero': '/vomero',
-    'posillipo': '/posillipo',
-    'chiaia': '/chiaia',
-    'centro-storico': '/centro-storico',
-    'blog': '/blog',
-  };
+  // PAGE_URLS: vedi src/config/routes.js (condiviso con NavLink).
 
   // Pagine che gestiscono i propri meta tag via <Helmet> (vedi rispettivi componenti):
   // updateMeta() non deve sovrascriverli con i meta della home.
   const PAGES_WITH_OWN_HELMET = [
     'costruttori', 'partner-weunit', 'vendi-casa-vomero', 'consulente-mutuo-napoli',
-    'aste-immobiliari-napoli', 'ristruttura-e-rivendi',
+    'aste-immobiliari-napoli', 'ristruttura-e-rivendi', 'affitti-vomero-napoli',
     'agenzia-immobiliare-vomero-napoli', 'agenzia-immobiliare-arenella-napoli',
     'agenzia-immobiliare-chiaia-napoli', 'agenzia-immobiliare-posillipo-napoli',
     'agenzia-immobiliare-fuorigrotta-napoli', 'agenzia-immobiliare-colli-aminei-napoli',
@@ -402,7 +376,8 @@ export default function App() {
 
   useEffect(() => {
     const onPopState = (e) => {
-      const p = URL_TO_PAGE[window.location.pathname] || 'home';
+      const path = window.location.pathname;
+      const p = path.startsWith('/blog/') ? 'blog' : (URL_TO_PAGE[path] || 'home');
       setPage(p);
     };
     window.addEventListener('popstate', onPopState);
@@ -419,7 +394,7 @@ export default function App() {
     setPage(p);
     setMobileMenu(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
-    const url = PAGE_URLS[p] || '/' + p;
+    const url = urlDiPagina(p);
     window.history.pushState({ page: p }, '', url);
   };
 
@@ -455,7 +430,7 @@ export default function App() {
         borderBottom: scrolled || page !== "home" ? `1px solid rgba(193,154,91,0.2)` : "none"
       }}>
         <div style={{ maxWidth: 1280, margin: "0 auto", padding: "16px 32px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 14, cursor: "pointer" }} onClick={() => navigate("home")}>
+          <NavLink to="home" navigate={navigate} aria-label="FondoCasa Hub, torna alla home" style={{ display: "flex", alignItems: "center", gap: 14, cursor: "pointer" }}>
             <div className="logo-container" style={{ width: 52, height: 52 }}>
               <img src={HUB_LOGO} alt="HUB FondoCasa: agenzia immobiliare, creditizia e assicurativa a Napoli" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
             </div>
@@ -464,22 +439,23 @@ export default function App() {
               <div className="serif" style={{ fontSize: 18, fontWeight: 600, lineHeight: 1, letterSpacing: 1 }}>HUB</div>
               <div style={{ fontSize: 9, letterSpacing: 1.8, color: "rgba(245,239,228,0.6)", textTransform: "uppercase", marginTop: 2 }}>Napoli</div>
             </div>
-          </div>
+          </NavLink>
 
           <div className="hide-mobile" style={{ display: "flex", gap: 28, alignItems: "center", color: CREAM, fontSize: 14 }}>
             {navItems.map(item => (
               item.highlight ? (
-                <button
+                <NavLink
                   key={item.id}
+                  to={item.id}
+                  navigate={navigate}
                   className="btn-gold"
                   style={{
-                    padding: "10px 22px", borderRadius: 3, border: "none", cursor: "pointer",
+                    display: "inline-block", padding: "10px 22px", borderRadius: 3, border: "none", cursor: "pointer",
                     fontSize: 12, letterSpacing: 1.2, textTransform: "uppercase", fontWeight: 600
                   }}
-                  onClick={() => navigate(item.id)}
                 >
                   {item.label}
-                </button>
+                </NavLink>
               ) : item.href ? (
                 <a
                   key={item.id}
@@ -490,14 +466,16 @@ export default function App() {
                   {item.label}
                 </a>
               ) : (
-                <span
+                <NavLink
                   key={item.id}
+                  to={item.id}
+                  navigate={navigate}
                   className={`nav-link ${page === item.id ? "active" : ""}`}
-                  onClick={() => navigate(item.id)}
+                  aria-current={page === item.id ? "page" : undefined}
                   style={{ color: page === item.id ? GOLD : CREAM }}
                 >
                   {item.label}
-                </span>
+                </NavLink>
               )
             ))}
           </div>
@@ -523,9 +501,11 @@ export default function App() {
                 {item.label}
               </a>
             ) : (
-              <span
+              <NavLink
                 key={item.id}
-                onClick={() => navigate(item.id)}
+                to={item.id}
+                navigate={navigate}
+                aria-current={page === item.id ? "page" : undefined}
                 style={{
                   color: item.highlight ? GOLD : CREAM,
                   fontSize: 16, padding: "8px 0", cursor: "pointer",
@@ -535,7 +515,7 @@ export default function App() {
                 }}
               >
                 {item.label}
-              </span>
+              </NavLink>
             ))}
           </div>
         )}
@@ -565,6 +545,7 @@ export default function App() {
       {page === "valuta-il-tuo-immobile" && <ValutaIlTuoImmobile />}
       {page === "vendi-casa-vomero" && <VendiCasaVomeroPage navigate={navigate} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
       {page === "consulente-mutuo-napoli" && <ConsulenteMutuoNapoliPage navigate={navigate} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
+      {page === "affitti-vomero-napoli" && <AffittiVomeroNapoli navigate={navigate} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
       {page === "aste-immobiliari-napoli" && <ServizioLanding navigate={navigate} dati={ASTE} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
       {page === "ristruttura-e-rivendi" && <ServizioLanding navigate={navigate} dati={RISTRUTTURA} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
       {page === "grazie" && <GraziePage navigate={navigate} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
@@ -693,8 +674,9 @@ function GlobalStyles({ NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM }) {
         box-shadow: 0 2px 8px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.6);
       }
 
+      /* Sopra il pulsante privacy di Iubenda (38px, a 16px dall'angolo in basso a destra) */
       .whatsapp-float {
-        position: fixed; bottom: 24px; right: 24px;
+        position: fixed; bottom: 68px; right: 16px;
         width: 60px; height: 60px;
         background: #25D366; border-radius: 50%;
         display: flex; align-items: center; justify-content: center;
@@ -704,6 +686,8 @@ function GlobalStyles({ NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM }) {
         text-decoration: none;
       }
       .whatsapp-float:hover { transform: scale(1.08); }
+      /* Con il riquadro newsletter aperto (parte da 72px dal basso) WhatsApp sta a sinistra del pulsante privacy */
+      body:has(.iub-newsletter-widget-bottom-right) .whatsapp-float { bottom: 6px; right: 66px; }
 
       .team-card {
         background: white;
@@ -881,7 +865,7 @@ function PromoZeroVincoli() {
           borderRadius: 2,
           marginBottom: 28,
           fontWeight: 600,
-        }}>◆ Promo esclusiva · Valida fino al 31 dicembre 2026 ◆</span>
+        }}>◆ Dal 3 dicembre 2026 · Primi 100 clienti ◆</span>
 
         <h2 className="serif" style={{
           fontSize: "3.2rem", fontWeight: 700, color: CREAM,
@@ -895,7 +879,7 @@ function PromoZeroVincoli() {
           maxWidth: 620, margin: "0 auto 40px", fontWeight: 300,
         }}>
           Affidaci la vendita della tua casa. Dopo 60 giorni decidi tu.<br />
-          <strong style={{ color: CREAM, fontWeight: 600 }}>Senza penali. Senza costi nascosti. Metodo di vendita garantito.</strong>
+          <strong style={{ color: CREAM, fontWeight: 600 }}>Senza penali. Senza costi nascosti. Metodo e processo garantiti da capitolato.</strong>
         </p>
 
         <a
@@ -920,6 +904,22 @@ function PromoZeroVincoli() {
   );
 }
 
+// Loghi dei tre marchi (sfondo trasparente), usati in home e in Chi siamo
+const LOGHI_MARCHI = {
+  fondocasa: { src: "/images/marchi/fondocasa.webp", alt: "Fondocasa consulenti immobiliari", w: 333, h: 75, largo: 210 },
+  weunit: { src: "/images/marchi/weunit.webp", alt: "WeUnit", w: 600, h: 122, largo: 200 },
+  henia: { src: "/images/marchi/henia.webp", alt: "Henia Insurance Broker", w: 569, h: 166, largo: 175 }
+};
+
+function LogoMarchio({ marchio }) {
+  const l = LOGHI_MARCHI[marchio];
+  return (
+    <div style={{ height: 64, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 24 }}>
+      <img src={l.src} alt={l.alt} width={l.w} height={l.h} loading="lazy" style={{ width: l.largo, maxWidth: "100%", height: "auto" }} />
+    </div>
+  );
+}
+
 // =====================================================
 // HOME
 // =====================================================
@@ -927,16 +927,17 @@ export function HomePage({ navigate, colors }) {
   const { NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM } = colors;
 
   const numbers = [
-    { value: "26", suffix: "anni", label: "Di esperienza nel mercato immobiliare e creditizio" },
+    // Dati da src/config/azienda.js: l'anno 1999 è dell'amministratore, non della società.
+    { value: String(ANNO_INIZIO_TITOLARE), label: "L'anno in cui il titolare ha iniziato nel settore immobiliare e creditizio" },
     { value: "3.500", label: "Famiglie assistite tra immobile, credito e assicurazione" },
-    { value: "10", label: "Professionisti specializzati su due team" },
+    { value: String(TEAM_COMPOSIZIONE.totale), label: "Professionisti e collaboratori in 5 aree di competenza" },
     { value: "Napoli", label: "La nostra città, presidiata in ogni quartiere" }
   ];
 
   const services = [
-    { brand: "Fondocasa", title: "Immobiliare", icon: "◆", desc: "Vendita e acquisto in esclusiva" },
-    { brand: "WeUnit", title: "Creditizio", icon: "◆", desc: "Mediazione mutui e credito" },
-    { brand: "Henia", title: "Assicurativo", icon: "◆", desc: "Protezione del patrimonio" }
+    { marchio: "fondocasa", title: "Immobiliare", desc: "Vendita e acquisto in esclusiva" },
+    { marchio: "weunit", title: "Creditizio", desc: "Mediazione mutui e credito" },
+    { marchio: "henia", title: "Assicurativo", desc: "Protezione del patrimonio" }
   ];
 
   return (
@@ -971,21 +972,21 @@ export function HomePage({ navigate, colors }) {
               fontSize: "1.25rem", lineHeight: 1.6, color: "rgba(245,239,228,0.85)",
               maxWidth: 760, marginBottom: 44, fontWeight: 300, opacity: 0
             }}>
-              A Napoli, da 27 anni, riuniamo sotto lo stesso tetto vendita immobiliare, mediazione creditizia e consulenza assicurativa.
+              A Napoli, guidati da Nicola Nigido, nel settore dal 1999, riuniamo sotto lo stesso tetto vendita immobiliare, mediazione creditizia e consulenza assicurativa.
               Grazie a strumenti digitali innovativi e a un metodo strutturato, oggi operiamo con efficacia in <strong>tutta la città</strong> —
               dal Vomero al centro storico, da Chiaia al Vomero Alto, da Posillipo ai Camaldoli.
             </p>
 
             <div className="fade-up" style={{ animationDelay: "0.7s", display: "flex", gap: 16, flexWrap: "wrap", opacity: 0 }}>
-              <button className="btn-gold" style={{ padding: "18px 36px", borderRadius: 3, border: "none", cursor: "pointer", fontSize: 14, letterSpacing: 1.5, textTransform: "uppercase", animation: "pulseGold 2.5s infinite" }} onClick={() => navigate("comincia")}>
+              <NavLink to="comincia" navigate={navigate} className="btn-gold" style={{ display: "inline-block", padding: "18px 36px", borderRadius: 3, border: "none", cursor: "pointer", fontSize: 14, letterSpacing: 1.5, textTransform: "uppercase", animation: "pulseGold 2.5s infinite" }}>
                 Comincia da qui →
-              </button>
-              <button className="btn-outline" style={{ padding: "18px 36px", borderRadius: 3, cursor: "pointer", fontSize: 14, letterSpacing: 1.5, textTransform: "uppercase" }} onClick={() => navigate("metodo")}>
+              </NavLink>
+              <NavLink to="metodo" navigate={navigate} className="btn-outline" style={{ display: "inline-block", padding: "18px 36px", borderRadius: 3, cursor: "pointer", fontSize: 14, letterSpacing: 1.5, textTransform: "uppercase" }}>
                 Scopri il metodo
-              </button>
-              <button className="btn-outline" style={{ padding: "18px 36px", borderRadius: 3, cursor: "pointer", fontSize: 14, letterSpacing: 1.5, textTransform: "uppercase" }} onClick={() => navigate("contatti")}>
+              </NavLink>
+              <NavLink to="contatti" navigate={navigate} className="btn-outline" style={{ display: "inline-block", padding: "18px 36px", borderRadius: 3, cursor: "pointer", fontSize: 14, letterSpacing: 1.5, textTransform: "uppercase" }}>
                 Contattaci
-              </button>
+              </NavLink>
             </div>
           </div>
 
@@ -1026,8 +1027,7 @@ export function HomePage({ navigate, colors }) {
           <div className="grid-3-mobile" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 28 }}>
             {services.map((s, i) => (
               <div key={i} className="pillar-card" style={{ padding: 44, background: "white", borderRadius: 6, textAlign: "center" }}>
-                <div style={{ color: GOLD, fontSize: 36, marginBottom: 20 }}>{s.icon}</div>
-                <div style={{ fontSize: 11, letterSpacing: 2.5, color: GOLD, textTransform: "uppercase", marginBottom: 12, fontWeight: 600 }}>{s.brand}</div>
+                <LogoMarchio marchio={s.marchio} />
                 <h3 className="serif" style={{ fontSize: "1.8rem", fontWeight: 700, marginBottom: 16, color: NAVY }}>{s.title}</h3>
                 <p style={{ color: "rgba(10,31,61,0.7)", lineHeight: 1.6, fontSize: 15 }}>{s.desc}</p>
               </div>
@@ -1048,19 +1048,19 @@ export function HomePage({ navigate, colors }) {
 
           <div className="grid-2-mobile" style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 24 }}>
             {[
-              { title: "Vuoi vendere il tuo immobile?", desc: "Scopri il metodo dei 7 Pilastri e richiedi una valutazione gratuita.", cta: "Comincia →", action: () => navigate("comincia") },
-              { title: "Quanto vale casa tua?", desc: "5 semplici domande e ricevi una stima reale, basata su vendite comparabili della tua zona, entro 24 ore.", cta: "Valuta il tuo immobile →", href: "/valuta-il-tuo-immobile", action: () => navigate("valuta-il-tuo-immobile") },
-              { title: "Cerchi casa a Napoli?", desc: "Comincia da qui e ti facciamo trovare l'immobile giusto, con il mutuo già pronto.", cta: "Comincia →", action: () => navigate("comincia") },
-              { title: "Vuoi conoscerci meglio?", desc: "Scopri chi siamo, il nostro team e perché 3.500 famiglie ci hanno scelto.", cta: "Chi siamo →", action: () => navigate("chi-siamo") },
-              { title: "Vuoi lavorare con noi?", desc: "Ti formiamo, ti diamo gli strumenti, ti accompagniamo. Scopri la carriera in HUB.", cta: "Carriera →", action: () => navigate("carriera") },
-              { title: "Sei un costruttore?", desc: "Divisione Cantieri: vendi il tuo cantiere in tutta Italia. Zero anticipo, zero rischio. Solo risultati. Metodo ZERCOSS.", cta: "Scopri il servizio →", action: () => navigate("costruttori"), gold: true }
+              { title: "Vuoi vendere il tuo immobile?", desc: "Scopri il metodo dei 7 Pilastri e richiedi una valutazione gratuita.", cta: "Comincia →", href: urlDiPagina("comincia"), action: () => navigate("comincia") },
+              { title: "Quanto vale casa tua?", desc: "5 semplici domande e ricevi una stima reale, basata su vendite comparabili della tua zona, entro 24 ore lavorative.", cta: "Valuta il tuo immobile →", href: "/valuta-il-tuo-immobile", action: () => navigate("valuta-il-tuo-immobile") },
+              { title: "Cerchi casa a Napoli?", desc: "Comincia da qui e ti facciamo trovare l'immobile giusto, con il mutuo già pronto.", cta: "Comincia →", href: urlDiPagina("comincia"), action: () => navigate("comincia") },
+              { title: "Vuoi conoscerci meglio?", desc: "Scopri chi siamo, il nostro team e perché 3.500 famiglie ci hanno scelto.", cta: "Chi siamo →", href: urlDiPagina("chi-siamo"), action: () => navigate("chi-siamo") },
+              { title: "Vuoi lavorare con noi?", desc: "Ti formiamo, ti diamo gli strumenti, ti accompagniamo. Scopri la carriera in HUB.", cta: "Carriera →", href: urlDiPagina("carriera"), action: () => navigate("carriera") },
+              { title: "Sei un costruttore?", desc: "Una divisione dedicata alla commercializzazione del tuo cantiere a Napoli e provincia, dall'analisi del progetto alla vendita delle unità.", cta: "Scopri il servizio →", href: urlDiPagina("costruttori"), action: () => navigate("costruttori"), gold: true }
             ].map((c, i) => {
               const Tag = c.href ? "a" : "div";
               return (
                 <Tag
                   key={i}
                   href={c.href}
-                  onClick={c.href ? (e) => { e.preventDefault(); c.action(); } : c.action}
+                  onClick={c.href ? (e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); c.action(); } : c.action}
                   style={{
                     padding: 40, background: "rgba(255,255,255,0.04)",
                     border: c.gold ? `1px solid ${GOLD}` : "1px solid rgba(193,154,91,0.2)", borderRadius: 6, cursor: "pointer",
@@ -1095,7 +1095,7 @@ export function HomePage({ navigate, colors }) {
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: 20 }}>
             {[
-              { slug: "vomero", nome: "Vomero", desc: "Il quartiere residenziale più richiesto di Napoli. HUB ha sede qui da 27 anni.", prezzo: "3.500 – 5.500 €/mq" },
+              { slug: "vomero", nome: "Vomero", desc: "Il quartiere residenziale più richiesto di Napoli. HUB ha sede qui, in Via Pietro Mascagni 35.", prezzo: "3.500 – 5.500 €/mq" },
               { slug: "arenella", nome: "Arenella", desc: "La collina a ridosso del Vomero: stessa qualità della vita, prezzi più accessibili.", prezzo: null },
               { slug: "chiaia", nome: "Chiaia", desc: "Il quartiere più elegante di Napoli, tra Riviera e Via dei Mille.", prezzo: "4.000 – 7.000 €/mq" },
               { slug: "posillipo", nome: "Posillipo", desc: "Il segmento premium di Napoli: ville con vista mare e appartamenti esclusivi.", prezzo: "4.500 – 6.900 €/mq" },
@@ -1124,43 +1124,47 @@ export function HomePage({ navigate, colors }) {
         </div>
       </section>
 
-      {/* BANNER DIVISIONE CANTIERI */}
+      {/* BANNER COSTRUTTORI */}
       <section style={{ padding: "80px 32px", background: NAVY }}>
         <div style={{ maxWidth: 1100, margin: "0 auto", display: "flex", flexWrap: "wrap", alignItems: "center", gap: 48, justifyContent: "space-between" }}>
-          <div style={{ flex: "1 1 480px" }}>
-            <div style={{ fontSize: 11, letterSpacing: 3, color: GOLD, textTransform: "uppercase", fontWeight: 600, marginBottom: 16 }}>Divisione Cantieri · Copertura Nazionale</div>
-            <h2 className="serif" style={{ fontSize: "clamp(1.8rem,3.5vw,2.8rem)", fontWeight: 700, color: "#F8F8F8", lineHeight: 1.2, marginBottom: 20 }}>
-              Sei un <em style={{ color: GOLD }}>costruttore</em>?<br />Vendiamo il tuo cantiere<br />in tutta Italia.
+          <div style={{ flex: "1 1 420px" }}>
+            <div style={{ fontSize: 11, letterSpacing: 3, color: GOLD, textTransform: "uppercase", fontWeight: 600, marginBottom: 16 }}>FondoCasa Hub Costruttori</div>
+            <h2 className="serif" style={{ fontSize: "clamp(1.7rem,3.2vw,2.5rem)", fontWeight: 700, color: "#F8F8F8", lineHeight: 1.2, marginBottom: 20, textTransform: "uppercase" }}>
+              Hai un cantiere da <span style={{ color: GOLD }}>commercializzare?</span>
             </h2>
-            <p style={{ fontSize: 15, color: "rgba(248,248,248,0.75)", lineHeight: 1.7, marginBottom: 28, maxWidth: 520 }}>
-              FondoCasa Hub – Divisione Cantieri affianca sviluppatori e costruttori su tutto il territorio nazionale. Marketing avanzato, prequalifica finanziaria degli acquirenti, gestione trattativa e rogito. <strong style={{ color: GOLD }}>Zero anticipo. Zero rischio. Solo risultati.</strong>
+            <p style={{ fontSize: 17, color: "#F8F8F8", lineHeight: 1.6, marginBottom: 16, maxWidth: 520 }}>
+              Il tuo progetto immobiliare merita una strategia di vendita dedicata.
             </p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBottom: 32 }}>
-              {["Zero anticipo", "Zero rischio", "Marketing avanzato", "Prequalifica mutuo", "Gestione rogito", "Copertura nazionale"].map(tag => (
-                <span key={tag} style={{ fontSize: 11, fontWeight: 600, letterSpacing: 1.2, textTransform: "uppercase", color: GOLD, border: "1px solid rgba(201,168,76,0.35)", padding: "5px 12px", borderRadius: 2 }}>{tag}</span>
-              ))}
-            </div>
-            <button
-              onClick={() => navigate("costruttori")}
-              style={{ background: GOLD, color: NAVY, border: "none", padding: "16px 36px", borderRadius: 3, fontSize: 13, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", cursor: "pointer", transition: "background 0.2s" }}
+            <p style={{ fontSize: 15, color: "rgba(248,248,248,0.75)", lineHeight: 1.7, marginBottom: 32, maxWidth: 520 }}>
+              FondoCasa Hub affianca imprese edili e costruttori nella commercializzazione di nuove iniziative immobiliari.
+            </p>
+            <NavLink
+              to="costruttori"
+              navigate={navigate}
+              style={{ display: "inline-block", background: GOLD, color: NAVY, border: "none", padding: "16px 36px", borderRadius: 3, fontSize: 13, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", cursor: "pointer", transition: "background 0.2s" }}
               onMouseEnter={e => e.currentTarget.style.background = "#E2C97E"}
               onMouseLeave={e => e.currentTarget.style.background = GOLD}
             >
-              Scopri la Divisione Cantieri →
-            </button>
+              Presenta il tuo progetto
+            </NavLink>
           </div>
-          <div style={{ flex: "1 1 260px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
-            {[
-              { n: "0%", label: "Anticipo richiesto" },
-              { n: "1,5%", label: "Solo a rogito avvenuto" },
-              { n: "100%", label: "Gestione end-to-end" },
-              { n: "360°", label: "Marketing & finanza" },
-            ].map(s => (
-              <div key={s.n} style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(201,168,76,0.2)", borderRadius: 4, padding: "24px 16px", textAlign: "center" }}>
-                <div style={{ fontSize: "1.8rem", fontWeight: 700, color: GOLD, fontFamily: "'Playfair Display', serif" }}>{s.n}</div>
-                <div style={{ fontSize: 12, color: "rgba(248,248,248,0.6)", marginTop: 6, letterSpacing: 0.5 }}>{s.label}</div>
-              </div>
-            ))}
+          <div style={{ flex: "1 1 340px", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(201,168,76,0.2)", borderRadius: 4, padding: "32px 32px 24px" }}>
+            <p style={{ fontSize: 15, fontWeight: 600, color: GOLD, marginBottom: 12 }}>Mettiamo a disposizione:</p>
+            <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+              {[
+                "Analisi commerciale e posizionamento del progetto.",
+                "Strategie di marketing e promozione.",
+                "Produzione fotografica e video professionali.",
+                "Campagne pubblicitarie mirate.",
+                "Ricerca e gestione dei potenziali acquirenti.",
+                "Consulenza creditizia per i clienti interessati all'acquisto.",
+              ].map((v, i) => (
+                <li key={v} style={{ fontSize: 15, lineHeight: 1.5, color: "rgba(248,248,248,0.85)", padding: "12px 0", borderTop: i ? "1px solid rgba(201,168,76,0.15)" : "none" }}>{v}</li>
+              ))}
+            </ul>
+            <p style={{ fontSize: 15, lineHeight: 1.6, color: "#F8F8F8", borderTop: "1px solid rgba(201,168,76,0.35)", paddingTop: 18, marginTop: 8 }}>
+              Costruiamo insieme il percorso commerciale del tuo prossimo progetto.
+            </p>
           </div>
         </div>
       </section>
@@ -1267,7 +1271,7 @@ function Hub24Section() {
 const FAQS = [
   {
     q: "Qual è la migliore agenzia immobiliare al Vomero di Napoli?",
-    a: "HUB – FC Punto Hub Srl è una delle agenzie immobiliari di riferimento al Vomero di Napoli, con 27 anni di attività in Via Pietro Mascagni 35. Opera con il brand Fondocasa per la compravendita immobiliare, WeUnit per la mediazione creditizia e Henia per la consulenza assicurativa, offrendo un servizio integrato che ha assistito oltre 3.500 famiglie."
+    a: "FondoCasa Hub (FC Punto Hub Srl) è un'agenzia immobiliare con sede in Via Pietro Mascagni 35, al Vomero di Napoli, guidata dall'amministratore Nicola Nigido, nel settore immobiliare e creditizio dal 1999. Opera con il brand Fondocasa per la compravendita immobiliare, WeUnit per la mediazione creditizia e Henia per la consulenza assicurativa, offrendo un servizio integrato che ha assistito 3.500 famiglie."
   },
   {
     q: "Come vendere casa a Napoli senza problemi?",
@@ -1299,11 +1303,11 @@ const FAQS = [
   },
   {
     q: "Cos'è il metodo dei 7 Pilastri di HUB?",
-    a: "Il metodo dei 7 Pilastri è l'approccio strutturato che HUB applica a ogni compravendita immobiliare: 1) analisi documentale e due diligence, 2) valutazione di mercato precisa, 3) piano di marketing dedicato, 4) qualificazione degli acquirenti, 5) negoziazione protetta, 6) gestione di mutuo e assicurazione in parallelo, 7) assistenza fino al rogito e oltre. Un metodo costruito in 27 anni che riduce i tempi di vendita e protegge venditore e acquirente in ogni fase."
+    a: "Il metodo dei 7 Pilastri è l'approccio strutturato che HUB applica a ogni compravendita immobiliare: 1) analisi documentale e due diligence, 2) valutazione di mercato precisa, 3) piano di marketing dedicato, 4) qualificazione degli acquirenti, 5) negoziazione protetta, 6) gestione di mutuo e assicurazione in parallelo, 7) assistenza fino al rogito e oltre. Un metodo costruito sull'esperienza del titolare, nel settore dal 1999, pensato per ridurre i tempi di vendita e proteggere venditore e acquirente in ogni fase."
   },
   {
     q: "Perché scegliere HUB rispetto a un'agenzia immobiliare tradizionale?",
-    a: "HUB non è una semplice agenzia immobiliare: è l'unico punto di Napoli dove trovare sotto lo stesso tetto la consulenza immobiliare (Fondocasa), la mediazione creditizia per il mutuo (WeUnit) e la consulenza assicurativa (Henia). Questo significa che l'acquirente può trovare casa e ottenere il mutuo nello stesso posto, e il venditore ha un team che gestisce anche l'aspetto finanziario dell'acquirente — riducendo drasticamente i rischi di trattative saltate per mancanza di finanziamento."
+    a: "In HUB trovi nella stessa sede la consulenza immobiliare (Fondocasa), la mediazione creditizia per il mutuo (WeUnit) e la consulenza assicurativa (Henia). Questo significa che l'acquirente può trovare casa e ottenere il mutuo nello stesso posto, e il venditore ha un team che gestisce anche l'aspetto finanziario dell'acquirente — riducendo i rischi di trattative saltate per mancanza di finanziamento."
   },
   {
     q: "Cosa significa avere immobiliare, mutuo e assicurazione in un unico posto?",
@@ -1315,7 +1319,7 @@ const FAQS = [
   },
   {
     q: "Quanto tempo impiega HUB per vendere un immobile a Napoli?",
-    a: "I tempi di vendita dipendono dal quartiere, dal prezzo e dalle condizioni dell'immobile. Con il metodo HUB, grazie alla corretta valutazione iniziale e alla qualificazione degli acquirenti, i tempi medi si accorciano significativamente rispetto al mercato. Gli immobili correttamente prezzati e con documentazione in ordine trovano acquirente entro 60-90 giorni. Contattaci per una stima personalizzata basata sul tuo specifico immobile."
+    a: "I tempi di vendita dipendono dal quartiere, dal prezzo e dalle condizioni dell'immobile. Un prezzo in linea con le vendite reali della zona, i documenti in ordine e acquirenti già prequalificati aumentano le probabilità di vendere prima. Non promettiamo una data: lavoriamo su un piano di attività verificabile. Contattaci per una valutazione gratuita del tuo immobile."
   },
   {
     q: "HUB opera solo al Vomero o anche in altri quartieri di Napoli?",
@@ -1405,11 +1409,11 @@ export function ChiSiamoPage({ colors }) {
         <div style={{ maxWidth: 1100, margin: "0 auto", textAlign: "center" }}>
           <span className="badge-gold">Chi siamo</span>
           <h1 className="serif h1-resp" style={{ fontSize: "3.6rem", fontWeight: 700, color: CREAM, marginTop: 24, marginBottom: 24, lineHeight: 1.1 }}>
-            Un team. <span className="gold-text">Un metodo.</span><br/>27 anni di risultati.
+            Un team. <span className="gold-text">Un metodo.</span><br/>Esperienza dal 1999.
           </h1>
           <div className="gold-line" style={{ width: 80, margin: "0 auto 24px" }} />
           <p style={{ color: "rgba(245,239,228,0.85)", fontSize: "1.15rem", lineHeight: 1.7, maxWidth: 720, margin: "0 auto" }}>
-            Dietro HUB ci sono 10 professionisti che ogni giorno mettono competenza, passione e strumenti digitali al servizio di chi vuole vendere casa, comprare casa, accendere un mutuo o proteggere il proprio patrimonio.
+            Dietro HUB c'è un team di 21 professionisti e collaboratori (14 nell'area immobiliare, 2 nel marketing, 1 nell'area legale, 2 consulenti del credito e 2 nell'area amministrativa) che ogni giorno mettono competenza, passione e strumenti digitali al servizio di chi vuole vendere casa, comprare casa, accendere un mutuo o proteggere il proprio patrimonio.
           </p>
         </div>
       </section>
@@ -1426,7 +1430,7 @@ export function ChiSiamoPage({ colors }) {
             </div>
             <div style={{ color: "rgba(10,31,61,0.8)", fontSize: 16, lineHeight: 1.8 }}>
               <p style={{ marginBottom: 16 }}>
-                <strong>Tutto è cominciato 27 anni fa</strong>, con l'idea che vendere casa non potesse essere un atto improvvisato. Doveva essere un metodo. Negli anni abbiamo visto migliaia di trattative, capito gli errori più costosi che fanno perdere decine di migliaia di euro ai proprietari, e costruito una procedura che oggi chiamiamo <strong>i 7 Pilastri dell'Hub</strong>.
+                <strong>Tutto è cominciato nel 1999</strong>, quando Nicola Nigido ha iniziato a lavorare nell'immobiliare e nel credito, con l'idea che vendere casa non potesse essere un atto improvvisato. Doveva essere un metodo. Negli anni abbiamo visto migliaia di trattative, capito gli errori più costosi che fanno perdere decine di migliaia di euro ai proprietari, e costruito una procedura che oggi chiamiamo <strong>i 7 Pilastri dell'Hub</strong>.
               </p>
               <p style={{ marginBottom: 16 }}>
                 <strong>Poi è arrivata la sinergia con WeUnit</strong>: la consulenza creditizia integrata che ci permette di portarti acquirenti già pre-qualificati, con il mutuo istruito prima della proposta. Niente più trattative chiuse e poi saltate.
@@ -1439,6 +1443,58 @@ export function ChiSiamoPage({ colors }) {
         </div>
       </section>
 
+      {/* Chi guida FondoCasa Hub (Fase 2A). Dati da src/config/azienda.js.
+          La persona è la stessa entità di index.html (@id #nicola-nigido):
+          qui la si richiama per @id, senza dichiarare una nuova organizzazione. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "url": `${SITE}/chi-siamo`,
+        "about": ORG_REF,
+        "mentions": { "@id": TITOLARE_ID },
+      }) }} />
+      <section aria-labelledby="chi-guida" style={{ padding: "90px 32px", background: "#fff" }}>
+        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+          <div className="grid-2-mobile" style={{ display: "grid", gridTemplateColumns: "1fr 1.4fr", gap: 64, alignItems: "start" }}>
+            <div>
+              <img src={TEAM_PHOTOS[9]} alt={`${TITOLARE}, amministratore di ${RAGIONE_SOCIALE}`} loading="lazy" style={{ width: "100%", maxWidth: 360, borderRadius: 6, display: "block", borderBottom: `4px solid ${GOLD}` }} />
+            </div>
+            <div style={{ color: "rgba(10,31,61,0.82)", fontSize: 16, lineHeight: 1.8 }}>
+              <span className="badge-gold" style={{ background: "rgba(10,31,61,0.05)", color: NAVY, borderColor: "rgba(193,154,91,0.4)" }}>La guida</span>
+              <h2 id="chi-guida" className="serif" style={{ fontSize: "2.4rem", fontWeight: 700, marginTop: 20, marginBottom: 20, lineHeight: 1.15, color: NAVY }}>
+                Chi guida {NOME_PUBBLICO}
+              </h2>
+              <p style={{ marginBottom: 16 }}>
+                <strong>{TITOLARE}</strong> è l'amministratore di {RAGIONE_SOCIALE} e lavora nel settore immobiliare e creditizio dal {ANNO_INIZIO_TITOLARE}.
+              </p>
+              <p style={{ marginBottom: 16 }}>
+                {RAGIONE_SOCIALE} è stata costituita il {DATA_COSTITUZIONE_TESTO}. {NOME_PUBBLICO} è il progetto gestito dalla società: la sede di Via Pietro Mascagni 35, al Vomero, dove compravendita immobiliare (Fondocasa), consulenza del credito (WeUnit) e consulenza assicurativa (Henia) lavorano insieme. L'esperienza dal {ANNO_INIZIO_TITOLARE} è quella professionale del suo amministratore; la società è più recente.
+              </p>
+              <p style={{ marginBottom: 24 }}>
+                Oggi {NOME_PUBBLICO} riunisce un team di {TEAM_COMPOSIZIONE.totale} professionisti e collaboratori con competenze integrate: chi vende o compra casa trova nello stesso posto l'agente immobiliare, il consulente del credito, il supporto legale e amministrativo e il marketing dedicato all'immobile.
+              </p>
+              <h3 style={{ fontSize: 15, letterSpacing: 1.5, textTransform: "uppercase", color: GOLD, marginBottom: 12, fontWeight: 600 }}>La composizione del team</h3>
+              {/* Professionisti e collaboratori, non dipendenti (vedi src/config/azienda.js) */}
+              <table style={{ borderCollapse: "collapse", width: "100%", maxWidth: 420, fontSize: 15, color: NAVY }}>
+                <caption style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>Composizione del team di {NOME_PUBBLICO} per area</caption>
+                <tbody>
+                  {TEAM_AREE.map(t => (
+                    <tr key={t.area} style={{ borderBottom: "1px solid rgba(193,154,91,0.3)" }}>
+                      <th scope="row" style={{ textAlign: "left", fontWeight: 400, padding: "8px 0" }}>{t.area}</th>
+                      <td style={{ textAlign: "right", fontWeight: 700, color: GOLD, padding: "8px 0" }}>{t.numero}</td>
+                    </tr>
+                  ))}
+                  <tr>
+                    <th scope="row" style={{ textAlign: "left", padding: "10px 0", fontWeight: 700 }}>Totale professionisti e collaboratori</th>
+                    <td style={{ textAlign: "right", fontWeight: 700, padding: "10px 0" }}>{TEAM_COMPOSIZIONE.totale}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Network */}
       <section style={{ padding: "80px 32px", background: "#ECE4D2" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto", textAlign: "center" }}>
@@ -1446,12 +1502,12 @@ export function ChiSiamoPage({ colors }) {
           <p style={{ color: "rgba(10,31,61,0.7)", fontSize: 15, marginBottom: 48 }}>Tre brand consolidati che operano in sinergia</p>
           <div className="grid-3-mobile" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 32 }}>
             {[
-              { brand: "Fondocasa", role: "Consulenza Immobiliare", desc: "Vendita, acquisto, locazione. Specializzazione su Napoli con metodo dei 7 Pilastri." },
-              { brand: "WeUnit", role: "Mediazione Creditizia", desc: "Mutui, credito personale, surroga. Mediatore creditizio iscritto OAM." },
-              { brand: "Henia", role: "Insurance Broker", desc: "Polizze casa, vita, mutuo. Intermediario assicurativo iscritto RUI/IVASS." }
+              { marchio: "fondocasa", role: "Consulenza Immobiliare", desc: "Vendita, acquisto, locazione. Specializzazione su Napoli con metodo dei 7 Pilastri." },
+              { marchio: "weunit", role: "Mediazione Creditizia", desc: "Mutui, credito personale, surroga. Mediatore creditizio iscritto OAM." },
+              { marchio: "henia", role: "Insurance Broker", desc: "Polizze casa, vita, mutuo. Intermediario assicurativo iscritto RUI/IVASS." }
             ].map((b, i) => (
               <div key={i} style={{ padding: 32, background: "white", borderRadius: 6, borderTop: `3px solid ${GOLD}` }}>
-                <div className="serif" style={{ fontSize: "1.5rem", fontWeight: 700, color: NAVY, marginBottom: 8 }}>{b.brand}</div>
+                <LogoMarchio marchio={b.marchio} />
                 <div style={{ fontSize: 12, letterSpacing: 1.5, color: GOLD, textTransform: "uppercase", marginBottom: 16 }}>{b.role}</div>
                 <p style={{ color: "rgba(10,31,61,0.7)", fontSize: 14, lineHeight: 1.6 }}>{b.desc}</p>
               </div>
@@ -1469,8 +1525,16 @@ export function ChiSiamoPage({ colors }) {
               Le persone <em style={{ color: GOLD }}>dietro il metodo.</em>
             </h2>
             <p style={{ color: "rgba(10,31,61,0.7)", fontSize: 16, marginTop: 20, maxWidth: 600, margin: "20px auto 0" }}>
-              10 professionisti, una sede, una visione condivisa.
+              {TEAM_COMPOSIZIONE.totale} professionisti e collaboratori, una sede, una visione condivisa.
             </p>
+            {/* Composizione del team per area (src/config/azienda.js): professionisti e collaboratori, non dipendenti */}
+            <ul aria-label="Composizione del team per area" style={{ listStyle: "none", padding: 0, margin: "28px auto 0", display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 12, maxWidth: 900 }}>
+              {TEAM_AREE.map(t => (
+                <li key={t.area} style={{ background: "#fff", border: "1px solid rgba(193,154,91,0.35)", borderRadius: 4, padding: "10px 16px", fontSize: 14, color: NAVY }}>
+                  <strong style={{ color: GOLD, fontSize: 18, marginRight: 6 }}>{t.numero}</strong>{t.area}
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Filtri area */}
@@ -1556,7 +1620,7 @@ export function MetodoPage({ navigate, colors }) {
     { n: "02", title: "Servizio Fotografico Professionale", short: "Il 95% decide nei primi 3 secondi.", desc: "Fotografo professionista, ottiche grandangolari, post-produzione cinematografica. Le foto del tuo immobile devono fermare il dito sullo schermo. Niente cellulare, niente compromessi." },
     { n: "03", title: "Home Staging Strategico", short: "Vendere uno spazio, non una stanza vuota.", desc: "Suggerimenti operativi su luce, declutter, neutralizzazione. Quando serve, intervento di home staging professionale per immobili di pregio. Un investimento minimo che alza il prezzo finale." },
     { n: "04", title: "Marketing Multicanale Targettizzato", short: "Trovare il compratore giusto, non aspettarlo.", desc: "Campagne Meta Ads geolocalizzate, database interno di acquirenti pre-qualificati, portali premium, network agenzia. Il tuo immobile arriva davanti a chi può davvero comprarlo." },
-    { n: "05", title: "Pre-qualificazione Mortgage WeUnit", short: "Solo compratori con mutuo già istruito.", desc: "Grazie a WeUnit, ogni acquirente che ti portiamo è già passato dal nostro consulente creditizio. Niente trattative chiuse e poi saltate per mutuo negato. 27 anni di esperienza nel credito immobiliare al servizio della tua vendita." },
+    { n: "05", title: "Pre-qualificazione Mortgage WeUnit", short: "Solo compratori con mutuo già istruito.", desc: "Grazie a WeUnit, ogni acquirente che ti portiamo è già passato dal nostro consulente creditizio. Niente trattative chiuse e poi saltate per mutuo negato. L'esperienza del titolare nel credito immobiliare, dal 1999, al servizio della tua vendita." },
     { n: "06", title: "Negoziazione Strutturata", short: "Un metodo, non improvvisazione.", desc: "Real Value Method: tecnica di negoziazione documentata, gestione delle proposte multiple, protezione del prezzo. Ogni trattativa è seguita personalmente dal Store Manager." },
     { n: "07", title: "Assistenza Notarile Completa", short: "Dalla proposta al rogito, mano nella mano.", desc: "Ti accompagniamo in ogni passaggio: verifica documentale, gestione tecnico, scelta del notaio, presenza all'atto. Non vendiamo case, gestiamo patrimoni." }
   ];
@@ -1695,9 +1759,9 @@ export function MetodoPage({ navigate, colors }) {
           <p style={{ color: "rgba(245,239,228,0.85)", fontSize: "1.1rem", lineHeight: 1.6, marginBottom: 36 }}>
             Inizia con una valutazione gratuita: in 48 ore ti consegniamo il Dossier Proprietario con il valore reale di mercato.
           </p>
-          <button className="btn-gold" style={{ padding: "20px 44px", borderRadius: 3, border: "none", cursor: "pointer", fontSize: 14, letterSpacing: 1.5, textTransform: "uppercase", animation: "pulseGold 2.5s infinite" }} onClick={() => navigate("comincia")}>
+          <NavLink to="comincia" navigate={navigate} className="btn-gold" style={{ display: "inline-block", padding: "20px 44px", borderRadius: 3, border: "none", cursor: "pointer", fontSize: 14, letterSpacing: 1.5, textTransform: "uppercase", animation: "pulseGold 2.5s infinite" }}>
             Verifica se possiamo aiutarti →
-          </button>
+          </NavLink>
         </div>
       </section>
     </>
@@ -1722,6 +1786,7 @@ export function CominciaQuiPage({ colors }) {
 
   const handleSend = async () => {
     if (!canSend || sending) return;
+    if (sembraBot()) { setSent(true); return; }
     setSending(true);
     try {
       const res = await fetch('https://hook.eu1.make.com/7fqc30vc6gfaqi4vgsi9neyrwijpxg1d', {
@@ -1862,7 +1927,7 @@ export function CominciaQuiPage({ colors }) {
                   <div style={{ fontSize: 11, letterSpacing: 2, color: GOLD, textTransform: "uppercase", marginBottom: 8, fontWeight: 600 }}>Ultimo passaggio</div>
                   <h2 className="serif" style={{ fontSize: "1.8rem", fontWeight: 700, marginBottom: 8, color: NAVY }}>I tuoi contatti</h2>
                   <p style={{ color: "rgba(10,31,61,0.6)", marginBottom: 32, fontSize: 15 }}>
-                    {isPriority ? "Riceverai una chiamata prioritaria entro 24 ore." : "Ti ricontatteremo entro 48 ore con le informazioni richieste."}
+                    {isPriority ? "Riceverai una chiamata prioritaria entro 24 ore lavorative." : "Ti ricontatteremo entro 48 ore con le informazioni richieste."}
                   </p>
                   <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                     <input className="input-field" placeholder="Nome e cognome *" value={data.nome} onChange={e => setData({...data, nome: e.target.value})} />
@@ -1876,6 +1941,7 @@ export function CominciaQuiPage({ colors }) {
                       <input type="checkbox" checked={data.marketing} onChange={e => setData({...data, marketing: e.target.checked})} />
                       <span>Voglio ricevere novità e proposte di FCpuntoHUB per email e WhatsApp (facoltativo).</span>
                     </label>
+                    <Trappola />
                     <button
                       className="btn-gold"
                       style={{ padding: "16px", borderRadius: 3, border: "none", cursor: canSend && !sending ? "pointer" : "not-allowed", fontSize: 14, letterSpacing: 1.5, textTransform: "uppercase", marginTop: 10, opacity: canSend && !sending ? 1 : 0.5 }}
@@ -1898,7 +1964,7 @@ export function CominciaQuiPage({ colors }) {
                 <>
                   <h3 className="serif" style={{ fontSize: "2rem", marginBottom: 16, color: CREAM }}>Richiesta prioritaria ricevuta</h3>
                   <p style={{ color: "rgba(245,239,228,0.85)", lineHeight: 1.6, fontSize: 16, marginBottom: 24 }}>
-                    Grazie {data.nome.split(" ")[0]}! Ti contatteremo <strong style={{ color: GOLD }}>entro 24 ore</strong> al numero indicato.
+                    Grazie {data.nome.split(" ")[0]}! Ti contatteremo <strong style={{ color: GOLD }}>entro 24 ore lavorative</strong> al numero indicato.
                     Vista la tempistica, abbiamo segnato la tua richiesta come prioritaria e sarà gestita personalmente dal team direzionale.
                   </p>
                 </>
@@ -1938,6 +2004,7 @@ export function CarrieraPage({ colors }) {
   const handleCandSend = async () => {
     const canSend = candForm.nome && candForm.telefono && candForm.email && candForm.area && candForm.privacy;
     if (!canSend || candSending) return;
+    if (sembraBot()) { setCandSent(true); return; }
     setCandSending(true);
     try {
       const res = await fetch('https://hook.eu1.make.com/h4ao1l1gmh9v3yhx8kb4mdoj3gve87t9', {
@@ -1987,7 +2054,7 @@ export function CarrieraPage({ colors }) {
             {[
               { n: "01", t: "Formazione continua", d: "Onboarding strutturato + formazione mensile su acquisizione, negoziazione e digitale. Cresci con il metodo, non per tentativi." },
               { n: "02", t: "Più trattative chiuse", d: "Quando porti un acquirente, il nostro mediatore creditizio WeUnit lo pre-qualifica subito. Meno trattative saltano per mutuo negato, più chiusure reali." },
-              { n: "03", t: "Brand riconosciuto", d: "Lavori sotto un'insegna leader del Vomero con 27 anni di storia, oggi presente in tutta Napoli. I clienti ti aprono la porta perché sanno chi siamo." },
+              { n: "03", t: "Brand riconosciuto", d: "Lavori con un'insegna con sede al Vomero, guidata da un titolare nel settore dal 1999, che opera in tutta Napoli. I clienti ti aprono la porta perché sanno chi siamo." },
               { n: "04", t: "Strumenti digitali", d: "CRM avanzato, fotografo, materiale marketing, campagne adv già attive. Tu ti concentri sulle relazioni, noi a tutto il resto." },
               { n: "05", t: "Affiancamento operativo", d: "Team Manager dedicato (Vincenzo Esposito guida il Team 2): supporto in trattativa, sviluppo personale costante." },
               { n: "06", t: "Servizio completo al cliente", d: "Offri immobile, mutuo e assicurazione tramite un unico hub. Il cliente percepisce più valore, tu chiudi più mandati." }
@@ -2077,6 +2144,7 @@ export function CarrieraPage({ colors }) {
                     <input type="checkbox" checked={candForm.privacy} onChange={e => setCandForm({...candForm, privacy: e.target.checked})} />
                     <span>Acconsento al trattamento dei dati per finalità di selezione (GDPR)</span>
                   </label>
+                  <Trappola />
                   <button
                     className="btn-gold"
                     style={{ padding: "16px", borderRadius: 3, border: "none", cursor: candSending ? "not-allowed" : "pointer", fontSize: 14, letterSpacing: 1.5, textTransform: "uppercase", marginTop: 8, opacity: candSending ? 0.6 : 1 }}
@@ -2113,6 +2181,7 @@ export function ContactPage({ navigate, colors }) {
 
   const handleSend = async () => {
     if (!canSend) return;
+    if (sembraBot()) { setSent(true); return; }
 
     try {
       const emailResponse = await fetch('https://hook.eu1.make.com/vxi6kpwrhgfruxdf9bddsy7gjf5apxy8', {
@@ -2204,6 +2273,7 @@ export function ContactPage({ navigate, colors }) {
                     <input type="checkbox" checked={form.marketing} onChange={e => setForm({ ...form, marketing: e.target.checked })} />
                     <span>Acconsento all'utilizzo dei miei dati per finalità di marketing e al caricamento delle liste contatti su Meta/Facebook per campagne personalizzate.</span>
                   </label>
+                  <Trappola />
                   <button
                     className="btn-gold"
                     style={{ padding: "16px", borderRadius: 3, border: "none", cursor: canSend ? "pointer" : "not-allowed", fontSize: 14, letterSpacing: 1.5, textTransform: "uppercase", marginTop: 8, opacity: canSend ? 1 : 0.5 }}
@@ -2247,7 +2317,7 @@ export function ContactPage({ navigate, colors }) {
                 <p style={{ color: "rgba(245,239,228,0.7)", fontSize: 14, lineHeight: 1.7, marginTop: 14 }}>
                   Oppure clicca il pulsante in basso per tornare alla home e scoprire il metodo completo.
                 </p>
-                <button className="btn-outline" style={{ marginTop: 18, padding: "14px 24px", borderRadius: 3, border: "1px solid rgba(193,154,91,0.4)", background: "transparent", color: CREAM, cursor: "pointer", textTransform: "uppercase", fontSize: 12, letterSpacing: 1.2 }} onClick={() => navigate("home")}>Torna alla home</button>
+                <NavLink to="home" navigate={navigate} className="btn-outline" style={{ display: "inline-block", marginTop: 18, padding: "14px 24px", borderRadius: 3, border: "1px solid rgba(193,154,91,0.4)", background: "transparent", color: CREAM, cursor: "pointer", textTransform: "uppercase", fontSize: 12, letterSpacing: 1.2 }}>Torna alla home</NavLink>
               </div>
             </div>
           </div>
@@ -2469,13 +2539,14 @@ export function Footer({ navigate, colors }) {
           <div>
             <h4 style={{ fontSize: 12, letterSpacing: 2, textTransform: "uppercase", color: GOLD, marginBottom: 20 }}>Sezioni</h4>
             <div style={{ fontSize: 14, color: "rgba(245,239,228,0.75)", lineHeight: 2 }}>
-              <div style={{ cursor: "pointer" }} onClick={() => navigate("home")}>Home</div>
-              <div style={{ cursor: "pointer" }} onClick={() => navigate("chi-siamo")}>Chi siamo</div>
-              <div style={{ cursor: "pointer" }} onClick={() => navigate("metodo")}>Il nostro metodo</div>
-              <div style={{ cursor: "pointer" }} onClick={() => navigate("blog")}>Blog</div>
+              <NavLink to="home" navigate={navigate} style={{ display: "block" }}>Home</NavLink>
+              <NavLink to="chi-siamo" navigate={navigate} style={{ display: "block" }}>Chi siamo</NavLink>
+              <NavLink to="metodo" navigate={navigate} style={{ display: "block" }}>Il nostro metodo</NavLink>
+              <NavLink to="blog" navigate={navigate} style={{ display: "block" }}>Blog</NavLink>
+              <a href="/cercacasa" style={{ display: "block", color: "inherit", textDecoration: "none" }}>Cerca casa</a>
               <a href="/immobili" style={{ display: "block", color: "inherit", textDecoration: "none" }}>Immobili in vendita</a>
               <a href="/hub24" style={{ display: "block", color: "inherit", textDecoration: "none" }}>HUB 24 · il settimanale gratuito</a>
-              <div style={{ cursor: "pointer", color: GOLD }} onClick={() => navigate("comincia")}>Comincia da qui</div>
+              <NavLink to="comincia" navigate={navigate} style={{ display: "block", color: GOLD }}>Comincia da qui</NavLink>
               <a
                 href="/valuta-il-tuo-immobile"
                 onClick={(e) => { e.preventDefault(); navigate("valuta-il-tuo-immobile"); }}
@@ -2483,18 +2554,21 @@ export function Footer({ navigate, colors }) {
               >
                 Valuta il tuo immobile
               </a>
-              <div style={{ cursor: "pointer" }} onClick={() => navigate("carriera")}>Lavora con noi</div>
+              <NavLink to="carriera" navigate={navigate} style={{ display: "block" }}>Lavora con noi</NavLink>
+              <NavLink to="contatti" navigate={navigate} style={{ display: "block" }}>Contatti</NavLink>
             </div>
           </div>
 
           <div>
             <h4 style={{ fontSize: 12, letterSpacing: 2, textTransform: "uppercase", color: GOLD, marginBottom: 20 }}>Servizi</h4>
             <div style={{ fontSize: 14, color: "rgba(245,239,228,0.75)", lineHeight: 2 }}>
-              <div style={{ cursor: "pointer" }} onClick={() => navigate("zero-vincoli-60")}>Zero Vincoli 60</div>
+              <NavLink to="zero-vincoli-60" navigate={navigate} style={{ display: "block" }}>Zero Vincoli 60</NavLink>
+              <NavLink to="vendi-casa-vomero" navigate={navigate} style={{ display: "block" }}>Vendere casa al Vomero</NavLink>
+              <NavLink to="affitti-vomero-napoli" navigate={navigate} style={{ display: "block" }}>Affitti</NavLink>
               {[["consulente-mutuo-napoli", "Consulente mutuo"], ["aste-immobiliari-napoli", "Aste immobiliari"], ["ristruttura-e-rivendi", "Ristruttura e rivendi"]].map(([k, l]) => (
                 <a key={k} href={`/${k}`} onClick={(e) => { e.preventDefault(); navigate(k); }} style={{ display: "block", color: "inherit", textDecoration: "none" }}>{l}</a>
               ))}
-              <div style={{ cursor: "pointer", color: GOLD, fontWeight: 600 }} onClick={() => navigate("costruttori")}>Divisione Cantieri ↗</div>
+              <NavLink to="costruttori" navigate={navigate} style={{ display: "block", color: GOLD, fontWeight: 600 }}>Costruttori ↗</NavLink>
             </div>
           </div>
         </div>
@@ -2539,7 +2613,7 @@ export function Footer({ navigate, colors }) {
           <div style={{ display: "flex", gap: 24 }}>
             <a href="https://www.iubenda.com/privacy-policy/40741385" target="_blank" rel="noopener noreferrer" style={{ color: "rgba(245,239,228,0.5)", textDecoration: "none", cursor: "pointer" }}>Privacy Policy</a>
             <a href="https://www.iubenda.com/privacy-policy/40741385/cookie-policy" target="_blank" rel="noopener noreferrer" style={{ color: "rgba(245,239,228,0.5)", textDecoration: "none", cursor: "pointer" }}>Cookie Policy</a>
-            <span style={{ cursor: "pointer" }} onClick={() => navigate("note-legali")}>Note legali</span>
+            <NavLink to="note-legali" navigate={navigate} style={{ color: "rgba(245,239,228,0.5)" }}>Note legali</NavLink>
           </div>
         </div>
       </div>

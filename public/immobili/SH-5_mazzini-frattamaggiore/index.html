@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="assets/font/font.css">
 <link rel="stylesheet" href="assets/vendor/leaflet.min.css">
 <link rel="stylesheet" href="assets/sito.css">
+<script>var _iub=window._iub=window._iub||[];_iub.csConfiguration=Object.assign(_iub.csConfiguration||{},{hasEmailMarketing:false,floatingPreferencesButtonDisplay:false,useUIModule:false,banner:{listPurposes:false,position:"bottom",fontSizeBody:"12px"}});</script>
 <script type="text/javascript" src="https://embeds.iubenda.com/widgets/be5222a0-c9b4-4227-9bfc-f8251d8daaa6.js"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','wait_for_update':500});</script>
@@ -31,24 +32,46 @@ gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_pers
 
 <header class="barra">
   <a class="logo" href="#" aria-label="FCpuntoHUB, torna su"><img src="assets/hub-logo.png" alt="HUB · immobiliare, creditizio, assicurativo"></a>
-  <a class="barra-cta" href="#contatto">Chiedi una visita</a>
 </header>
 
-<div class="avanza" aria-hidden="true"><i></i></div>
-<button type="button" class="continua" aria-label="Scorri per tutte le specifiche"><span class="t1">Scorri per tutte le specifiche</span><span class="t2">Continua: ecco le specifiche</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7l6 6 6-6"/><path d="M6 13l6 6 6-6"/></svg></button>
-
 <section class="apertura" aria-label="Via Mazzini 9, Frattamaggiore · 220.000 €">
-  <img class="apertura-foto" src="img/foto/01-palazzo-facciata-DSC_0004.webp" alt="Il palazzo giallo di via Mazzini 9 a Frattamaggiore visto dalla strada, con i balconi e il terrazzo">
-  <video class="apertura-volo" src="video/volo.mp4" poster="img/foto/01-palazzo-facciata-DSC_0004.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <div class="apertura-media">
+    <img class="apertura-foto" src="img/foto/01-palazzo-facciata-DSC_0004.webp" alt="Il palazzo giallo di via Mazzini 9 a Frattamaggiore visto dalla strada, con i balconi e il terrazzo">
+    <video class="apertura-volo" src="video/volo.mp4" poster="img/foto/01-palazzo-facciata-DSC_0004.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <span class="cartellino sim">Simulazione AI</span>
+  </div>
   <div class="apertura-testo">
     <span class="etichetta">Frattamaggiore · Provincia di Napoli</span>
     <h1>Primo piano, <em>balcone tutto intorno.</em></h1>
-    <p>Via Mazzini 9. Solo l&#x27;appartamento a 220.000 €, oppure tutto il palazzo: tre modi di comprarlo.</p>
-    <nav class="indice-apertura" aria-label="Cosa trovi in questa pagina"><span>Più giù</span><a href="#breve">In breve</a><a href="#galleria">Le foto</a><a href="#prima-dopo">Prima e dopo</a><a href="#zona">Dove</a><a href="#video">Video</a><a href="#contatto">Contatti</a></nav>
+    <p class="prezzo"><b>220.000 €</b><span>solo l&#x27;appartamento</span></p>
+    <ul class="chiave"><li>100 m² + 20 m² di balconi</li><li>2 camere</li><li>1° piano</li></ul>
+    <p class="frase">Via Mazzini 9. Oppure tutto il palazzo: tre modi di comprarlo.</p>
+    <nav class="indice-apertura" aria-label="Cosa trovi in questa pagina"><span>Più giù</span><a href="#contatto">Contatti</a><a href="#breve">In breve</a><a href="#galleria">Le foto</a><a href="#prima-dopo">Prima e dopo</a><a href="#zona">Dove</a><a href="#video">Video</a></nav>
   </div>
 </section>
 
 <main>
+
+<section id="contatto" class="sezione contatto-breve">
+  <span class="etichetta">Visita o informazioni</span>
+  <h2>Vuoi vederla <em>dal vivo?</em></h2>
+  <p class="intro">Lasciaci nome e telefono: ti scriviamo su WhatsApp per fissare la visita o mandarti i dettagli dei due appartamenti e della palazzina.</p>
+  <form id="modulo" name="immobile-sh-5" method="post" action="https://n8n.sensoriaspace.com/webhook/lead-immobili">
+    <input type="hidden" name="codice" value="SH-5"><input type="hidden" name="immobile" value="SH-5_mazzini-frattamaggiore"><input type="hidden" name="titolo_pagina" value="Via Mazzini 9, Frattamaggiore · 220.000 €"><input type="hidden" name="stato" value="disponibile"><input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term">
+    <p class="trappola" aria-hidden="true"><label>Non compilare <input name="indirizzo-web" tabindex="-1" autocomplete="off"></label></p>
+    <div class="campi">
+      <label>Nome<input name="nome" autocomplete="name" required></label>
+      <label>Telefono (WhatsApp)<input name="telefono" type="tel" inputmode="tel" autocomplete="tel" required></label>
+    </div>
+    <fieldset class="scelte"><legend>Entro quando vuoi comprare?</legend>
+      <label><input type="radio" name="quando" value="subito" required>Entro 3 mesi</label><label><input type="radio" name="quando" value="6mesi">Entro 6 mesi</label><label><input type="radio" name="quando" value="guardo">Sto solo guardando</label>
+    </fieldset>
+    <label class="consenso"><input type="checkbox" name="privacy" value="letta" required><span>Ho letto l'<a href="/privacy" target="_blank" rel="noopener">informativa privacy</a> e chiedo di essere ricontattato da FCpuntoHUB per questo immobile.</span></label>
+    <button class="bottone" type="submit">Prenota la visita</button>
+    <p class="esito" role="status" aria-live="polite"></p>
+  </form>
+  <p class="altre-strade">Preferisci parlarne subito? <a href="tel:+3908118653202">Chiama 081 18653202</a> · <a data-wa target="_blank" rel="noopener">Scrivici su WhatsApp</a></p>
+</section>
 
 <section id="breve" class="sezione">
   <span class="etichetta">L&#x27;appartamento in breve</span>
@@ -144,56 +167,18 @@ gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_pers
   <video class="reel" src="video/reel.mp4" poster="img/reel-poster.webp" controls playsinline preload="none"></video>
 </section>
 
-<section id="contatto" class="sezione">
-  <span class="etichetta">Visita o informazioni</span>
-  <h2>Vuoi vederla <em>dal vivo?</em></h2>
-  <p class="intro">Lasciaci nome e telefono: ti scriviamo su WhatsApp per fissare una visita o mandarti tutte le informazioni. Per i due appartamenti e la palazzina intera ti diamo tutti i dettagli. Prezzi richiesti dal venditore.</p>
-  <a class="bottone whatsapp" data-wa target="_blank" rel="noopener">Scrivici su WhatsApp</a>
-  <p class="oppure">oppure compila il modulo</p>
-  <form id="modulo" name="immobile-sh-5" method="post" action="https://n8n.sensoriaspace.com/webhook/lead-immobili">
-    <input type="hidden" name="codice" value="SH-5"><input type="hidden" name="immobile" value="SH-5_mazzini-frattamaggiore"><input type="hidden" name="titolo_pagina" value="Via Mazzini 9, Frattamaggiore · 220.000 €"><input type="hidden" name="stato" value="disponibile"><input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term">
-    <p class="trappola" aria-hidden="true"><label>Non compilare <input name="indirizzo-web" tabindex="-1" autocomplete="off"></label></p>
-    <div class="campi">
-      <label>Nome e cognome<input name="nome" autocomplete="name" required></label>
-      <label>Telefono (WhatsApp)<input name="telefono" type="tel" autocomplete="tel" required></label>
-      <label>Email (facoltativa)<input name="email" type="email" autocomplete="email"></label>
-    </div>
-    <fieldset class="scelte"><legend>Ti interessa…</legend>
-      <label><input type="radio" name="interesse" value="appartamento" required>Solo l&#x27;appartamento</label><label><input type="radio" name="interesse" value="palazzo">I due appartamenti</label><label><input type="radio" name="interesse" value="locale">L&#x27;intera palazzina con i locali</label>
-    </fieldset>
-    <fieldset class="scelte"><legend>Cosa preferisci?</legend>
-      <label><input type="radio" name="cosa" value="visita">Una visita</label><label><input type="radio" name="cosa" value="informazioni">Prima le informazioni</label>
-    </fieldset>
-    <fieldset class="scelte"><legend>Entro quando vuoi comprare?</legend>
-      <label><input type="radio" name="quando" value="subito" required>Entro 3 mesi</label><label><input type="radio" name="quando" value="6mesi">Entro 6 mesi</label><label><input type="radio" name="quando" value="guardo">Sto solo guardando</label>
-    </fieldset>
-    <fieldset class="scelte"><legend>Devi anche vendere un immobile?</legend>
-      <label><input type="radio" name="vendere" value="no" required>No</label><label><input type="radio" name="vendere" value="si">Sì</label>
-    </fieldset>
-    <fieldset class="scelte" id="entro" hidden><legend>Entro quanto devi vendere?</legend>
-      <label><input type="radio" name="entro_vendita" value="3mesi">Entro 3 mesi</label><label><input type="radio" name="entro_vendita" value="6mesi">Entro 6 mesi</label><label><input type="radio" name="entro_vendita" value="12mesi">Entro un anno</label><label><input type="radio" name="entro_vendita" value="nonso">Non lo so ancora</label>
-    </fieldset>
-    <fieldset class="scelte"><legend>Ti serve un mutuo?</legend>
-      <label><input type="radio" name="mutuo" value="no" required>No</label><label><input type="radio" name="mutuo" value="approvato">Sì, già approvato</label><label><input type="radio" name="mutuo" value="da-fare">Sì, da richiedere</label>
-    </fieldset>
-    <label class="consenso"><input type="checkbox" name="privacy" value="letta" required><span>Ho letto l'<a href="/privacy" target="_blank" rel="noopener">informativa privacy</a> e chiedo di essere ricontattato da FCpuntoHUB per questo immobile.</span></label>
-    <button class="bottone" type="submit">Prenota la visita</button>
-    <p class="esito" role="status" aria-live="polite"></p>
-  </form>
-</section>
-
 </main>
 
 <footer class="piede">
   <img class="logo-piede" src="assets/hub-logo.png" alt="HUB · immobiliare, creditizio, assicurativo">
   <p class="agente"><b>FCpuntoHUB</b> · WhatsApp <a data-wa target="_blank" rel="noopener">+39 081 18653202</a></p>
-  <p><b>FC PUNTO HUB SRL</b> · Sede legale Via del Commercio 11/13, 17038 Villanova d&#x27;Albenga (SV) · Sede operativa Via Pietro Mascagni 35, 80128 Napoli · P.IVA 01924140096 · PEC fcpuntohub@pec.it · <a href="/privacy">Privacy</a> · <a href="/cookie">Cookie</a></p>
+  <p><b>FC PUNTO HUB SRL</b> · Sede legale Via del Commercio 11/13, 17038 Villanova d&#x27;Albenga (SV) · Sede operativa Via Pietro Mascagni 35, 80128 Napoli · P.IVA 01924140096 · PEC fcpuntohub@pec.it · <a href="/privacy">Privacy</a> · <a href="/cookie">Cookie</a> · <a href="#" class="iubenda-cs-preferences-link">Preferenze cookie</a></p>
   <p>Via Mazzini 9, Frattamaggiore (NA) · Appartamento al 1° piano 220.000 € · Classe energetica G.</p>
   <p class="piccolo">Le foto sono del 28 ottobre 2026, corrette solo nella luce e nei colori; l&#x27;insegna e i cartelli dell&#x27;attività al piano terra sono oscurati. Il volo del drone è generato con l&#x27;intelligenza artificiale da Google Earth e dalle foto del palazzo (immagine indicativa). Le immagini segnate «Simulazione» sono create o elaborate con l&#x27;intelligenza artificiale a partire da foto reali e da Google Earth: sono indicative e non vincolanti. I dati sono forniti dal venditore e vanno verificati in trattativa. Mappa © OpenStreetMap contributors.</p>
   <img class="partner" src="assets/partner.png" alt="Fondocasa · WeUnit · Henia">
 </footer>
 
-<a class="wa-fisso" data-wa target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg></a>
+<a class="fisso" href="#contatto" hidden>Chiedi una visita</a>
 
 <dialog id="lente" aria-label="Foto ingrandita"><img alt=""><button class="chiudi" aria-label="Chiudi">×</button></dialog>
 

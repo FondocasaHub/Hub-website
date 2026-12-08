@@ -29,6 +29,14 @@
   if (continua) continua.addEventListener('click', () => scrollBy({ top: innerHeight * .8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
   addEventListener('scroll', segna, { passive: true }); addEventListener('resize', segna); segna();
 
+  /* ---------- l'unico bottone fisso: «Prenota la visita», solo quando il modulo è già passato (sopra lo schermo) ---------- */
+  const fisso = $('.fisso'), modulo0 = $('#modulo');
+  if (fisso && modulo0 && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([v]) => {
+      fisso.hidden = v.isIntersecting || v.boundingClientRect.top > 0 || modulo0.classList.contains('inviato');
+    }).observe(modulo0);
+  }
+
   /* ---------- apertura sul telefono: il volo parte solo se si vede ---------- */
   const volo = $('.apertura-volo');
   if (volo && getComputedStyle(volo).display !== 'none' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -145,7 +153,7 @@
     // «Entro quanto devi vendere?» compare (ed è obbligatoria) solo se deve anche vendere
     const entro = $('#entro');
     modulo.addEventListener('change', e => {
-      if (e.target.name !== 'vendere') return;
+      if (e.target.name !== 'vendere' || !entro) return;
       entro.hidden = e.target.value !== 'si';
       $('input', entro).required = !entro.hidden;
       if (entro.hidden) $$('input', entro).forEach(i => { i.checked = false; });
@@ -187,6 +195,7 @@
         const r = await fetch(M.webhook, { method: 'POST', mode: 'cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(v).toString() });
         if (!r.ok) throw new Error(r.status);
         modulo.classList.add('inviato');
+        if (fisso) fisso.hidden = true;
         esito.textContent = M.messaggio_ok;
         // misurazione sul sito FC (dove ci sono Tag Manager e Google Ads): evento «lead_immobile» sul dataLayer, generate_lead e, se Jgio ha creato
         // la conversione «lead immobili» in Google Ads, la conversione (D.tracciamento.ads_conversione). Mai nome o telefono. Altrove sono no-op.

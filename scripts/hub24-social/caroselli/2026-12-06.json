@@ -1,0 +1,23 @@
+{
+  "numero": 7,
+  "slide": [
+    {"tipo": "gancio", "kicker": "HUB 24 · Numero 7",
+     "titolo": "Rogito, prezzi del <b>Vomero</b>, mutui: <b>3 numeri</b> da sapere ora",
+     "sub": "Dall'ultimo numero, per chi a Napoli vende, compra o cerca un mutuo."},
+    {"tipo": "dato", "etichetta": "Rogiti · correttivo fiscale", "numero": "50–100%",
+     "titolo": "La sanzione per chi nasconde parte del prezzo",
+     "testo": "Chi vende con l'imposta sostitutiva sulla plusvalenza e scrive nell'atto meno dell'incassato paga una sanzione sull'imposta evasa. Esempio: 30.000 € dichiarati in meno, imposta evasa <b>7.800 €</b>, sanzione fino a <b>7.800 €</b> in più.",
+     "nota": "Decreto correttivo approvato in via definitiva dal Consiglio dei ministri il 3/12/2026, non ancora in Gazzetta Ufficiale al 9/12. Esempio di Money.it (6/12/2026), imposta al 26%."},
+    {"tipo": "dato", "etichetta": "Vomero · prezzi di vendita reali", "numero": "4.360 €/mq",
+     "titolo": "Il valore centrale delle case vendute",
+     "testo": "Per 80 mq circa <b>349.000 €</b>. Strada per strada: via Luca Giordano <b>5.000 €/mq</b>, piazza Vanvitelli <b>4.480 €/mq</b>, via Cilea <b>4.200 €/mq</b>.",
+     "nota": "Elaborazione FC Punto Hub su 40 compravendite gen 2025–set 2026, rilevate con euromq il 3/12/2026. È un campione: valori indicativi, non una promessa di prezzo."},
+    {"tipo": "dato", "etichetta": "Mutuo 100.000 € · 30 anni", "numero": "2,81%",
+     "titolo": "Il fisso per i giovani resta sotto il 3%",
+     "testo": "Rata di circa <b>411 €</b> al mese. Il <b>17 dicembre</b> la BCE potrebbe alzare i tassi dal 2,50% al <b>2,75%</b>: chi ha il variabile valuti per tempo una surroga.",
+     "nota": "MutuiOnline, rilevazione dell'8/12/2026: Intesa Sanpaolo offerta giovani, Tan 2,81%, Taeg 2,99%, casa da 200.000 €. Rialzo BCE atteso dai mercati, non ancora deciso. Condizioni da verificare con la banca."},
+    {"tipo": "chiusura", "kicker": "Gratis · ogni domenica alle 8",
+     "titolo": "Tutti i numeri della settimana su HUB 24",
+     "sub": "Fisco, mutui, affitti e prezzi di Napoli in 5 minuti."}
+  ]
+}

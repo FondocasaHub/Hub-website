@@ -59,7 +59,9 @@ export default function TelefonoInternazionale({
       setNazionale(riconosciuto.nazionale);
       invia(riconosciuto.iso, riconosciuto.nazionale);
     } else {
-      const pulito = testo.replace(/[^\d\s]/g, "");
+      // Il "+" iniziale resta finché il prefisso non è completo (chi scrive "+39" un tasto alla volta).
+      const piu = testo.trimStart().startsWith("+") ? "+" : "";
+      const pulito = piu + testo.replace(/[^\d\s]/g, "").trimStart();
       setNazionale(pulito);
       invia(iso, pulito);
     }

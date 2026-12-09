@@ -4,6 +4,71 @@ import NavLink from '../components/NavLink';
 
 export const ARTICLES = [
   {
+    slug: "prezzo-reale-rogito-sanzioni-plusvalenza-napoli",
+    title: "Prezzo nel rogito più basso del reale: dal 2027 sanzioni fino al 100% per chi vende casa a Napoli",
+    excerpt: "Chi dichiara nel rogito meno di quanto incassa e paga la plusvalenza al 26% rischia dal 2027 sanzioni fino al 100%. Cosa cambia a Napoli e un esempio.",
+    date: "2026-12-09",
+    publishedAt: "2026-12-09T08:30:00+01:00",
+    category: "Fisco & Casa",
+    readTime: "5 min",
+    image: "https://www.fondocasahub.com/images/blog/prezzo-reale-rogito-sanzioni-plusvalenza-napoli.jpg",
+    imageAlt: "Copertina: prezzo nel rogito, sanzioni fino al 100% a chi lo dichiara più basso",
+    keywords: "prezzo rogito, prezzo dichiarato atto di vendita, sanzioni prezzo rogito 2027, plusvalenza vendita casa, imposta sostitutiva 26% plusvalenza, decreto correttivo riforma fiscale, vendere casa entro 5 anni, prezzo-valore, vendere casa Napoli, vendere casa Vomero",
+    luoghi: [
+      "Napoli",
+      "Vomero"
+    ],
+    content: "<p><strong>In breve:</strong> il 3 dicembre 2026 il Consiglio dei ministri ha approvato in via definitiva il decreto correttivo della riforma fiscale. Chi vende casa entro cinque anni dall'acquisto, sceglie l'imposta sostitutiva del 26% sulla plusvalenza e scrive nel rogito un prezzo più basso di quello incassato rischierà una sanzione dal 50% al 100% dell'imposta evasa, oltre all'imposta stessa. Secondo Money.it la regola vale dal 1° gennaio 2027, ma il decreto deve ancora uscire in Gazzetta Ufficiale.</p>\n<h2>Cosa cambia con il decreto correttivo approvato il 3 dicembre?</h2>\n<p>Il decreto di coordinamento e correzione della delega fiscale aggiunge un nuovo articolo, il 29-bis, al testo unico delle sanzioni tributarie. Finora la sanzione dal 50% al 100% per il prezzo nascosto colpiva soprattutto l'acquirente che usa il prezzo-valore, cioè registro e imposte ipocatastali calcolati sul valore catastale. Con il correttivo lo stesso meccanismo arriva anche dal lato di chi vende: se il venditore paga l'imposta sostitutiva sulla plusvalenza tramite il notaio e dichiara nell'atto un corrispettivo inferiore, anche solo in parte, la sanzione si calcola sulla differenza tra l'imposta dovuta e quella versata.</p>\n<p>Il testo non ha ancora numero né data: li avrà con la pubblicazione in Gazzetta Ufficiale. Per le vendite già firmate restano le regole in vigore al momento dell'atto, perché una sanzione più severa non è retroattiva.</p>\n<h2>Chi paga la plusvalenza quando vende casa?</h2>\n<p>La plusvalenza è la differenza tra il prezzo di vendita e il costo d'acquisto, aumentato delle spese documentate come imposte, notaio e lavori che hanno aumentato il valore della casa. È tassata solo in alcuni casi:</p>\n<ul>\n<li>quando si vende entro cinque anni dall'acquisto o dalla costruzione;</li>\n<li>quando sulla casa sono stati fatti lavori con il Superbonus conclusi da meno di dieci anni.</li>\n</ul>\n<p>Non si paga sulle case ricevute in eredità né su quelle che sono state abitazione principale del venditore o dei familiari per la maggior parte del periodo di possesso. Chi deve pagare può sommare la plusvalenza al reddito Irpef oppure chiedere al notaio, al rogito, l'imposta sostitutiva del 26%, che il notaio trattiene e versa all'Erario. La nuova sanzione riguarda proprio quest'ultima scelta.</p>\n<h2>Quanto costa dichiarare un prezzo più basso? Un esempio al Vomero</h2>\n<p>Prendiamo un appartamento di 80 metri quadri al Vomero, comprato nel 2023 a 300.000 euro più 25.000 euro di imposte e notaio, e rivenduto nel 2027 a 350.000 euro, una cifra in linea con il valore centrale di 4.360 euro al metro quadro che abbiamo rilevato nel quartiere.</p>\n<ul>\n<li>Con il prezzo reale la plusvalenza è di 25.000 euro e l'imposta sostitutiva di 6.500 euro.</li>\n<li>Se nell'atto si scrivono 330.000 euro, la plusvalenza dichiarata scende a 5.000 euro e l'imposta a 1.300 euro: il \"risparmio\" è di 5.200 euro.</li>\n<li>Se l'Agenzia delle Entrate lo scopre, il venditore deve versare i 5.200 euro di imposta più una sanzione da 2.600 a 5.200 euro, oltre agli interessi: fino a 10.400 euro in tutto.</li>\n</ul>\n<p>Scoprirlo non è difficile. Nel rogito le parti dichiarano come è stato pagato il prezzo, con assegni e bonifici indicati uno per uno, e i dati dell'eventuale agenzia con il compenso pagato. Una dichiarazione incompleta o falsa costa già oggi da 500 a 10.000 euro di sanzione, secondo la guida dell'Agenzia delle Entrate, e fa decadere il prezzo-valore per chi compra.</p>\n<h2>Cosa significa per chi vende e compra casa a Napoli?</h2>\n<p>A Napoli il mercato è vivo: nel secondo trimestre 2026, secondo l'Osservatorio dell'Agenzia delle Entrate, le compravendite di abitazioni sono cresciute del 4,2% sull'anno, il dato migliore tra le grandi città, contro il +0,1% nazionale. Con prezzi al Vomero sopra i 4.000 euro al metro quadro, anche una piccola differenza tra prezzo vero e prezzo scritto vale migliaia di euro di imposta.</p>\n<ul>\n<li><strong>Chi vende</strong> entro cinque anni deve mettere in conto la plusvalenza fin dalla scelta del prezzo e farsi calcolare prima l'imposta netta, con tutte le spese deducibili.</li>\n<li><strong>Chi compra</strong> non ha alcun vantaggio da un prezzo ridotto: perde il prezzo-valore, paga imposte e sanzioni sulla differenza e, se rivende entro cinque anni, parte da un costo d'acquisto più basso e paga più plusvalenza.</li>\n<li><strong>Chi chiede un mutuo</strong> ottiene un finanziamento commisurato al prezzo dichiarato e alla perizia: una parte non dichiarata va pagata tutta in contanti, che oltre i limiti di legge non si possono usare.</li>\n</ul>\n<h2>Come vendere casa in regola senza pagare più del dovuto?</h2>\n<p>Il modo più semplice per pagare meno è usare bene le regole: conservare fatture e ricevute delle spese che riducono la plusvalenza, verificare se la casa è stata abitazione principale per la maggior parte del tempo e confrontare imposta sostitutiva e tassazione Irpef. Se vuoi sapere quanto vale oggi la tua casa e quanto ti resta in tasca dopo tasse e spese, parti da una <a href=\"/valuta-il-tuo-immobile\">valutazione gratuita dell'immobile</a> e leggi la nostra guida su <a href=\"/blog/tasse-costi-vendita-casa-napoli-2026\">tasse e costi della vendita a Napoli</a>.</p>\n<p>Per una consulenza gratuita sulla tua vendita o sul tuo acquisto puoi passare nella nostra <a href=\"/agenzia-immobiliare-vomero-napoli\">agenzia immobiliare al Vomero</a>, in via Pietro Mascagni 35. E se vuoi ricevere ogni domenica le novità su fisco, tassi e prezzi della casa a Napoli, iscriviti gratis a <a href=\"/hub24\">HUB 24</a>, il settimanale dell'Hub.</p>",
+    faq: [
+      {
+        "q": "Cosa rischia chi scrive nel rogito un prezzo più basso di quello reale?",
+        "a": "Con il decreto correttivo approvato il 3 dicembre 2026, chi vende pagando l'imposta sostitutiva del 26% sulla plusvalenza e occulta parte del prezzo rischia una sanzione dal 50% al 100% della differenza tra imposta dovuta e versata, oltre all'imposta evasa e agli interessi."
+      },
+      {
+        "q": "Da quando si applica la nuova sanzione sul prezzo nel rogito?",
+        "a": "Secondo Money.it le nuove sanzioni si applicano dal 1° gennaio 2027. Il decreto però deve ancora essere pubblicato in Gazzetta Ufficiale e non vale per le vendite già concluse."
+      },
+      {
+        "q": "Quando si paga la plusvalenza sulla vendita di una casa?",
+        "a": "Quando si vende entro cinque anni dall'acquisto o, per le case con lavori Superbonus, entro dieci anni dalla fine dei lavori. Non si paga sulle case ereditate né su quelle usate come abitazione principale per la maggior parte del periodo di possesso."
+      },
+      {
+        "q": "Come si calcola l'imposta sostitutiva sulla plusvalenza?",
+        "a": "Si sottrae dal prezzo di vendita il costo d'acquisto aumentato delle spese documentate, come imposte, notaio e lavori, e si applica il 26% alla differenza. L'imposta va chiesta al notaio al momento del rogito, che la trattiene e la versa."
+      },
+      {
+        "q": "Chi compra casa rischia qualcosa se il prezzo nell'atto è più basso?",
+        "a": "Sì. Chi compra con il prezzo-valore perde l'agevolazione e paga le imposte sul prezzo reale con una sanzione dal 50% al 100% della differenza; una dichiarazione falsa sui pagamenti costa inoltre da 500 a 10.000 euro."
+      }
+    ],
+    fonti: [
+      {
+        "titolo": "ANCE – Consiglio dei Ministri n. 201 del 3 dicembre 2026",
+        "url": "https://ance.it/2026/12/consiglio-dei-ministri-n-201-del-3-dicembre-2026/"
+      },
+      {
+        "titolo": "Money.it – Riforma fiscale, ok definitivo al correttivo: sanzioni su plusvalenze immobiliari e forfettari",
+        "url": "https://www.money.it/riforma-fiscale-decreto-correttivo-nuove-sanzioni-su-plusvalenze-immobiliari-e-forfettari"
+      },
+      {
+        "titolo": "Fiscal Focus – Riforma fiscale, approvato in via definitiva il decreto correttivo dei Testi unici",
+        "url": "https://www.fiscal-focus.it/quotidiano/il-quotidiano/articoli-fisco/riforma-fiscale-approvato-in-via-definitiva-il-decreto-correttivo-dei-testi-unici,3,190978"
+      },
+      {
+        "titolo": "Notaio Online – Plusvalenza sulla vendita della casa prima di 5 anni (agg. 24/09/2026)",
+        "url": "https://notaionline.it/guida/plusvalenza-vendita-casa-prima-5-anni/"
+      },
+      {
+        "titolo": "Agenzia delle Entrate – Guida L'acquisto della casa: le imposte e le agevolazioni",
+        "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/3949367/Guida_acquisto__Casa_imposte_e_agevolazioni.pdf/2acccb92-af1e-e9ed-1cb8-754a3b8c5a1e"
+      },
+      {
+        "titolo": "LavoriPubblici.it – Mercato immobiliare 2026: dati OMI del II trimestre",
+        "url": "https://www.lavoripubblici.it/news/mercato-immobiliare-2026-compravendite-mutui-locazioni-38699"
+      }
+    ],
+  },
+  {
     slug: "mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli",
     title: "Mutuo fisso o variabile prima del rialzo BCE di dicembre: cosa conviene a Napoli",
     excerpt: "La BCE verso il rialzo al 2,75% il 17 dicembre: quanto sale la rata del variabile, quanto costa il fisso e cosa conviene a chi compra casa a Napoli.",

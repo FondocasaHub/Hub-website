@@ -185,6 +185,13 @@ const PAGE_META = {
     canonical: 'https://www.fondocasahub.com/blog/mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli',
     image: 'https://www.fondocasahub.com/images/blog/mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli.jpg',
     imageAlt: 'Copertina: mutuo fisso o variabile prima del rialzo BCE di dicembre 2026, cosa conviene a Napoli'
+  },
+  'blog-prezzo-reale-rogito-sanzioni-plusvalenza-napoli': {
+    title: 'Prezzo nel rogito: sanzioni fino al 100% dal 2027',
+    desc: 'Chi dichiara nel rogito meno di quanto incassa e paga la plusvalenza al 26% rischia dal 2027 sanzioni fino al 100%. Cosa cambia a Napoli e un esempio.',
+    canonical: 'https://www.fondocasahub.com/blog/prezzo-reale-rogito-sanzioni-plusvalenza-napoli',
+    image: 'https://www.fondocasahub.com/images/blog/prezzo-reale-rogito-sanzioni-plusvalenza-napoli.jpg',
+    imageAlt: 'Copertina: prezzo nel rogito, sanzioni fino al 100% a chi lo dichiara più basso'
   }
 };
 

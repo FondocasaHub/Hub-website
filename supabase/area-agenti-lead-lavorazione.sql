@@ -97,10 +97,11 @@ declare
   ident text := lower(coalesce(nullif(trim(p_email), ''), regexp_replace(coalesce(p_telefono, ''), '[^\d+]', '', 'g')));
   chiave text := case when ident <> '' then encode(digest(p_canale || ':' || ident, 'sha256'), 'hex') end;
   d jsonb := coalesce(p_dettagli, '{}'::jsonb);
-  v_nome text := nullif(trim(coalesce(d->>'nome_solo', d->>'nome', '')), '');
+  v_nome text := coalesce(nullif(trim(d->>'nome_solo'), ''), nullif(trim(d->>'nome'), ''));
   v_cognome text := nullif(trim(coalesce(d->>'cognome', '')), '');
-  v_zona text := nullif(trim(coalesce(d->>'zona', d->>'quartiere', d->>'zone', d->>'indirizzo_immobile', d->>'indirizzo', '')), '');
-  v_msg text := nullif(trim(coalesce(d->>'messaggio', d->>'note', '')), '');
+  v_zona text := coalesce(nullif(trim(d->>'zona'), ''), nullif(trim(d->>'quartiere'), ''), nullif(trim(d->>'zone'), ''),
+                          nullif(trim(d->>'indirizzo_immobile'), ''), nullif(trim(d->>'indirizzo'), ''));
+  v_msg text := coalesce(nullif(trim(d->>'messaggio'), ''), nullif(trim(d->>'note'), ''));
   scelto uuid; r numeric; q numeric; v_lead bigint;
 begin
   if v_cognome is not null and (v_nome is null or position(lower(v_cognome) in lower(v_nome)) = 0) then

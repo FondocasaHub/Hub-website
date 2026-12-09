@@ -4,12 +4,13 @@
 --   listing (Vendo casa, valutazioni, Zero Vincoli 60) → agenti new, junior, senior e lo store manager, in base al rating
 --   buyer   (Cerca casa)                               → i buyer agent (oggi uno per team), in base al rating
 --   mutuo                                              → sempre la stessa persona (oggi Angela Chiocca)
---   ogni lead arriva per conoscenza allo store manager (lo aggiunge lo scenario Make).
+--   ogni lead arriva in copia allo store, na.vomero@fondocasa.it (lo aggiunge lo scenario Make).
 --
 -- «In base al rating» = quote: nel mese ognuno riceve una parte dei lead proporzionale al suo rating del MESE PRECEDENTE
 -- (stesso calcolo della classifica dell'Area Agenti). Ogni lead va a chi è più indietro rispetto alla sua quota.
 -- Chi non ha rating (nessun dato nel mese) conta come RATING_MINIMO, così riceve comunque qualche lead.
 -- Lo stesso lead (stessa email o telefono, stesso canale) entro 30 giorni torna alla stessa persona e non conta due volte.
+-- Le prove (p_fonte con «prova») si calcolano ma non si registrano.
 --
 -- La chiama Make con la connessione Supabase (chiave di servizio, protetta nella connessione): POST /rest/v1/rpc/assegna_lead.
 
@@ -143,9 +144,11 @@ create policy lead_assegnazioni_lettura on public.lead_assegnazioni for select t
   using (public.vedo_produttivita(user_id));
 
 -- 4) Sceglie la persona per un lead e lo registra.
-create or replace function public.assegna_lead(p_canale text, p_fonte text default null,
-                                               p_email text default null, p_telefono text default null)
-returns table (user_id uuid, nome text, email text, team text, rating numeric, quota numeric, gia_assegnato boolean)
+-- email_invio = dove mandare l'avviso: la mail @fondocasa.it della persona, altrimenti la casella dello store.
+drop function if exists public.assegna_lead(text, text, text, text);
+create function public.assegna_lead(p_canale text, p_fonte text default null,
+                                    p_email text default null, p_telefono text default null)
+returns table (user_id uuid, nome text, email text, email_invio text, team text, rating numeric, quota numeric, gia_assegnato boolean)
 language plpgsql volatile security definer set search_path = public, extensions as $$
 declare
   c public.lead_canali;
@@ -168,7 +171,7 @@ begin
     where a.canale = p_canale and a.chiave_lead = chiave and a.creato_il > now() - interval '30 days'
     order by a.id desc limit 1;
     if scelto is not null then
-      return query select p.id, p.nome, p.email, p.team, r, q, true from public.profiles p where p.id = scelto;
+      return query select p.id, p.nome, p.email, case when p.email ilike '%@fondocasa.it' then lower(p.email) else 'na.vomero@fondocasa.it' end, p.team, r, q, true from public.profiles p where p.id = scelto;
       return;
     end if;
   end if;
@@ -199,10 +202,13 @@ begin
     if scelto is null then raise exception 'Nessun partecipante attivo per il canale %', p_canale; end if;
   end if;
 
-  insert into public.lead_assegnazioni (canale, fonte, user_id, rating, quota, chiave_lead)
-  values (p_canale, left(p_fonte, 60), scelto, r, q, chiave);
+  -- Le prove (fonte con «prova») si calcolano ma non si registrano: non spostano le quote.
+  if coalesce(p_fonte, '') not ilike '%prova%' then
+    insert into public.lead_assegnazioni (canale, fonte, user_id, rating, quota, chiave_lead)
+    values (p_canale, left(p_fonte, 60), scelto, r, q, chiave);
+  end if;
 
-  return query select p.id, p.nome, p.email, p.team, r, q, false from public.profiles p where p.id = scelto;
+  return query select p.id, p.nome, p.email, case when p.email ilike '%@fondocasa.it' then lower(p.email) else 'na.vomero@fondocasa.it' end, p.team, r, q, false from public.profiles p where p.id = scelto;
 end $$;
 revoke execute on function public.assegna_lead(text, text, text, text) from public, anon, authenticated;
 grant execute on function public.assegna_lead(text, text, text, text) to service_role;

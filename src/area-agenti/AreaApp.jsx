@@ -14,6 +14,7 @@ import { ElencoInserimenti, SchedaInserimento } from "./Inserimenti.jsx";
 import { ElencoValutazioni, SchedaValutazione } from "./Valutazioni.jsx";
 import Utility from "./Utility.jsx";
 import { ElencoIncarichiRicerca, SchedaIncaricoRicerca } from "./IncarichiRicerca.jsx";
+import { ElencoLead, SchedaLead } from "./Lead.jsx";
 import RevisionePrezzo from "./RevisionePrezzo.jsx";
 import { ElencoImmobili, SchedaImmobile, PaginaReport } from "./Immobili.jsx";
 import Chirone from "./Chirone.jsx";
@@ -130,6 +131,7 @@ export default function AreaApp() {
   const isAdmin = profilo.ruolo === "admin";
   const isManager = isAdmin || profilo.ruolo === "manager";
   const vedeUtility = profilo.ruolo !== "staff";
+  const vedeLead = ["agente", "manager", "admin", "credito"].includes(profilo.ruolo);
   const gestoreMarketing = isManager || (profilo.ruolo === "staff" && profilo.reparto === "marketing");
   const crm = strumenti.filter((s) => s.categoria === "crm");
   const produttivita = strumenti.filter((s) => s.categoria === "produttivita");
@@ -162,6 +164,7 @@ export default function AreaApp() {
     case "utility": contenuto = vedeUtility ? <Utility profilo={profilo} /> : <NonAutorizzato vai={vai} />; break;
     case "valutazioni": contenuto = <ElencoValutazioni profilo={profilo} vai={vai} />; break;
     case "revisione-prezzo": contenuto = <RevisionePrezzo profilo={profilo} vai={vai} />; break;
+    case "lead": contenuto = vedeLead ? <ElencoLead profilo={profilo} vai={vai} /> : <NonAutorizzato vai={vai} />; break;
     case "incarichi-ricerca": contenuto = <ElencoIncarichiRicerca profilo={profilo} vai={vai} />; break;
     case "immobili": contenuto = vedeUtility ? <ElencoImmobili profilo={profilo} vai={vai} /> : <NonAutorizzato vai={vai} />; break;
     case "compensi": contenuto = <ElencoReport profilo={profilo} vai={vai} />; break;
@@ -172,6 +175,7 @@ export default function AreaApp() {
       if (vedeUtility && /^immobili\/\d+\/report$/.test(pagina)) { contenuto = <PaginaReport id={pagina.split("/")[1]} vai={vai} />; break; }
       if (/^inserimenti\/\d+$/.test(pagina)) { contenuto = isManager ? <SchedaInserimento id={pagina.split("/")[1]} profilo={profilo} vai={vai} /> : <NonAutorizzato vai={vai} />; break; }
       if (/^valutazioni\/\d+$/.test(pagina)) { contenuto = <SchedaValutazione id={pagina.split("/")[1]} profilo={profilo} vai={vai} />; break; }
+      if (/^lead\/\d+$/.test(pagina)) { contenuto = vedeLead ? <SchedaLead id={pagina.split("/")[1]} profilo={profilo} vai={vai} /> : <NonAutorizzato vai={vai} />; break; }
       if (/^incarichi-ricerca\/\d+$/.test(pagina)) { contenuto = <SchedaIncaricoRicerca id={pagina.split("/")[1]} profilo={profilo} vai={vai} />; break; }
       if (/^compensi\/\d+$/.test(pagina)) { contenuto = <DettaglioReport id={pagina.split("/")[1]} profilo={profilo} vai={vai} />; break; }
       if (/^copioni\/[a-z0-9][a-z0-9-]{1,80}$/.test(pagina)) { contenuto = <SchedaCopione id={pagina.split("/")[1]} profilo={profilo} vai={vai} />; break; }

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import TelefonoInternazionale from "./components/TelefonoInternazionale";
 import { Helmet } from 'react-helmet-async';
 import { trackFormSubmit } from './utils/trackingEvents';
 import { Trappola, sembraBot } from './utils/antispam';
@@ -709,16 +710,11 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
 
               <div style={{ marginTop: 20 }}>
                 <label style={labelStyle}>Telefono *</label>
-                <input
-                  type="tel"
+                <TelefonoInternazionale
                   name="telefono"
-                  inputMode="tel"
-                  pattern="^\+?3?9?[ ]?3\d{2}[ ]?\d{6,7}$"
-                  title="Inserisci un numero di cellulare italiano, es. 333 1234567 oppure +39 333 1234567"
                   value={formData.telefono}
                   onChange={handleChange}
-                  placeholder="+39 333 000 0000"
-                  required
+                  placeholder="333 000 0000"
                   style={inputStyle}
                   onFocus={e => e.target.style.borderColor = GOLD}
                   onBlur={e => e.target.style.borderColor = '#d0c8bb'}

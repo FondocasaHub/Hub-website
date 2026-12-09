@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import TelefonoInternazionale from "../components/TelefonoInternazionale";
 import { Helmet } from "react-helmet-async";
 import { Trappola, sembraBot } from "../utils/antispam";
 import { ORG_REF } from '../config/azienda';
@@ -159,7 +160,7 @@ export default function ValutaIlTuoImmobile() {
 
   const set = (key) => (value) => setForm((f) => ({ ...f, [key]: value }));
 
-  const phoneValid = /^\+?3?9?[ ]?3\d{2}[ ]?\d{6,7}$/.test(form.telefono.trim());
+  const phoneValid = /^\+\d{7,15}$/.test(form.telefono); // E.164 da TelefonoInternazionale
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim());
 
   const stepValid = [
@@ -394,7 +395,7 @@ export default function ValutaIlTuoImmobile() {
                   </div>
                   <div className="v-field">
                     <label>Telefono *</label>
-                    <input type="tel" inputMode="tel" value={form.telefono} onChange={(e) => set("telefono")(e.target.value)} placeholder="+39 333 000 0000" />
+                    <TelefonoInternazionale value={form.telefono} onChange={(e) => set("telefono")(e.target.value)} placeholder="333 000 0000" />
                   </div>
                   <div className="v-field">
                     <label>Email *</label>

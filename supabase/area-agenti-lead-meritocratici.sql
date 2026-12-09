@@ -120,7 +120,7 @@ create policy lead_canali_admin on public.lead_canali for all to authenticated
   using (public.mio_ruolo() = 'admin') with check (public.mio_ruolo() = 'admin');
 
 insert into public.lead_canali (canale, modo, livelli, fisso_user, note) values
-  ('listing', 'rating', array['new','junior','senior','store_manager'], null, 'Vendo casa, valutazioni, Zero Vincoli 60'),
+  ('listing', 'rating', array['new','junior','senior','team_manager','store_manager'], null, 'Vendo casa, valutazioni, Zero Vincoli 60'),
   ('buyer',   'rating', array['buyer'], null, 'Cerca casa: i buyer agent dei due team'),
   ('mutuo',   'fisso',  null, (select id from public.profiles where nome = 'Angela Chiocca' and attivo limit 1), 'Tutti i lead del mutuo')
 on conflict (canale) do nothing;

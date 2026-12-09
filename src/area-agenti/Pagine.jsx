@@ -4,6 +4,7 @@ import { BoxComunicazioni } from "./Comunicazioni.jsx";
 import { BoxAccordo } from "./Accordi.jsx";
 import { quantiCopioniDaFare } from "./Copioni.jsx";
 import { quantiPromemoriaRecensione } from "./RichiesteRecensione.jsx";
+import { quantiLeadDaFare } from "./Lead.jsx";
 import { PIANO_INSERIMENTO, AGENDA, GIORNI, ROUTINE_LISTING, OBIETTIVI_LISTING } from "./contenuti";
 
 const NOMI_RUOLO = { admin: "Admin", manager: "Manager", agente: "Agente", credito: "Consulente del credito", staff: "Staff" };
@@ -51,6 +52,9 @@ export function Home({ profilo, vai, isManager, vedeUtility }) {
   useEffect(() => { quantiCopioniDaFare().then(setDaLeggere); }, []);
   const [promemoria, setPromemoria] = useState(0);
   useEffect(() => { quantiPromemoriaRecensione(profilo.id).then(setPromemoria); }, [profilo.id]);
+  const [leadDaFare, setLeadDaFare] = useState(0);
+  const vedeLead = ["agente", "manager", "admin", "credito"].includes(profilo.ruolo);
+  useEffect(() => { if (vedeLead) quantiLeadDaFare().then(setLeadDaFare); }, [vedeLead]);
 
   const riquadri = [
     { id: "documenti", titolo: "Documenti", testo: "Modulistica, procedure e materiali del tuo ruolo", icona: "documenti" },
@@ -72,6 +76,7 @@ export function Home({ profilo, vai, isManager, vedeUtility }) {
     testo: ["admin", "manager"].includes(profilo.ruolo) ? "One to One di fine mese, presenze a riunioni ed eventi, recensioni e rating agenti" : "Prenota il One to One, compila la verifica mensile e guarda il tuo rating",
     icona: "onetoone" });
   if (["agente", "manager", "admin", "credito"].includes(profilo.ruolo)) {
+    riquadri.unshift({ id: "lead", titolo: ["admin", "manager"].includes(profilo.ruolo) ? "Lead assegnati" : "I miei lead", testo: "Lead del sito assegnati in base al rating: chiamato, appuntamento, valutazione, incarico, follow up o KO", icona: "richieste" });
     riquadri.unshift({ id: "giornata", titolo: "La mia giornata", testo: "Contatore contatti, piano del giorno e obiettivi personali di produttività", icona: "produttivita" });
   }
   riquadri.unshift({ id: "app", titolo: "App Chirone", testo: "Diario di oggi e Chiedi a Chirone dal telefono: installala sulla schermata Home", icona: "produttivita" });
@@ -92,7 +97,7 @@ export function Home({ profilo, vai, isManager, vedeUtility }) {
         {riquadri.map((r) => (
           <button key={r.id} className="aa-riquadro" onClick={() => vai(r.id === "social" && daLeggere > 0 ? "copioni" : r.id)}>
             <span className="aa-riquadro-icona"><Icona nome={r.icona} /></span>
-            <strong>{r.titolo}{r.id === "social" && daLeggere > 0 && <em className="cp-bollino">{daLeggere} da leggere</em>}{r.id === "richieste-recensione" && promemoria > 0 && <em className="cp-bollino">{promemoria} da ricordare</em>}</strong>
+            <strong>{r.titolo}{r.id === "social" && daLeggere > 0 && <em className="cp-bollino">{daLeggere} da leggere</em>}{r.id === "richieste-recensione" && promemoria > 0 && <em className="cp-bollino">{promemoria} da ricordare</em>}{r.id === "lead" && leadDaFare > 0 && <em className="cp-bollino">{leadDaFare} da fare</em>}</strong>
             <span>{r.testo}</span>
           </button>
         ))}

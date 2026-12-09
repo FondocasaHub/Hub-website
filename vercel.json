@@ -64,6 +64,10 @@
       "destination": "/hub24/prezzi-case-vomero.html"
     },
     {
+      "source": "/hub24/prezzi-case-arenella",
+      "destination": "/hub24/prezzi-case-arenella.html"
+    },
+    {
       "source": "/vendo",
       "destination": "/vendo/index.html"
     },

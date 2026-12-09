@@ -206,6 +206,7 @@ export default function QuartiereLandingPage({
   priceTable = [],
   priceTableTitle,
   priceTableNote,
+  priceTableHeaders = ["Valore ricorrente", "Punta massima"],
   whyUsTitle,
   whyUsPoints = [],
   faq = [],
@@ -406,8 +407,7 @@ export default function QuartiereLandingPage({
               <thead>
                 <tr>
                   <th scope="col">Strada</th>
-                  <th scope="col">Valore ricorrente</th>
-                  <th scope="col">Punta massima</th>
+                  {priceTableHeaders.map((h) => <th scope="col" key={h}>{h}</th>)}
                 </tr>
               </thead>
               <tbody>

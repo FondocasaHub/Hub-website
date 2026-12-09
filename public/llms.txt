@@ -38,6 +38,7 @@ Ragione sociale: FC Punto Hub Srl, P.IVA 01924140096.
 ## Prezzi delle case per quartiere
 
 - [Prezzi delle case al Vomero](https://www.fondocasahub.com/hub24/prezzi-case-vomero): prezzi di vendita reali in tre strade del Vomero e nei palazzi vicini, su 40 compravendite di appartamenti da gennaio 2025 a settembre 2026 (elaborazione FondoCasa Hub su dati euromq rilevati il 3 dicembre 2026). Valore centrale 4.360 €/mq; piazza Vanvitelli 4.480, via Luca Giordano 5.000, via Cilea 4.200. Con quotazioni OMI e numero di vendite per zona. È un campione, non una promessa di prezzo.
+- [Prezzi delle case all'Arenella](https://www.fondocasahub.com/hub24/prezzi-case-arenella): prezzi di vendita reali in tre strade dell'Arenella e nei palazzi entro circa 100 metri, su 35 compravendite di appartamenti da gennaio 2025 a settembre 2026 (elaborazione FondoCasa Hub su dati euromq rilevati il 3 dicembre 2026). Valore centrale 3.330 €/mq; via Piscicelli 3.340, via San Giacomo dei Capri 3.380, via Domenico Fontana 3.280. È un campione, non una promessa di prezzo.
 
 ## Chi siamo
 

@@ -212,3 +212,22 @@ begin
 end $$;
 revoke execute on function public.assegna_lead(text, text, text, text) from public, anon, authenticated;
 grant execute on function public.assegna_lead(text, text, text, text) to service_role;
+
+-- ---------------------------------------------------------------------------
+-- 9/12/2026 – Partecipanti automatici (migrazione assegna_lead_partecipanti_automatici)
+-- A ogni lead la funzione rilegge l'Area Agenti:
+--   * entra chi ha profilo attivo, account non cancellato né bloccato e mail @fondocasa.it
+--     (lo store manager anche senza: la sua mail va allo store);
+--   * un agente appena registrato senza livello conta come «new»;
+--   * chi viene disattivato o bloccato esce subito, anche dai doppioni dei 30 giorni;
+--   * se il destinatario fisso (mutui) non è più attivo, la funzione dà errore e
+--     Make manda il lead allo store come «DA ASSEGNARE».
+-- Il corpo completo è quello applicato in Supabase; qui la funzione di controllo:
+create or replace function public.lead_partecipante_valido(p public.profiles)
+returns boolean language sql stable security definer set search_path = public, auth as $$
+  select p.attivo
+     and (p.email ilike '%@fondocasa.it' or p.livello = 'store_manager')
+     and exists (select 1 from auth.users u where u.id = p.id and u.deleted_at is null
+                 and (u.banned_until is null or u.banned_until < now()));
+$$;
+revoke all on function public.lead_partecipante_valido(public.profiles) from public, anon, authenticated;

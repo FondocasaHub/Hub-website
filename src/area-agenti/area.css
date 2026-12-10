@@ -852,3 +852,4 @@ th.la-num { text-align: right; }
 .la-testa .aa-h2 { margin: 0; }
 .la-testa select { padding: 7px 10px; border: 1px solid var(--linea); border-radius: 8px; background: #fff; }
 .la .la-riquadri { margin-bottom: 8px; }
+.aa-riquadro .aa-riquadro-numeri { color: var(--navy); font-weight: 600; }

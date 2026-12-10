@@ -112,8 +112,10 @@ Deno.serve(async (req) => {
     const esiti: unknown[] = [];
     for (const i of invii) {
       try {
-        await mandaEmail(prova ? [CONOSCENZA] : i.a, `${prova ? "[PROVA] " : ""}${i.oggetto}`,
+        const invia = () => mandaEmail(prova ? [CONOSCENZA] : i.a, `${prova ? "[PROVA] " : ""}${i.oggetto}`,
           i.html(prova ? `<strong>PROVA</strong>: nell'invio vero questa email andrebbe a ${esc(i.a.join(", "))}.` : ""));
+        // Brevo a volte risponde "454 Temporary authentication failure": secondo tentativo dopo 5 secondi.
+        await invia().catch(async () => { await new Promise((ok) => setTimeout(ok, 5000)); await invia(); });
         esiti.push({ a: i.a, ok: true });
       } catch (e) {
         const errore = String((e as Error)?.message ?? e).slice(0, 300);

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { supabase } from "./supabase";
+import { RiepilogoPersonale } from "./LeadAssegnati.jsx";
 
 // I miei lead — richiesta di Nicola del 9/12/2026.
 // I lead del sito assegnati in automatico (assegna_lead) diventano schede di lavoro:
@@ -81,13 +82,15 @@ export function ElencoLead({ profilo, vai }) {
       <button className="aa-link" onClick={() => vai("")}>← Home</button>
       <div className="aa-intestazione">
         <p className="aa-occhiello">Lead dal sito</p>
-        <h1 className="aa-titolo">{vedeAltri ? "Lead assegnati" : "I miei lead"}</h1>
+        <h1 className="aa-titolo">{vedeAltri ? "Lead del team" : "I miei lead"}</h1>
         <p className="aa-sottotitolo">
           I lead del sito assegnati in automatico in base al rating. Chiama il cliente appena arriva il lead
           e segna ogni passo: chiamato, appuntamento, valutazione consegnata, incarico, follow up o KO.
           {vedeAltri && " Vedi i lead del tuo team" + (profilo.ruolo === "admin" ? " e di tutto lo store." : ".")}
         </p>
       </div>
+
+      {!vedeAltri && <RiepilogoPersonale profilo={profilo} />}
 
       <div className="aa-griglia-numeri" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 12, marginBottom: 16 }}>
         {[

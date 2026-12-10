@@ -15,6 +15,7 @@ import { ElencoValutazioni, SchedaValutazione } from "./Valutazioni.jsx";
 import Utility from "./Utility.jsx";
 import { ElencoIncarichiRicerca, SchedaIncaricoRicerca } from "./IncarichiRicerca.jsx";
 import { ElencoLead, SchedaLead } from "./Lead.jsx";
+import LeadAssegnati from "./LeadAssegnati.jsx";
 import RevisionePrezzo from "./RevisionePrezzo.jsx";
 import { ElencoImmobili, SchedaImmobile, PaginaReport } from "./Immobili.jsx";
 import Chirone from "./Chirone.jsx";
@@ -165,6 +166,7 @@ export default function AreaApp() {
     case "valutazioni": contenuto = <ElencoValutazioni profilo={profilo} vai={vai} />; break;
     case "revisione-prezzo": contenuto = <RevisionePrezzo profilo={profilo} vai={vai} />; break;
     case "lead": contenuto = vedeLead ? <ElencoLead profilo={profilo} vai={vai} /> : <NonAutorizzato vai={vai} />; break;
+    case "lead-assegnati": contenuto = isManager ? <LeadAssegnati profilo={profilo} vai={vai} /> : <NonAutorizzato vai={vai} />; break;
     case "incarichi-ricerca": contenuto = <ElencoIncarichiRicerca profilo={profilo} vai={vai} />; break;
     case "immobili": contenuto = vedeUtility ? <ElencoImmobili profilo={profilo} vai={vai} /> : <NonAutorizzato vai={vai} />; break;
     case "compensi": contenuto = <ElencoReport profilo={profilo} vai={vai} />; break;
@@ -226,6 +228,7 @@ function Barra({ profilo, pagina, vai, esci, produttivita, isManager, isAdmin, v
   if (vedeUtility) voci.splice(4, 0, { id: "immobili", label: "Immobili" });
   if (vedeUtility) voci.push({ id: "utility", label: "Utility" });
   voci.push({ id: "fatturato", label: "Fatturato" });
+  if (isManager) voci.push({ id: "lead-assegnati", label: "Lead assegnati" });
   if (isManager) voci.push({ id: "manager", label: "Area Manager" });
   if (isAdmin) voci.push({ id: "jarvis", label: "Jarvis" });
   if (isAdmin) voci.push({ id: "gestione", label: "Gestione" });

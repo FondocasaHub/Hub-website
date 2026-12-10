@@ -827,3 +827,28 @@ a { color: inherit; }
 .rb-ok { color: #2E7D4F; font-weight: 600; margin: 10px 0; }
 .rb-ko { background: #FBF3E2; border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
 .rb-ko ul { margin: 6px 0 10px 18px; padding: 0; }
+
+/* ---------- Lead assegnati (Store Manager e Team Manager) ---------- */
+.la { --navy: #0A1628; --gold: #C9A84C; --testo: #0A1628; }
+.la-riquadri { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 0 0 16px; }
+.la-riquadro { background: var(--carta); border: 1px solid var(--linea); border-radius: 12px; padding: 14px 16px; box-shadow: var(--ombra); }
+.la-riquadro span { display: block; color: var(--tenue); font-size: 14px; }
+.la-riquadro strong { display: block; font-size: 30px; font-weight: 700; color: var(--navy); line-height: 1.15; }
+.la-totale { background: var(--navy); border-color: var(--navy); }
+.la-totale span { color: rgba(252, 253, 253, 0.75); }
+.la-totale strong { color: var(--gold); }
+.la-spento { opacity: 0.45; }
+.la-tabella th { white-space: nowrap; }
+.la-tabella td:nth-child(2) { white-space: nowrap; }
+.la-ordina { background: none; border: 0; padding: 0; font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+.la-ordina:hover { color: var(--gold); }
+.la-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+th.la-num { text-align: right; }
+.la-inattivo td, .la-inattivo td strong { color: #9AA1AD; }
+.la-piu { color: var(--verde); font-weight: 600; }
+.la-meno { color: var(--rosso); font-weight: 600; }
+.la-vuoto { text-align: center; color: var(--tenue); padding: 24px 0; margin: 0; font-size: 16px; }
+.la-testa { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.la-testa .aa-h2 { margin: 0; }
+.la-testa select { padding: 7px 10px; border: 1px solid var(--linea); border-radius: 8px; background: #fff; }
+.la .la-riquadri { margin-bottom: 8px; }

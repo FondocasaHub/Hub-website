@@ -405,6 +405,25 @@ P.sviluppo = {titolo:"Sviluppo HUB", node:"SVILUPPO", big:svTot("inviateSett"), 
 const LD = D.lead || {};
 const ldRows = (arr,cols) => (arr&&arr.length)?arr.map(r=>`<tr>${cols.map((k,i)=>`<td${i?' class="r"':""}>${k==="var"?(r.prev!==undefined&&r.prev!==null&&r.valore!==null?delta(r.valore,r.prev):"—"):k==="spesa"?eurN(r.spesa):nv(r[k])}</td>`).join("")}</tr>`).join(""):`<tr><td colspan="${cols.length}" class="note">In attesa del collegamento</td></tr>`;
 const ldTot = arr => (arr||[]).reduce((a,r)=>a+(Number(r.valore)||0),0);
+/* Lead assegnati agli agenti (lead del sito distribuiti da assegna_lead), settimana appena conclusa */
+const LA = D.leadAssegnati || null;
+const laN = v => Number(v)||0;
+function laHtml(){
+  if(!LA||!LA.totale) return `<h3>Lead assegnati agli agenti</h3><p class="note">In attesa del primo aggiornamento del lunedì.</p>`;
+  const T=LA.totale, ag=(LA.agenti||[]);
+  const fmt=d=>d?String(d).split("-").reverse().slice(0,2).join("/"):"—";
+  const rows=ag.length?ag.map(a=>`<tr><td>${a.nome}<div class="note" style="margin:2px 0 0">${a.team||""}</div></td><td class="r">${laN(a.ricevuti)}</td><td class="r">${laN(a.listing)} / ${laN(a.buyer)} / ${laN(a.mutuo)}</td><td class="r">${laN(a.chiamato)+laN(a.appuntamento)+laN(a.valutazione)+laN(a.incarico)+laN(a.followUp)+laN(a.ko)}</td><td class="r">${laN(a.appuntamento)+laN(a.valutazione)+laN(a.incarico)}</td><td class="r">${laN(a.incarico)}</td><td class="r">${laN(a.ko)}</td><td class="r">${laN(a.daLavorare)?`<span class="pill p-15">${laN(a.daLavorare)}</span>`:"0"}</td><td class="r">${laN(a.followUpScaduti)?`<span class="pill p-20">${laN(a.followUpScaduti)}</span>`:"0"}</td><td class="r">${laN(a.persiPerRiassegnazione)}</td></tr>`).join(""):`<tr><td colspan="10" class="note">Nessun lead assegnato in settimana.</td></tr>`;
+  return `<h3>Lead assegnati agli agenti · ${fmt(LA.dal)}–${fmt(LA.al)}</h3>
+ <div class="grid">
+  ${kpi("Lead assegnati",laN(T.ricevuti),`${laN(T.listing)} vendo casa · ${laN(T.buyer)} cerca casa · ${laN(T.mutuo)} mutuo`)}
+  ${kpi("Lavorati",laN(T.lavorati),`${laN(T.nuovo)} ancora senza stato`)}
+  ${kpi("Appuntamenti",laN(T.appuntamento),`${laN(T.incarico)} incarichi · ${laN(T.ko)} KO`)}
+  ${kpi("Riassegnati dopo 12 ore",laN(T.riassegnati),"")}
+  ${kpi("Da lavorare oggi",laN(T.daLavorare),`${laN(T.followUpScaduti)} follow up scaduti`)}
+ </div>
+ <div class="tw"><table><tr><th>Agente</th><th class="r">Ricevuti</th><th class="r">Vendo / Cerca / Mutuo</th><th class="r">Lavorati</th><th class="r">Appunt.</th><th class="r">Incarichi</th><th class="r">KO</th><th class="r">Senza stato</th><th class="r">Follow up scaduti</th><th class="r">Persi (12 ore)</th></tr>${rows}</table></div>
+ <p class="note">Lead del sito arrivati nella settimana e stato di oggi in «I miei lead». "Senza stato" e "Follow up scaduti" contano tutti i lead ancora aperti. Aggiornato ${nv(LA.aggiornato)}.</p>`;
+}
 P.lead = {titolo:"Lead e visibilità", node:"LEAD", big:ldTot(LD.richieste), html:`
  <div class="grid">
   ${kpi("Richieste dai portali",ldTot(LD.richieste),"settimana")}
@@ -419,9 +438,10 @@ P.lead = {titolo:"Lead e visibilità", node:"LEAD", big:ldTot(LD.richieste), htm
  <div class="tw"><table><tr><th>Canale</th><th class="r">Views</th><th class="r">Var.</th></tr>${ldRows(LD.views,["canale","valore","var"])}</table></div>
  <h3>Campagne Ads</h3>
  <div class="tw"><table><tr><th>Campagna</th><th class="r">Spesa</th><th class="r">Lead</th><th class="r">Costo per lead</th></tr>${ldRows(LD.ads,["nome","spesa","lead","cpl"])}</table></div>
+ ${laHtml()}
  ${(LD.daCollegare&&LD.daCollegare.length)?`<p class="note" style="color:var(--bad)">Da collegare: ${LD.daCollegare.join(" · ")}.</p>`:""}
  <p class="note">Fonti: notifiche e resoconti dei portali via email, Vendilo, Meta, Google · aggiornato ${nv(LD.aggiornato)}.</p>`,
- voce:`Lead e visibilità. ${ldTot(LD.richieste)} richieste dai portali questa settimana${LD.chiamate&&LD.chiamate.entrata!==null&&LD.chiamate.entrata!==undefined?`, ${LD.chiamate.entrata} chiamate in entrata e ${LD.chiamate.uscita} in uscita`:""}. ${(LD.daCollegare&&LD.daCollegare.length)?`Sono ancora da collegare ${LD.daCollegare.length} fonti.`:""}`};
+ voce:`Lead e visibilità. ${ldTot(LD.richieste)} richieste dai portali questa settimana${LA&&LA.totale?`, ${laN(LA.totale.ricevuti)} lead assegnati agli agenti, di cui ${laN(LA.totale.lavorati)} lavorati e ${laN(LA.totale.riassegnati)} riassegnati dopo 12 ore`:""}${LD.chiamate&&LD.chiamate.entrata!==null&&LD.chiamate.entrata!==undefined?`, ${LD.chiamate.entrata} chiamate in entrata e ${LD.chiamate.uscita} in uscita`:""}. ${(LD.daCollegare&&LD.daCollegare.length)?`Sono ancora da collegare ${LD.daCollegare.length} fonti.`:""}`};
 
 function pctWord(a,b){const p=Math.round((a-b)/b*100);return p>0?`in crescita del ${p} per cento`:p<0?`in calo del ${-p} per cento`:"stabili";}
 function eurW(n){return num(n)+" euro";}

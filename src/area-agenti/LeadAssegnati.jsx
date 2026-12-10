@@ -431,3 +431,14 @@ export function RiepilogoPersonale({ profilo }) {
     </section>
   );
 }
+
+// Numeri del mese corrente per la card «I miei lead» della home dell'agente.
+export async function numeriMeseAgente(userId) {
+  const [dal, al] = intervallo("mese");
+  const { data, error } = await supabase.from("lead_assegnazioni")
+    .select("canale").eq("user_id", userId)
+    .gte("creato_il", mezzanotteRoma(dal)).lt("creato_il", mezzanotteRoma(al));
+  if (error || !data) return null;
+  const perCanale = ORDINE_CANALI.map((c) => [nomeCanale(c), data.filter((r) => r.canale === c).length]).filter(([, n]) => n > 0);
+  return { totale: data.length, perCanale };
+}

@@ -371,3 +371,63 @@ export default function LeadAssegnati({ profilo, vai }) {
     </div>
   );
 }
+
+/* ---------- Riepilogo personale (pagina «I miei lead» dell'agente) ---------- */
+// Solo i lead dell'agente collegato: la RLS gli restituisce comunque solo i suoi.
+// Il totale dello store non è visibile all'agente, quindi qui niente «attesi»: solo la quota.
+export function RiepilogoPersonale({ profilo }) {
+  const [periodo, setPeriodo] = useState("mese");
+  const [righe, setRighe] = useState(null);
+  const [errore, setErrore] = useState("");
+  const range = intervallo(periodo);
+
+  useEffect(() => {
+    let vivo = true;
+    setRighe(null); setErrore("");
+    supabase.from("lead_assegnazioni")
+      .select("id, creato_il, canale, quota")
+      .eq("user_id", profilo.id)
+      .gte("creato_il", mezzanotteRoma(range[0])).lt("creato_il", mezzanotteRoma(range[1]))
+      .order("creato_il", { ascending: false })
+      .then(({ data, error }) => {
+        if (!vivo) return;
+        if (error) setErrore(error.message);
+        setRighe(data || []);
+      });
+    return () => { vivo = false; };
+  }, [periodo, profilo.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const conta = (c) => (righe || []).filter((r) => r.canale === c).length;
+  const quote = {};
+  (righe || []).forEach((r) => { if (quote[r.canale] === undefined && r.quota != null) quote[r.canale] = Number(r.quota); });
+  const canaliQuota = ORDINE_CANALI.filter((c) => quote[c] !== undefined);
+
+  return (
+    <section className="aa-card la">
+      <div className="la-testa">
+        <h2 className="aa-h2">I tuoi numeri</h2>
+        <select value={periodo} onChange={(e) => setPeriodo(e.target.value)} aria-label="Periodo">
+          <option value="mese">Mese corrente</option>
+          <option value="mese-prec">Mese precedente</option>
+          <option value="90">Ultimi 90 giorni</option>
+        </select>
+      </div>
+      {errore && <p className="aa-errore">Non riesco a leggere i tuoi numeri: {errore}</p>}
+      <div className="la-riquadri">
+        <div className="la-riquadro la-totale"><span>Lead ricevuti</span><strong>{righe === null ? "…" : righe.length}</strong></div>
+        {ORDINE_CANALI.map((c) => (
+          <div key={c} className="la-riquadro"><span>{nomeCanale(c)}</span><strong>{righe === null ? "…" : conta(c)}</strong></div>
+        ))}
+      </div>
+      {righe !== null && righe.length === 0 ? (
+        <p className="aa-nota">Nessun lead assegnato nel periodo.</p>
+      ) : canaliQuota.length > 0 && (
+        <p className="aa-nota">
+          Quota attesa: {canaliQuota.map((c) => `${nomeCanale(c)} ${percentuale(quote[c])}`).join(" · ")}.
+          È la parte dei lead del canale che ti spetta (ultimo valore del periodo):
+          per Vendo casa e Cerca casa dipende dal tuo rating del mese precedente.
+        </p>
+      )}
+    </section>
+  );
+}

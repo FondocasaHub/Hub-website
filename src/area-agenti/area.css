@@ -848,3 +848,7 @@ th.la-num { text-align: right; }
 .la-piu { color: var(--verde); font-weight: 600; }
 .la-meno { color: var(--rosso); font-weight: 600; }
 .la-vuoto { text-align: center; color: var(--tenue); padding: 24px 0; margin: 0; font-size: 16px; }
+.la-testa { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.la-testa .aa-h2 { margin: 0; }
+.la-testa select { padding: 7px 10px; border: 1px solid var(--linea); border-radius: 8px; background: #fff; }
+.la .la-riquadri { margin-bottom: 8px; }

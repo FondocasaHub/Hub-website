@@ -76,11 +76,12 @@ export function Home({ profilo, vai, isManager, vedeUtility }) {
     testo: ["admin", "manager"].includes(profilo.ruolo) ? "One to One di fine mese, presenze a riunioni ed eventi, recensioni e rating agenti" : "Prenota il One to One, compila la verifica mensile e guarda il tuo rating",
     icona: "onetoone" });
   if (["agente", "manager", "admin", "credito"].includes(profilo.ruolo)) {
-    riquadri.unshift({ id: "lead", titolo: ["admin", "manager"].includes(profilo.ruolo) ? "Lead assegnati" : "I miei lead", testo: "Lead del sito assegnati in base al rating: chiamato, appuntamento, valutazione, incarico, follow up o KO", icona: "richieste" });
+    riquadri.unshift({ id: "lead", titolo: ["admin", "manager"].includes(profilo.ruolo) ? "Lead del team" : "I miei lead", testo: "Lead del sito assegnati in base al rating: chiamato, appuntamento, valutazione, incarico, follow up o KO", icona: "richieste" });
     riquadri.unshift({ id: "giornata", titolo: "La mia giornata", testo: "Contatore contatti, piano del giorno e obiettivi personali di produttività", icona: "produttivita" });
   }
   riquadri.unshift({ id: "app", titolo: "App Chirone", testo: "Diario di oggi e Chiedi a Chirone dal telefono: installala sulla schermata Home", icona: "produttivita" });
   if (vedeUtility) riquadri.push({ id: "utility", titolo: "Utility", testo: "Moduli chiavi, assegni e proroghe in PDF; calcolo imposte, mutuo, provvigioni, superfici e usufrutto", icona: "utility" });
+  if (isManager) riquadri.push({ id: "lead-assegnati", titolo: "Lead assegnati", testo: "Lead ricevuti da ogni agente per canale, quota attesa e scostamento, con esportazione CSV", icona: "manager" });
   if (isManager) riquadri.push({ id: "manager", titolo: "Area Manager", testo: "Obiettivi, riunione del lunedì, compensi", icona: "manager" });
   if (isManager) riquadri.push({ id: "inserimenti", titolo: "Manuale di inserimento", testo: "Compila online la scheda del nuovo collaboratore e inviala allo Store Manager", icona: "istruzioni" });
 

@@ -81,7 +81,7 @@ export function ElencoLead({ profilo, vai }) {
       <button className="aa-link" onClick={() => vai("")}>← Home</button>
       <div className="aa-intestazione">
         <p className="aa-occhiello">Lead dal sito</p>
-        <h1 className="aa-titolo">{vedeAltri ? "Lead assegnati" : "I miei lead"}</h1>
+        <h1 className="aa-titolo">{vedeAltri ? "Lead del team" : "I miei lead"}</h1>
         <p className="aa-sottotitolo">
           I lead del sito assegnati in automatico in base al rating. Chiama il cliente appena arriva il lead
           e segna ogni passo: chiamato, appuntamento, valutazione consegnata, incarico, follow up o KO.

@@ -633,6 +633,15 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
       <section id="form-zv60" style={{ background: CREAM, padding: '100px 24px' }}>
         <div style={{ maxWidth: 600, margin: '0 auto' }}>
 
+          <img
+            src="/images/og-zero-vincoli-60.jpg"
+            alt="Zero Vincoli 60 di FondoCasa Hub: vendi casa a Napoli senza vincoli, recesso senza penali dopo 60 giorni"
+            width="1200"
+            height="630"
+            loading="lazy"
+            style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 6, boxShadow: '0 10px 30px rgba(10,22,40,0.25)', marginBottom: 40 }}
+          />
+
           <div style={{ textAlign: 'center', marginBottom: 40 }}>
             <div style={{
               display: 'inline-block',

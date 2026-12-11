@@ -441,7 +441,7 @@
       mezzi_propri: r.p, mutuo: r.m, ricavo_vendita: r.v, budget_complessivo: r.t,
       richiede_consulenza_weunit: $('weunit') ? $('weunit').checked : false,
       acquisto_vincolato_vendita: v('vende-vincolo') || '—',
-      consenso_marketing: $('p2').checked, consenso_mediatori_credito: $('p3').checked,
+      marketing_consent: $('p2').checked ? 'Sì' : 'No', consenso_mediatori_credito: $('p3').checked,
       consulente: v('m-agente'), fonte: v('m-fonte') || 'Sito web /cercacasa',
       origine: 'cercacasa',
       _subject: 'Cerca casa (scheda completa) – HUB Napoli',

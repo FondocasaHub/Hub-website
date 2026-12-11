@@ -96,7 +96,9 @@ const PAGE_META = {
   'zero-vincoli-60': {
     title: 'Zero Vincoli 60: Vendi Casa Senza Vincoli | FondoCasa Hub',
     desc: "Vendi casa a Napoli con Zero Vincoli 60: metodo e processo garantiti da capitolato e recesso senza penali dopo 60 giorni. Promo per i primi 100 clienti.",
-    canonical: 'https://www.fondocasahub.com/zero-vincoli-60'
+    canonical: 'https://www.fondocasahub.com/zero-vincoli-60',
+    image: 'https://www.fondocasahub.com/images/og-zero-vincoli-60.jpg',
+    imageAlt: 'Zero Vincoli 60 di FondoCasa Hub: vendi casa a Napoli senza vincoli, recesso senza penali dopo 60 giorni'
   },
   'blog-come-vendere-casa-napoli-guida-completa': {
     title: 'Come Vendere Casa a Napoli: Guida Completa | FondoCasa Hub',

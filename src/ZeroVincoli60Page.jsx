@@ -202,7 +202,12 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
         <meta property="og:url" content="https://www.fondocasahub.com/zero-vincoli-60" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="it_IT" />
-        <meta name="twitter:card" content="summary" />
+        <meta property="og:image" content="https://www.fondocasahub.com/images/og-zero-vincoli-60.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Zero Vincoli 60 di FondoCasa Hub: vendi casa a Napoli senza vincoli, recesso senza penali dopo 60 giorni" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content="https://www.fondocasahub.com/images/og-zero-vincoli-60.jpg" />
         <meta name="twitter:title" content="Zero Vincoli 60: Vendi Casa Senza Vincoli | FondoCasa Hub" />
         <meta name="twitter:description" content="Vendi casa a Napoli con Zero Vincoli 60: metodo e processo garantiti da capitolato e recesso senza penali dopo 60 giorni. Promo per i primi 100 clienti." />
       </Helmet>
@@ -627,6 +632,15 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
       {/* ── FORM ── */}
       <section id="form-zv60" style={{ background: CREAM, padding: '100px 24px' }}>
         <div style={{ maxWidth: 600, margin: '0 auto' }}>
+
+          <img
+            src="/images/og-zero-vincoli-60.jpg"
+            alt="Zero Vincoli 60 di FondoCasa Hub: vendi casa a Napoli senza vincoli, recesso senza penali dopo 60 giorni"
+            width="1200"
+            height="630"
+            loading="lazy"
+            style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 6, boxShadow: '0 10px 30px rgba(10,22,40,0.25)', marginBottom: 40 }}
+          />
 
           <div style={{ textAlign: 'center', marginBottom: 40 }}>
             <div style={{

@@ -52,7 +52,7 @@ async function inviaApi(chiave: string, m: Messaggio) {
     headers: { "api-key": chiave, "Content-Type": "application/json", accept: "application/json" },
     body: JSON.stringify(corpo),
   });
-  if (!r.ok) throw new Error(`Brevo ${r.status}: ${(await r.text()).slice(0, 300)}`);
+  if (!r.ok) throw Object.assign(new Error(`Brevo ${r.status}: ${(await r.text()).slice(0, 300)}`), { stato: r.status });
 }
 
 /* ---------- Riserva: vecchio invio SMTP, usato solo se manca BREVO_API_KEY ---------- */
@@ -116,10 +116,21 @@ async function inviaSmtp(m: Messaggio) {
 }
 
 // Manda un'email. Lancia un errore se Brevo non la accetta.
+// Se l'API rifiuta la chiave (401/403: chiave errata o IP non autorizzato in Brevo, 13/12/2026) si ripiega sul
+// vecchio SMTP, così conferme, benvenuti e HUB 24 partono comunque; nei log resta l'errore da sistemare.
 export async function invia(m: Messaggio) {
   const chiave = Deno.env.get("BREVO_API_KEY");
-  if (chiave) return await inviaApi(chiave, m);
-  console.warn("BREVO_API_KEY mancante: invio con il vecchio SMTP (testo illeggibile su Outlook/Hotmail)");
+  if (chiave) {
+    try {
+      return await inviaApi(chiave, m);
+    } catch (e) {
+      const stato = (e as { stato?: number }).stato;
+      if (stato !== 401 && stato !== 403) throw e;
+      console.error("API di Brevo non autorizzata, invio con il vecchio SMTP:", String((e as Error).message).slice(0, 200));
+    }
+  } else {
+    console.warn("BREVO_API_KEY mancante: invio con il vecchio SMTP (testo illeggibile su Outlook/Hotmail)");
+  }
   await inviaSmtp(m);
 }
 

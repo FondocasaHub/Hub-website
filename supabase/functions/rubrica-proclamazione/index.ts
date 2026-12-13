@@ -11,7 +11,7 @@
 // Secrets già presenti: BREVO_SMTP_USER / BREVO_SMTP_PASS; SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY automatici.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
-import { corpo, esc, oggettoMime, smtp } from "../_shared/email.ts";
+import { esc, invia } from "../_shared/email.ts";
 
 const CONOSCENZA = "info@fondocasahub.com";
 const MITTENTE = "FondoCasa Hub - Area Agenti <info@fondocasahub.com>";
@@ -118,7 +118,6 @@ Deno.serve(async (req) => {
     const teamManager = profiloV ? (profili ?? []).find((m) => m.ruolo === "manager" && m.team && m.team === profiloV.team && m.id !== profiloV.id) : null;
 
     const destinatari = [profiloV, teamManager, storeManager].filter((x, i, a) => x?.email && a.findIndex((y) => y?.email === x.email) === i);
-    const s = smtp();
     const esiti: unknown[] = [];
     for (const d of destinatari) {
       const oggetto = vincitore
@@ -129,8 +128,8 @@ Deno.serve(async (req) => {
         avvisoProva: prova ? `<strong>PROVA</strong> – nell'invio vero questa email andrebbe a: ${esc(d!.email)}. Nessuna proclamazione è stata salvata.` : undefined,
       });
       try {
-        await s.send({ from: MITTENTE, to: prova ? [CONOSCENZA] : [d!.email], cc: prova ? undefined : [CONOSCENZA],
-          replyTo: storeManager?.email ?? CONOSCENZA, subject: oggettoMime((prova ? "[PROVA] " : "") + oggetto), ...corpo(html) });
+        await invia({ from: MITTENTE, to: prova ? [CONOSCENZA] : [d!.email], cc: prova ? undefined : [CONOSCENZA],
+          replyTo: storeManager?.email ?? CONOSCENZA, subject: (prova ? "[PROVA] " : "") + oggetto, html });
         esiti.push({ a: d!.email, ok: true });
       } catch (e) {
         esiti.push({ a: d!.email, ok: false, errore: String((e as Error)?.message ?? e).slice(0, 300) });
@@ -140,13 +139,11 @@ Deno.serve(async (req) => {
     // Nessun vincitore: avvisa comunque lo Store Manager.
     if (!destinatari.length && storeManager?.email && !prova) {
       try {
-        await s.send({ from: MITTENTE, to: [storeManager.email], cc: [CONOSCENZA], subject: oggettoMime(`Rubrica HUB 24 di ${nomeMese(mese)}: nessun vincitore`),
-          ...corpo(email({ mese, vincitore: null, punteggio: null, destinatario: (storeManager.nome || "").split(" ")[0] })) });
+        await invia({ from: MITTENTE, to: [storeManager.email], cc: [CONOSCENZA], subject: `Rubrica HUB 24 di ${nomeMese(mese)}: nessun vincitore`,
+          html: email({ mese, vincitore: null, punteggio: null, destinatario: (storeManager.nome || "").split(" ")[0] }) });
         esiti.push({ a: storeManager.email, ok: true });
       } catch (e) { esiti.push({ a: storeManager.email, ok: false, errore: String(e).slice(0, 300) }); }
     }
-    try { await s.close(); } catch (_) { /* ignora */ }
-
     if (!prova) {
       // deno-lint-ignore no-explicit-any
       const ok = esiti.filter((e: any) => e.ok).length;

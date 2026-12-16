@@ -187,6 +187,13 @@ const PAGE_META = {
     canonical: 'https://www.fondocasahub.com/blog/mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli',
     image: 'https://www.fondocasahub.com/images/blog/mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli.jpg',
     imageAlt: 'Copertina: mutuo fisso o variabile prima del rialzo BCE di dicembre 2026, cosa conviene a Napoli'
+  },
+  'blog-condono-pratiche-pendenti-silenzio-assenso-napoli': {
+    title: 'Condono, pratiche pendenti: silenzio-assenso e costi',
+    desc: 'Condono e pratiche pendenti: cosa prevede il testo depositato alla Camera, quanto si paga, quando scatta il silenzio-assenso e cosa cambia a Napoli.',
+    canonical: 'https://www.fondocasahub.com/blog/condono-pratiche-pendenti-silenzio-assenso-napoli',
+    image: 'https://www.fondocasahub.com/images/blog/condono-pratiche-pendenti-silenzio-assenso-napoli.jpg',
+    imageAlt: 'Copertina: condono, pratiche pendenti, il silenzio-assenso e quanto si paga'
   }
 };
 

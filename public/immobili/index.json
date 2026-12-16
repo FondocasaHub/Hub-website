@@ -1,5 +1,15 @@
 [
   {
+    "codice": "SH-12",
+    "slug": "SH-12_capannone-capodimonte-napoli",
+    "titolo": "Capannone di 365 m² a Capodimonte, Napoli",
+    "zona": "Capodimonte · Napoli",
+    "prezzo": 230000,
+    "foto": "SH-12_capannone-capodimonte-napoli/img/apertura.webp",
+    "data": "2026-12-16",
+    "stato": "disponibile"
+  },
+  {
     "codice": "SH-13",
     "slug": "SH-13_garage-soccavo-napoli",
     "titolo": "Due garage avviati a Soccavo, Napoli",

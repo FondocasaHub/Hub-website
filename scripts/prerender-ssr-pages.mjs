@@ -64,7 +64,7 @@ export const SSR_PAGES = [
   { slug: 'comincia', contentOnly: true, expectTypes: ['RealEstateAgent'] },
   { slug: 'contatti', contentOnly: true, expectTypes: ['RealEstateAgent'] },
   { slug: 'lavora-con-noi', contentOnly: true, expectTypes: ['RealEstateAgent'] },
-  // Blog: l'elenco e i 16 articoli, ognuno col proprio BlogPosting
+  // Blog: l'elenco e i 17 articoli, ognuno col proprio BlogPosting
   { slug: 'blog', contentOnly: true, expectTypes: ['Blog'] },
   { slug: 'blog-come-vendere-casa-napoli-guida-completa', contentOnly: true, expectTypes: ['BlogPosting'] },
   { slug: 'blog-tasse-costi-vendita-casa-napoli-2026', contentOnly: true, expectTypes: ['BlogPosting'] },
@@ -82,6 +82,7 @@ export const SSR_PAGES = [
   { slug: 'blog-cedolare-secca-5-canone-concordato-2027-napoli', contentOnly: true, expectTypes: ['BlogPosting', 'FAQPage'] },
   { slug: 'blog-condono-edilizio-2027-manovra-napoli', contentOnly: true, expectTypes: ['BlogPosting', 'FAQPage'] },
   { slug: 'blog-mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli', contentOnly: true, expectTypes: ['BlogPosting', 'FAQPage'] },
+  { slug: 'blog-prezzo-reale-rogito-sanzioni-plusvalenza-napoli', contentOnly: true, expectTypes: ['BlogPosting', 'FAQPage'] },
 
 ];
 

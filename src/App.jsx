@@ -358,6 +358,7 @@ export default function App() {
 
   const updateMeta = (p) => {
     if (PAGES_WITH_OWN_HELMET.includes(p)) return;
+    if (p === 'blog') return; // elenco e articoli: li imposta BlogPage.jsx
     const meta = PAGE_META[p] || PAGE_META['home'];
     document.title = meta.title;
     const desc = document.querySelector('meta[name="description"]');

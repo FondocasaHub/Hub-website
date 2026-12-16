@@ -2,9 +2,17 @@ import React, { useState, useEffect } from "react";
 import { ORG_AUTORE } from '../config/azienda';
 import NavLink from '../components/NavLink';
 
+// Meta della pagina elenco /blog (uguali a PAGE_META['blog'] in scripts/postbuild.js)
+const BLOG_META = {
+  title: "Blog Immobiliare Napoli | FondoCasa Hub",
+  desc: "Guide pratiche su casa, mutui e mercato immobiliare a Napoli: consigli per vendere, comprare o scegliere il quartiere giusto. Leggi gli articoli del blog.",
+};
+
 export const ARTICLES = [
   {
     slug: "condono-pratiche-pendenti-silenzio-assenso-napoli",
+    metaTitle: "Condono, pratiche pendenti: silenzio-assenso e costi",
+    metaDescription: "Condono e pratiche pendenti: cosa prevede il testo depositato alla Camera, quanto si paga, quando scatta il silenzio-assenso e cosa cambia a Napoli.",
     title: "Condono, pratiche pendenti: silenzio-assenso e costi, cosa cambia per chi vende casa a Napoli",
     excerpt: "Condono e pratiche pendenti: cosa prevede il testo depositato alla Camera, quanto si paga, quando scatta il silenzio-assenso e cosa cambia a Napoli.",
     date: "2026-12-16",
@@ -71,6 +79,8 @@ export const ARTICLES = [
   },
   {
     slug: "mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli",
+    metaTitle: "Mutuo fisso o variabile? Il rialzo BCE di dicembre",
+    metaDescription: "La BCE verso il rialzo al 2,75% il 17 dicembre: quanto sale la rata del variabile, quanto costa il fisso e cosa conviene a chi compra casa a Napoli.",
     title: "Mutuo fisso o variabile prima del rialzo BCE di dicembre: cosa conviene a Napoli",
     excerpt: "La BCE verso il rialzo al 2,75% il 17 dicembre: quanto sale la rata del variabile, quanto costa il fisso e cosa conviene a chi compra casa a Napoli.",
     date: "2026-12-01",
@@ -141,6 +151,8 @@ export const ARTICLES = [
   },
   {
     slug: "condono-edilizio-2027-manovra-napoli",
+    metaTitle: "Condono edilizio 2027: cosa cambia a Napoli",
+    metaDescription: "Condono edilizio nella Manovra 2027: pratiche pendenti, riapertura del 2003 e piccole difformità. Cosa è solo proposta e cosa vale oggi per chi vende a Napoli.",
     title: "Condono edilizio 2027 nella Manovra: cosa cambia per chi vende casa a Napoli",
     excerpt: "Condono edilizio nella Manovra 2027: pratiche pendenti, riapertura del 2003 e piccole difformità. Cosa è solo proposta e cosa vale oggi per chi vende a Napoli.",
     date: "2026-11-24",
@@ -207,6 +219,8 @@ export const ARTICLES = [
   },
   {
     slug: "cedolare-secca-5-canone-concordato-2027-napoli",
+    metaTitle: "Cedolare 5% canone concordato 2027: cosa cambia a Napoli",
+    metaDescription: "Dal 2027 la cedolare sul canone concordato potrebbe scendere al 5%, all'1% con inquilino under 36. Chi ne beneficia, quanto si risparmia e cosa cambia a Napoli.",
     title: "Cedolare secca al 5% sul canone concordato nel 2027: cosa cambia per chi affitta a Napoli",
     excerpt: "Dal 2027 la cedolare sul canone concordato potrebbe scendere al 5%, all'1% con inquilino under 36. Chi ne beneficia, quanto si risparmia e cosa cambia a Napoli.",
     date: "2026-11-17",
@@ -272,6 +286,8 @@ export const ARTICLES = [
   },
   {
     slug: "bce-ferma-tassi-ottobre-2026-cosa-cambia-mutui-napoli",
+    metaTitle: "BCE ferma al 2,50% a ottobre: cosa cambia per i mutui",
+    metaDescription: "Il 29 ottobre la BCE ha confermato i tassi al 2,50%. Cosa significa per chi vuole acquistare casa a Napoli con il mutuo. Analisi WeUnit + HUB.",
     title: "BCE ferma al 2,50%: cosa cambia davvero per chi vuole il mutuo a Napoli",
     excerpt: "Il 29 ottobre la BCE ha confermato i tassi al 2,50%. Cosa significa per chi vuole acquistare casa a Napoli con il mutuo. Analisi WeUnit + HUB.",
     date: "2026-11-06",
@@ -322,6 +338,8 @@ export const ARTICLES = [
   },
   {
     slug: "zero-vincoli-60-prorogata-31-dicembre-2026",
+    metaTitle: "Zero Vincoli 60 per i primi 100 clienti | HUB Napoli",
+    metaDescription: "Vendi casa a Napoli senza restare vincolato: Zero Vincoli 60 è riservata ai primi 100 clienti. Recesso senza penali dopo 60 giorni.",
     title: "Zero Vincoli 60 è riservata ai primi 100 clienti",
     excerpt: "Vendi casa a Napoli senza restare vincolato: Zero Vincoli 60 è riservata ai primi 100 clienti. Recesso senza penali dopo 60 giorni.",
     date: "2026-09-23",
@@ -359,6 +377,8 @@ export const ARTICLES = [
   },
   {
     slug: "come-vendere-casa-napoli-guida-completa",
+    metaTitle: "Come Vendere Casa a Napoli: Guida Completa | FondoCasa Hub",
+    metaDescription: "Guida completa per vendere casa a Napoli: preparazione, annuncio, gestione delle visite e chiusura della trattativa. I consigli pratici di FondoCasa Hub.",
     title: "Come vendere casa a Napoli: guida completa per vender velocemente",
     excerpt: "Guida definitiva per vendere casa a Napoli. Dalla preparazione all'annuncio, dalla gestione delle visite alla chiusura della vendita: tutti i passi per vendere velocemente e al miglior prezzo.",
     date: "2026-06-14",
@@ -488,6 +508,8 @@ export const ARTICLES = [
   },
   {
     slug: "tasse-costi-vendita-casa-napoli-2026",
+    metaTitle: "Tasse e Costi per Vendere Casa a Napoli 2026 | FondoCasa Hub",
+    metaDescription: "Plusvalenza, imposta di registro, agenzia e notaio: scopri quanto costa davvero vendere casa a Napoli nel 2026 e quanto ti resta in tasca. Leggi l'analisi.",
     title: "Quanto costa vendere una casa a Napoli: tasse, spese e detrazioni 2026",
     excerpt: "Analisi completa dei costi di vendita immobile: plusvalenza, imposta di registro, agenzia, notaio. Quanto te ne rimarrà realmente in tasca.",
     date: "2026-06-14",
@@ -649,6 +671,8 @@ export const ARTICLES = [
   },
   {
     slug: "trovare-agente-immobiliare-napoli",
+    metaTitle: "Come Trovare un Agente Immobiliare a Napoli | FondoCasa Hub",
+    metaDescription: "Quali domande fare e cosa controllare per scegliere un agente immobiliare serio a Napoli. La guida di FondoCasa Hub per non sbagliare la scelta giusta.",
     title: "Come trovare un bravo agente immobiliare a Napoli: criteri di scelta",
     excerpt: "Guida per scegliere il miglior agente immobiliare a Napoli. Quali domande fare, cosa controllare, come riconoscere i professionisti dai dilettanti.",
     date: "2026-06-14",
@@ -756,6 +780,8 @@ export const ARTICLES = [
   },
   {
     slug: "documenti-vendita-immobile-napoli",
+    metaTitle: "Documenti per Vendere Casa a Napoli | FondoCasa Hub",
+    metaDescription: "La checklist completa dei documenti necessari per vendere un immobile a Napoli, dal rogito all'APE. Scopri come prepararli con la guida di FondoCasa Hub.",
     title: "Documenti necessari per vendere una casa a Napoli: checklist completa",
     excerpt: "Lista completa di tutti i documenti richiesti per vendere un immobile a Napoli. Dal rogito all'APE, dalla visura catastale alle certificazioni di impianti: non dimenticare nulla.",
     date: "2026-06-14",
@@ -914,6 +940,8 @@ export const ARTICLES = [
   },
   {
     slug: "tassi-bce-giugno-2026-mutui",
+    metaTitle: "Tassi BCE 2026: Effetto sui Mutui a Napoli | FondoCasa Hub",
+    metaDescription: "Come l'aumento dei tassi BCE di giugno 2026 impatta le rate dei mutui a Napoli. Analisi e consigli pratici del team FondoCasa Hub per orientarti meglio.",
     title: "Tassi BCE giugno 2026: come l'aumento dei tassi influenza i mutui a Napoli",
     excerpt: "La BCE ha nuovamente aumentato i tassi di riferimento a giugno. Scopri come questo impatta le rate dei mutui, cosa significa per chi compra casa e quali strategie conviene adottare nel 2026.",
     date: "2026-06-12",
@@ -982,6 +1010,8 @@ export const ARTICLES = [
   },
   {
     slug: "prezzi-case-napoli-2026",
+    metaTitle: "Prezzi delle Case a Napoli nel 2026 | FondoCasa Hub",
+    metaDescription: "Analisi aggiornata dei prezzi al metro quadro per quartiere a Napoli: Vomero, Chiaia, Posillipo e non solo. Scopri i valori di mercato con FondoCasa Hub.",
     title: "Prezzi delle case a Napoli: andamento del mercato immobiliare 2026",
     excerpt: "Analisi aggiornata dei prezzi al metro quadro per quartiere a Napoli nel 2026. Vomero, Chiaia, Posillipo, Centro Storico: dove conviene comprare e cosa aspettarsi.",
     date: "2026-05-19",
@@ -1023,6 +1053,8 @@ export const ARTICLES = [
   },
   {
     slug: "valutazione-immobile-napoli",
+    metaTitle: "Come si Valuta un Immobile a Napoli | FondoCasa Hub",
+    metaDescription: "Comparativo di mercato, stato dell'immobile e altri criteri: scopri come viene calcolato il valore di una casa a Napoli con la guida di FondoCasa Hub.",
     title: "Come si valuta un immobile a Napoli: metodi e criteri professionali",
     excerpt: "Scopri come viene calcolato il valore di una casa a Napoli: comparativo di mercato, stato dell'immobile, piano, esposizione e tutti i fattori che incidono sul prezzo.",
     date: "2026-05-12",
@@ -1055,6 +1087,8 @@ export const ARTICLES = [
   },
   {
     slug: "acquisto-prima-casa-napoli-guida",
+    metaTitle: "Comprare la Prima Casa a Napoli: Guida 2026 | FondoCasa Hub",
+    metaDescription: "Dalla ricerca al rogito: tutto quello che devi sapere per comprare la prima casa a Napoli. La guida passo dopo passo di FondoCasa Hub per non sbagliare.",
     title: "Acquistare la prima casa a Napoli: guida passo dopo passo per il 2026",
     excerpt: "Dalla ricerca al rogito: tutto quello che devi sapere per comprare casa a Napoli per la prima volta. Agevolazioni, mutuo, documenti e consigli pratici di HUB.",
     date: "2026-05-05",
@@ -1108,6 +1142,8 @@ export const ARTICLES = [
   },
   {
     slug: "mutuo-prima-casa-napoli",
+    metaTitle: "Mutuo Prima Casa a Napoli: la Guida | FondoCasa Hub",
+    metaDescription: "Tassi, requisiti e documenti per ottenere il mutuo prima casa a Napoli. La guida aggiornata di WeUnit e FondoCasa Hub per scegliere la banca giusta.",
     title: "Mutuo prima casa a Napoli 2026: tutto quello che devi sapere",
     excerpt: "Tassi, requisiti, documenti e consigli per ottenere il mutuo prima casa a Napoli. La guida aggiornata a novembre 2026 di WeUnit (HUB).",
     date: "2025-05-08",
@@ -1143,6 +1179,8 @@ export const ARTICLES = [
   },
   {
     slug: "migliori-quartieri-abitare-napoli",
+    metaTitle: "Migliori Quartieri dove Abitare a Napoli | FondoCasa Hub",
+    metaDescription: "Vomero, Posillipo, Chiaia o Centro Storico? Confronto tra i quartieri di Napoli per qualità della vita. Scopri quale scegliere con la guida di FondoCasa Hub.",
     title: "Migliori quartieri dove abitare a Napoli nel 2026",
     excerpt: "Vomero, Posillipo, Chiaia, Centro Storico: confronto tra i quartieri di Napoli per qualità della vita, prezzi e servizi. Guida completa di HUB.",
     date: "2025-04-28",
@@ -1174,6 +1212,8 @@ export const ARTICLES = [
   },
   {
     slug: "vendere-casa-senza-agenzia-napoli",
+    metaTitle: "Vendere Casa senza Agenzia a Napoli | FondoCasa Hub",
+    metaDescription: "Vendita privata o tramite agenzia? Costi, rischi e opportunità per chi vuole vendere casa a Napoli senza intermediari. Leggi l'analisi di FondoCasa Hub.",
     title: "Vendere casa senza agenzia a Napoli: conviene davvero?",
     excerpt: "Analisi costi-benefici della vendita privata vs agenzia a Napoli. Rischi, opportunità e tutto quello che devi sapere prima di decidere.",
     date: "2025-04-15",
@@ -1251,6 +1291,25 @@ export default function BlogPage({ navigate, colors, initialSlug = null }) {
   const AUTORE = ORG_AUTORE;
 
   const articoloCorrente = ARTICLES.find((a) => a.slug === selectedArticle);
+
+  // Meta tag della pagina: ogni articolo ha titolo, description e canonical propri
+  // (gli stessi dell'HTML statico di scripts/postbuild.js). updateMeta() di App.jsx
+  // non tocca il blog: con il canonical su /blog Google ignorerebbe gli articoli.
+  useEffect(() => {
+    const title = articoloCorrente ? (articoloCorrente.metaTitle || articoloCorrente.title) : BLOG_META.title;
+    const desc = articoloCorrente ? (articoloCorrente.metaDescription || articoloCorrente.excerpt) : BLOG_META.desc;
+    const url = `https://www.fondocasahub.com/blog${articoloCorrente ? `/${articoloCorrente.slug}` : ''}`;
+    const imposta = (sel, attr, val) => {
+      const el = document.querySelector(sel);
+      if (el) el.setAttribute(attr, val);
+    };
+    document.title = title;
+    imposta('meta[name="description"]', 'content', desc);
+    imposta('meta[property="og:title"]', 'content', title);
+    imposta('meta[property="og:description"]', 'content', desc);
+    imposta('link[rel="canonical"]', 'href', url);
+    imposta('meta[property="og:url"]', 'content', url);
+  }, [articoloCorrente]);
   const schema = articoloCorrente
     ? {
         "@context": "https://schema.org",

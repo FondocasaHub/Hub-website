@@ -71,7 +71,7 @@ let blog = leggi("src/pages/BlogPage.jsx");
 if (blog.includes(`slug: ${JSON.stringify(a.slug)}`) || blog.includes(`slug: "${a.slug}"`)) {
   console.error(`Lo slug "${a.slug}" esiste già nel blog: niente da fare.`); process.exit(1);
 }
-const campi = ["slug", "title", "excerpt", "date", "publishedAt", "category", "readTime", "image", "imageAlt", "keywords", "luoghi", "content", "faq", "fonti"];
+const campi = ["slug", "metaTitle", "title", "excerpt", "date", "publishedAt", "category", "readTime", "image", "imageAlt", "keywords", "luoghi", "content", "faq", "fonti"];
 const obj = "  {\n" + campi.filter((k) => a[k] !== undefined)
   .map((k) => `    ${k}: ${JSON.stringify(a[k], null, 2).replace(/\n/g, "\n    ")},`).join("\n") + "\n  },";
 const ancora = "export const ARTICLES = [\n";

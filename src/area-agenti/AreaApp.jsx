@@ -3,7 +3,7 @@ import { supabase, LINK_TYPE, LINK_ERROR } from "./supabase";
 import { Accesso, NuovaPassword } from "./Accesso.jsx";
 import { Home, Documenti, Istruzioni, Crm, Produttivita, AreaManager } from "./Pagine.jsx";
 import Gestione from "./Gestione.jsx";
-import { PaginaComunicazioni } from "./Comunicazioni.jsx";
+import { PaginaComunicazioni, useComunicazioniDaLeggere } from "./Comunicazioni.jsx";
 import { PaginaAccordo, GestioneAccordi } from "./Accordi.jsx";
 import { ElencoReport, NuovoReport, DettaglioReport } from "./Compensi.jsx";
 import { ElencoRichieste, NuovaRichiesta, DettaglioRichiesta } from "./Richieste.jsx";
@@ -209,6 +209,7 @@ export default function AreaApp() {
 function Barra({ profilo, pagina, vai, esci, produttivita, isManager, isAdmin, vedeUtility }) {
   const [menuMobile, setMenuMobile] = useState(false);
   const [tendina, setTendina] = useState(false);
+  const daLeggere = useComunicazioniDaLeggere(profilo, pagina);
 
   useEffect(() => {
     if (!tendina) return;
@@ -219,13 +220,14 @@ function Barra({ profilo, pagina, vai, esci, produttivita, isManager, isAdmin, v
 
   const voci = [
     { id: "", label: "Home" },
+    { id: "comunicazioni", label: "Comunicazioni", badge: daLeggere },
     { id: "documenti", label: "Documenti" },
     { id: "istruzioni", label: "Istruzioni" },
     { id: "crm", label: "CRM" },
     { id: "richieste", label: "Richieste" },
     { id: "compensi", label: "Compensi" },
   ];
-  if (vedeUtility) voci.splice(4, 0, { id: "immobili", label: "Immobili" });
+  if (vedeUtility) voci.splice(5, 0, { id: "immobili", label: "Immobili" });
   if (vedeUtility) voci.push({ id: "utility", label: "Utility" });
   voci.push({ id: "fatturato", label: "Fatturato" });
   if (isManager) voci.push({ id: "lead-assegnati", label: "Lead assegnati" });
@@ -245,11 +247,14 @@ function Barra({ profilo, pagina, vai, esci, produttivita, isManager, isAdmin, v
 
         <button className="aa-hamburger" onClick={() => setMenuMobile(!menuMobile)} aria-label="Apri menu">
           <span /><span /><span />
+          {daLeggere > 0 && <i className="aa-badge aa-badge-menu">{daLeggere}</i>}
         </button>
 
         <nav className={`aa-nav ${menuMobile ? "aperto" : ""}`}>
-          {voci.slice(0, 6).map((v) => (
-            <button key={v.id} className={pagina === v.id || (v.id && pagina.startsWith(v.id + "/")) ? "attivo" : ""} onClick={() => clic(v.id)}>{v.label}</button>
+          {voci.slice(0, 7).map((v) => (
+            <button key={v.id} className={pagina === v.id || (v.id && pagina.startsWith(v.id + "/")) ? "attivo" : ""} onClick={() => clic(v.id)}>
+              {v.label}{v.badge > 0 && <span className="aa-badge" aria-label={`${v.badge} da leggere`}>{v.badge}</span>}
+            </button>
           ))}
 
           <div className="aa-tendina-wrap">
@@ -270,7 +275,7 @@ function Barra({ profilo, pagina, vai, esci, produttivita, isManager, isAdmin, v
             )}
           </div>
 
-          {voci.slice(6).map((v) => (
+          {voci.slice(7).map((v) => (
             <button key={v.id} className={pagina === v.id ? "attivo" : ""} onClick={() => clic(v.id)}>{v.label}</button>
           ))}
 

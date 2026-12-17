@@ -77,6 +77,27 @@ function RiepilogoRicevute({ c, righe, profili }) {
   );
 }
 
+// Contatore per il menu in alto: comunicazioni ancora da leggere e confermare.
+// Si ricarica a ogni cambio pagina, così il numero scende appena si conferma.
+export function useComunicazioniDaLeggere(profilo, pagina) {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!profilo || profilo.ruolo === "admin") return setN(0);
+    let vivo = true;
+    Promise.all([
+      supabase.from("avvisi").select("id, pubblicato_il, destinatari").order("pubblicato_il", { ascending: false }).limit(200),
+      supabase.from("avvisi_letture").select("avviso_id").eq("user_id", profilo.id),
+    ]).then(([a, l]) => {
+      if (!vivo || a.error || l.error) return;
+      const lette = new Set((l.data || []).map((r) => r.avviso_id));
+      setN((a.data || []).filter((c) => chiedeRicevuta(c) && !lette.has(c.id)
+        && (!c.destinatari?.length || c.destinatari.includes(profilo.id))).length);
+    });
+    return () => { vivo = false; };
+  }, [profilo, pagina]);
+  return n;
+}
+
 async function apriAllegato(percorso) {
   const w = window.open("", "_blank");
   const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(percorso, 300);
@@ -169,7 +190,7 @@ export function PaginaComunicazioni({ profilo, id }) {
       <div className="aa-intestazione">
         <p className="aa-occhiello">Store Napoli Vomero</p>
         <h1 className="aa-titolo">Comunicazioni</h1>
-        <p className="aa-sottotitolo">Circolari, avvisi e novità dello store, con i relativi allegati.</p>
+        <p className="aa-sottotitolo">Circolari, avvisi e novità dello store, con i relativi allegati. A ogni nuova comunicazione ricevi un'email di avviso.</p>
       </div>
       {lista === null ? <p className="aa-nota">Caricamento…</p> : lista.length === 0 ? (
         <section className="aa-card"><p className="aa-nota">Nessuna comunicazione pubblicata.</p></section>
@@ -190,7 +211,7 @@ export function PaginaComunicazioni({ profilo, id }) {
 }
 
 /* ---------- Gestione (solo Admin) ---------- */
-const VUOTA = () => ({ titolo: "", testo: "", scade_il: "", ruoli: RUOLI.map((r) => r.id), email: true });
+const VUOTA = () => ({ titolo: "", testo: "", scade_il: "", ruoli: RUOLI.map((r) => r.id) });
 
 export function GestioneComunicazioni({ profilo }) {
   const [lista, setLista] = useState([]);
@@ -231,17 +252,11 @@ export function GestioneComunicazioni({ profilo }) {
     }
     if (allegati.length) await supabase.from("avvisi").update({ allegati }).eq("id", c.id);
 
-    let esito = "Comunicazione pubblicata";
-    if (nuova.email) {
-      setStato({ invio: true, msg: "Invio email di avviso…", errore: false });
-      const r = await inviaEmail(c.id, false);
-      esito += r.errore ? ` — email non inviata: ${r.errore}` : ` — email inviata a ${r.inviate} collaboratori`;
-      setNuova(VUOTA()); setFile([]);
-      avvisa(esito, !!r.errore);
-    } else {
-      setNuova(VUOTA()); setFile([]);
-      avvisa(esito);
-    }
+    // Ogni comunicazione parte sempre con la notifica email (deciso da Nicola il 17/12/2026)
+    setStato({ invio: true, msg: "Invio email di avviso…", errore: false });
+    const r = await inviaEmail(c.id, false);
+    setNuova(VUOTA()); setFile([]);
+    avvisa(`Comunicazione pubblicata${r.errore ? ` — email non inviata: ${r.errore}. Usa "Invia email" qui sotto per riprovare` : ` — email inviata a ${r.inviate} collaboratori`}`, !!r.errore);
     carica();
   };
 
@@ -277,7 +292,7 @@ export function GestioneComunicazioni({ profilo }) {
 
   return (
     <section className="aa-card">
-      <p className="aa-nota">La comunicazione compare subito nel riquadro Comunicazioni della home di chi ha uno dei ruoli scelti, fino alla data "In evidenza fino al". Dopo resta nell'archivio Comunicazioni. Gli allegati confluiscono nella cartella Comunicazioni. A ogni destinatario viene chiesta la conferma di lettura: qui sotto vedi chi ha confermato e chi manca.</p>
+      <p className="aa-nota">La comunicazione compare subito nel riquadro Comunicazioni della home di chi ha uno dei ruoli scelti, fino alla data "In evidenza fino al". Dopo resta nell'archivio Comunicazioni. Gli allegati confluiscono nella cartella Comunicazioni (voce Comunicazioni nel menu in alto). Ogni pubblicazione invia sempre l'email di avviso. A ogni destinatario viene chiesta la conferma di lettura: qui sotto vedi chi ha confermato e chi manca.</p>
       {stato.msg && <p className={stato.errore ? "aa-errore" : "aa-info"}>{stato.msg}</p>}
       <form className="aa-form" onSubmit={pubblica}>
         <label>Titolo<input value={nuova.titolo} onChange={(e) => setNuova({ ...nuova, titolo: e.target.value })} required /></label>
@@ -307,12 +322,7 @@ export function GestioneComunicazioni({ profilo }) {
             ))}
           </div>
         </div>
-        <div className="aa-ruoli">
-          <label>
-            <input type="checkbox" checked={nuova.email} onChange={(e) => setNuova({ ...nuova, email: e.target.checked })} />
-            Avvisa via email i collaboratori dei ruoli scelti
-          </label>
-        </div>
+        <p className="aa-nota">✉ Alla pubblicazione parte sempre l'email di avviso a tutti i collaboratori dei ruoli scelti.</p>
         <button className="aa-btn aa-btn-pieno" disabled={stato.invio}>{stato.invio ? stato.msg : "Pubblica comunicazione"}</button>
       </form>
 

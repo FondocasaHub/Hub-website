@@ -289,8 +289,8 @@ export function Documenti({ vai, isManager }) {
 }
 
 /* ---------------- ISTRUZIONI ---------------- */
-export function Istruzioni({ strumenti }) {
-  const community = strumenti.find((s) => s.url.includes("community.agentestrategico"));
+export function Istruzioni() {
+  // L'accesso alla Community Agente Strategico sta in Produttività (deciso da Nicola il 17/12/2026)
   return (
     <>
       <Intestazione occhiello="Inserimento" titolo="Istruzioni e piano di inserimento" testo="I passi per diventare operativo nei primi 10 giorni e le regole che valgono per tutti." />
@@ -320,9 +320,6 @@ export function Istruzioni({ strumenti }) {
             ))}
           </tbody>
         </table>
-        {community && (
-          <a className="aa-btn" href={community.url} target="_blank" rel="noopener noreferrer">Vai alla Community Agente Strategico ↗</a>
-        )}
       </section>
 
       <section className="aa-card">

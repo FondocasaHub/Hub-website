@@ -144,7 +144,7 @@ export default function AreaApp() {
     case "accordo": contenuto = <PaginaAccordo profilo={profilo} />; break;
     // Stesso indirizzo per tutti: SM e Amministrazione vedono la gestione, il collaboratore il suo accordo da firmare
     case "accordi": contenuto = (isAdmin || (profilo.ruolo === "staff" && profilo.reparto === "amministrazione")) ? <GestioneAccordi profilo={profilo} /> : <PaginaAccordo profilo={profilo} />; break;
-    case "istruzioni": contenuto = <Istruzioni strumenti={strumenti} />; break;
+    case "istruzioni": contenuto = <Istruzioni />; break;
     case "crm": contenuto = <Crm strumenti={crm} />; break;
     case "produttivita": contenuto = <Produttivita strumenti={produttivita} />; break;
     case "manager": contenuto = isManager ? <AreaManager vai={vai} /> : <NonAutorizzato vai={vai} />; break;

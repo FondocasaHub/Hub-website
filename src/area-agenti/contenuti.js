@@ -18,7 +18,7 @@ export const PIANO_INSERIMENTO = [
       "Attivazione della posta aziendale @fondocasa.it",
       "Credenziali Vendilo CRM: da qui in poi ogni contatto va inserito in Vendilo",
       "Accessi a euromq, AgentPricing, Getrix, RealMaps, DocuDrop e FC Power",
-      "Iscrizione alla Community Agente Strategico (coupon COMMUNITY100)",
+      "Iscrizione alla Community Agente Strategico (coupon COMMUNITY100): link nel menu Produttività",
     ],
   },
   {

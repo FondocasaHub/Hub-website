@@ -398,8 +398,21 @@ function SocialImmobili() {
       </section>
 
       <section className="aa-card">
+        <h2 className="aa-h2"><span className="aa-sezione-n">03</span>Testi da copiare</h2>
+        <div className="aa-oh-testi">
+          {elencoTesti.map((t) => (
+            <div key={t.id} className="aa-oh-testo">
+              <div className="aa-riga aa-riga-spazio"><strong>{t.nome}</strong>
+                <button className="aa-btn aa-btn-piccolo" onClick={() => copia(t)}>{copiato === t.id ? "Copiato ✓" : "Copia"}</button></div>
+              <pre>{t.testo}</pre>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="aa-card">
         <div className="aa-riga aa-riga-spazio">
-          <h2 className="aa-h2"><span className="aa-sezione-n">03</span>Volantino da stampare</h2>
+          <h2 className="aa-h2"><span className="aa-sezione-n">04</span>Volantino da stampare</h2>
           <button className="aa-btn aa-btn-pieno" disabled={!foto}
             onClick={() => { if (!stampaVolantino(d, foto, vol, cons)) alert("Il browser ha bloccato la nuova finestra: consenti i popup per fondocasahub.com e riprova."); }}>
             Stampa / Salva PDF</button>
@@ -420,19 +433,6 @@ function SocialImmobili() {
         </div>
         <p className="aa-nota">I recapiti del consulente compaiono sul volantino sotto il riquadro di prenotazione e restano salvati solo su questo dispositivo.</p>
         {!foto && <p className="aa-nota">Carica prima la foto principale nella sezione 01.</p>}
-      </section>
-
-      <section className="aa-card">
-        <h2 className="aa-h2"><span className="aa-sezione-n">04</span>Testi da copiare</h2>
-        <div className="aa-oh-testi">
-          {elencoTesti.map((t) => (
-            <div key={t.id} className="aa-oh-testo">
-              <div className="aa-riga aa-riga-spazio"><strong>{t.nome}</strong>
-                <button className="aa-btn aa-btn-piccolo" onClick={() => copia(t)}>{copiato === t.id ? "Copiato ✓" : "Copia"}</button></div>
-              <pre>{t.testo}</pre>
-            </div>
-          ))}
-        </div>
       </section>
     </>
   );
@@ -664,17 +664,6 @@ function Auguri() {
   const [logo, setLogo] = useState(null);
   const [pronte, setPronte] = useState(false);
   const [copiato, setCopiato] = useState("");
-  const [vol, setVol] = useState({ formato: "a4", biancoNero: false });
-  // Recapiti del consulente sul volantino: restano su questo dispositivo; la prima volta si prendono dalla firma email.
-  const [cons, setCons] = useState(() => {
-    try {
-      const v = JSON.parse(localStorage.getItem("aa-volantino-consulente") || "null");
-      if (v) return v;
-      const f = JSON.parse(localStorage.getItem("aa-firma-email") || "{}");
-      return { nome: f.nome || "", cell: f.cell || "", email: f.email || "" };
-    } catch { return { nome: "", cell: "", email: "" }; }
-  });
-  useEffect(() => { try { localStorage.setItem("aa-volantino-consulente", JSON.stringify(cons)); } catch { /* ignora */ } }, [cons]);
   const tele = useRef({});
   useEffect(() => {
     caricaImmagine(LOGO).then(setLogo).catch(() => setLogo(null));
@@ -731,32 +720,7 @@ function Auguri() {
         </div>
       </section>
       <section className="aa-card">
-        <div className="aa-riga aa-riga-spazio">
-          <h2 className="aa-h2"><span className="aa-sezione-n">03</span>Volantino da stampare</h2>
-          <button className="aa-btn aa-btn-pieno" disabled={!foto}
-            onClick={() => { if (!stampaVolantino(d, foto, vol, cons)) alert("Il browser ha bloccato la nuova finestra: consenti i popup per fondocasahub.com e riprova."); }}>
-            Stampa / Salva PDF</button>
-        </div>
-        <p className="aa-nota">Usa gli stessi dati e la stessa foto dei post. Fondo bianco e solo linee sottili: consuma poco inchiostro. Il QR code apre WhatsApp con il messaggio già scritto.</p>
-        <div className="aa-schede aa-schede-tipi">
-          <button type="button" className={vol.formato === "a4" ? "attivo" : ""} onClick={() => setVol({ ...vol, formato: "a4" })}>A4 (con punti di forza)</button>
-          <button type="button" className={vol.formato === "a5x2" ? "attivo" : ""} onClick={() => setVol({ ...vol, formato: "a5x2" })}>Due A5 per foglio (da tagliare)</button>
-        </div>
-        <label className="aa-ruoli" style={{ marginTop: 10 }}>
-          <input type="checkbox" checked={vol.biancoNero} onChange={(e) => setVol({ ...vol, biancoNero: e.target.checked })} />
-          Foto in bianco e nero (risparmia l'inchiostro a colori)
-        </label>
-        <div className="aa-griglia-campi" style={{ marginTop: 12 }}>
-          <label className="aa-campo"><span>Consulente (nome e cognome)</span><input value={cons.nome} maxLength={40} onChange={(e) => setCons({ ...cons, nome: e.target.value })} /></label>
-          <label className="aa-campo"><span>Cellulare del consulente</span><input value={cons.cell} maxLength={20} onChange={(e) => setCons({ ...cons, cell: e.target.value })} placeholder="es. 333 123 4567" /></label>
-          <label className="aa-campo"><span>Email del consulente</span><input value={cons.email} maxLength={50} onChange={(e) => setCons({ ...cons, email: e.target.value })} placeholder="nome.cognome@fondocasa.it" /></label>
-        </div>
-        <p className="aa-nota">I recapiti del consulente compaiono sul volantino sotto il riquadro di prenotazione e restano salvati solo su questo dispositivo.</p>
-        {!foto && <p className="aa-nota">Carica prima la foto principale nella sezione 01.</p>}
-      </section>
-
-      <section className="aa-card">
-        <h2 className="aa-h2"><span className="aa-sezione-n">04</span>Testi da copiare</h2>
+        <h2 className="aa-h2"><span className="aa-sezione-n">03</span>Testi da copiare</h2>
         <div className="aa-oh-testi">
           {testiAuguri(festa, stile).map((t) => (
             <div key={t.id} className="aa-oh-testo">

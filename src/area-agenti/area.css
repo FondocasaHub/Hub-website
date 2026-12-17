@@ -853,3 +853,8 @@ th.la-num { text-align: right; }
 .la-testa select { padding: 7px 10px; border: 1px solid var(--linea); border-radius: 8px; background: #fff; }
 .la .la-riquadri { margin-bottom: 8px; }
 .aa-riquadro .aa-riquadro-numeri { color: var(--navy); font-weight: 600; }
+
+/* Contatore comunicazioni da leggere (menu in alto) */
+.aa-badge { display: inline-block; min-width: 18px; margin-left: 6px; padding: 1px 6px; border-radius: 10px; background: #C0392B; color: #fff; font-size: 11px; font-style: normal; font-weight: 700; line-height: 16px; text-align: center; vertical-align: 1px; }
+.aa-hamburger { position: relative; }
+.aa-badge-menu { position: absolute; top: -4px; right: -6px; margin: 0; }

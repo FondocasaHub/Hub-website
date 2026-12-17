@@ -276,13 +276,6 @@ export function Documenti({ vai, isManager }) {
   return (
     <>
       <Intestazione occhiello="Archivio" titolo="Documenti" testo="Vedi solo le cartelle abilitate per il tuo ruolo. I link ai file scadono dopo 5 minuti: non inoltrarli." />
-      <button className="aa-card aa-cartella-link" onClick={() => vai("comunicazioni")}>
-        <div>
-          <h2 className="aa-h2">Comunicazioni</h2>
-          <p className="aa-nota">Circolari e avvisi dello store con i loro allegati</p>
-        </div>
-        <span className="aa-link">Apri →</span>
-      </button>
       {cartelle === null ? <p className="aa-nota">Caricamento…</p> : cartelle.map((c) => (
         <React.Fragment key={c.id}>
           <Cartella cartella={c} vai={vai} />

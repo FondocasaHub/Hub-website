@@ -417,14 +417,13 @@ function SocialImmobili() {
             onClick={() => { if (!stampaVolantino(d, foto, vol, cons)) alert("Il browser ha bloccato la nuova finestra: consenti i popup per fondocasahub.com e riprova."); }}>
             Stampa / Salva PDF</button>
         </div>
-        <p className="aa-nota">Usa gli stessi dati e la stessa foto dei post. Fondo bianco e solo linee sottili: consuma poco inchiostro. Il QR code apre WhatsApp con il messaggio già scritto.</p>
+        <p className="aa-nota">Usa gli stessi dati e la stessa foto dei post. Fondo bianco e solo linee sottili: consuma poco inchiostro. Il QR code apre WhatsApp con il messaggio già scritto; c'è anche la consulenza mutuo gratuita in sede con WeUnit. Nell'A4 compaiono anche i punti di forza.</p>
+        <p className="aa-nota"><strong>Scegli cosa stampare:</strong></p>
         <div className="aa-schede aa-schede-tipi">
-          <button type="button" className={vol.formato === "a4" ? "attivo" : ""} onClick={() => setVol({ ...vol, formato: "a4" })}>A4 (con punti di forza)</button>
-          <button type="button" className={vol.formato === "a5x2" ? "attivo" : ""} onClick={() => setVol({ ...vol, formato: "a5x2" })}>Due A5 per foglio (da tagliare)</button>
-        </div>
-        <div className="aa-schede aa-schede-tipi" style={{ marginTop: 10 }}>
-          <button type="button" className={!vol.fotoOrizzontale ? "attivo" : ""} onClick={() => setVol({ ...vol, fotoOrizzontale: false })}>Foto verticale</button>
-          <button type="button" className={vol.fotoOrizzontale ? "attivo" : ""} onClick={() => setVol({ ...vol, fotoOrizzontale: true })}>Foto orizzontale</button>
+          {[["a4", false, "A4 · foto verticale"], ["a4", true, "A4 · foto orizzontale"], ["a5x2", false, "A5 (2 per foglio) · foto verticale"], ["a5x2", true, "A5 (2 per foglio) · foto orizzontale"]].map(([formato, fotoOrizzontale, nome]) => (
+            <button key={nome} type="button" className={vol.formato === formato && vol.fotoOrizzontale === fotoOrizzontale ? "attivo" : ""}
+              onClick={() => setVol({ ...vol, formato, fotoOrizzontale })}>{nome}</button>
+          ))}
         </div>
         <label className="aa-ruoli" style={{ marginTop: 10 }}>
           <input type="checkbox" checked={vol.biancoNero} onChange={(e) => setVol({ ...vol, biancoNero: e.target.checked })} />

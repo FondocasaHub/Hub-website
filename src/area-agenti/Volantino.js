@@ -1,6 +1,7 @@
 // Volantino da stampare (Open House, Appena acquisito, Prezzo ribassato, Venduto) — 17/12/2026.
 // Pensato per consumare poco inchiostro: fondo bianco, nessuna campitura, solo linee sottili navy e oro;
 // l'unica parte piena è la foto (facoltativa in bianco e nero). Formati: A4 oppure due A5 su un A4 da tagliare.
+// Nel riquadro di prenotazione: consulenza mutuo gratuita in sede con WeUnit (non sul volantino Venduto).
 // Foto verticale (accanto alle caratteristiche) oppure orizzontale (a tutta larghezza), a scelta dell'agente.
 // Spazio con i recapiti del consulente (nome, cellulare, email), precompilati dalla firma email se già impostata.
 // Si apre in una nuova finestra con la stampa del browser (Stampa o "Salva come PDF").
@@ -55,7 +56,7 @@ export function contenuto(d, { a5 }, cons = {}) {
 <div class="pill">${pill}</div><h1>${esc(titolo)}</h1>${d.zona ? `<div class="zona">${esc(d.zona)}</div>` : ""}
 <div class="corpo"><img class="foto" src="__FOTO__" alt=""><div class="info">${dett.length ? `<div class="dett">${dett.map(([v, l]) => `<div><b>${esc(v)}</b><small>${l}</small></div>`).join("")}</div>` : ""}${prezzo ? `<div class="prezzo"><small>PREZZO</small><b>${esc(prezzo)}</b></div>` : ""}
 <div class="blocco">${blocco}</div>${punti.length ? `<ul>${punti.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}</div></div>
-<div class="cta"><div><b>${cta}</b><span>WhatsApp ${esc(tel)} · Tel. 081 18653202</span></div><div class="qr">${qrSvg(`https://wa.me/${numero}?text=${encodeURIComponent(msg)}`)}<small>INQUADRA E SCRIVICI</small></div></div>
+<div class="cta"><div><b>${cta}</b><span>WhatsApp ${esc(tel)} · Tel. 081 18653202</span>${d.tipo !== "venduto" ? `<em class="mutuo">Mutuo? Consulenza gratuita in sede con <strong>WeUnit</strong></em>` : ""}</div><div class="qr">${qrSvg(`https://wa.me/${numero}?text=${encodeURIComponent(msg)}`)}<small>INQUADRA E SCRIVICI</small></div></div>
 ${cons.nome || cons.cell || cons.email ? `<div class="cons"><span class="cons-et">IL TUO CONSULENTE</span><span><b>${esc(cons.nome || "")}</b>${[cons.cell && `Cell. ${esc(cons.cell)}`, cons.email && esc(cons.email)].filter(Boolean).map((x) => ` · ${x}`).join("")}</span></div>` : ""}
 <div class="piede"><img src="${location.origin}/images/loghi-partner-navy.png" alt="Fondocasa · weunit.it · Henia"><p>FC Punto Hub Srl · Via Pietro Mascagni 35, 80128 Napoli · fondocasahub.com</p></div>`;
 }
@@ -101,6 +102,7 @@ ul li::before{content:"✓";color:#C9A84C;font-weight:700;margin-right:3mm}
 .of .prezzo b{font-size:21pt}.of .a5 .prezzo b{font-size:13pt}
 .of .blocco{flex:0 0 150mm;margin-top:4mm}.of .a5 .blocco{flex:0 0 110mm;margin-top:2.5mm}
 .of ul{flex:0 0 100%;display:grid;justify-content:center;margin-top:3mm}
+.mutuo{display:block;font-style:normal;font-size:10.5pt;margin-top:2mm;padding-top:1.6mm;border-top:.3mm solid #C9A84C}.a5 .mutuo{font-size:8pt;margin-top:1.2mm;padding-top:1mm}
 @media screen{body{background:#e9ecf1}.pag{background:#fff;margin:10px auto;box-shadow:0 2px 10px rgba(0,0,0,.15)}}`;
 
 export function stampaVolantino(d, foto, { formato = "a4", biancoNero = false, fotoOrizzontale = false } = {}, cons = {}) {

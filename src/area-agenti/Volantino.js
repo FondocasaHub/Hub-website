@@ -11,6 +11,26 @@ const WHATSAPP_STORE = "392 457 9047";
 const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const dataLunga = (iso) => (iso ? new Date(iso + "T12:00").toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" }) : "");
 
+const euro = (n) => Number(n).toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const num = (v) => Number(String(v ?? "").replace(/\./g, "").replace(",", "."));
+// Rata mensile alla francese dal TAN (solo come proposta: il consulente la sovrascrive con quella della banca).
+export function rataDaTan(importo, anni, tan) {
+  const P = num(importo), n = Number(anni) * 12, r = num(tan) / 1200;
+  if (!(P > 0 && n > 0 && r >= 0)) return "";
+  return euro(r === 0 ? P / n : (P * r) / (1 - Math.pow(1 + r, -n)));
+}
+// Esempio rappresentativo di mutuo (art. 120-octies TUB): tipo di tasso, importo, durata, TAN e TAEG (TAEG non meno
+// evidente del TAN), rata, numero di rate, importo totale dovuto, intermediario con numero OAM.
+export const DICITURA_OAM = "WeUnit Group S.p.A. – Società di mediazione creditizia iscritta all'Elenco dei Mediatori Creditizi tenuto dall'OAM al n. M28.";
+function mutuoHtml(m) {
+  if (!m?.attivo) return { box: "", nota: "" };
+  const n = Number(m.anni) * 12;
+  const box = `<div class="esempio"><small>ESEMPIO DI MUTUO CON WEUNIT</small><div class="rata">Rata mensile <b>€ ${esc(m.rata || "…")}</b></div>
+<div class="tassi">Tasso ${esc(m.tipo || "fisso")} · <b>TAN ${esc(m.tan || "…")}%</b> · <b>TAEG ${esc(m.taeg || "…")}%</b></div></div>`;
+  const nota = `<p class="legale">Esempio rappresentativo: mutuo ipotecario a tasso ${esc(m.tipo || "fisso")}, importo totale del credito € ${esc(m.importo || "…")}, durata ${esc(m.anni || "…")} anni (${n || "…"} rate mensili da € ${esc(m.rata || "…")}), TAN ${esc(m.tan || "…")}%, TAEG ${esc(m.taeg || "…")}%, importo totale dovuto € ${esc(m.totale || "…")}. Il TAEG comprende gli interessi e le spese indicate dalla banca${m.banca ? ` (${esc(m.banca)})` : ""}. Messaggio pubblicitario con finalità promozionale: la concessione del mutuo è soggetta all'approvazione della banca. Le informazioni generali sul credito immobiliare e il PIES sono disponibili in sede. ${esc(DICITURA_OAM)}</p>`;
+  return { box, nota };
+}
+
 function qrSvg(testo) {
   const q = qrcode(0, "M"); q.addData(testo); q.make();
   return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }).replace(/fill="#000000"/g, 'fill="#0A1628"');
@@ -25,7 +45,8 @@ function fotoDati(img) {
   return c.toDataURL("image/jpeg", 0.86);
 }
 
-export function contenuto(d, { a5 }, cons = {}) {
+export function contenuto(d, { a5 }, cons = {}, mutuo = null) {
+  const mu = d.tipo !== "venduto" ? mutuoHtml(mutuo) : { box: "", nota: "" };
   const tel = d.telefono || WHATSAPP_STORE;
   const titolo = d.titolo || "Titolo dell'immobile";
   // Caratteristiche come riquadri "numero grande + etichetta"; il prezzo a parte, ben visibile
@@ -55,10 +76,10 @@ export function contenuto(d, { a5 }, cons = {}) {
   return `<img class="logo" src="${location.origin}/images/logo-hub-navy.png" alt="FC Punto Hub"><div class="firma">FC PUNTO HUB · VOMERO</div><div class="riga"></div>
 <div class="pill">${pill}</div><h1>${esc(titolo)}</h1>${d.zona ? `<div class="zona">${esc(d.zona)}</div>` : ""}
 <div class="corpo"><img class="foto" src="__FOTO__" alt=""><div class="info">${dett.length ? `<div class="dett">${dett.map(([v, l]) => `<div><b>${esc(v)}</b><small>${l}</small></div>`).join("")}</div>` : ""}${prezzo ? `<div class="prezzo"><small>PREZZO</small><b>${esc(prezzo)}</b></div>` : ""}
-<div class="blocco">${blocco}</div>${punti.length ? `<ul>${punti.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}</div></div>
-<div class="cta"><div><b>${cta}</b><span>WhatsApp ${esc(tel)} · Tel. 081 18653202</span>${d.tipo !== "venduto" ? `<em class="mutuo">Mutuo? Consulenza gratuita in sede con <strong>WeUnit</strong></em>` : ""}</div><div class="qr">${qrSvg(`https://wa.me/${numero}?text=${encodeURIComponent(msg)}`)}<small>INQUADRA E SCRIVICI</small></div></div>
+<div class="blocco">${blocco}</div>${mu.box}${punti.length && !mu.box ? `<ul>${punti.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}</div></div>
+<div class="cta"><div><b>${cta}</b><span>WhatsApp ${esc(tel)} · Tel. 081 18653202</span>${d.tipo !== "venduto" && !mu.box ? `<em class="mutuo">Mutuo? Consulenza gratuita in sede con <strong>WeUnit</strong></em>` : ""}</div><div class="qr">${qrSvg(`https://wa.me/${numero}?text=${encodeURIComponent(msg)}`)}<small>INQUADRA E SCRIVICI</small></div></div>
 ${cons.nome || cons.cell || cons.email ? `<div class="cons"><span class="cons-et">IL TUO CONSULENTE</span><span><b>${esc(cons.nome || "")}</b>${[cons.cell && `Cell. ${esc(cons.cell)}`, cons.email && esc(cons.email)].filter(Boolean).map((x) => ` · ${x}`).join("")}</span></div>` : ""}
-<div class="piede"><img src="${location.origin}/images/loghi-partner-navy.png" alt="Fondocasa · weunit.it · Henia"><p>FC Punto Hub Srl · Via Pietro Mascagni 35, 80128 Napoli · fondocasahub.com</p></div>`;
+${mu.nota}<div class="piede"><img src="${location.origin}/images/loghi-partner-navy.png" alt="Fondocasa · weunit.it · Henia"><p>FC Punto Hub Srl · Via Pietro Mascagni 35, 80128 Napoli · fondocasahub.com</p></div>`;
 }
 
 export const CSS = `@page{size:A4;margin:0}@page orizz{size:A4 landscape;margin:0}
@@ -103,18 +124,25 @@ ul li::before{content:"✓";color:#C9A84C;font-weight:700;margin-right:3mm}
 .of .blocco{flex:0 0 150mm;margin-top:4mm}.of .a5 .blocco{flex:0 0 110mm;margin-top:2.5mm}
 .of ul{flex:0 0 100%;display:grid;justify-content:center;margin-top:3mm}
 .mutuo{display:block;font-style:normal;font-size:10.5pt;margin-top:2mm;padding-top:1.6mm;border-top:.3mm solid #C9A84C}.a5 .mutuo{font-size:8pt;margin-top:1.2mm;padding-top:1mm}
+.esempio{border:.3mm solid #0A1628;border-radius:2mm;margin-top:4mm;padding:2.5mm 3mm;text-align:center}.a5 .esempio{margin-top:2.5mm;padding:1.5mm 2mm}
+.of .esempio{flex:0 0 150mm}.of .a5 .esempio{flex:0 0 110mm}
+.esempio small{display:block;font-size:7.5pt;letter-spacing:.2em;font-weight:600}.a5 .esempio small{font-size:6pt}
+.rata{font-size:12pt;margin-top:1mm}.rata b{font-size:18pt}.a5 .rata{font-size:9pt}.a5 .rata b{font-size:12pt}
+.tassi{font-size:12pt;margin-top:.5mm}.tassi b{font-weight:700}.a5 .tassi{font-size:9pt}
+.legale{width:100%;font-size:6.3pt;line-height:1.3;color:#3a4558;margin-top:2.5mm;text-align:justify}.a5 .legale{font-size:5pt;margin-top:1.5mm}
+.mu.of .foto{height:50mm}.mu.of .a5 .foto{height:30mm}.mu .a5 .logo{height:16mm}.mu.of .blocco,.mu.of .esempio{margin-top:2.5mm}.mu.of .a5 .blocco,.mu.of .a5 .esempio{margin-top:1.5mm}
 @media screen{body{background:#e9ecf1}.pag{background:#fff;margin:10px auto;box-shadow:0 2px 10px rgba(0,0,0,.15)}}`;
 
-export function stampaVolantino(d, foto, { formato = "a4", biancoNero = false, fotoOrizzontale = false } = {}, cons = {}) {
+export function stampaVolantino(d, foto, { formato = "a4", biancoNero = false, fotoOrizzontale = false } = {}, cons = {}, mutuo = null) {
   const w = window.open("", "_blank");
   if (!w) return false;
   const src = foto ? fotoDati(foto) : "";
   const pagina = formato === "a5x2"
-    ? `<div class="pag oriz"><div class="a5">${contenuto(d, { a5: true }, cons)}</div><div class="taglio"></div><div class="a5">${contenuto(d, { a5: true }, cons)}</div></div>`
-    : `<div class="pag">${contenuto(d, { a5: false }, cons)}</div>`;
+    ? `<div class="pag oriz"><div class="a5">${contenuto(d, { a5: true }, cons, mutuo)}</div><div class="taglio"></div><div class="a5">${contenuto(d, { a5: true }, cons, mutuo)}</div></div>`
+    : `<div class="pag">${contenuto(d, { a5: false }, cons, mutuo)}</div>`;
   w.document.write(`<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Volantino — ${esc(d.titolo || "immobile")}</title>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-<style>${CSS}</style></head><body class="${[biancoNero && "bn", fotoOrizzontale && "of"].filter(Boolean).join(" ")}">${pagina.split("__FOTO__").join(src)}
+<style>${CSS}</style></head><body class="${[biancoNero && "bn", fotoOrizzontale && "of", mutuo?.attivo && d.tipo !== "venduto" && "mu"].filter(Boolean).join(" ")}">${pagina.split("__FOTO__").join(src)}
 <script>(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>Promise.all([...document.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})))).then(()=>setTimeout(()=>window.print(),300))</script></body></html>`);
   w.document.close();
   return true;

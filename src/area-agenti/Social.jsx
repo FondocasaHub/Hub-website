@@ -293,7 +293,7 @@ function SocialImmobili() {
   const [logo, setLogo] = useState(null);
   const [pronte, setPronte] = useState(false);
   const [copiato, setCopiato] = useState("");
-  const [vol, setVol] = useState({ formato: "a4", biancoNero: false });
+  const [vol, setVol] = useState({ formato: "a4", biancoNero: false, fotoOrizzontale: false });
   // Recapiti del consulente sul volantino: restano su questo dispositivo; la prima volta si prendono dalla firma email.
   const [cons, setCons] = useState(() => {
     try {
@@ -421,6 +421,10 @@ function SocialImmobili() {
         <div className="aa-schede aa-schede-tipi">
           <button type="button" className={vol.formato === "a4" ? "attivo" : ""} onClick={() => setVol({ ...vol, formato: "a4" })}>A4 (con punti di forza)</button>
           <button type="button" className={vol.formato === "a5x2" ? "attivo" : ""} onClick={() => setVol({ ...vol, formato: "a5x2" })}>Due A5 per foglio (da tagliare)</button>
+        </div>
+        <div className="aa-schede aa-schede-tipi" style={{ marginTop: 10 }}>
+          <button type="button" className={!vol.fotoOrizzontale ? "attivo" : ""} onClick={() => setVol({ ...vol, fotoOrizzontale: false })}>Foto verticale</button>
+          <button type="button" className={vol.fotoOrizzontale ? "attivo" : ""} onClick={() => setVol({ ...vol, fotoOrizzontale: true })}>Foto orizzontale</button>
         </div>
         <label className="aa-ruoli" style={{ marginTop: 10 }}>
           <input type="checkbox" checked={vol.biancoNero} onChange={(e) => setVol({ ...vol, biancoNero: e.target.checked })} />

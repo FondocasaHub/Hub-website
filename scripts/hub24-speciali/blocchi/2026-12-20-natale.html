@@ -14,6 +14,16 @@
 .nat-firma{font-family:var(--f-ui);font-size:15px;letter-spacing:.04em;color:#C9A84C;border-top:1px solid rgba(201,168,76,.5);padding-top:12px;margin-top:6px}
 .nat-pie{text-align:center;padding:14px 20px 20px}
 .nat-pie img{max-width:100%;width:560px;height:auto}
+@media screen and (min-width:900px), print{
+.nat{height:1450px;padding:0;margin:0;break-before:page;break-after:page;break-inside:avoid}
+.nat .adv-tag{margin:0 0 6px}
+.nat-box{height:calc(100% - 34px);display:flex;flex-direction:column}
+.nat-img{flex:1 1 auto;min-height:0}
+.nat-img>img:first-child{height:100%;object-fit:cover;object-position:72% 50%}
+.nat-tit h2{font-size:86px}
+.nat-txt{padding:26px 40px 6px}.nat-txt p{font-size:22px}.nat-firma{font-size:18px}
+.nat-pie img{width:640px}
+}
 @media (max-width:640px){.nat-txt{padding:18px 16px 6px}.nat-txt p{font-size:16.5px}.nat-hub{height:46px!important}}
 </style>
   <p class="adv-tag">Auguri</p>

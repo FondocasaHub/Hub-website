@@ -694,8 +694,53 @@ function testiAuguri(festa, stile = "elegante") {
   ];
 }
 
+// Post ufficiale di Natale 2026 (18/12/2026, richiesta di Nico): immagini pronte con la foto del Golfo e del
+// Vesuvio, logo HUB e piedino ufficiale. Compaiono sopra il generatore quando si sceglie la festività Natale.
+const NATALE_2026 = {
+  cartella: "/images/auguri/natale-2026/",
+  immagini: [
+    { file: "HUB_Natale_2026_POST_META_Instagram_Facebook_1080x1440.jpg", nome: "Post Meta · Instagram e Facebook", formato: "1080 × 1440 (3:4)", tipo: "verticale" },
+    { file: "HUB_Natale_2026_POST_LINKEDIN_1080x1350.jpg", nome: "Post LinkedIn", formato: "1080 × 1350 (4:5)", tipo: "verticale" },
+    { file: "HUB_Natale_2026_STORIA_Instagram_Facebook_1080x1920.jpg", nome: "Storia · Instagram e Facebook", formato: "1080 × 1920 (9:16)", tipo: "storia" },
+  ],
+  testi: [
+    { id: "n26-meta", nome: "Instagram e Facebook · didascalia", testo: "🎄 Buon Natale e felice 2027!\n\nA tutti i nostri clienti, alle famiglie che ci hanno affidato la loro casa, ai collaboratori e ai partner: grazie per questo anno insieme.\nVi auguriamo un Natale sereno con le persone che amate e un 2027 pieno di progetti, magari anche quello di una casa nuova.\n\nIl team di FC Punto Hub · FondoCasa Hub\n📍 Via Pietro Mascagni 35, Vomero – Napoli\n\n#buonnatale #natale #napoli #vomero #fondocasa #fcpuntohub #immobiliare #casa" },
+    { id: "n26-linkedin", nome: "LinkedIn · post", testo: "Buon Natale e felice 2027 da tutto il team di FC Punto Hub · FondoCasa Hub.\n\nGrazie ai clienti che ci hanno affidato la loro casa, ai collaboratori che ogni giorno fanno crescere lo Store di via Mascagni e ai partner che hanno lavorato con noi in questo anno.\nIl 2027 lo costruiamo insieme.\n\n#BuonNatale #RealEstate #Napoli #FondoCasa #FCPuntoHub" },
+    { id: "n26-storia", nome: "Storia · testo", testo: "Buon Natale e felice 2027 🎄\nDa tutto il team FC Punto Hub" },
+  ],
+};
+
+function NataleUfficiale() {
+  const [copiato, setCopiato] = useState("");
+  const copia = async (t) => { try { await navigator.clipboard.writeText(t.testo); setCopiato(t.id); setTimeout(() => setCopiato(""), 1800); } catch { /* ignore */ } };
+  return (
+    <section className="aa-card">
+      <h2 className="aa-h2">Post ufficiale · Natale 2026</h2>
+      <p className="aa-nota">Le immagini ufficiali dello Store, pronte da pubblicare. Su Instagram tocca l'icona con le due frecce quando carichi il post, così non viene tagliato a quadrato.</p>
+      <div className="aa-oh-griglia">
+        {NATALE_2026.immagini.map((im) => (
+          <figure key={im.file} className={`aa-oh-formato aa-oh-${im.tipo}`}>
+            <img src={NATALE_2026.cartella + im.file} alt={`Auguri di Natale FC Punto Hub · ${im.nome}`} loading="lazy" style={{ width: "100%", height: "auto", display: "block" }} />
+            <figcaption><span><strong>{im.nome}</strong><small>{im.formato}</small></span>
+              <a className="aa-btn aa-btn-piccolo" href={NATALE_2026.cartella + im.file} download={im.file}>Scarica</a></figcaption>
+          </figure>
+        ))}
+      </div>
+      <div className="aa-oh-testi">
+        {NATALE_2026.testi.map((t) => (
+          <div key={t.id} className="aa-oh-testo">
+            <div className="aa-riga aa-riga-spazio"><strong>{t.nome}</strong>
+              <button className="aa-btn aa-btn-piccolo" onClick={() => copia(t)}>{copiato === t.id ? "Copiato ✓" : "Copia"}</button></div>
+            <pre>{t.testo}</pre>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Auguri() {
-  const [festa, setFesta] = useState("halloween");
+  const [festa, setFesta] = useState("natale");
   const [stile, setStile] = useState("elegante");
   const [foto, setFoto] = useState(null);
   const [logo, setLogo] = useState(null);
@@ -740,6 +785,7 @@ function Auguri() {
           <span className="aa-nota">Senza foto le immagini usano lo sfondo blu e oro del marchio.</span>
         </div>
       </section>
+      {festa === "natale" && <NataleUfficiale />}
       <section className="aa-card">
         <div className="aa-riga aa-riga-spazio">
           <h2 className="aa-h2"><span className="aa-sezione-n">02</span>Immagini</h2>

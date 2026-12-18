@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
 
 // Pagina provvisoria di auguri (18/12/2026, richiesta di Nico): si apre sopra la home di fondocasahub.com,
-// una volta per sessione, dal 19 al 26 dicembre 2026 compresi (date scelte da Nico). Il pulsante "Entra nel sito" (o la X, o Esc) la chiude.
+// una volta per sessione, dal 19 dicembre 2026 al 1° gennaio 2027 compresi: sparisce il 2 gennaio (date scelte da Nico). Il pulsante "Entra nel sito" (o la X, o Esc) la chiude.
 // Compare solo dopo il caricamento nel browser: non entra nell'HTML prerenderizzato letto dai motori di ricerca.
 const DAL = new Date("2026-12-19T00:00:00+01:00");
-const FINO_AL = new Date("2026-12-27T00:00:00+01:00");
+const FINO_AL = new Date("2027-01-02T00:00:00+01:00");
 const CHIAVE = "auguri-natale-2026-visti";
 const IMG = "/images/auguri/natale-2026/HUB_Natale_2026_POST_META_Instagram_Facebook_1080x1440.jpg";
 

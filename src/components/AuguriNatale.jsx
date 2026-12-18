@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
 
 // Pagina provvisoria di auguri (18/12/2026, richiesta di Nico): si apre sopra la home di fondocasahub.com,
-// una volta per sessione, fino al 6 gennaio 2027 compreso. Il pulsante "Entra nel sito" (o la X, o Esc) la chiude.
+// una volta per sessione, dal 19 al 26 dicembre 2026 compresi (date scelte da Nico). Il pulsante "Entra nel sito" (o la X, o Esc) la chiude.
 // Compare solo dopo il caricamento nel browser: non entra nell'HTML prerenderizzato letto dai motori di ricerca.
-const FINO_AL = new Date("2027-01-07T00:00:00+01:00");
+const DAL = new Date("2026-12-19T00:00:00+01:00");
+const FINO_AL = new Date("2026-12-27T00:00:00+01:00");
 const CHIAVE = "auguri-natale-2026-visti";
 const IMG = "/images/auguri/natale-2026/HUB_Natale_2026_POST_META_Instagram_Facebook_1080x1440.jpg";
 
@@ -11,7 +12,8 @@ export default function AuguriNatale() {
   const [aperto, setAperto] = useState(false);
 
   useEffect(() => {
-    if (new Date() >= FINO_AL) return;
+    const ora = new Date();
+    if (ora < DAL || ora >= FINO_AL) return;
     try { if (sessionStorage.getItem(CHIAVE)) return; } catch { /* storage non disponibile */ }
     // Si apre poco dopo il caricamento. Sta sopra anche al banner dei cookie (iubenda): chiusi gli auguri,
     // il banner resta lì per la scelta del visitatore.

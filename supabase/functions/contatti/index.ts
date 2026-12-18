@@ -193,19 +193,17 @@ Deno.serve(async (req) => {
         const { data: righe } = await db.from("contatti").select("email").or(filtro);
         await db.from("contatti").update({ revocato_il: ora }).or(filtro).is("revocato_il", null); // i consensi restano come storico
         const { data: iscritti } = await db.from("hub24_iscritti").select("email").eq("telefono", tel);
-        await db.from("hub24_iscritti").update({ consenso_whatsapp_il: null, consenso_offerte_il: null }).eq("telefono", tel);
         const email = [...new Set([...(righe ?? []), ...(iscritti ?? [])].map((r) => String(r.email ?? "").toLowerCase()).filter(Boolean))];
+        // HUB 24: disiscrizione diretta nella tabella (la richiesta viene da WhatsApp, cioè dal numero stesso: niente
+        // email di conferma, che serve solo al modulo pubblico di /hub24) e consensi WhatsApp/offerte tolti.
+        const fuori = { stato: "disiscritto", disiscritto_il: ora, consenso_whatsapp_il: null, consenso_offerte_il: null };
+        await db.from("hub24_iscritti").update(fuori).eq("telefono", tel);
+        if (email.length) await db.from("hub24_iscritti").update(fuori).in("email", email);
+        // Brevo: lista nera delle email per quel contatto (le liste e le automazioni di Brevo non gli scrivono più)
         const chiaveBrevo = Deno.env.get("BREVO_API_KEY");
-        await Promise.allSettled(email.flatMap((e) => [
-          // disiscrizione da HUB 24 con l'azione che la funzione ha già
-          fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/hub24-newsletter`, {
-            method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ azione: "disiscrivi", email: e }),
-          }),
-          // Brevo: lista nera delle email per quel contatto (le sequenze di Make non gli scrivono più)
-          ...(chiaveBrevo ? [fetch(`https://api.brevo.com/v3/contacts/${encodeURIComponent(e)}`, {
-            method: "PUT", headers: { "Content-Type": "application/json", "api-key": chiaveBrevo }, body: JSON.stringify({ emailBlacklisted: true }),
-          })] : []),
-        ]));
+        if (chiaveBrevo) await Promise.allSettled(email.map((e) => fetch(`https://api.brevo.com/v3/contacts/${encodeURIComponent(e)}`, {
+          method: "PUT", headers: { "Content-Type": "application/json", "api-key": chiaveBrevo }, body: JSON.stringify({ emailBlacklisted: true }),
+        })));
         return risposta({ ok: true, email_disiscritte: email.length, brevo: !!chiaveBrevo });
       }
 

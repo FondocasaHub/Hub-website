@@ -164,7 +164,7 @@ footer p{margin:0 0 6px}
       box.innerHTML='<form id="disiscr" novalidate><h2>Disiscriviti da HUB 24</h2><p class="sub">Inserisci l\'email con cui ti sei iscritto.</p><label for="email-d">Email<input id="email-d" type="email" required autocomplete="email"></label><button type="submit">Disiscrivimi</button><p class="msg" id="msg-d" role="status" aria-live="polite"></p></form>';
       document.getElementById("disiscr").addEventListener("submit",function(ev){ev.preventDefault();var m=document.getElementById("msg-d");var em=document.getElementById("email-d").value.trim();
         if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){m.className="msg err";m.textContent="Controlla l'indirizzo email.";return}
-        chiama({azione:"disiscrivi",email:em}).then(function(){esito("Disiscrizione completata","Non riceverai più HUB 24.")}).catch(function(e){m.className="msg err";m.textContent=e.message})});
+        chiama({azione:"disiscrivi",email:em}).then(function(){esito("Controlla la tua email","Se l'indirizzo è iscritto, ti abbiamo scritto a <strong>"+esc(em)+"</strong>: premi il bottone nell'email per confermare la disiscrizione. Se non la trovi, guarda nello spam.")}).catch(function(e){m.className="msg err";m.textContent=e.message})});
     }
   }
 

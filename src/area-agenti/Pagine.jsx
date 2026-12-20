@@ -80,6 +80,8 @@ export function Home({ profilo, vai, isManager, vedeUtility }) {
   riquadri.unshift({ id: "one-to-one", titolo: "One to One e presenze",
     testo: ["admin", "manager"].includes(profilo.ruolo) ? "One to One di fine mese, presenze a riunioni ed eventi, recensioni e rating agenti" : "Prenota il One to One, compila la verifica mensile e guarda il tuo rating",
     icona: "onetoone" });
+  if (profilo.ruolo === "admin") riquadri.splice(1, 0, { id: "conoscersi", titolo: "Conoscersi",
+    testo: "Riservato a te: il percorso di ogni collaboratore, famiglia e ricorrenze, diario delle One to One", icona: "onetoone" });
   if (["agente", "manager", "admin", "credito"].includes(profilo.ruolo)) {
     riquadri.unshift({ id: "lead", titolo: ["admin", "manager"].includes(profilo.ruolo) ? "Lead del team" : "I miei lead", testo: "Lead del sito assegnati in base al rating: chiamato, appuntamento, valutazione, incarico, follow up o KO", icona: "richieste",
       numeri: mieiNumeri && (mieiNumeri.totale === 0 ? "Questo mese: nessun lead assegnato"

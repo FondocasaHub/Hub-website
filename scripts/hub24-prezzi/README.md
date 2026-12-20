@@ -24,3 +24,8 @@ Se non c'è un file con quella data, nel numero non si scrive nessun prezzo di q
 6. `npm run build`, controllo della pagina su computer e telefono, pubblicazione solo con l'ok del titolare.
 
 Regole: niente promesse di prezzo, niente tempi di vendita, sempre numero di vendite, periodo, fonte e limiti.
+
+## Chiaia
+La pagina `public/hub24/prezzi-case-chiaia.html` non è generata da `genera.mjs`: i dati euromq del 18/12/2026 danno per ogni
+strada la metà centrale delle vendite (fascia) e non un valore centrale. Dati in `src/utils/prezziChiaia.js`, gli stessi del
+blocco `blocchi/2026-12-20-chiaia.html`. Se cambiano i dati, si aggiornano insieme pagina, landing e `public/llms.txt`.

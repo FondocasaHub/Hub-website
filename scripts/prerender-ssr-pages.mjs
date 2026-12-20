@@ -41,6 +41,7 @@ export const SSR_PAGES = [
   { slug: 'agenzia-immobiliare-colli-aminei-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
   { slug: 'agenzia-immobiliare-centro-storico-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
   { slug: 'agenzia-immobiliare-soccavo-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
+  { slug: 'agenzia-immobiliare-mergellina-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
   { slug: 'valuta-il-tuo-immobile', expectTypes: ['Service', 'BreadcrumbList'] },
   // Le vecchie pagine /vomero, /chiaia, /posillipo, /centro-storico sono
   // reindirizzate alle landing corrispondenti: non vanno piu' prerenderizzate.

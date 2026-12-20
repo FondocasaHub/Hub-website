@@ -27,6 +27,7 @@ import AgenziaImmobiliareFuorigrottaNapoli from "./pages/AgenziaImmobiliareFuori
 import AgenziaImmobiliareColliAmineiNapoli from "./pages/AgenziaImmobiliareColliAmineiNapoli";
 import AgenziaImmobiliareCentroStoricoNapoli from "./pages/AgenziaImmobiliareCentroStoricoNapoli";
 import AgenziaImmobiliareSoccavoNapoli from "./pages/AgenziaImmobiliareSoccavoNapoli";
+import AgenziaImmobiliareMergellinaNapoli from "./pages/AgenziaImmobiliareMergellinaNapoli";
 import ValutaIlTuoImmobile from "./pages/ValutaIlTuoImmobile";
 import PartnerWeUnit from "./pages/PartnerWeUnit";
 import { Trappola, sembraBot } from "./utils/antispam";
@@ -260,6 +261,7 @@ const URL_TO_PAGE = {
   '/agenzia-immobiliare-colli-aminei-napoli': 'agenzia-immobiliare-colli-aminei-napoli',
   '/agenzia-immobiliare-centro-storico-napoli': 'agenzia-immobiliare-centro-storico-napoli',
   '/agenzia-immobiliare-soccavo-napoli': 'agenzia-immobiliare-soccavo-napoli',
+  '/agenzia-immobiliare-mergellina-napoli': 'agenzia-immobiliare-mergellina-napoli',
   '/valuta-il-tuo-immobile': 'valuta-il-tuo-immobile',
   '/grazie': 'grazie',
   '/vomero': 'vomero',
@@ -279,6 +281,7 @@ const STANDALONE_PAGES = [
   'agenzia-immobiliare-fuorigrotta-napoli', 'agenzia-immobiliare-colli-aminei-napoli',
   'agenzia-immobiliare-centro-storico-napoli',
   'agenzia-immobiliare-soccavo-napoli',
+  'agenzia-immobiliare-mergellina-napoli',
   'valuta-il-tuo-immobile',
 ];
 
@@ -355,6 +358,7 @@ export default function App() {
     'agenzia-immobiliare-fuorigrotta-napoli', 'agenzia-immobiliare-colli-aminei-napoli',
     'agenzia-immobiliare-centro-storico-napoli',
     'agenzia-immobiliare-soccavo-napoli',
+    'agenzia-immobiliare-mergellina-napoli',
     'valuta-il-tuo-immobile',
   ];
 
@@ -547,6 +551,7 @@ export default function App() {
       {page === "agenzia-immobiliare-colli-aminei-napoli" && <AgenziaImmobiliareColliAmineiNapoli />}
       {page === "agenzia-immobiliare-centro-storico-napoli" && <AgenziaImmobiliareCentroStoricoNapoli />}
       {page === "agenzia-immobiliare-soccavo-napoli" && <AgenziaImmobiliareSoccavoNapoli />}
+      {page === "agenzia-immobiliare-mergellina-napoli" && <AgenziaImmobiliareMergellinaNapoli />}
       {page === "valuta-il-tuo-immobile" && <ValutaIlTuoImmobile />}
       {page === "vendi-casa-vomero" && <VendiCasaVomeroPage navigate={navigate} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
       {page === "consulente-mutuo-napoli" && <ConsulenteMutuoNapoliPage navigate={navigate} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
@@ -1108,6 +1113,7 @@ export function HomePage({ navigate, colors }) {
               { slug: "colli-aminei", nome: "Colli Aminei", desc: "Zona residenziale a nord, vicino ai grandi ospedali e alla Metro Linea 1.", prezzo: true },
               { slug: "centro-storico", nome: "Centro Storico", desc: "Patrimonio UNESCO: Decumani, San Domenico Maggiore e via Duomo. Valori diversi da strada a strada.", prezzo: true },
               { slug: "soccavo", nome: "Soccavo", desc: "Napoli ovest, intorno a via Epomeo, ben collegata dalla Circumflegrea.", prezzo: true },
+              { slug: "mergellina", nome: "Mergellina", desc: "Il quartiere sul mare tra Chiaia e Posillipo: porticciolo degli aliscafi, lungomare e funicolare per il Vomero.", prezzo: true },
             ].map(q => {
               const pageKey = `agenzia-immobiliare-${q.slug}-napoli`;
               const venduto = q.prezzo ? (PREZZI_ZONE[q.slug] || [])[0] : null;
@@ -2510,6 +2516,7 @@ const QUARTIERE_FOOTER_LINKS = [
   { slug: "colli-aminei", nome: "Colli Aminei" },
   { slug: "centro-storico", nome: "Centro Storico" },
   { slug: "soccavo", nome: "Soccavo" },
+  { slug: "mergellina", nome: "Mergellina" },
 ];
 
 export function Footer({ navigate, colors }) {

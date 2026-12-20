@@ -15,6 +15,7 @@ import AgenziaImmobiliareFuorigrottaNapoli from "../src/pages/AgenziaImmobiliare
 import AgenziaImmobiliareColliAmineiNapoli from "../src/pages/AgenziaImmobiliareColliAmineiNapoli.jsx";
 import AgenziaImmobiliareCentroStoricoNapoli from "../src/pages/AgenziaImmobiliareCentroStoricoNapoli.jsx";
 import AgenziaImmobiliareSoccavoNapoli from "../src/pages/AgenziaImmobiliareSoccavoNapoli.jsx";
+import AgenziaImmobiliareMergellinaNapoli from "../src/pages/AgenziaImmobiliareMergellinaNapoli.jsx";
 
 // Pagine di quartiere "storiche": a differenza delle landing
 // agenzia-immobiliare-*, non usano Helmet e ricevono props da App.jsx
@@ -47,6 +48,7 @@ const PAGES = {
   "agenzia-immobiliare-colli-aminei-napoli": AgenziaImmobiliareColliAmineiNapoli,
   "agenzia-immobiliare-centro-storico-napoli": AgenziaImmobiliareCentroStoricoNapoli,
   "agenzia-immobiliare-soccavo-napoli": AgenziaImmobiliareSoccavoNapoli,
+  "agenzia-immobiliare-mergellina-napoli": AgenziaImmobiliareMergellinaNapoli,
   "valuta-il-tuo-immobile": ValutaIlTuoImmobile,
   "vomero": VomeroPage,
   "chiaia": ChiaiaPage,

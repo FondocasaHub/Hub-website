@@ -29,6 +29,8 @@
 //                                                         per iscritto (colonna ricordato_il), a blocchi di 2 che
 //                                                         si avviano a catena. Non tocca consenso_il.
 //                                                         Richiede supabase/hub24-newsletter-promemoria.sql
+//                                                         Con secondo: true usa il testo "Ultimo invito" (secondo e ultimo
+//                                                         promemoria, dopo aver azzerato ricordato_il a mano).
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 import { invia } from "../_shared/email.ts";
@@ -358,9 +360,21 @@ ${n.sommario ? `<p style="margin:0 0 12px">${esc(n.sommario)}</p>` : ""}
       let inviate = 0;
       const falliti: string[] = [];
       let errore = "";
+      // secondo: true → "ultimo invito" (20/12/2026), mandato una volta a chi aveva già avuto il primo promemoria
+      // (ricordato_il azzerato a mano prima dell'invio).
+      const secondo = body.secondo === true;
+      const n = secondo ? await ultimoNumero().catch(() => null) : null;
       for (const d of blocco) {
         const link = `${PAGINA}?conferma=${d.token}`;
-        const html = layout(
+        const html = secondo
+          ? layout(
+            `<p style="margin:0 0 12px">Ciao${d.nome ? " " + esc(d.nome) : ""},</p>
+<p style="margin:0 0 12px">qualche settimana fa hai chiesto di ricevere HUB 24, il settimanale gratuito dell'Hub, ma l'iscrizione non è ancora confermata.${n ? ` È uscito il n. ${esc(String(n.numero))}: <strong>${esc(n.titolo)}</strong>. Senza conferma non ti arriva.` : " Senza conferma la copia della domenica non ti arriva."}</p>
+<p style="margin:18px 0">${bottone(link, "Confermo l'iscrizione")}</p>
+<p style="margin:0 0 12px;font-size:14px;color:#5E5148">Questo è l'ultimo invito: se non ti interessa, ignora questa email e non ti scriveremo più.</p>`,
+            "Hai ricevuto questa email perché il tuo indirizzo è stato inserito nel modulo di iscrizione su fondocasahub.com/hub24.",
+          )
+          : layout(
           `<p style="margin:0 0 12px">Ciao${d.nome ? " " + esc(d.nome) : ""},</p>
 <p style="margin:0 0 12px">il ${dataLunga(String(d.consenso_il).slice(0, 10))} hai chiesto di ricevere HUB 24, il settimanale gratuito dell'Hub, ma l'iscrizione non risulta ancora confermata. Senza conferma la copia della domenica non ti arriva.</p>
 <p style="margin:0 0 12px">Basta un clic:</p>
@@ -370,7 +384,7 @@ ${n.sommario ? `<p style="margin:0 0 12px">${esc(n.sommario)}</p>` : ""}
           "Hai ricevuto questa email perché il tuo indirizzo è stato inserito nel modulo di iscrizione su fondocasahub.com/hub24.",
         );
         try {
-          await invia({ from: MITTENTE, to: d.email, subject: "Manca un clic per ricevere HUB 24", html });
+          await invia({ from: MITTENTE, to: d.email, subject: secondo ? "Ultimo invito: HUB 24 ti aspetta" : "Manca un clic per ricevere HUB 24", html });
           inviate++;
           console.log("hub24-newsletter promemoria:", d.email.replace(/^(.).*@/, "$1***@"));
         } catch (e) {
@@ -385,7 +399,7 @@ ${n.sommario ? `<p style="margin:0 0 12px">${esc(n.sommario)}</p>` : ""}
       const rimanenti = lista.length - blocco.length;
       if (rimanenti && inviate) {
         const url = `${Deno.env.get("SUPABASE_URL") ?? "https://iymxkvrgkhfaqcyxjsyz.supabase.co"}/functions/v1/hub24-newsletter`;
-        const prossimo = fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ azione: "ricorda", giorni }) })
+        const prossimo = fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ azione: "ricorda", giorni, ...(secondo ? { secondo: true } : {}) }) })
           .catch((e) => console.error("hub24-newsletter promemoria successivo non avviato:", String(e)));
         // deno-lint-ignore no-explicit-any
         const rt = (globalThis as any).EdgeRuntime;

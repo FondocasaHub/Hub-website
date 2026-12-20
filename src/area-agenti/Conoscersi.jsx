@@ -77,6 +77,20 @@ function completezza(dati) {
   return Math.round((pieni / (CAMPI_TESTO.length + 1)) * 100);
 }
 
+// Pagina a sé nell'Area Agenti, accanto a One to One (richiesta di Nicola, 20/12/2026).
+export function PaginaConoscersi({ profilo }) {
+  return (
+    <>
+      <div className="aa-intestazione">
+        <p className="aa-occhiello">Coaching · riservato</p>
+        <h1 className="aa-titolo">Conoscersi</h1>
+        <p className="aa-sottotitolo">Il percorso di ogni collaboratore: chi è, che cosa lo motiva, la sua famiglia e che cosa emerge a ogni One to One. Lo vedi solo tu.</p>
+      </div>
+      <Conoscersi profilo={profilo} />
+    </>
+  );
+}
+
 export default function Conoscersi({ profilo }) {
   const [persone, setPersone] = useState(null);
   const [schede, setSchede] = useState({});

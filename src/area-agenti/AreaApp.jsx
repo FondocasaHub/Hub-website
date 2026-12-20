@@ -22,6 +22,7 @@ import Chirone from "./Chirone.jsx";
 import AssistenteLog from "./AssistenteLog.jsx";
 import MiaGiornata from "./MiaGiornata.jsx";
 import OneToOne from "./OneToOne.jsx";
+import { PaginaConoscersi } from "./Conoscersi.jsx";
 import AppChirone from "./AppChirone.jsx";
 import { SchedaCopione } from "./Copioni.jsx";
 import FirmaEmail from "./FirmaEmail.jsx";
@@ -153,6 +154,7 @@ export default function AreaApp() {
     case "assistente-log": contenuto = isAdmin ? <AssistenteLog /> : <NonAutorizzato vai={vai} />; break;
     case "giornata": contenuto = ["agente", "manager", "admin", "credito"].includes(profilo.ruolo) ? <MiaGiornata profilo={profilo} /> : <NonAutorizzato vai={vai} />; break;
     case "one-to-one": contenuto = <OneToOne profilo={profilo} />; break;
+    case "conoscersi": contenuto = isAdmin ? <PaginaConoscersi profilo={profilo} /> : <NonAutorizzato vai={vai} />; break;
     case "richieste-recensione": contenuto = <RichiesteRecensione profilo={profilo} />; break;
     case "app": contenuto = <AppChirone profilo={profilo} vai={vai} />; break;
     case "copioni": contenuto = <Social key="copioni" vai={vai} iniziale="copioni" />; break;

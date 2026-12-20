@@ -6,7 +6,10 @@
  *   - /immobili        -> JSON-LD CollectionPage/ItemList + BreadcrumbList
  *   - /hub24           -> ultimo numero + archivio gia' scritti nell'HTML
  *                         (la pagina li riempie via fetch: un crawler che non
- *                         esegue JS vedeva solo "Caricamento…")
+ *                         esegue JS vedeva solo "Caricamento…"), piu' JSON-LD
+ *                         CollectionPage/Periodical + BreadcrumbList sull'indice
+ *                         (stesso @type "Periodical" gia' usato come isPartOf
+ *                         dalle pagine figlie, es. /hub24/prezzi-case-vomero)
  *
  * Ogni dato arriva dai file della pagina (index.json, dati.js, title, meta
  * description, og:image): niente e' inventato. Se un dato manca, quel campo
@@ -14,7 +17,7 @@
  * JSON-LD) e non fa mai fallire il build: gli errori sono solo avvisi.
  *
  * Le uscite di HUB 24 hanno "noindex" per scelta: qui non vengono toccate ne'
- * aggiunte alla sitemap.
+ * aggiunte alla sitemap, e nemmeno elencate nel JSON-LD dell'indice.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -232,36 +235,72 @@ function enrichHub24() {
   const jsonFile = path.join(dir, "index.json");
   if (!exists(indexFile) || !exists(jsonFile)) return log("hub24: file assenti, salto");
   let html = read(indexFile);
-  if (!html.includes("<p>Caricamento…</p>")) return log("hub24: gia' pre-renderizzato, salto");
   const list = JSON.parse(read(jsonFile)).sort((a, b) => (a.data < b.data ? 1 : -1));
   const n = list[0];
-  if (!n) return;
 
-  const ultimo =
-    `<div><p class="data">${dataIT(n.data)}</p><h3>${esc(n.titolo)}</h3><p>${esc(n.sommario || "")}</p></div>` +
-    `<div class="azioni"><a class="bt pieno" href="/hub24/${esc(n.file)}">Leggi online</a>` +
-    (n.pdf ? `<a class="bt" href="/hub24/${esc(n.pdf)}" target="_blank" rel="noopener">Scarica il PDF</a>` : "") +
-    `</div>`;
-  html = html
-    .replace('<span id="ultimo-n"></span>', `<span id="ultimo-n">Numero ${n.numero}</span>`)
-    .replace('<div class="ultimo" id="ultimo"><p>Caricamento…</p></div>', `<div class="ultimo" id="ultimo">${ultimo}</div>`);
-
-  if (list.length > 1) {
-    const righe = list
-      .map(
-        (x) =>
-          `<tr><td class="n">N. ${x.numero}</td><td>${esc(x.titolo)}<br><small>${dataIT(x.data)}</small></td>` +
-          `<td class="l"><a href="/hub24/${esc(x.file)}">Leggi</a>` +
-          (x.pdf ? `<a href="/hub24/${esc(x.pdf)}" target="_blank" rel="noopener">PDF</a>` : "") +
-          `</td></tr>`
-      )
-      .join("");
+  if (!html.includes("<p>Caricamento…</p>")) {
+    log("hub24: gia' pre-renderizzato, salto il riempimento testuale");
+  } else if (n) {
+    const ultimo =
+      `<div><p class="data">${dataIT(n.data)}</p><h3>${esc(n.titolo)}</h3><p>${esc(n.sommario || "")}</p></div>` +
+      `<div class="azioni"><a class="bt pieno" href="/hub24/${esc(n.file)}">Leggi online</a>` +
+      (n.pdf ? `<a class="bt" href="/hub24/${esc(n.pdf)}" target="_blank" rel="noopener">Scarica il PDF</a>` : "") +
+      `</div>`;
     html = html
-      .replace('<section id="archivio" hidden>', '<section id="archivio">')
-      .replace('<tbody id="righe"></tbody>', `<tbody id="righe">${righe}</tbody>`);
+      .replace('<span id="ultimo-n"></span>', `<span id="ultimo-n">Numero ${n.numero}</span>`)
+      .replace('<div class="ultimo" id="ultimo"><p>Caricamento…</p></div>', `<div class="ultimo" id="ultimo">${ultimo}</div>`);
+
+    if (list.length > 1) {
+      const righe = list
+        .map(
+          (x) =>
+            `<tr><td class="n">N. ${x.numero}</td><td>${esc(x.titolo)}<br><small>${dataIT(x.data)}</small></td>` +
+            `<td class="l"><a href="/hub24/${esc(x.file)}">Leggi</a>` +
+            (x.pdf ? `<a href="/hub24/${esc(x.pdf)}" target="_blank" rel="noopener">PDF</a>` : "") +
+            `</td></tr>`
+        )
+        .join("");
+      html = html
+        .replace('<section id="archivio" hidden>', '<section id="archivio">')
+        .replace('<tbody id="righe"></tbody>', `<tbody id="righe">${righe}</tbody>`);
+    }
+    log(`hub24: pre-renderizzati ultimo numero (n. ${n.numero}) e archivio (${list.length} uscite)`);
   }
+
+  // JSON-LD dell'indice: CollectionPage/Periodical + BreadcrumbList. Le uscite
+  // settimanali restano noindex e fuori sitemap (scelta invariata): qui non
+  // compare un ItemList che le elenchi, solo l'entita' della rubrica stessa,
+  // con lo stesso @type "Periodical" gia' usato da isPartOf nelle sue pagine
+  // figlie (es. /hub24/prezzi-case-vomero).
+  if (!hasLd(html)) {
+    const name = pick(html, /<title>([\s\S]*?)<\/title>/) || "HUB 24";
+    const desc = pick(html, /<meta name="description" content="([^"]*)"/);
+    const page = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": ["CollectionPage", "Periodical"],
+          "@id": `${SITE}/hub24#pagina`,
+          url: `${SITE}/hub24`,
+          name,
+          ...(desc ? { description: desc } : {}),
+          inLanguage: "it-IT",
+          publisher: organization,
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+            { "@type": "ListItem", position: 2, name: "HUB 24", item: `${SITE}/hub24` },
+          ],
+        },
+      ],
+    };
+    html = addToHead(html, ldTag(page));
+    log("hub24: JSON-LD aggiunto all'indice (CollectionPage/Periodical + BreadcrumbList)");
+  }
+
   write(indexFile, html);
-  log(`hub24: pre-renderizzati ultimo numero (n. ${n.numero}) e archivio (${list.length} uscite)`);
 }
 
 for (const [name, fn] of [["immobili", enrichImmobili], ["hub24", enrichHub24]]) {

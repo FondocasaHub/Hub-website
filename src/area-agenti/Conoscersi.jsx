@@ -3,7 +3,7 @@
 // modo di lavorare, crescita, famiglia e ricorrenze), più il diario degli incontri, da aggiornare a ogni One to One.
 // Visibile e modificabile SOLO dall'admin (tabelle persona_collaboratori e persona_note, RLS sono_admin()).
 // Dati familiari solo con il consenso della persona: senza la spunta del consenso la sezione resta chiusa.
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "./supabase";
 
 const SEZIONI = [
@@ -123,6 +123,7 @@ export default function Conoscersi({ profilo }) {
   const [schede, setSchede] = useState({});
   const [ultime, setUltime] = useState({});
   const [aperto, setAperto] = useState(null);
+  const [brief, setBrief] = useState(null);
   const [errore, setErrore] = useState("");
   const [ricarica, setRicarica] = useState(0);
 
@@ -146,11 +147,13 @@ export default function Conoscersi({ profilo }) {
 
   if (profilo.ruolo !== "admin") return <p className="aa-nota">Questa sezione è riservata.</p>;
   if (persone === null) return <div className="aa-spinner" aria-label="Caricamento" />;
-  if (aperto) return <Persona persona={aperto} riga={schede[aperto.id]} onIndietro={() => { setAperto(null); setRicarica((x) => x + 1); }} />;
+  if (brief) return <Brief persona={brief} riga={schede[brief.id]} onIndietro={() => setBrief(null)} />;
+  if (aperto) return <Persona persona={aperto} riga={schede[aperto.id]} onBrief={() => setBrief(aperto)} onIndietro={() => { setAperto(null); setRicarica((x) => x + 1); }} />;
 
   return (
     <>
       {errore && <p className="aa-nota aa-errore">{errore}</p>}
+      <ProssimeOneToOne persone={persone} onBrief={setBrief} />
       <section className="aa-card">
         <h2 className="aa-h2">Ricorrenze dei prossimi 45 giorni</h2>
         {!prossime.length ? <p className="aa-nota">Nessuna ricorrenza in arrivo, oppure le schede non hanno ancora date.</p> : (
@@ -188,7 +191,7 @@ export default function Conoscersi({ profilo }) {
   );
 }
 
-function Persona({ persona, riga, onIndietro }) {
+function Persona({ persona, riga, onIndietro, onBrief }) {
   const [dati, setDati] = useState(() => ({ figli: [], ricorrenze: [], ...(riga?.dati || {}) }));
   const [salvato, setSalvato] = useState(riga?.aggiornato_il || null);
   const [stato, setStato] = useState("");
@@ -259,6 +262,7 @@ function Persona({ persona, riga, onIndietro }) {
           <h2 className="aa-h2">{persona.nome}{persona.team && <small className="oo-team"> · {persona.team}</small>}</h2>
           <span className="aa-nota">{salvato ? `Aggiornato il ${dataBella(salvato.slice(0, 10))}` : "Quadro ancora vuoto"}</span>
         </div>
+        <p><button className="aa-btn aa-btn-pieno" onClick={onBrief}>Brief per la One to One</button></p>
         <p className="aa-nota">Il quadro di {nome}: dal questionario «Conoscersi meglio» e da quello che emerge nelle One to One. Aggiornalo quando cambia qualcosa.</p>
       </section>
 
@@ -380,5 +384,184 @@ function Persona({ persona, riga, onIndietro }) {
         )}
       </section>
     </>
+  );
+}
+
+// ── Brief prima della One to One (richiesta di Nicola, 20/12/2026) ──────────────────────────────────────────
+// Si compone da solo con i dati già presenti: prossimo incontro, ultima verifica mensile e impegni, ultima nota del
+// diario, obiettivo 2027 (stessi conteggi del foglio in «La mia giornata»), ruota della vita, ricorrenze vicine,
+// il suo perché, e tre domande suggerite. Solo lettura, visibile solo all'admin. Si stampa su una pagina.
+const ANNO_OBIETTIVO = 2027;
+const VOCI_OBIETTIVO = [["incarichi", "Incarichi"], ["incarichi_ricerca", "Incarichi di ricerca"], ["appuntamenti_acquisizione", "Appuntamenti di acquisizione"]];
+const oraIT = (iso) => new Date(iso).toLocaleString("it-IT", { timeZone: "Europe/Rome", weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+const trimestreOggi = () => { const t = oggi(); return t.slice(0, 4) < String(ANNO_OBIETTIVO) ? 0 : Math.floor((Number(t.slice(5, 7)) - 1) / 3) + 1; };
+
+async function caricaBrief(id) {
+  const dal = `${ANNO_OBIETTIVO}-01-01`, al = `${ANNO_OBIETTIVO + 1}-01-01`;
+  const adesso = new Date(); adesso.setHours(0, 0, 0, 0);
+  const [prox, verifiche, note, budget, rm, ir, sp] = await Promise.all([
+    supabase.from("one_to_one").select("inizio").eq("user_id", id).gte("inizio", adesso.toISOString()).order("inizio", { ascending: true }).limit(1),
+    supabase.from("one_to_one").select("mese, scheda, semaforo, note_coach, confermato_il").eq("user_id", id).order("mese", { ascending: false }).limit(6),
+    supabase.from("persona_note").select("data, tipo, emerso, impegni").eq("profilo", id).order("data", { ascending: false }).limit(1),
+    supabase.from("budget_collaboratori").select("voce, importo, trimestri").eq("anno", ANNO_OBIETTIVO).eq("profilo", id).eq("ambito", "personale"),
+    supabase.from("richieste_marketing").select("id").eq("utente", id).neq("stato", "respinta").gte("creato_il", dal).lt("creato_il", al),
+    supabase.from("incarichi_ricerca").select("id").eq("creato_da", id).neq("committente", "").gte("data_firma", dal).lt("data_firma", al),
+    supabase.from("obiettivo_spunte").select("id").eq("profilo", id).eq("anno", ANNO_OBIETTIVO).eq("voce", "appuntamenti_acquisizione"),
+  ]);
+  const ultimaVerifica = (verifiche.data || []).find((v) => v.scheda && Object.keys(v.scheda).length) || null;
+  const fatti = { incarichi: (rm.data || []).length, incarichi_ricerca: (ir.data || []).length, appuntamenti_acquisizione: (sp.data || []).length };
+  return { prossimo: prox.data?.[0]?.inizio || null, verifica: ultimaVerifica, nota: note.data?.[0] || null, budget: budget.data || [], fatti };
+}
+
+function domandeSuggerite({ nome, verifica, nota, obiettivi, ruota }) {
+  const d = [];
+  const impegni = (verifica?.scheda?.impegni || []).filter((x) => !vuoto(x?.azione)).map((x) => x.azione);
+  if (impegni.length) d.push(`Gli impegni di ${nomeMese(verifica.mese).toLowerCase()} («${impegni.slice(0, 2).join("», «")}»): li hai rispettati? Se no, che cosa è successo?`);
+  else if (nota && !vuoto(nota.impegni)) d.push(`L'ultima volta ci eravamo detti: «${nota.impegni}». Com'è andata?`);
+  const indietro = obiettivi.filter((o) => o.atteso > 0 && o.fatti < o.atteso);
+  if (indietro.length) { const o = indietro[0]; d.push(`${o.nome}: sei a ${o.fatti} su ${o.atteso} attesi a fine trimestre. Che cosa ti serve per recuperare, e cosa posso fare io?`); }
+  else if (obiettivi.some((o) => o.atteso > 0)) d.push("Sei in linea con l'obiettivo: che cosa sta funzionando e come lo ripetiamo il mese prossimo?");
+  if (ruota) {
+    const [k, v] = Object.entries(ruota.valori).sort((a, b) => a[1] - b[1])[0];
+    const area = (RUOTA.find(([x]) => x === k) || [, k])[1];
+    if (v <= 6) d.push(`Nella ruota della vita «${area}» è a ${v}. C'è qualcosa che possiamo fare, anche in agenzia, per alzarla di un punto?`);
+  }
+  d.push(`Da 1 a 10 com'è andato il mese per ${nome}? Che cosa manca per il 10?`);
+  d.push("Qual è l'unica cosa che, se la fai questo mese, rende tutto il resto più facile?");
+  return d.slice(0, 3);
+}
+
+function Brief({ persona, riga, onIndietro }) {
+  const [b, setB] = useState(null);
+  const foglio = useRef(null);
+  const dati = riga?.dati || {};
+  const nome = persona.nome.split(" ")[0];
+  useEffect(() => { let vivo = true; caricaBrief(persona.id).then((x) => vivo && setB(x)); return () => { vivo = false; }; }, [persona.id]);
+  if (!b) return <div className="aa-spinner" aria-label="Caricamento" />;
+
+  const q = trimestreOggi();
+  const obiettivi = VOCI_OBIETTIVO.map(([voce, n]) => {
+    const r = b.budget.find((x) => x.voce === voce); if (!r) return null;
+    const tri = Array.isArray(r.trimestri) ? r.trimestri.map(Number) : [];
+    const atteso = q ? tri.slice(0, q).reduce((s, x) => s + (x || 0), 0) : 0;
+    return { voce, nome: n, totale: Number(r.importo) || tri.reduce((s, x) => s + (x || 0), 0), atteso, fatti: b.fatti[voce] || 0 };
+  }).filter(Boolean);
+  const fatturato = b.budget.find((x) => x.voce === "fatturato");
+  const ruote = [...(dati.ruote || [])].sort((x, y) => y.data.localeCompare(x.data));
+  const ricorrenze = ricorrenzeDi(nome, dati).filter((r) => r.giorni <= 45).sort((x, y) => x.giorni - y.giorni);
+  const v = b.verifica; const s = v?.scheda || {};
+  const impegni = (s.impegni || []).filter((x) => !vuoto(x?.azione));
+  const domande = domandeSuggerite({ nome, verifica: v, nota: b.nota, obiettivi, ruota: ruote[0] });
+
+  function stampa() {
+    const w = window.open("", "_blank"); if (!w) return;
+    w.document.write(`<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Brief One to One · ${persona.nome}</title><style>
+      body{font-family:Jost,Arial,sans-serif;color:#0A1628;margin:18mm;font-size:10.5pt;line-height:1.4}
+      h2{font-family:'Playfair Display',Georgia,serif;margin:0 0 2px}h3{font-size:10.5pt;color:#9a7b2c;text-transform:uppercase;letter-spacing:.06em;margin:14px 0 4px;border-bottom:1px solid #C9A84C}
+      ul,ol{margin:4px 0;padding-left:18px}p{margin:3px 0}.aa-nota{color:#555}.cn-brief-griglia{display:block}button,.aa-link{display:none}
+      table{border-collapse:collapse}td,th{padding:2px 8px 2px 0;text-align:left}@page{size:A4;margin:0}</style></head><body>${foglio.current.innerHTML}</body></html>`);
+    w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
+  }
+
+  return (
+    <>
+      <div className="cn-brief-barra">
+        <button className="aa-link oo-indietro" onClick={onIndietro}>← Indietro</button>
+        <button className="aa-btn aa-btn-pieno" onClick={stampa}>Stampa il brief</button>
+      </div>
+      <section className="aa-card cn-brief" ref={foglio}>
+        <h2 className="aa-h2">Brief One to One · {persona.nome}</h2>
+        <p className="aa-nota">{persona.team ? `${persona.team} · ` : ""}{b.prossimo ? `Incontro: ${oraIT(b.prossimo)}` : "Nessun incontro prenotato"} · preparato il {dataBella(oggi())}</p>
+
+        <div className="cn-brief-griglia">
+          <div>
+            <h3>Obiettivo {ANNO_OBIETTIVO}</h3>
+            {!b.budget.length ? <p className="aa-nota">Nessun budget {ANNO_OBIETTIVO} nell'Area Agenti.</p> : (
+              <>
+                {fatturato && <p>Fatturato azienda: <strong>{Math.round(Number(fatturato.importo) || 0).toLocaleString("it-IT")} €</strong></p>}
+                <table><tbody>{obiettivi.map((o) => (
+                  <tr key={o.voce}><td>{o.nome}</td><td><strong>{o.fatti}</strong> su {o.totale}</td>
+                    <td className={o.atteso && o.fatti < o.atteso ? "oo-meno" : ""}>{q ? `attesi a fine trimestre: ${o.atteso}` : ""}</td></tr>
+                ))}</tbody></table>
+                {!q && <p className="aa-nota">Il conteggio parte dal 1° gennaio {ANNO_OBIETTIVO}.</p>}
+              </>
+            )}
+
+            <h3>Ultima verifica mensile</h3>
+            {!v ? <p className="aa-nota">Nessuna verifica compilata.</p> : (
+              <>
+                <p>{nomeMese(v.mese)}{s.voto ? ` · voto ${s.voto}/10` : ""}{v.semaforo ? ` · semaforo ${v.semaforo}` : ""}{!v.confermato_il ? " · non confermata" : ""}</p>
+                {!vuoto(v.note_coach) && <p><em>Tue note:</em> {v.note_coach}</p>}
+                {impegni.length > 0 && <><p><strong>Impegni presi</strong></p><ul>{impegni.map((x, i) => (
+                  <li key={i}>{x.azione}{x.atteso ? ` · ${x.atteso}` : ""}{x.entro ? ` · entro il ${dataBella(x.entro)}` : ""}</li>))}</ul></>}
+              </>
+            )}
+
+            <h3>Dal diario</h3>
+            {!b.nota ? <p className="aa-nota">Ancora nessuna nota.</p> : (
+              <>
+                <p><strong>{dataBella(b.nota.data)}</strong> · {b.nota.tipo}</p>
+                {!vuoto(b.nota.emerso) && <p>{b.nota.emerso}</p>}
+                {!vuoto(b.nota.impegni) && <p><em>Impegni:</em> {b.nota.impegni}</p>}
+              </>
+            )}
+          </div>
+
+          <div>
+            <h3>Il suo perché</h3>
+            {["perche", "anno_migliore", "serve"].every((k) => vuoto(dati[k])) ? <p className="aa-nota">Da raccogliere con il questionario «Conoscersi meglio».</p> : (
+              <ul>
+                {!vuoto(dati.perche) && <li><em>Perché lo fa:</em> {dati.perche}</li>}
+                {!vuoto(dati.anno_migliore) && <li><em>Il suo 2027 migliore:</em> {dati.anno_migliore}</li>}
+                {!vuoto(dati.serve) && <li><em>Che cosa gli serve:</em> {dati.serve}</li>}
+                {!vuoto(dati.feedback) && <li><em>Feedback:</em> {dati.feedback}</li>}
+              </ul>
+            )}
+
+            <h3>Ruota della vita</h3>
+            {!ruote.length ? <p className="aa-nota">Ancora da fare.</p> : (
+              <p>{RUOTA.map(([k, n]) => {
+                const a = ruote[0].valori[k], p = ruote[1]?.valori[k];
+                return <span key={k} className="cn-brief-voce">{n} <strong>{a}</strong>{p !== undefined && a !== p ? ` (${a > p ? "+" : ""}${a - p})` : ""}</span>;
+              })}<br /><small className="aa-nota">del {dataBella(ruote[0].data)}{ruote[1] ? `, tra parentesi la differenza con il ${dataBella(ruote[1].data)}` : ""}</small></p>
+            )}
+
+            <h3>Ricorrenze vicine</h3>
+            {!ricorrenze.length ? <p className="aa-nota">Nessuna nei prossimi 45 giorni.</p> : (
+              <ul>{ricorrenze.map((r, i) => <li key={i}>{r.giorni === 0 ? "Oggi" : giornoMese(r.data)} · {r.testo}{r.anni ? ` (${r.anni} anni)` : ""}</li>)}</ul>
+            )}
+          </div>
+        </div>
+
+        <h3>Tre domande da fare</h3>
+        <ol>{domande.map((x, i) => <li key={i}>{x}</li>)}</ol>
+      </section>
+    </>
+  );
+}
+
+// Elenco delle One to One prenotate nei prossimi 31 giorni, con il brief di ognuna.
+function ProssimeOneToOne({ persone, onBrief }) {
+  const [righe, setRighe] = useState(null);
+  useEffect(() => {
+    const da = new Date(); da.setHours(0, 0, 0, 0); const a = new Date(da.getTime() + 31 * 86400000);
+    supabase.from("one_to_one").select("user_id, inizio").gte("inizio", da.toISOString()).lt("inizio", a.toISOString()).order("inizio", { ascending: true })
+      .then(({ data }) => setRighe(data || []));
+  }, []);
+  const perId = Object.fromEntries(persone.map((p) => [p.id, p]));
+  const visibili = (righe || []).filter((r) => perId[r.user_id]);
+  return (
+    <section className="aa-card">
+      <h2 className="aa-h2">Prossime One to One</h2>
+      {righe === null ? <div className="aa-spinner" aria-label="Caricamento" /> : !visibili.length ? <p className="aa-nota">Nessuna One to One prenotata nei prossimi 31 giorni.</p> : (
+        <>
+          <p className="aa-nota">Il brief di ognuno è già pronto: si compone da solo con gli ultimi dati.</p>
+          <ul className="cn-ricorrenze">{visibili.map((r) => (
+            <li key={r.user_id + r.inizio}><strong>{oraIT(r.inizio)}</strong><span>{perId[r.user_id].nome}</span>
+              <button className="aa-btn aa-btn-piccolo" onClick={() => onBrief(perId[r.user_id])}>Apri il brief</button></li>
+          ))}</ul>
+        </>
+      )}
+    </section>
   );
 }

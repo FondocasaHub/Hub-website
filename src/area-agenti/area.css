@@ -917,3 +917,12 @@ button.ot-cerchio:disabled { cursor: wait; opacity: .7; }
 .cn-ruota-ultima { fill: rgba(193, 154, 91, 0.35); stroke: var(--gold); stroke-width: 2; }
 .cn-ruota-prima { fill: none; stroke: var(--navy); stroke-width: 1.2; stroke-dasharray: 4 3; opacity: 0.6; }
 .cn-ruota-voti { grid-template-columns: repeat(2, 1fr); }
+
+/* Brief One to One (Conoscersi) */
+.cn-brief-barra { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+.cn-brief h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #9a7b2c; border-bottom: 1px solid #C9A84C; margin: 18px 0 6px; padding-bottom: 2px; }
+.cn-brief-griglia { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+.cn-brief-voce { display: inline-block; margin: 0 14px 4px 0; }
+.cn-brief ol, .cn-brief ul { padding-left: 20px; margin: 4px 0; }
+.cn-brief table td { padding: 2px 12px 2px 0; }
+@media (max-width: 760px) { .cn-brief-griglia { grid-template-columns: 1fr; } .cn-brief-barra { flex-wrap: wrap; } }

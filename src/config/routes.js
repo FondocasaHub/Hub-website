@@ -26,6 +26,7 @@ export const PAGE_URLS = {
   'agenzia-immobiliare-colli-aminei-napoli': '/agenzia-immobiliare-colli-aminei-napoli',
   'agenzia-immobiliare-centro-storico-napoli': '/agenzia-immobiliare-centro-storico-napoli',
   'agenzia-immobiliare-soccavo-napoli': '/agenzia-immobiliare-soccavo-napoli',
+  'agenzia-immobiliare-bagnoli-napoli': '/agenzia-immobiliare-bagnoli-napoli',
   'valuta-il-tuo-immobile': '/valuta-il-tuo-immobile',
   'grazie': '/grazie',
   'vomero': '/vomero',

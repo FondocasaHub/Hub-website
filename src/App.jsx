@@ -28,6 +28,7 @@ import AgenziaImmobiliareFuorigrottaNapoli from "./pages/AgenziaImmobiliareFuori
 import AgenziaImmobiliareColliAmineiNapoli from "./pages/AgenziaImmobiliareColliAmineiNapoli";
 import AgenziaImmobiliareCentroStoricoNapoli from "./pages/AgenziaImmobiliareCentroStoricoNapoli";
 import AgenziaImmobiliareSoccavoNapoli from "./pages/AgenziaImmobiliareSoccavoNapoli";
+import AgenziaImmobiliareBagnoliNapoli from "./pages/AgenziaImmobiliareBagnoliNapoli";
 import ValutaIlTuoImmobile from "./pages/ValutaIlTuoImmobile";
 import PartnerWeUnit from "./pages/PartnerWeUnit";
 import { Trappola, sembraBot } from "./utils/antispam";
@@ -262,6 +263,7 @@ const URL_TO_PAGE = {
   '/agenzia-immobiliare-colli-aminei-napoli': 'agenzia-immobiliare-colli-aminei-napoli',
   '/agenzia-immobiliare-centro-storico-napoli': 'agenzia-immobiliare-centro-storico-napoli',
   '/agenzia-immobiliare-soccavo-napoli': 'agenzia-immobiliare-soccavo-napoli',
+  '/agenzia-immobiliare-bagnoli-napoli': 'agenzia-immobiliare-bagnoli-napoli',
   '/valuta-il-tuo-immobile': 'valuta-il-tuo-immobile',
   '/grazie': 'grazie',
   '/vomero': 'vomero',
@@ -282,6 +284,7 @@ const STANDALONE_PAGES = [
   'agenzia-immobiliare-fuorigrotta-napoli', 'agenzia-immobiliare-colli-aminei-napoli',
   'agenzia-immobiliare-centro-storico-napoli',
   'agenzia-immobiliare-soccavo-napoli',
+  'agenzia-immobiliare-bagnoli-napoli',
   'valuta-il-tuo-immobile',
 ];
 
@@ -359,6 +362,7 @@ export default function App() {
     'agenzia-immobiliare-fuorigrotta-napoli', 'agenzia-immobiliare-colli-aminei-napoli',
     'agenzia-immobiliare-centro-storico-napoli',
     'agenzia-immobiliare-soccavo-napoli',
+    'agenzia-immobiliare-bagnoli-napoli',
     'valuta-il-tuo-immobile',
   ];
 
@@ -552,6 +556,7 @@ export default function App() {
       {page === "agenzia-immobiliare-colli-aminei-napoli" && <AgenziaImmobiliareColliAmineiNapoli />}
       {page === "agenzia-immobiliare-centro-storico-napoli" && <AgenziaImmobiliareCentroStoricoNapoli />}
       {page === "agenzia-immobiliare-soccavo-napoli" && <AgenziaImmobiliareSoccavoNapoli />}
+      {page === "agenzia-immobiliare-bagnoli-napoli" && <AgenziaImmobiliareBagnoliNapoli />}
       {page === "valuta-il-tuo-immobile" && <ValutaIlTuoImmobile />}
       {page === "vendi-casa-vomero" && <VendiCasaVomeroPage navigate={navigate} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
       {page === "consulente-mutuo-napoli" && <ConsulenteMutuoNapoliPage navigate={navigate} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
@@ -1114,6 +1119,7 @@ export function HomePage({ navigate, colors }) {
               { slug: "colli-aminei", nome: "Colli Aminei", desc: "Zona residenziale a nord, vicino ai grandi ospedali e alla Metro Linea 1.", prezzo: true },
               { slug: "centro-storico", nome: "Centro Storico", desc: "Patrimonio UNESCO: Decumani, San Domenico Maggiore e via Duomo. Valori diversi da strada a strada.", prezzo: true },
               { slug: "soccavo", nome: "Soccavo", desc: "Napoli ovest, intorno a via Epomeo, ben collegata dalla Circumflegrea.", prezzo: true },
+              { slug: "bagnoli", nome: "Bagnoli", desc: "Il quartiere costiero in trasformazione, tra ex area Italsider, Città della Scienza e lungomare.", prezzo: true },
             ].map(q => {
               const pageKey = `agenzia-immobiliare-${q.slug}-napoli`;
               const venduto = q.prezzo ? (PREZZI_ZONE[q.slug] || [])[0] : null;
@@ -2517,6 +2523,7 @@ const QUARTIERE_FOOTER_LINKS = [
   { slug: "colli-aminei", nome: "Colli Aminei" },
   { slug: "centro-storico", nome: "Centro Storico" },
   { slug: "soccavo", nome: "Soccavo" },
+  { slug: "bagnoli", nome: "Bagnoli" },
 ];
 
 export function Footer({ navigate, colors }) {

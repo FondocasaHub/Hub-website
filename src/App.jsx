@@ -32,6 +32,7 @@ import PartnerWeUnit from "./pages/PartnerWeUnit";
 import { Trappola, sembraBot } from "./utils/antispam";
 import { TEAM as TEAM_COMPOSIZIONE, TEAM_AREE, TITOLARE, TITOLARE_ID, ANNO_INIZIO_TITOLARE, RAGIONE_SOCIALE, NOME_PUBBLICO, DATA_COSTITUZIONE_TESTO, ORG_REF, SITE } from './config/azienda';
 import { PAGE_URLS, urlDiPagina } from './config/routes';
+import { ZONE as PREZZI_ZONE, fonte, NOTA_METODO } from './utils/prezziQuartieri';
 import NavLink from './components/NavLink';
 import AffittiVomeroNapoli from './pages/AffittiVomeroNapoli';
 
@@ -1099,16 +1100,17 @@ export function HomePage({ navigate, colors }) {
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: 20 }}>
             {[
-              { slug: "vomero", nome: "Vomero", desc: "Il quartiere residenziale più richiesto di Napoli. HUB ha sede qui, in Via Pietro Mascagni 35.", prezzo: "3.500 – 5.500 €/mq" },
-              { slug: "arenella", nome: "Arenella", desc: "La collina a ridosso del Vomero: stessa qualità della vita, prezzi più accessibili.", prezzo: null },
-              { slug: "chiaia", nome: "Chiaia", desc: "Il quartiere più elegante di Napoli, tra Riviera e Via dei Mille.", prezzo: null },
-              { slug: "posillipo", nome: "Posillipo", desc: "Il segmento premium di Napoli: ville con vista mare e appartamenti esclusivi.", prezzo: "4.500 – 6.900 €/mq" },
-              { slug: "fuorigrotta", nome: "Fuorigrotta", desc: "Napoli Ovest: Mostra d'Oltremare, stadio e Città della Scienza, ben collegata.", prezzo: null },
-              { slug: "colli-aminei", nome: "Colli Aminei", desc: "Zona residenziale a nord, vicino ai grandi ospedali e alla Metro Linea 1.", prezzo: null },
-              { slug: "centro-storico", nome: "Centro Storico", desc: "Patrimonio UNESCO: Decumani, San Domenico Maggiore e via Duomo. Valori diversi da strada a strada.", prezzo: "1.700 – 3.100 €/mq" },
-              { slug: "soccavo", nome: "Soccavo", desc: "Napoli ovest: il miglior rapporto metri quadri/prezzo della città, ben collegata dalla Circumflegrea.", prezzo: "1.900 – 2.800 €/mq" },
+              { slug: "vomero", nome: "Vomero", desc: "Il quartiere residenziale più richiesto di Napoli. HUB ha sede qui, in Via Pietro Mascagni 35.", prezzo: true },
+              { slug: "arenella", nome: "Arenella", desc: "La collina a ridosso del Vomero: stessa qualità della vita, prezzi più accessibili.", prezzo: true },
+              { slug: "chiaia", nome: "Chiaia", desc: "Il quartiere più elegante di Napoli, tra Riviera e Via dei Mille.", prezzo: true },
+              { slug: "posillipo", nome: "Posillipo", desc: "Il segmento premium di Napoli: ville con vista mare e appartamenti esclusivi.", prezzo: true },
+              { slug: "fuorigrotta", nome: "Fuorigrotta", desc: "Napoli Ovest: Mostra d'Oltremare, stadio e Città della Scienza, ben collegata.", prezzo: true },
+              { slug: "colli-aminei", nome: "Colli Aminei", desc: "Zona residenziale a nord, vicino ai grandi ospedali e alla Metro Linea 1.", prezzo: true },
+              { slug: "centro-storico", nome: "Centro Storico", desc: "Patrimonio UNESCO: Decumani, San Domenico Maggiore e via Duomo. Valori diversi da strada a strada.", prezzo: true },
+              { slug: "soccavo", nome: "Soccavo", desc: "Napoli ovest, intorno a via Epomeo, ben collegata dalla Circumflegrea.", prezzo: true },
             ].map(q => {
               const pageKey = `agenzia-immobiliare-${q.slug}-napoli`;
+              const venduto = q.prezzo ? (PREZZI_ZONE[q.slug] || [])[0] : null;
               return (
                 <a
                   key={q.slug}
@@ -1119,12 +1121,14 @@ export function HomePage({ navigate, colors }) {
                   onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(193,154,91,0.2)"; e.currentTarget.style.background = "rgba(255,255,255,0.04)"; }}
                 >
                   <h3 style={{ fontSize: "1.1rem", fontWeight: 700, color: GOLD, marginBottom: 8 }}>{`Agenzia immobiliare a ${q.nome} →`}</h3>
-                  <p style={{ fontSize: 13, lineHeight: 1.6, opacity: 0.75, marginBottom: q.prezzo ? 12 : 0 }}>{q.desc}</p>
-                  {q.prezzo && <div style={{ fontSize: 12, letterSpacing: 1, color: GOLD, fontWeight: 600 }}>{q.prezzo}</div>}
+                  <p style={{ fontSize: 13, lineHeight: 1.6, opacity: 0.75, marginBottom: venduto ? 12 : 0 }}>{q.desc}</p>
+                  {venduto && <div style={{ fontSize: 12, letterSpacing: 1, color: GOLD, fontWeight: 600 }}>{`Venduto vicino a ${venduto.strada}: ${venduto.fascia}`}</div>}
+                  {venduto && <div style={{ fontSize: 11, lineHeight: 1.5, opacity: 0.6, marginTop: 6 }}>{`${venduto.atti} atti. ${fonte(venduto.rilevato)}.`}</div>}
                 </a>
               );
             })}
           </div>
+          <p style={{ fontSize: 12, lineHeight: 1.6, opacity: 0.6, marginTop: 28, maxWidth: 900 }}>{`Prezzi di vendita di appartamenti, non di annunci. ${NOTA_METODO}`}</p>
         </div>
       </section>
 
@@ -1287,7 +1291,7 @@ const FAQS = [
   },
   {
     q: "Quanto vale un appartamento al Vomero di Napoli?",
-    a: "I valori immobiliari al Vomero di Napoli variano in base alla zona, al piano e alle condizioni dell'immobile. In media, un appartamento ristrutturato al Vomero si colloca tra 3.500 e 5.500 €/mq, con punte più alte a Vomero Alto e Belvedere. Per una valutazione gratuita e precisa del tuo immobile, contatta HUB: i nostri agenti conoscono ogni microzona del quartiere."
+    a: `I valori immobiliari al Vomero di Napoli variano in base alla zona, al piano e alle condizioni dell'immobile. Sul venduto, la metà centrale delle compravendite di appartamenti va da ${PREZZI_ZONE.vomero[0].fascia.replace(" – ", " a ")} intorno a via Scarlatti (${PREZZI_ZONE.vomero[0].atti} atti) e da ${PREZZI_ZONE.vomero[1].fascia.replace(" – ", " a ")} intorno a via Luca Giordano (${PREZZI_ZONE.vomero[1].atti} atti). ${fonte(PREZZI_ZONE.vomero[0].rilevato)}. Sono valori indicativi, non una promessa di prezzo. Per una valutazione gratuita del tuo immobile, contatta HUB: i nostri agenti conoscono ogni microzona del quartiere.`
   },
   {
     q: "Come scegliere un'agenzia immobiliare a Napoli?",

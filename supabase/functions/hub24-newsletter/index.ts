@@ -1,6 +1,7 @@
 // Edge Function "hub24-newsletter" — newsletter del settimanale HUB 24 (30/10/2026)
 // Pubblica: va deployata con "Verify JWT" DISATTIVATO (la chiama la pagina pubblica /hub24).
-// Usa gli stessi secrets delle altre funzioni (BREVO_SMTP_USER / BREVO_SMTP_PASS); HUB24_CHIAVE
+// Invia con l'API di Brevo (secret BREVO_API_KEY, vedi _shared/email.ts; senza, ripiega sul vecchio SMTP con
+// BREVO_SMTP_USER / BREVO_SMTP_PASS); HUB24_CHIAVE
 // è facoltativo e serve solo per il reinvio forzato di un numero. SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY sono già
 // disponibili in ogni Edge Function.
 //
@@ -30,7 +31,7 @@
 //                                                         Richiede supabase/hub24-newsletter-promemoria.sql
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
-import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
+import { invia } from "../_shared/email.ts";
 
 const SITO = "https://www.fondocasahub.com";
 const PAGINA = `${SITO}/hub24`;
@@ -78,83 +79,8 @@ FC Punto Hub Srl · Via Pietro Mascagni 35, 80128 Napoli · Tel. 081 18653202 ·
 </table></div>`;
 }
 
-// Corpo email in base64: con il quoted-printable di denomailer una riga che inizia con "."
-// veniva troncata dal server SMTP (es. "www.fondocasahub.com" diventava "wwwfondocasahub.com").
-const b64 = (testo: string) => {
-  const bytes = new TextEncoder().encode(testo);
-  let bin = "";
-  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  // Riga vuota iniziale: denomailer non separa l'intestazione della parte MIME dal contenuto e la prima
-  // riga in base64 (57 caratteri) spariva, facendo comparire codice HTML in cima all'email.
-  // Riga di servizio (56 spazi + a capo = 57 byte = una riga base64 intera): nella consegna la prima
-  // riga del corpo si perde (7/11/2026: "#14213D;background…" in cima a comunicazioni e HUB 24). Se si
-  // perde questa, il contenuto resta intatto; se arriva, sono solo spazi.
-  return "\r\n" + btoa(" ".repeat(56) + "\n" + bin).replace(/.{76}/g, "$&\r\n");
-};
-// Parte HTML in 7bit, NON in base64 (11/11/2026). Brevo, per contare le aperture, inserisce il suo HTML
-// (<html><body> + pixel) direttamente nel corpo della parte HTML senza guardarne la codifica: con il
-// base64 il corpo diventava un miscuglio e alcune app di posta mostravano caratteri illeggibili in cima
-// (era anche la "prima riga che si perdeva" del 7/11: Brevo ci incollava davanti il suo HTML).
-// Qui l'HTML resta testo: i caratteri non ASCII diventano entità (&#232;), le righe restano sotto il
-// limite SMTP di 998 caratteri e il punto a inizio riga viene raddoppiato (denomailer non lo fa: era
-// la causa del punto che spariva nei link, 30/10/2026).
-const html7bit = (html: string) =>
-  html.replace(/[^\x00-\x7F]/gu, (c) => `&#${c.codePointAt(0)};`)
-    .split(/\r?\n/)
-    .flatMap((riga) => {
-      const pezzi: string[] = [];
-      while (riga.length > 900) {
-        let i = riga.lastIndexOf(" ", 900);
-        if (i < 1) i = 900;
-        pezzi.push(riga.slice(0, i));
-        riga = riga.slice(i);
-      }
-      pezzi.push(riga);
-      return pezzi;
-    })
-    .map((riga) => (riga.startsWith(".") ? "." + riga : riga))
-    .join("\r\n");
-const corpo = (html: string) => {
-  const testo = html.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g, "$2: $1")
-    .replace(/<br\s*\/?>/g, "\n").replace(/<\/(p|div|tr)>/g, "\n").replace(/<[^>]+>/g, "")
-    .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/\n\s*\n+/g, "\n\n").trim();
-  return {
-    mimeContent: [
-      { mimeType: 'text/plain; charset="utf-8"', content: b64(testo), transferEncoding: "base64" },
-      { mimeType: 'text/html; charset="utf-8"', content: html7bit(html), transferEncoding: "7bit" },
-    ],
-  };
-};
-
-function smtp() {
-  return new SMTPClient({
-    connection: {
-      hostname: "smtp-relay.brevo.com", port: 465, tls: true,
-      auth: { username: Deno.env.get("BREVO_SMTP_USER")!, password: Deno.env.get("BREVO_SMTP_PASS")! },
-    },
-  });
-}
-
-// Oggetto con accenti, "—" o virgolette curve: denomailer 1.6.0 lo codifica male (va a capo dentro
-// l'intestazione) e Brevo chiude la connessione ("Error while in datamode"). Qui lo codifichiamo noi
-// in base64 (RFC 2047), a pezzi di massimo 45 byte ripiegati su più righe. La parte iniziale resta in
-// chiaro e non comincia mai con "=?", così denomailer non lo ricodifica.
-const oggettoMime = (testo: string) => {
-  testo = testo.replace(/\s+/g, " ").trim();
-  const primo = testo.search(/[^\x20-\x7E]/);
-  if (primo < 0) return testo;
-  const taglio = testo.lastIndexOf(" ", primo) + 1;
-  const enc = new TextEncoder();
-  const pezzi: string[] = [];
-  let pezzo = "";
-  for (const ch of Array.from(testo.slice(taglio))) {
-    if (enc.encode(pezzo + ch).length > 45) { pezzi.push(pezzo); pezzo = ""; }
-    pezzo += ch;
-  }
-  if (pezzo) pezzi.push(pezzo);
-  const b64 = (t: string) => btoa(String.fromCharCode(...enc.encode(t)));
-  return (testo.slice(0, taglio) || " ") + pezzi.map((t) => `=?utf-8?B?${b64(t)}?=`).join("\r\n ");
-};
+// Invio delle email: _shared/email.ts (API di Brevo dal 13/12/2026). Fino al n. 8 l'email la costruivamo noi
+// (denomailer + SMTP di Brevo) e su Hotmail/Outlook la versione solo testo arrivava illeggibile.
 
 // Pagina /resta-informato (17/11/2026)
 const NOTIFICHE = "na.vomero@fondocasa.it";
@@ -268,9 +194,7 @@ Deno.serve(async (req) => {
 <p style="margin:0 0 12px;font-size:14px;color:#5E5148">Se non hai chiesto tu l'iscrizione, ignora questa email: senza conferma non riceverai nulla.</p>`,
         "Hai ricevuto questa email perché il tuo indirizzo è stato inserito nel modulo di iscrizione su fondocasahub.com/hub24.",
       );
-      const s = smtp();
-      await s.send({ from: MITTENTE, to: email, subject: "Conferma la tua iscrizione a HUB 24", ...corpo(html) });
-      await s.close();
+      await invia({ from: MITTENTE, to: email, subject: "Conferma la tua iscrizione a HUB 24", html });
       return risposta({ ok: true });
     }
 
@@ -286,12 +210,11 @@ Deno.serve(async (req) => {
       const caldi = (isc.interessi ?? []).filter((i: string) => INTERESSI_CALDI.includes(i));
       if (caldi.length && isc.consenso_offerte_il) {
         try {
-          const s0 = smtp();
-          await s0.send({
+          await invia({
             from: MITTENTE,
             to: [...new Set([NOTIFICHE, AGENTI[isc.agente]?.email, caldi.includes("aste") ? AGENTI[RESP_ASTE].email : ""].filter(Boolean) as string[])],
-            subject: oggettoMime(`Contatto caldo${AGENTI[isc.agente] ? " di " + AGENTI[isc.agente].nome : ""}: ${caldi.map((i: string) => ETICHETTE[i]).join(", ")}`),
-            ...corpo(layout(
+            subject: (`Contatto caldo${AGENTI[isc.agente] ? " di " + AGENTI[isc.agente].nome : ""}: ${caldi.map((i: string) => ETICHETTE[i]).join(", ")}`),
+            html: (layout(
               `<p style="margin:0 0 12px"><strong>Nuovo iscritto confermato che chiede di essere ricontattato.</strong></p>
 <p style="margin:0 0 6px">Nome: ${esc(isc.nome || "-")}<br>Email: ${esc(isc.email)}<br>Cellulare: ${esc(isc.telefono || "-")}<br>
 Interessi: ${esc((isc.interessi ?? []).map((i: string) => ETICHETTE[i] ?? i).join(", "))}<br>
@@ -299,7 +222,6 @@ WhatsApp: ${isc.consenso_whatsapp_il ? "sì" : "no"} · Agente: ${esc(AGENTI[isc
               "Notifica interna di FC Punto Hub: non inoltrare.",
             )),
           });
-          await s0.close();
         } catch (_) { /* la conferma vale comunque: la notifica non deve bloccarla */ }
       }
       const n = await ultimoNumero();
@@ -316,9 +238,7 @@ ${n.sommario ? `<p style="margin:0 0 12px">${esc(n.sommario)}</p>` : ""}
 <p style="margin:0 0 12px">${bottone(CANALE, "Segui il canale WhatsApp", false)}</p>`,
         `Per non ricevere più HUB 24: <a href="${PAGINA}?disiscrivi=${token}" style="color:#5E5148">disiscriviti</a>.`,
       );
-      const s = smtp();
-      await s.send({ from: MITTENTE, to: isc.email, subject: "Benvenuto in HUB 24", ...corpo(html) });
-      await s.close();
+      await invia({ from: MITTENTE, to: isc.email, subject: "Benvenuto in HUB 24", html });
       return risposta({ ok: true });
     }
 
@@ -389,11 +309,10 @@ ${n.sommario ? `<p style="margin:0 0 12px">${esc(n.sommario)}</p>` : ""}
       let inviate = 0;
       const falliti: string[] = [];
       let errore = "";
-      let s = smtp();
       for (const d of destinatari) {
         const html = htmlNumero(n, d.token);
         try {
-          await s.send({ from: MITTENTE, to: d.email, subject: oggettoMime(oggetto), ...corpo(html) });
+          await invia({ from: MITTENTE, to: d.email, subject: oggetto, html });
           inviate++;
           console.log("hub24-newsletter inviata:", n.numero, d.email.replace(/^(.).*@/, "$1***@"));
           // Segnato subito: se la funzione si ferma più avanti, questo iscritto non riceve doppioni.
@@ -403,11 +322,8 @@ ${n.sommario ? `<p style="margin:0 0 12px">${esc(n.sommario)}</p>` : ""}
           falliti.push(d.email);
           errore = String((e as Error)?.message ?? e).slice(0, 300);
           console.error("hub24-newsletter invio fallito:", d.email, errore);
-          try { await s.close(); } catch (_) { /* connessione gia' chiusa */ }
-          s = smtp(); // riapre la connessione per i successivi
         }
       }
-      try { await s.close(); } catch (_) { /* ignora */ }
       const rimanenti = mancanti.length - destinatari.length;
       const totale = giaInviate + inviate;
       if (!rimanenti && !falliti.length) await completa(totale);
@@ -442,7 +358,6 @@ ${n.sommario ? `<p style="margin:0 0 12px">${esc(n.sommario)}</p>` : ""}
       let inviate = 0;
       const falliti: string[] = [];
       let errore = "";
-      let s = smtp();
       for (const d of blocco) {
         const link = `${PAGINA}?conferma=${d.token}`;
         const html = layout(
@@ -455,21 +370,18 @@ ${n.sommario ? `<p style="margin:0 0 12px">${esc(n.sommario)}</p>` : ""}
           "Hai ricevuto questa email perché il tuo indirizzo è stato inserito nel modulo di iscrizione su fondocasahub.com/hub24.",
         );
         try {
-          await s.send({ from: MITTENTE, to: d.email, subject: "Manca un clic per ricevere HUB 24", ...corpo(html) });
+          await invia({ from: MITTENTE, to: d.email, subject: "Manca un clic per ricevere HUB 24", html });
           inviate++;
           console.log("hub24-newsletter promemoria:", d.email.replace(/^(.).*@/, "$1***@"));
         } catch (e) {
           falliti.push(d.email);
           errore = String((e as Error)?.message ?? e).slice(0, 300);
           console.error("hub24-newsletter promemoria fallito:", d.email, errore);
-          try { await s.close(); } catch (_) { /* connessione gia' chiusa */ }
-          s = smtp();
         }
         // Segnato anche se fallisce: un indirizzo che rimbalza non deve far girare la catena all'infinito.
         const { error: errReg } = await db.from("hub24_iscritti").update({ ricordato_il: new Date().toISOString() }).eq("id", d.id);
         if (errReg) console.error("hub24-newsletter ricordato_il non aggiornato:", d.email, errReg.message);
       }
-      try { await s.close(); } catch (_) { /* ignora */ }
       const rimanenti = lista.length - blocco.length;
       if (rimanenti && inviate) {
         const url = `${Deno.env.get("SUPABASE_URL") ?? "https://iymxkvrgkhfaqcyxjsyz.supabase.co"}/functions/v1/hub24-newsletter`;
@@ -493,16 +405,14 @@ ${n.sommario ? `<p style="margin:0 0 12px">${esc(n.sommario)}</p>` : ""}
       const inizio = Date.now();
       let inviate = 0;
       let errore = "";
-      const s = smtp();
       try {
         for (let i = 0; i < LOTTO; i++) {
-          await s.send({ from: MITTENTE, to: a, subject: oggettoMime(oggetto), ...corpo(htmlNumero(n, isc?.token ?? "")) });
+          await invia({ from: MITTENTE, to: a, subject: oggetto, html: htmlNumero(n, isc?.token ?? "") });
           inviate++;
         }
       } catch (e) {
         errore = String((e as Error)?.message ?? e).slice(0, 300);
       }
-      try { await s.close(); } catch (_) { /* ignora */ }
       return risposta({ ok: inviate === LOTTO, numero: n.numero, inviate, lotto: LOTTO, ms: Date.now() - inizio, ...(errore ? { errore } : {}) });
     }
 

@@ -1,0 +1,23 @@
+{
+  "numero": 8,
+  "slide": [
+    {"tipo": "gancio", "kicker": "HUB 24 · Numero 8",
+     "titolo": "Condono, sconti, <b>Arenella</b>: <b>3&nbsp;numeri</b> per chi ha casa a Napoli",
+     "sub": "Dall'ultimo numero, per chi vende, compra o&nbsp;affitta."},
+    {"tipo": "dato", "etichetta": "Condono · proposta in manovra", "numero": "12 mesi",
+     "titolo": "Poi il silenzio del Comune varrebbe come un sì",
+     "testo": "Solo per le domande del 1985, 1994 e 2003 ancora ferme; <b>24 mesi</b> con vincoli o verifiche sismiche. Contributo del 50, 30 o 20% sull'oblazione rivalutata: in media <b>circa 2.023 €</b>. Fuori le aree a <b>rischio idrogeologico</b>.",
+     "nota": "È una proposta, non una legge: emendamento alla manovra 2027 depositato alla Camera, può cambiare. Fonti: Informazione Fiscale, Il Fatto Quotidiano, BibLus (15/12/2026)."},
+    {"tipo": "dato", "etichetta": "Napoli · prezzi e affitti", "numero": "10%",
+     "titolo": "Lo sconto medio per vendere: il più basso in 30 anni",
+     "testo": "Prezzi <b>+1,9%</b> in un anno, 5,5 mesi in media per vendere. Su una richiesta di 300.000 € lo sconto medio vale 30.000 €. Affitti <b>+5,7%</b> e rendimento lordo del <b>5,4%</b>, il più alto dal 2008.",
+     "nota": "Nomisma, secondo semestre 2026, via ANSA (1/12/2026). Prezzi: case nuove o ristrutturate e usato in buono stato. Esempio: calcolo HUB 24. Medie cittadine: ogni casa fa storia a sé."},
+    {"tipo": "dato", "etichetta": "Arenella · prezzi di vendita reali", "numero": "3.330 €/mq",
+     "titolo": "Al Vomero è 4.360: oltre 1.000 € al mq in più",
+     "testo": "Prezzo centrale di un appartamento venduto: <b>370.000 €</b> all'Arenella (102 mq), <b>460.000 €</b> al Vomero (108 mq). Via San Giacomo dei Capri <b>3.380 €/mq</b>, via Piscicelli <b>3.340</b>, via Domenico Fontana <b>3.280</b>.",
+     "nota": "Valore centrale: metà delle vendite sopra, metà sotto. Elaborazione FC Punto Hub su 35 compravendite all'Arenella e 40 al Vomero, gen 2025–set 2026, rilevate con euromq il 3/12/2026. È un campione: valori indicativi, non una promessa di prezzo."},
+    {"tipo": "chiusura", "kicker": "Gratis · ogni domenica alle 8",
+     "titolo": "Ogni domenica i prezzi di un quartiere",
+     "sub": "Più fisco, mutui e affitti, in 5 minuti. Iscriviti a HUB 24."}
+  ]
+}

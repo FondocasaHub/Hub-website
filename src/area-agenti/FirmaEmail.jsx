@@ -127,16 +127,29 @@ export default function FirmaEmail({ profilo }) {
         </section>
       </div>
 
+      <section className="aa-card" style={{ borderLeft: "4px solid #C9A84C" }}>
+        <h2 className="aa-h2">Webmail @fondocasa.it (Roundcube): passaggi esatti</h2>
+        <p style={{ margin: "0 0 12px", fontWeight: 600, color: "#B3261E" }}>
+          Importante: se la firma che ti arriva è solo testo, senza logo, oppure vedi righe di codice tipo &lt;table…&gt;, non hai attivato la modalità HTML. Rifai i passaggi 1 e 2.
+        </p>
+        <ol style={{ margin: 0, paddingLeft: 22, display: "grid", gap: 10, lineHeight: 1.5 }}>
+          <li><strong>Attiva le email in HTML.</strong> Accedi a webmail.fondocasa.it › <em>Impostazioni</em> › <em>Preferenze</em> › <em>Composizione messaggi</em> › «Componi messaggi in HTML»: scegli <strong>sempre</strong> › <em>Salva</em>. Senza questo passaggio le email partono in solo testo e il logo sparisce comunque.</li>
+          <li><strong>Metti la firma in formato HTML.</strong> <em>Impostazioni</em> › <em>Identità</em> › clicca sul tuo indirizzo › nel riquadro <em>Firma</em> spunta <strong>«Firma HTML»</strong> (o premi il pulsante <strong>HTML</strong> sopra il riquadro): deve comparire la barra con grassetto, colori e immagini. Cancella eventuali firme vecchie dentro il riquadro.</li>
+          <li><strong>Incolla.</strong> Torna qui, premi <strong>«Copia firma»</strong> e incolla nel riquadro Firma (Ctrl+V, su Mac Cmd+V). Devi vedere subito logo e piedino.</li>
+          <li><strong>Se compare del codice invece della firma:</strong> cancellalo, premi qui «Mostra codice HTML» e copia tutto il codice; nel riquadro Firma premi il pulsante <strong>&lt;&gt; (Codice sorgente)</strong>, incolla lì dentro e conferma.</li>
+          <li><strong>Salva</strong> e manda un'email di prova a na.vomero@fondocasa.it: in fondo devono esserci logo HUB e piedino.</li>
+        </ol>
+      </section>
+
       <section className="aa-card">
-        <h2 className="aa-h2">Dove incollarla</h2>
+        <h2 className="aa-h2">Altri programmi di posta</h2>
         <ul style={{ margin: 0, paddingLeft: 20, display: "grid", gap: 8, lineHeight: 1.5 }}>
-          <li><strong>Webmail @fondocasa.it:</strong> Impostazioni › Identità (o Firma) › seleziona il tuo indirizzo › firma in formato HTML › incolla › Salva.</li>
           <li><strong>Outlook web / nuovo Outlook:</strong> Impostazioni › Account › Firme › nuova firma «HUB» › incolla › impostala per nuovi messaggi e risposte.</li>
           <li><strong>Outlook classico:</strong> File › Opzioni › Posta › Firme › Nuova › incolla › firma predefinita per l'account @fondocasa.it.</li>
           <li><strong>Mail su Mac:</strong> Mail › Impostazioni › Firme › account @fondocasa.it › + › incolla › togli «Usa sempre il font predefinito».</li>
-          <li><strong>iPhone:</strong> premi «Copia versione breve», poi Impostazioni › App › Mail › Firma › incolla.</li>
+          <li><strong>iPhone / app del telefono:</strong> la firma del telefono accetta solo testo, quindi senza logo. Premi «Copia versione breve», poi Impostazioni › App › Mail › Firma › incolla. Per le email importanti usa la webmail dal computer.</li>
         </ul>
-        <p className="aa-nota">Poi manda un'email di prova a te stesso e a na.vomero@fondocasa.it. Se le immagini non compaiono, attiva «mostra immagini remote».</p>
+        <p className="aa-nota">Se nella prova le immagini non compaiono ma la firma è impaginata (nome grande, ruolo dorato), è solo il programma di chi riceve: va attivato «mostra immagini».</p>
       </section>
     </>
   );

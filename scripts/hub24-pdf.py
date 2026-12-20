@@ -9,7 +9,10 @@ body::before{display:none}
 article,.box,.tk,tr,aside{break-inside:avoid}
 html,body{background:#F5E1CF!important}
 .page-label{break-after:avoid}
-#economia,#credito,#mattone,#tech,#prima{break-inside:avoid}
+#economia,#credito,#mattone,#tech{break-inside:avoid}
+/* 18/12/2026 (Nico: mai spazi vuoti): la prima pagina parte subito sotto la testata e continua alla pagina dopo */
+#prima,#prima .lead,#prima .grid,#prima aside,#prima .cols-prima{break-inside:auto}
+#prima .lead p{orphans:3;widows:3}
 .hub-band .grid > article,.hub-band aside{break-inside:avoid}
 footer{break-inside:avoid}
 html{scroll-behavior:auto}

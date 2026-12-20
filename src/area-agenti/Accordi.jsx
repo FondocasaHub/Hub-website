@@ -14,7 +14,7 @@ const STATI = { da_firmare: "da firmare", firmato: "firmato", annullato: "annull
 const classeStato = (s) => `aa-stato ${s === "firmato" ? "aa-stato-completata" : s === "annullato" ? "aa-stato-respinta" : "aa-stato-in-lavorazione"}`;
 
 const eur = (v) => `${Math.round(Number(v) || 0).toLocaleString("it-IT")} €`;
-const VOCI = { mutui: "Mutui erogati", prestiti: "Prestiti personali", cessioni_quinto: "Cessioni del quinto", recensioni: "Recensioni" };
+const VOCI = { mutui: "Mutui erogati", prestiti: "Prestiti personali", cessioni_quinto: "Cessioni del quinto", recensioni: "Recensioni", incarichi_ricerca: "Incarichi di ricerca", appuntamenti_acquisizione: "Appuntamenti di acquisizione fissati ai listing" };
 // Righe del budget in forma leggibile: fatturato e incarichi per trimestre, poi le altre voci
 function leggiBudget(righe) {
   const r = righe || [];

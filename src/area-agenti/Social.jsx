@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ElencoCopioni, quantiCopioniDaFare } from "./Copioni.jsx";
 import Formazione from "./Formazione.jsx";
+import { stampaVolantino, rataDaTan, DICITURA_OAM } from "./Volantino.js";
 
 // Generatore Open House: immagini pronte per Facebook (evento, post, storia), Instagram (post, storia),
-// LinkedIn e TikTok, con i testi da copiare. Tutto avviene nel browser: la foto non viene caricata sul server.
+// LinkedIn e TikTok, con i testi da copiare e il volantino da stampare (Volantino.js). Tutto avviene nel browser: la foto non viene caricata sul server.
 
 const LOGO = "/images/logo-hub-bianco.png";
 const C = { navy: "#0A1F3D", navyDeep: "#061229", gold: "#C19A5B", goldBright: "#D4B27A", cream: "#F5EFE4" };
@@ -292,6 +293,26 @@ function SocialImmobili() {
   const [logo, setLogo] = useState(null);
   const [pronte, setPronte] = useState(false);
   const [copiato, setCopiato] = useState("");
+  const [vol, setVol] = useState({ formato: "a4", biancoNero: false, fotoOrizzontale: false });
+  // Recapiti del consulente sul volantino: restano su questo dispositivo; la prima volta si prendono dalla firma email.
+  const [cons, setCons] = useState(() => {
+    try {
+      const v = JSON.parse(localStorage.getItem("aa-volantino-consulente") || "null");
+      if (v) return v;
+      const f = JSON.parse(localStorage.getItem("aa-firma-email") || "{}");
+      return { nome: f.nome || "", cell: f.cell || "", email: f.email || "" };
+    } catch { return { nome: "", cell: "", email: "" }; }
+  });
+  useEffect(() => { try { localStorage.setItem("aa-volantino-consulente", JSON.stringify(cons)); } catch { /* ignora */ } }, [cons]);
+  // Esempio di rata mutuo WeUnit (facoltativo): la rata si calcola dal TAN, ma va sostituita con quella della simulazione della banca.
+  const [mutuo, setMutuo] = useState({ attivo: false, tipo: "fisso", importo: "", anni: "25", tan: "", taeg: "", rata: "", totale: "", banca: "", rataManuale: false });
+  const setM = (k, v) => setMutuo((m) => {
+    const n = { ...m, [k]: v };
+    if (k === "rata") n.rataManuale = v !== "";
+    if (["importo", "anni", "tan"].includes(k) && !n.rataManuale) n.rata = rataDaTan(n.importo, n.anni, n.tan);
+    return n;
+  });
+  const mutuoCompleto = !mutuo.attivo || ["importo", "anni", "tan", "taeg", "rata", "totale"].every((k) => String(mutuo[k]).trim());
   const tele = useRef({});
   const set = (k, v) => setD({ ...d, [k]: v });
 
@@ -396,6 +417,59 @@ function SocialImmobili() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="aa-card">
+        <div className="aa-riga aa-riga-spazio">
+          <h2 className="aa-h2"><span className="aa-sezione-n">04</span>Volantino da stampare</h2>
+          <button className="aa-btn aa-btn-pieno" disabled={!foto || !mutuoCompleto}
+            onClick={() => { if (!stampaVolantino(d, foto, vol, cons, mutuo)) alert("Il browser ha bloccato la nuova finestra: consenti i popup per fondocasahub.com e riprova."); }}>
+            Stampa / Salva PDF</button>
+        </div>
+        <p className="aa-nota">Usa gli stessi dati e la stessa foto dei post. Fondo bianco e solo linee sottili: consuma poco inchiostro. Il QR code apre WhatsApp con il messaggio già scritto; c'è anche la consulenza mutuo gratuita in sede con WeUnit. Nell'A4 compaiono anche i punti di forza.</p>
+        <p className="aa-nota"><strong>Scegli cosa stampare:</strong></p>
+        <div className="aa-schede aa-schede-tipi">
+          {[["a4", false, "A4 · foto verticale"], ["a4", true, "A4 · foto orizzontale"], ["a5x2", false, "A5 (2 per foglio) · foto verticale"], ["a5x2", true, "A5 (2 per foglio) · foto orizzontale"]].map(([formato, fotoOrizzontale, nome]) => (
+            <button key={nome} type="button" className={vol.formato === formato && vol.fotoOrizzontale === fotoOrizzontale ? "attivo" : ""}
+              onClick={() => setVol({ ...vol, formato, fotoOrizzontale })}>{nome}</button>
+          ))}
+        </div>
+        <label className="aa-ruoli" style={{ marginTop: 10 }}>
+          <input type="checkbox" checked={vol.biancoNero} onChange={(e) => setVol({ ...vol, biancoNero: e.target.checked })} />
+          Foto in bianco e nero (risparmia l'inchiostro a colori)
+        </label>
+        <div className="aa-griglia-campi" style={{ marginTop: 12 }}>
+          <label className="aa-campo"><span>Consulente (nome e cognome)</span><input value={cons.nome} maxLength={40} onChange={(e) => setCons({ ...cons, nome: e.target.value })} /></label>
+          <label className="aa-campo"><span>Cellulare del consulente</span><input value={cons.cell} maxLength={20} onChange={(e) => setCons({ ...cons, cell: e.target.value })} placeholder="es. 333 123 4567" /></label>
+          <label className="aa-campo"><span>Email del consulente</span><input value={cons.email} maxLength={50} onChange={(e) => setCons({ ...cons, email: e.target.value })} placeholder="nome.cognome@fondocasa.it" /></label>
+        </div>
+        {d.tipo !== "venduto" && (
+          <div style={{ marginTop: 14 }}>
+            <label className="aa-ruoli">
+              <input type="checkbox" checked={mutuo.attivo} onChange={(e) => setM("attivo", e.target.checked)} />
+              Aggiungi un esempio di rata mutuo con WeUnit
+            </label>
+            {mutuo.attivo && (
+              <>
+                <div className="aa-griglia-campi" style={{ marginTop: 10 }}>
+                  <label className="aa-campo"><span>Tipo di tasso *</span>
+                    <select value={mutuo.tipo} onChange={(e) => setM("tipo", e.target.value)}><option value="fisso">Fisso</option><option value="variabile">Variabile</option><option value="misto">Misto</option></select></label>
+                  <label className="aa-campo"><span>Importo del mutuo (€) *</span><input value={mutuo.importo} onChange={(e) => setM("importo", e.target.value)} placeholder="es. 150.000" /></label>
+                  <label className="aa-campo"><span>Durata (anni) *</span><input inputMode="numeric" value={mutuo.anni} onChange={(e) => setM("anni", e.target.value)} /></label>
+                  <label className="aa-campo"><span>TAN (%) *</span><input value={mutuo.tan} onChange={(e) => setM("tan", e.target.value)} placeholder="es. 3,10" /></label>
+                  <label className="aa-campo"><span>TAEG (%) *</span><input value={mutuo.taeg} onChange={(e) => setM("taeg", e.target.value)} placeholder="es. 3,35" /></label>
+                  <label className="aa-campo"><span>Rata mensile (€) *</span><input value={mutuo.rata} onChange={(e) => setM("rata", e.target.value)} placeholder="calcolata dal TAN" /></label>
+                  <label className="aa-campo"><span>Importo totale dovuto (€) *</span><input value={mutuo.totale} onChange={(e) => setM("totale", e.target.value)} placeholder="dalla simulazione della banca" /></label>
+                  <label className="aa-campo"><span>Banca (facoltativo)</span><input value={mutuo.banca} maxLength={40} onChange={(e) => setM("banca", e.target.value)} /></label>
+                </div>
+                <p className="aa-nota">Usa i dati di una simulazione reale della banca (TAEG e importo totale dovuto comprendono spese e assicurazioni obbligatorie). La rata è calcolata dal TAN come proposta: correggila se la banca indica un importo diverso. Sul volantino il TAEG ha la stessa evidenza del TAN e in basso compare l'esempio rappresentativo con la dicitura: «{DICITURA_OAM}»</p>
+                {!mutuoCompleto && <p className="aa-errore">Completa tutti i campi con * dell'esempio di mutuo per stampare.</p>}
+              </>
+            )}
+          </div>
+        )}
+        <p className="aa-nota">I recapiti del consulente compaiono sul volantino sotto il riquadro di prenotazione e restano salvati solo su questo dispositivo.</p>
+        {!foto && <p className="aa-nota">Carica prima la foto principale nella sezione 01.</p>}
       </section>
     </>
   );
@@ -620,8 +694,53 @@ function testiAuguri(festa, stile = "elegante") {
   ];
 }
 
+// Post ufficiale di Natale 2026 (18/12/2026, richiesta di Nico): immagini pronte con la foto del Golfo e del
+// Vesuvio, logo HUB e piedino ufficiale. Compaiono sopra il generatore quando si sceglie la festività Natale.
+const NATALE_2026 = {
+  cartella: "/images/auguri/natale-2026/",
+  immagini: [
+    { file: "HUB_Natale_2026_POST_META_Instagram_Facebook_1080x1440.jpg", nome: "Post Meta · Instagram e Facebook", formato: "1080 × 1440 (3:4)", tipo: "verticale" },
+    { file: "HUB_Natale_2026_POST_LINKEDIN_1080x1350.jpg", nome: "Post LinkedIn", formato: "1080 × 1350 (4:5)", tipo: "verticale" },
+    { file: "HUB_Natale_2026_STORIA_Instagram_Facebook_1080x1920.jpg", nome: "Storia · Instagram e Facebook", formato: "1080 × 1920 (9:16)", tipo: "storia" },
+  ],
+  testi: [
+    { id: "n26-meta", nome: "Instagram e Facebook · didascalia", testo: "🎄 Buon Natale e felice 2027!\n\nA tutti i nostri clienti, alle famiglie che ci hanno affidato la loro casa, ai collaboratori e ai partner: grazie per questo anno insieme.\nVi auguriamo un Natale sereno con le persone che amate e un 2027 pieno di progetti, magari anche quello di una casa nuova.\n\nIl team di FC Punto Hub · FondoCasa Hub\n📍 Via Pietro Mascagni 35, Vomero – Napoli\n\n#buonnatale #natale #napoli #vomero #fondocasa #fcpuntohub #immobiliare #casa" },
+    { id: "n26-linkedin", nome: "LinkedIn · post", testo: "Buon Natale e felice 2027 da tutto il team di FC Punto Hub · FondoCasa Hub.\n\nGrazie ai clienti che ci hanno affidato la loro casa, ai collaboratori che ogni giorno fanno crescere lo Store di via Mascagni e ai partner che hanno lavorato con noi in questo anno.\nIl 2027 lo costruiamo insieme.\n\n#BuonNatale #RealEstate #Napoli #FondoCasa #FCPuntoHub" },
+    { id: "n26-storia", nome: "Storia · testo", testo: "Buon Natale e felice 2027 🎄\nDa tutto il team FC Punto Hub" },
+  ],
+};
+
+function NataleUfficiale() {
+  const [copiato, setCopiato] = useState("");
+  const copia = async (t) => { try { await navigator.clipboard.writeText(t.testo); setCopiato(t.id); setTimeout(() => setCopiato(""), 1800); } catch { /* ignore */ } };
+  return (
+    <section className="aa-card">
+      <h2 className="aa-h2">Post ufficiale · Natale 2026</h2>
+      <p className="aa-nota">Le immagini ufficiali dello Store, pronte da pubblicare. Su Instagram tocca l'icona con le due frecce quando carichi il post, così non viene tagliato a quadrato.</p>
+      <div className="aa-oh-griglia">
+        {NATALE_2026.immagini.map((im) => (
+          <figure key={im.file} className={`aa-oh-formato aa-oh-${im.tipo}`}>
+            <img src={NATALE_2026.cartella + im.file} alt={`Auguri di Natale FC Punto Hub · ${im.nome}`} loading="lazy" style={{ width: "100%", height: "auto", display: "block" }} />
+            <figcaption><span><strong>{im.nome}</strong><small>{im.formato}</small></span>
+              <a className="aa-btn aa-btn-piccolo" href={NATALE_2026.cartella + im.file} download={im.file}>Scarica</a></figcaption>
+          </figure>
+        ))}
+      </div>
+      <div className="aa-oh-testi">
+        {NATALE_2026.testi.map((t) => (
+          <div key={t.id} className="aa-oh-testo">
+            <div className="aa-riga aa-riga-spazio"><strong>{t.nome}</strong>
+              <button className="aa-btn aa-btn-piccolo" onClick={() => copia(t)}>{copiato === t.id ? "Copiato ✓" : "Copia"}</button></div>
+            <pre>{t.testo}</pre>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Auguri() {
-  const [festa, setFesta] = useState("halloween");
+  const [festa, setFesta] = useState("natale");
   const [stile, setStile] = useState("elegante");
   const [foto, setFoto] = useState(null);
   const [logo, setLogo] = useState(null);
@@ -666,6 +785,7 @@ function Auguri() {
           <span className="aa-nota">Senza foto le immagini usano lo sfondo blu e oro del marchio.</span>
         </div>
       </section>
+      {festa === "natale" && <NataleUfficiale />}
       <section className="aa-card">
         <div className="aa-riga aa-riga-spazio">
           <h2 className="aa-h2"><span className="aa-sezione-n">02</span>Immagini</h2>

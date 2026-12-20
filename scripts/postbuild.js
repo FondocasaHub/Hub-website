@@ -67,7 +67,7 @@ const PAGE_META = {
   },
   'aste-immobiliari-napoli': {
     title: 'Aste Immobiliari Napoli: Assistenza Completa | FondoCasa Hub',
-    desc: "Vuoi comprare casa all'asta a Napoli? Ti aiutiamo a scegliere l'immobile, leggere perizia e avviso, verificare il mutuo e preparare l'offerta.",
+    desc: "Vuoi comprare casa all'asta, a Napoli o in un'altra città d'Italia? Ti aiutiamo a scegliere l'immobile, leggere perizia e avviso, verificare il mutuo e preparare l'offerta.",
     canonical: 'https://www.fondocasahub.com/aste-immobiliari-napoli'
   },
   'ristruttura-e-rivendi': {
@@ -96,7 +96,9 @@ const PAGE_META = {
   'zero-vincoli-60': {
     title: 'Zero Vincoli 60: Vendi Casa Senza Vincoli | FondoCasa Hub',
     desc: "Vendi casa a Napoli con Zero Vincoli 60: metodo e processo garantiti da capitolato e recesso senza penali dopo 60 giorni. Promo per i primi 100 clienti.",
-    canonical: 'https://www.fondocasahub.com/zero-vincoli-60'
+    canonical: 'https://www.fondocasahub.com/zero-vincoli-60',
+    image: 'https://www.fondocasahub.com/images/og-zero-vincoli-60.jpg',
+    imageAlt: 'Zero Vincoli 60 di FondoCasa Hub: vendi casa a Napoli senza vincoli, recesso senza penali dopo 60 giorni'
   },
   'blog-come-vendere-casa-napoli-guida-completa': {
     title: 'Come Vendere Casa a Napoli: Guida Completa | FondoCasa Hub',
@@ -185,6 +187,13 @@ const PAGE_META = {
     canonical: 'https://www.fondocasahub.com/blog/mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli',
     image: 'https://www.fondocasahub.com/images/blog/mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli.jpg',
     imageAlt: 'Copertina: mutuo fisso o variabile prima del rialzo BCE di dicembre 2026, cosa conviene a Napoli'
+  },
+  'blog-condono-pratiche-pendenti-silenzio-assenso-napoli': {
+    title: 'Condono, pratiche pendenti: silenzio-assenso e costi',
+    desc: 'Condono e pratiche pendenti: cosa prevede il testo depositato alla Camera, quanto si paga, quando scatta il silenzio-assenso e cosa cambia a Napoli.',
+    canonical: 'https://www.fondocasahub.com/blog/condono-pratiche-pendenti-silenzio-assenso-napoli',
+    image: 'https://www.fondocasahub.com/images/blog/condono-pratiche-pendenti-silenzio-assenso-napoli.jpg',
+    imageAlt: 'Copertina: condono, pratiche pendenti, il silenzio-assenso e quanto si paga'
   },
   'blog-prezzo-reale-rogito-sanzioni-plusvalenza-napoli': {
     title: 'Prezzo nel rogito: sanzioni fino al 100% dal 2027',

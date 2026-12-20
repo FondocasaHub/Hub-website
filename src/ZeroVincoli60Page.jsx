@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import TelefonoInternazionale from "./components/TelefonoInternazionale";
 import { Helmet } from 'react-helmet-async';
 import { trackFormSubmit } from './utils/trackingEvents';
 import { Trappola, sembraBot } from './utils/antispam';
@@ -11,7 +12,7 @@ const FAQ_ZV60 = [
   { q: "Cosa comprende il piano di attività dei primi 60 giorni?", a: "Verifica documentale dell'immobile prima della pubblicazione, valutazione basata sulle vendite reali della zona, servizio fotografico professionale, annuncio pubblicato sui principali portali e piano di promozione dedicato. Sono le attività che, se non svolte, ti danno diritto a recedere." },
   { q: "Cosa significa mandato in esclusiva?", a: "Significa che siamo l'unica agenzia autorizzata a promuovere il tuo immobile. È la condizione che ci permette di investire davvero su fotografie, promozione e tempo dedicato: senza esclusiva nessuna agenzia mette risorse serie su un immobile che potrebbe vendere qualcun altro." },
   { q: "Cosa succede dopo i 60 giorni?", a: "Decidi tu. Se sei soddisfatto del lavoro proseguiamo insieme fino alla vendita, alle stesse condizioni. Se non sei soddisfatto del servizio, o se non abbiamo svolto tutte le attività previste, puoi recedere senza penali, come scritto nell'allegato all'incarico." },
-  { q: "Quanto costa?", a: "Non ci sono costi di attivazione né penali in caso di recesso nei termini previsti. Le condizioni economiche sono scritte nell'incarico: te le spieghiamo prima della firma." },
+  { q: "Quanto costa?", a: "Non ci sono costi di attivazione né penali in caso di recesso nei termini previsti. Le condizioni economiche sono scritte nell'incarico: te le spieghiamo prima della firma. La provvigione di mediazione è dovuta all'accettazione della proposta di acquisto, quando l'affare è concluso (art. 1755 del Codice civile)." },
   { q: "Vale per qualsiasi immobile?", a: "No. L'accesso alla promozione dipende dalle caratteristiche dell'immobile: non tutti rientrano. Lo verifichiamo in fase di valutazione e te lo diciamo subito, prima di farti firmare qualsiasi cosa." },
   { q: "Posso farlo se abito fuori Napoli?", a: "Sì. Gestiamo da remoto tutta la fase iniziale, dalla richiesta alla valutazione fino alla firma del mandato. Vieni in agenzia solo se e quando vuoi. Lavoriamo in tutta Napoli." },
 ];
@@ -201,7 +202,12 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
         <meta property="og:url" content="https://www.fondocasahub.com/zero-vincoli-60" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="it_IT" />
-        <meta name="twitter:card" content="summary" />
+        <meta property="og:image" content="https://www.fondocasahub.com/images/og-zero-vincoli-60.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Zero Vincoli 60 di FondoCasa Hub: vendi casa a Napoli senza vincoli, recesso senza penali dopo 60 giorni" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content="https://www.fondocasahub.com/images/og-zero-vincoli-60.jpg" />
         <meta name="twitter:title" content="Zero Vincoli 60: Vendi Casa Senza Vincoli | FondoCasa Hub" />
         <meta name="twitter:description" content="Vendi casa a Napoli con Zero Vincoli 60: metodo e processo garantiti da capitolato e recesso senza penali dopo 60 giorni. Promo per i primi 100 clienti." />
       </Helmet>
@@ -627,6 +633,15 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
       <section id="form-zv60" style={{ background: CREAM, padding: '100px 24px' }}>
         <div style={{ maxWidth: 600, margin: '0 auto' }}>
 
+          <img
+            src="/images/og-zero-vincoli-60.jpg"
+            alt="Zero Vincoli 60 di FondoCasa Hub: vendi casa a Napoli senza vincoli, recesso senza penali dopo 60 giorni"
+            width="1200"
+            height="630"
+            loading="lazy"
+            style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 6, boxShadow: '0 10px 30px rgba(10,22,40,0.25)', marginBottom: 40 }}
+          />
+
           <div style={{ textAlign: 'center', marginBottom: 40 }}>
             <div style={{
               display: 'inline-block',
@@ -709,16 +724,11 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
 
               <div style={{ marginTop: 20 }}>
                 <label style={labelStyle}>Telefono *</label>
-                <input
-                  type="tel"
+                <TelefonoInternazionale
                   name="telefono"
-                  inputMode="tel"
-                  pattern="^\+?3?9?[ ]?3\d{2}[ ]?\d{6,7}$"
-                  title="Inserisci un numero di cellulare italiano, es. 333 1234567 oppure +39 333 1234567"
                   value={formData.telefono}
                   onChange={handleChange}
-                  placeholder="+39 333 000 0000"
-                  required
+                  placeholder="333 000 0000"
                   style={inputStyle}
                   onFocus={e => e.target.style.borderColor = GOLD}
                   onBlur={e => e.target.style.borderColor = '#d0c8bb'}

@@ -82,6 +82,7 @@ export const SSR_PAGES = [
   { slug: 'blog-cedolare-secca-5-canone-concordato-2027-napoli', contentOnly: true, expectTypes: ['BlogPosting', 'FAQPage'] },
   { slug: 'blog-condono-edilizio-2027-manovra-napoli', contentOnly: true, expectTypes: ['BlogPosting', 'FAQPage'] },
   { slug: 'blog-mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli', contentOnly: true, expectTypes: ['BlogPosting', 'FAQPage'] },
+  { slug: 'blog-condono-pratiche-pendenti-silenzio-assenso-napoli', contentOnly: true, expectTypes: ['BlogPosting', 'FAQPage'] },
   { slug: 'blog-prezzo-reale-rogito-sanzioni-plusvalenza-napoli', contentOnly: true, expectTypes: ['BlogPosting', 'FAQPage'] },
 
 ];

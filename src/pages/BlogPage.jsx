@@ -1,10 +1,87 @@
 import React, { useState, useEffect } from "react";
 import { ORG_AUTORE } from '../config/azienda';
 import NavLink from '../components/NavLink';
+import { ZONE as PZ, fonte as fonteEmq, riga as rigaEmq, NOTA_METODO as NOTA_EMQ, RILEVATO_IL as RILEVATO_EMQ, dataEstesa as dataEmq } from '../utils/prezziQuartieri';
+
+// Meta della pagina elenco /blog (uguali a PAGE_META['blog'] in scripts/postbuild.js)
+const BLOG_META = {
+  title: "Blog Immobiliare Napoli | FondoCasa Hub",
+  desc: "Guide pratiche su casa, mutui e mercato immobiliare a Napoli: consigli per vendere, comprare o scegliere il quartiere giusto. Leggi gli articoli del blog.",
+};
 
 export const ARTICLES = [
   {
+    slug: "condono-pratiche-pendenti-silenzio-assenso-napoli",
+    metaTitle: "Condono, pratiche pendenti: silenzio-assenso e costi",
+    metaDescription: "Condono e pratiche pendenti: cosa prevede il testo depositato alla Camera, quanto si paga, quando scatta il silenzio-assenso e cosa cambia a Napoli.",
+    title: "Condono, pratiche pendenti: silenzio-assenso e costi, cosa cambia per chi vende casa a Napoli",
+    excerpt: "Condono e pratiche pendenti: cosa prevede il testo depositato alla Camera, quanto si paga, quando scatta il silenzio-assenso e cosa cambia a Napoli.",
+    date: "2026-12-16",
+    publishedAt: "2026-12-16T08:30:00+01:00",
+    category: "Fisco & Casa",
+    readTime: "5 min",
+    image: "https://www.fondocasahub.com/images/blog/condono-pratiche-pendenti-silenzio-assenso-napoli.jpg",
+    imageAlt: "Copertina: condono, pratiche pendenti, il silenzio-assenso e quanto si paga",
+    keywords: "condono pratiche pendenti, condono silenzio-assenso, condono edilizio 2027, contributo straordinario condono, emendamento 119-bis, condono 1985 1994 2003, vendere casa con condono in corso, condono Napoli, pratiche condono Comune di Napoli",
+    luoghi: [
+      "Napoli",
+      "Vomero",
+      "Arenella"
+    ],
+    content: "<p><strong>In breve:</strong> il 14 dicembre 2026 è stato depositato alla Camera l'emendamento che vuole chiudere le vecchie domande di condono del 1985, 1994 e 2003. Chi ha una pratica ferma potrebbe riattivarla entro il 31 dicembre 2027 pagando un contributo; se il Comune non risponde in 12 o 24 mesi scatterebbe il silenzio-assenso. Al 16 dicembre non risulta ancora votato: oggi per chi vende casa a Napoli le regole non cambiano.</p>\n<h2>Cosa prevede l'emendamento sulle pratiche di condono pendenti?</h2>\n<p>Rispetto a quando <a href=\"/blog/condono-edilizio-2027-manovra-napoli\">ne abbiamo scritto a novembre</a> c'è finalmente un testo: l'emendamento 119.050 dei relatori alla Manovra 2027, che introduce l'articolo 119-bis. Riguarda solo le domande già presentate con i tre condoni e mai definite, circa 4,26 milioni in Italia secondo la relazione tecnica. Non riapre i termini e non sana abusi nuovi: la riapertura del condono 2003, chiesta soprattutto per la Campania, è oggetto di emendamenti separati.</p>\n<p>L'adesione sarebbe facoltativa. Il proprietario, o l'erede, confermerebbe al Comune il proprio interesse via PEC o raccomandata, allegando la vecchia domanda, le prove dei pagamenti già fatti e quella del nuovo contributo.</p>\n<h2>Dopo quanto tempo scatta il silenzio-assenso?</h2>\n<ul>\n<li><strong>12 mesi</strong> dalla conferma di interesse per le pratiche semplici, senza pareri né verifiche (nella bozza precedente erano 6);</li>\n<li><strong>24 mesi</strong> se servono verifiche statiche o sismiche, o il parere di chi tutela un vincolo. La Soprintendenza avrebbe 12 mesi effettivi per rispondere; anche il suo silenzio varrebbe come assenso.</li>\n</ul>\n<p>Il titolo non sarebbe però blindato: secondo la relazione resta possibile l'annullamento d'ufficio da parte del Comune.</p>\n<h2>Quanto costa chiudere un vecchio condono?</h2>\n<p>Il contributo straordinario si calcola sull'oblazione già versata, rivalutata, e si aggiunge a eventuali conguagli. Ecco tre esempi indicativi, calcolati da noi con i coefficienti del testo depositato:</p>\n<ul>\n<li><strong>condono 1985</strong> (50%, coefficiente 3,011): su 1 milione di lire versato, circa <strong>778 euro</strong>;</li>\n<li><strong>condono 1994</strong> (30%, coefficiente 1,785): su 2 milioni di lire, circa <strong>553 euro</strong>;</li>\n<li><strong>condono 2003</strong> (20%, coefficiente 1,478): su 1.500 euro, circa <strong>443 euro</strong>.</li>\n</ul>\n<p>La media stimata nella relazione è di 2.023 euro a domanda. Nelle zone sismiche 1 e 2 servirebbe anche una polizza contro i danni da terremoto di almeno un anno, e Napoli è classificata in zona 2: è un costo da mettere in conto.</p>\n<h2>Quali pratiche restano escluse?</h2>\n<p>Il silenzio-assenso non scatterebbe, tra gli altri casi, per:</p>\n<ul>\n<li>opere in aree a inedificabilità assoluta o con vincoli a tutela dal rischio idrogeologico, anche se imposti dopo i lavori;</li>\n<li>immobili non accatastati;</li>\n<li>domande senza i versamenti dovuti o prive dei dati essenziali;</li>\n<li>pratiche con parere negativo dell'autorità che tutela il vincolo.</li>\n</ul>\n<h2>Cosa significa per chi vende o compra casa a Napoli?</h2>\n<p>Il tema in città è concreto: al Comune di Napoli le pratiche arretrate sarebbero oltre 42.000, con sette dipendenti addetti alle istruttorie, secondo Federproprietà Napoli (12 dicembre). Non è un dato ufficiale del Comune, ma dà l'idea dei tempi.</p>\n<p><strong>Chi vende.</strong> Una domanda pendente non impedisce di per sé la vendita, ma va dichiarata con i suoi estremi e i versamenti fatti, e può pesare su prezzo, mutuo dell'acquirente e tempi. A novembre 2026 il prezzo medio richiesto tra Vomero e Arenella era di 4.477 euro al metro quadro (Immobiliare.it): per 80 mq sono circa 358.000 euro. Su cifre simili una trattativa che si blocca costa di solito più del contributo.</p>\n<p><strong>Chi compra.</strong> Se la norma passerà, al rogito andrà allegata l'attestazione del Comune sul titolo formato per silenzio-assenso. Se il Comune non la rilascia entro 30 giorni dalla richiesta, basterà una dichiarazione del venditore: un motivo in più per far controllare la pratica da un tecnico prima della proposta.</p>\n<h2>Cosa conviene fare adesso?</h2>\n<ol>\n<li><strong>Recupera i documenti</strong>: copia della domanda con protocollo, ricevute dell'oblazione e degli oneri, eventuali richieste di integrazione del Comune.</li>\n<li><strong>Controlla vincoli e catasto</strong> con un tecnico di fiducia: sono i due punti che possono escluderti.</li>\n<li><strong>Non pagare nulla ora</strong>: il contributo non esiste finché la Manovra non è legge. Va approvata entro il 31 dicembre 2026 e il testo può ancora cambiare.</li>\n</ol>\n<p>Se stai pensando di vendere, parti da una <a href=\"/valuta-il-tuo-immobile\">valutazione gratuita dell'immobile</a>: guardiamo insieme anche i documenti che servono per arrivare al rogito. Per una consulenza gratuita ci trovi in via Pietro Mascagni 35, nella nostra <a href=\"/agenzia-immobiliare-vomero-napoli\">agenzia immobiliare al Vomero</a>. E per sapere come finisce il voto, iscriviti gratis a <a href=\"/hub24\">HUB 24</a>, il settimanale dell'Hub che esce ogni domenica.</p>",
+    faq: [
+      {
+        "q": "Il silenzio-assenso sulle pratiche di condono è già in vigore?",
+        "a": "No. Al 16 dicembre 2026 è un emendamento alla Manovra 2027 depositato in commissione Bilancio alla Camera e non risulta ancora votato. Diventerebbe legge solo con l'approvazione definitiva, attesa entro il 31 dicembre 2026."
+      },
+      {
+        "q": "Quanto si paga per chiudere una vecchia domanda di condono?",
+        "a": "Il testo depositato prevede un contributo pari al 50% dell'oblazione versata e rivalutata per il condono 1985, al 30% per il 1994 e al 20% per il 2003, oltre a eventuali conguagli. La media stimata nella relazione è di 2.023 euro a domanda."
+      },
+      {
+        "q": "Entro quando si potrebbe riattivare la pratica?",
+        "a": "Entro il 31 dicembre 2027, con una comunicazione al Comune via PEC o raccomandata con ricevuta di ritorno. Potrebbero farlo anche gli eredi di chi presentò la domanda."
+      },
+      {
+        "q": "Posso vendere casa a Napoli con un condono ancora in corso?",
+        "a": "In genere sì: la domanda pendente va dichiarata nell'atto con i suoi estremi e i versamenti effettuati. Prima del preliminare conviene far verificare la pratica da un tecnico e dal notaio, perché può incidere su prezzo, mutuo e tempi."
+      },
+      {
+        "q": "L'emendamento permette di sanare abusi nuovi?",
+        "a": "No. Riguarda solo le domande già presentate con le leggi del 1985, 1994 e 2003 e ancora senza risposta. La riapertura del condono 2003 è oggetto di proposte separate."
+      }
+    ],
+    fonti: [
+      {
+        "titolo": "LavoriPubblici – Condono edilizio 2027: testo depositato e silenzio-assenso (15/12/2026)",
+        "url": "https://www.lavoripubblici.it/news/condono-edilizio-2027-emendamento-depositato-119-bis-silenzio-assenso-39338"
+      },
+      {
+        "titolo": "Studio tecnico Pagliai – Il testo integrale dell'articolo 119-bis depositato (15/12/2026)",
+        "url": "https://www.studiotecnicopagliai.it/emendamento-salva-condoni-art-119-bis-del-governo-testo-depositato/"
+      },
+      {
+        "titolo": "Quotidiano Nazionale – Condono 2027, come funziona e quanto si paga (15/12/2026)",
+        "url": "https://www.quotidiano.net/economia/laccordo-sul-condono-restano-i-vincoli-ce-il-silenzio-assenso-9bd3e264"
+      },
+      {
+        "titolo": "ANSA – Manovra, lavori in commissione Bilancio (16/12/2026)",
+        "url": "https://www.ansa.it/sito/notizie/politica/2026/12/16/manovra-2027-emendamenti-_7aacee87-2724-4fd1-bd03-a1765654d7ed.html"
+      },
+      {
+        "titolo": "Gazzetta di Napoli – Al Comune di Napoli oltre 42.000 pratiche arretrate (12/12/2026)",
+        "url": "https://www.gazzettadinapoli.it/economia-2/condono-edilizio-schifone-al-comune-di-napoli-oltre-42-000-pratiche-arretrate/"
+      },
+      {
+        "titolo": "Immobiliare.it – Mercato immobiliare Napoli (novembre 2026)",
+        "url": "https://www.immobiliare.it/mercato-immobiliare/campania/napoli/"
+      }
+    ],
+  },
+  {
     slug: "prezzo-reale-rogito-sanzioni-plusvalenza-napoli",
+    metaTitle: "Prezzo nel rogito: sanzioni fino al 100% dal 2027",
+    metaDescription: "Chi dichiara nel rogito meno di quanto incassa e paga la plusvalenza al 26% rischia dal 2027 sanzioni fino al 100%. Cosa cambia a Napoli e un esempio.",
     title: "Prezzo nel rogito più basso del reale: dal 2027 sanzioni fino al 100% per chi vende casa a Napoli",
     excerpt: "Chi dichiara nel rogito meno di quanto incassa e paga la plusvalenza al 26% rischia dal 2027 sanzioni fino al 100%. Cosa cambia a Napoli e un esempio.",
     date: "2026-12-09",
@@ -70,6 +147,8 @@ export const ARTICLES = [
   },
   {
     slug: "mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli",
+    metaTitle: "Mutuo fisso o variabile? Il rialzo BCE di dicembre",
+    metaDescription: "La BCE verso il rialzo al 2,75% il 17 dicembre: quanto sale la rata del variabile, quanto costa il fisso e cosa conviene a chi compra casa a Napoli.",
     title: "Mutuo fisso o variabile prima del rialzo BCE di dicembre: cosa conviene a Napoli",
     excerpt: "La BCE verso il rialzo al 2,75% il 17 dicembre: quanto sale la rata del variabile, quanto costa il fisso e cosa conviene a chi compra casa a Napoli.",
     date: "2026-12-01",
@@ -140,6 +219,8 @@ export const ARTICLES = [
   },
   {
     slug: "condono-edilizio-2027-manovra-napoli",
+    metaTitle: "Condono edilizio 2027: cosa cambia a Napoli",
+    metaDescription: "Condono edilizio nella Manovra 2027: pratiche pendenti, riapertura del 2003 e piccole difformità. Cosa è solo proposta e cosa vale oggi per chi vende a Napoli.",
     title: "Condono edilizio 2027 nella Manovra: cosa cambia per chi vende casa a Napoli",
     excerpt: "Condono edilizio nella Manovra 2027: pratiche pendenti, riapertura del 2003 e piccole difformità. Cosa è solo proposta e cosa vale oggi per chi vende a Napoli.",
     date: "2026-11-24",
@@ -206,6 +287,8 @@ export const ARTICLES = [
   },
   {
     slug: "cedolare-secca-5-canone-concordato-2027-napoli",
+    metaTitle: "Cedolare 5% canone concordato 2027: cosa cambia a Napoli",
+    metaDescription: "Dal 2027 la cedolare sul canone concordato potrebbe scendere al 5%, all'1% con inquilino under 36. Chi ne beneficia, quanto si risparmia e cosa cambia a Napoli.",
     title: "Cedolare secca al 5% sul canone concordato nel 2027: cosa cambia per chi affitta a Napoli",
     excerpt: "Dal 2027 la cedolare sul canone concordato potrebbe scendere al 5%, all'1% con inquilino under 36. Chi ne beneficia, quanto si risparmia e cosa cambia a Napoli.",
     date: "2026-11-17",
@@ -271,6 +354,8 @@ export const ARTICLES = [
   },
   {
     slug: "bce-ferma-tassi-ottobre-2026-cosa-cambia-mutui-napoli",
+    metaTitle: "BCE ferma al 2,50% a ottobre: cosa cambia per i mutui",
+    metaDescription: "Il 29 ottobre la BCE ha confermato i tassi al 2,50%. Cosa significa per chi vuole acquistare casa a Napoli con il mutuo. Analisi WeUnit + HUB.",
     title: "BCE ferma al 2,50%: cosa cambia davvero per chi vuole il mutuo a Napoli",
     excerpt: "Il 29 ottobre la BCE ha confermato i tassi al 2,50%. Cosa significa per chi vuole acquistare casa a Napoli con il mutuo. Analisi WeUnit + HUB.",
     date: "2026-11-06",
@@ -321,6 +406,8 @@ export const ARTICLES = [
   },
   {
     slug: "zero-vincoli-60-prorogata-31-dicembre-2026",
+    metaTitle: "Zero Vincoli 60 per i primi 100 clienti | HUB Napoli",
+    metaDescription: "Vendi casa a Napoli senza restare vincolato: Zero Vincoli 60 è riservata ai primi 100 clienti. Recesso senza penali dopo 60 giorni.",
     title: "Zero Vincoli 60 è riservata ai primi 100 clienti",
     excerpt: "Vendi casa a Napoli senza restare vincolato: Zero Vincoli 60 è riservata ai primi 100 clienti. Recesso senza penali dopo 60 giorni.",
     date: "2026-09-23",
@@ -347,7 +434,7 @@ export const ARTICLES = [
       <p>Non garantiamo la vendita in 60 giorni: nessuna agenzia seria può farlo, perché dipende da mercato, prezzo e immobile. Garantiamo per iscritto una cosa diversa e verificabile: l'applicazione completa del nostro metodo e del nostro processo, come da capitolato, e la libertà di andartene se il servizio non è all'altezza.</p>
 
       <h2>Quanto costa</h2>
-      <p>Non ci sono costi di attivazione né penali in caso di recesso nei termini previsti. Le condizioni economiche sono scritte nell'incarico: te le spieghiamo prima della firma.</p>
+      <p>Non ci sono costi di attivazione né penali in caso di recesso nei termini previsti. Le condizioni economiche sono scritte nell'incarico: te le spieghiamo prima della firma. La provvigione di mediazione è dovuta all'accettazione della proposta di acquisto, quando l'affare è concluso (art. 1755 del Codice civile).</p>
 
       <h2>Chi può aderire</h2>
       <p>L'accesso dipende dall'immobile: non tutti rientrano. Il nostro team vendita valuta prezzo, condizioni manutentive, esposizione e zona. Lo facciamo durante la <a href="/comincia">valutazione gratuita</a> e te lo diciamo subito, prima di qualsiasi firma. Lavoriamo in tutta Napoli, con sede in Via Pietro Mascagni 35 al Vomero; la fase iniziale si può gestire anche da remoto.</p>
@@ -358,6 +445,8 @@ export const ARTICLES = [
   },
   {
     slug: "come-vendere-casa-napoli-guida-completa",
+    metaTitle: "Come Vendere Casa a Napoli: Guida Completa | FondoCasa Hub",
+    metaDescription: "Guida completa per vendere casa a Napoli: preparazione, annuncio, gestione delle visite e chiusura della trattativa. I consigli pratici di FondoCasa Hub.",
     title: "Come vendere casa a Napoli: guida completa per vender velocemente",
     excerpt: "Guida definitiva per vendere casa a Napoli. Dalla preparazione all'annuncio, dalla gestione delle visite alla chiusura della vendita: tutti i passi per vendere velocemente e al miglior prezzo.",
     date: "2026-06-14",
@@ -487,6 +576,8 @@ export const ARTICLES = [
   },
   {
     slug: "tasse-costi-vendita-casa-napoli-2026",
+    metaTitle: "Tasse e Costi per Vendere Casa a Napoli 2026 | FondoCasa Hub",
+    metaDescription: "Plusvalenza, imposta di registro, agenzia e notaio: scopri quanto costa davvero vendere casa a Napoli nel 2026 e quanto ti resta in tasca. Leggi l'analisi.",
     title: "Quanto costa vendere una casa a Napoli: tasse, spese e detrazioni 2026",
     excerpt: "Analisi completa dei costi di vendita immobile: plusvalenza, imposta di registro, agenzia, notaio. Quanto te ne rimarrà realmente in tasca.",
     date: "2026-06-14",
@@ -648,6 +739,8 @@ export const ARTICLES = [
   },
   {
     slug: "trovare-agente-immobiliare-napoli",
+    metaTitle: "Come Trovare un Agente Immobiliare a Napoli | FondoCasa Hub",
+    metaDescription: "Quali domande fare e cosa controllare per scegliere un agente immobiliare serio a Napoli. La guida di FondoCasa Hub per non sbagliare la scelta giusta.",
     title: "Come trovare un bravo agente immobiliare a Napoli: criteri di scelta",
     excerpt: "Guida per scegliere il miglior agente immobiliare a Napoli. Quali domande fare, cosa controllare, come riconoscere i professionisti dai dilettanti.",
     date: "2026-06-14",
@@ -755,6 +848,8 @@ export const ARTICLES = [
   },
   {
     slug: "documenti-vendita-immobile-napoli",
+    metaTitle: "Documenti per Vendere Casa a Napoli | FondoCasa Hub",
+    metaDescription: "La checklist completa dei documenti necessari per vendere un immobile a Napoli, dal rogito all'APE. Scopri come prepararli con la guida di FondoCasa Hub.",
     title: "Documenti necessari per vendere una casa a Napoli: checklist completa",
     excerpt: "Lista completa di tutti i documenti richiesti per vendere un immobile a Napoli. Dal rogito all'APE, dalla visura catastale alle certificazioni di impianti: non dimenticare nulla.",
     date: "2026-06-14",
@@ -913,6 +1008,8 @@ export const ARTICLES = [
   },
   {
     slug: "tassi-bce-giugno-2026-mutui",
+    metaTitle: "Tassi BCE 2026: Effetto sui Mutui a Napoli | FondoCasa Hub",
+    metaDescription: "Come l'aumento dei tassi BCE di giugno 2026 impatta le rate dei mutui a Napoli. Analisi e consigli pratici del team FondoCasa Hub per orientarti meglio.",
     title: "Tassi BCE giugno 2026: come l'aumento dei tassi influenza i mutui a Napoli",
     excerpt: "La BCE ha nuovamente aumentato i tassi di riferimento a giugno. Scopri come questo impatta le rate dei mutui, cosa significa per chi compra casa e quali strategie conviene adottare nel 2026.",
     date: "2026-06-12",
@@ -981,9 +1078,12 @@ export const ARTICLES = [
   },
   {
     slug: "prezzi-case-napoli-2026",
+    metaTitle: "Prezzi delle Case a Napoli nel 2026 | FondoCasa Hub",
+    metaDescription: "Analisi aggiornata dei prezzi al metro quadro per quartiere a Napoli: Vomero, Chiaia, Posillipo e non solo. Scopri i valori di mercato con FondoCasa Hub.",
     title: "Prezzi delle case a Napoli: andamento del mercato immobiliare 2026",
     excerpt: "Analisi aggiornata dei prezzi al metro quadro per quartiere a Napoli nel 2026. Vomero, Chiaia, Posillipo, Centro Storico: dove conviene comprare e cosa aspettarsi.",
     date: "2026-05-19",
+    dateModified: RILEVATO_EMQ,
     category: "Mercato Immobiliare",
     readTime: "7 min",
     content: `
@@ -991,17 +1091,19 @@ export const ARTICLES = [
       <p>Il 2026 conferma la solidità del mercato immobiliare napoletano. Dopo anni di crescita moderata, Napoli si posiziona come una delle città italiane con il miglior rapporto qualità/prezzo per gli immobili residenziali, attirando sia acquirenti locali sia investitori nazionali e internazionali.</p>
 
       <h3>Prezzi per quartiere a Napoli nel 2026</h3>
-      <p>Ecco una panoramica dei valori medi al metro quadro per immobili ristrutturati:</p>
+      <p>Ecco i prezzi di vendita reali al metro quadro, presi dagli atti di compravendita di appartamenti, strada per strada (metà centrale delle vendite, case in ogni stato):</p>
       <ul>
-        <li><strong>Posillipo:</strong> 4.500 – 6.900 €/mq sul venduto reale (le ville di pregio fanno storia a sé e si valutano caso per caso)</li>
-        <li><strong>Chiaia / Riviera:</strong> 4.500 – 7.500 €/mq (posizioni fronte mare fino a 8.000 €/mq)</li>
-        <li><strong>Vomero:</strong> 3.800 – 5.500 €/mq (alta domanda, offerta limitata)</li>
-        <li><strong>Mergellina:</strong> 3.500 – 5.000 €/mq</li>
-        <li><strong>Arenella:</strong> 2.800 – 4.000 €/mq</li>
-        <li><strong>Centro Storico (ristrutturato):</strong> 2.500 – 4.500 €/mq</li>
-        <li><strong>Centro Storico (da ristrutturare):</strong> 1.200 – 2.500 €/mq</li>
-        <li><strong>Fuorigrotta / Bagnoli:</strong> 1.800 – 3.200 €/mq</li>
+        <li><strong>Posillipo:</strong> ${PZ.posillipo.map(rigaEmq).join("; ")}. Le ville si valutano caso per caso.</li>
+        <li><strong>Chiaia:</strong> ${PZ.chiaia.map(rigaEmq).join("; ")}</li>
+        <li><strong>Vomero:</strong> ${PZ.vomero.map(rigaEmq).join("; ")}</li>
+        <li><strong>Mergellina:</strong> ${PZ.mergellina.map(rigaEmq).join("; ")}</li>
+        <li><strong>Arenella:</strong> ${PZ.arenella.map(rigaEmq).join("; ")}</li>
+        <li><strong>Centro Storico:</strong> ${PZ["centro-storico"].map(rigaEmq).join("; ")}</li>
+        <li><strong>Fuorigrotta:</strong> ${PZ.fuorigrotta.map(rigaEmq).join("; ")}</li>
+        <li><strong>Colli Aminei:</strong> ${PZ["colli-aminei"].map(rigaEmq).join("; ")}</li>
+        <li><strong>Soccavo:</strong> ${PZ.soccavo.map(rigaEmq).join("; ")}</li>
       </ul>
+      <p><small>${fonteEmq()} (Chiaia e Mergellina: rilevazione del ${dataEmq(PZ.chiaia[0].rilevato)}). ${NOTA_EMQ}</small></p>
 
       <h3>Tendenze 2026: cosa sta succedendo</h3>
       <p>Il mercato napoletano nel 2026 mostra alcune tendenze chiare:</p>
@@ -1014,7 +1116,7 @@ export const ARTICLES = [
 
       <h3>Conviene comprare casa a Napoli nel 2026?</h3>
       <p>Per chi acquista per abitare: sì, soprattutto con mutuo a tasso fisso. I prezzi napoletani restano competitivi rispetto a Roma, Milano e alle principali città europee affacciate sul Mediterraneo.</p>
-      <p>Per chi investe: il rendimento da affitto breve nel Centro Storico e a Chiaia supera ancora il 6-7% annuo lordo, con buone prospettive di rivalutazione.</p>
+      <p>Per chi investe: il rendimento di un affitto va calcolato sul singolo immobile, con i costi, le tasse e le regole sugli affitti brevi.</p>
 
       <h3>Ottieni una valutazione precisa</h3>
       <p>I dati medi sono utili come orientamento, ma il valore reale di un immobile dipende da decine di variabili specifiche. HUB offre valutazioni gratuite basate su dati reali di vendita nella stessa zona e nello stesso periodo.</p>
@@ -1022,6 +1124,8 @@ export const ARTICLES = [
   },
   {
     slug: "valutazione-immobile-napoli",
+    metaTitle: "Come si Valuta un Immobile a Napoli | FondoCasa Hub",
+    metaDescription: "Comparativo di mercato, stato dell'immobile e altri criteri: scopri come viene calcolato il valore di una casa a Napoli con la guida di FondoCasa Hub.",
     title: "Come si valuta un immobile a Napoli: metodi e criteri professionali",
     excerpt: "Scopri come viene calcolato il valore di una casa a Napoli: comparativo di mercato, stato dell'immobile, piano, esposizione e tutti i fattori che incidono sul prezzo.",
     date: "2026-05-12",
@@ -1054,6 +1158,8 @@ export const ARTICLES = [
   },
   {
     slug: "acquisto-prima-casa-napoli-guida",
+    metaTitle: "Comprare la Prima Casa a Napoli: Guida 2026 | FondoCasa Hub",
+    metaDescription: "Dalla ricerca al rogito: tutto quello che devi sapere per comprare la prima casa a Napoli. La guida passo dopo passo di FondoCasa Hub per non sbagliare.",
     title: "Acquistare la prima casa a Napoli: guida passo dopo passo per il 2026",
     excerpt: "Dalla ricerca al rogito: tutto quello che devi sapere per comprare casa a Napoli per la prima volta. Agevolazioni, mutuo, documenti e consigli pratici di HUB.",
     date: "2026-05-05",
@@ -1107,6 +1213,8 @@ export const ARTICLES = [
   },
   {
     slug: "mutuo-prima-casa-napoli",
+    metaTitle: "Mutuo Prima Casa a Napoli: la Guida | FondoCasa Hub",
+    metaDescription: "Tassi, requisiti e documenti per ottenere il mutuo prima casa a Napoli. La guida aggiornata di WeUnit e FondoCasa Hub per scegliere la banca giusta.",
     title: "Mutuo prima casa a Napoli 2026: tutto quello che devi sapere",
     excerpt: "Tassi, requisiti, documenti e consigli per ottenere il mutuo prima casa a Napoli. La guida aggiornata a novembre 2026 di WeUnit (HUB).",
     date: "2025-05-08",
@@ -1142,10 +1250,12 @@ export const ARTICLES = [
   },
   {
     slug: "migliori-quartieri-abitare-napoli",
+    metaTitle: "Migliori Quartieri dove Abitare a Napoli | FondoCasa Hub",
+    metaDescription: "Vomero, Posillipo, Chiaia o Centro Storico? Confronto tra i quartieri di Napoli per qualità della vita. Scopri quale scegliere con la guida di FondoCasa Hub.",
     title: "Migliori quartieri dove abitare a Napoli nel 2026",
     excerpt: "Vomero, Posillipo, Chiaia, Centro Storico: confronto tra i quartieri di Napoli per qualità della vita, prezzi e servizi. Guida completa di HUB.",
     date: "2025-04-28",
-    dateModified: "2026-11-08",
+    dateModified: RILEVATO_EMQ,
     category: "Mercato Immobiliare",
     readTime: "10 min",
     content: `
@@ -1153,19 +1263,20 @@ export const ARTICLES = [
       <p>Napoli è una città di quartieri, ognuno con la sua identità, i suoi prezzi e la sua qualità della vita. Scegliere dove abitare è una decisione fondamentale che dipende da molti fattori: budget, stile di vita, vicinanza al lavoro e ai servizi.</p>
 
       <h3>Vomero: il quartiere più richiesto</h3>
-      <p>Il Vomero è il quartiere residenziale per eccellenza di Napoli: alto sul mare, con aria fresca, ottimi collegamenti (funicolare e metro) e una vasta offerta di negozi e ristoranti. I prezzi rispecchiano la domanda: 3.500-5.500 €/mq per gli appartamenti ristrutturati.</p>
+      <p>Il Vomero è il quartiere residenziale per eccellenza di Napoli: alto sul mare, con aria fresca, ottimi collegamenti (funicolare e metro) e una vasta offerta di negozi e ristoranti. Sul venduto: ${PZ.vomero.map(rigaEmq).join("; ")} (${fonteEmq()}).</p>
 
       <h3>Posillipo: lusso e vista mare</h3>
-      <p>Il quartiere più esclusivo di Napoli. Case con vista sul Golfo, ville panoramiche e residenze di pregio. Sul venduto reale i prezzi vanno da 4.500 a 6.900 €/mq; le ville più pregiate fanno storia a sé e si valutano caso per caso.</p>
+      <p>Il quartiere più esclusivo di Napoli. Case con vista sul Golfo, ville panoramiche e residenze di pregio. Sul venduto degli appartamenti: ${PZ.posillipo.map(rigaEmq).join("; ")} (${fonteEmq()}). Le ville si valutano caso per caso.</p>
 
       <h3>Chiaia: eleganza e vivibilità</h3>
-      <p>Chiaia è il quartiere più elegante di Napoli, con la Riviera e i negozi di lusso. Molto richiesto da giovani professionisti e famiglie. Prezzi tra 4.000 e 7.000 €/mq nelle posizioni migliori.</p>
+      <p>Chiaia è il quartiere più elegante di Napoli, con la Riviera e i negozi di lusso. Molto richiesto da giovani professionisti e famiglie. Sul venduto: ${PZ.chiaia.map(rigaEmq).join("; ")} (${fonteEmq(PZ.chiaia[0].rilevato)}).</p>
 
       <h3>Centro Storico: opportunità e cultura</h3>
-      <p>Per chi ama la vita urbana intensa e non disdegna la ristrutturazione, il Centro Storico UNESCO offre opportunità interessanti a prezzi più accessibili: 1.700-3.100 €/mq sul venduto reale, a seconda delle condizioni.</p>
+      <p>Per chi ama la vita urbana intensa e non disdegna la ristrutturazione, il Centro Storico UNESCO offre opportunità interessanti a prezzi più accessibili. Sul venduto: ${PZ["centro-storico"].map(rigaEmq).join("; ")} (${fonteEmq()}), a seconda delle condizioni.</p>
 
       <h3>Fuorigrotta e Bagnoli: qualità a prezzi contenuti</h3>
-      <p>Zone in evoluzione, con prezzi tra 1.800 e 3.200 €/mq, buoni collegamenti (metro linea 6) e progetti di riqualificazione in corso.</p>
+      <p>Zone in evoluzione, con buoni collegamenti (metro linea 6) e progetti di riqualificazione in corso. A Fuorigrotta, sul venduto: ${PZ.fuorigrotta.map(rigaEmq).join("; ")} (${fonteEmq()}).</p>
+      <p><small>Le fasce sono la metà centrale delle compravendite di appartamenti intorno alla strada indicata. Sono valori indicativi: non sostituiscono la valutazione del singolo immobile e non sono una promessa di prezzo.</small></p>
 
       <h3>Come scegliere il quartiere giusto?</h3>
       <p>HUB offre una consulenza gratuita per orientarti nella scelta del quartiere più adatto alle tue esigenze e al tuo budget. Contattaci per parlare con un consulente esperto del mercato napoletano.</p>
@@ -1173,6 +1284,8 @@ export const ARTICLES = [
   },
   {
     slug: "vendere-casa-senza-agenzia-napoli",
+    metaTitle: "Vendere Casa senza Agenzia a Napoli | FondoCasa Hub",
+    metaDescription: "Vendita privata o tramite agenzia? Costi, rischi e opportunità per chi vuole vendere casa a Napoli senza intermediari. Leggi l'analisi di FondoCasa Hub.",
     title: "Vendere casa senza agenzia a Napoli: conviene davvero?",
     excerpt: "Analisi costi-benefici della vendita privata vs agenzia a Napoli. Rischi, opportunità e tutto quello che devi sapere prima di decidere.",
     date: "2025-04-15",
@@ -1250,6 +1363,25 @@ export default function BlogPage({ navigate, colors, initialSlug = null }) {
   const AUTORE = ORG_AUTORE;
 
   const articoloCorrente = ARTICLES.find((a) => a.slug === selectedArticle);
+
+  // Meta tag della pagina: ogni articolo ha titolo, description e canonical propri
+  // (gli stessi dell'HTML statico di scripts/postbuild.js). updateMeta() di App.jsx
+  // non tocca il blog: con il canonical su /blog Google ignorerebbe gli articoli.
+  useEffect(() => {
+    const title = articoloCorrente ? (articoloCorrente.metaTitle || articoloCorrente.title) : BLOG_META.title;
+    const desc = articoloCorrente ? (articoloCorrente.metaDescription || articoloCorrente.excerpt) : BLOG_META.desc;
+    const url = `https://www.fondocasahub.com/blog${articoloCorrente ? `/${articoloCorrente.slug}` : ''}`;
+    const imposta = (sel, attr, val) => {
+      const el = document.querySelector(sel);
+      if (el) el.setAttribute(attr, val);
+    };
+    document.title = title;
+    imposta('meta[name="description"]', 'content', desc);
+    imposta('meta[property="og:title"]', 'content', title);
+    imposta('meta[property="og:description"]', 'content', desc);
+    imposta('link[rel="canonical"]', 'href', url);
+    imposta('meta[property="og:url"]', 'content', url);
+  }, [articoloCorrente]);
   const schema = articoloCorrente
     ? {
         "@context": "https://schema.org",

@@ -64,6 +64,14 @@
       "destination": "/hub24/prezzi-case-vomero.html"
     },
     {
+      "source": "/hub24/prezzi-case-arenella",
+      "destination": "/hub24/prezzi-case-arenella.html"
+    },
+    {
+      "source": "/hub24/prezzi-case-chiaia",
+      "destination": "/hub24/prezzi-case-chiaia.html"
+    },
+    {
       "source": "/vendo",
       "destination": "/vendo/index.html"
     },
@@ -261,6 +269,10 @@
     {
       "source": "/blog/mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli",
       "destination": "/blog-mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli.html"
+    },
+    {
+      "source": "/blog/condono-pratiche-pendenti-silenzio-assenso-napoli",
+      "destination": "/blog-condono-pratiche-pendenti-silenzio-assenso-napoli.html"
     },
     {
       "source": "/blog/prezzo-reale-rogito-sanzioni-plusvalenza-napoli",

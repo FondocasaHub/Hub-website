@@ -1,4 +1,5 @@
 import { useState } from "react";
+import TelefonoInternazionale from "./TelefonoInternazionale";
 import { Trappola, sembraBot } from "../utils/antispam";
 
 const NAVY = "#0A1F3D";
@@ -178,16 +179,12 @@ export default function ContactForms() {
                       onChange={set("nome")}
                       required
                     />
-                    <input
+                    <TelefonoInternazionale
                       className="input-field"
                       placeholder="Telefono * (es. 333 1234567)"
-                      type="tel"
-                      inputMode="tel"
-                      pattern="^\+?3?9?[ ]?3\d{2}[ ]?\d{6,7}$"
-                      title="Inserisci un numero di cellulare italiano, es. 333 1234567 oppure +39 333 1234567"
                       value={form.telefono}
                       onChange={set("telefono")}
-                      required
+                      coloreErrore="#ffb4a8"
                     />
                   </div>
 

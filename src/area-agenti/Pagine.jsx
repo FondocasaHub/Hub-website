@@ -4,6 +4,8 @@ import { BoxComunicazioni } from "./Comunicazioni.jsx";
 import { BoxAccordo } from "./Accordi.jsx";
 import { quantiCopioniDaFare } from "./Copioni.jsx";
 import { quantiPromemoriaRecensione } from "./RichiesteRecensione.jsx";
+import { quantiLeadDaFare } from "./Lead.jsx";
+import { numeriMeseAgente } from "./LeadAssegnati.jsx";
 import { PIANO_INSERIMENTO, AGENDA, GIORNI, ROUTINE_LISTING, OBIETTIVI_LISTING } from "./contenuti";
 
 const NOMI_RUOLO = { admin: "Admin", manager: "Manager", agente: "Agente", credito: "Consulente del credito", staff: "Staff" };
@@ -51,6 +53,13 @@ export function Home({ profilo, vai, isManager, vedeUtility }) {
   useEffect(() => { quantiCopioniDaFare().then(setDaLeggere); }, []);
   const [promemoria, setPromemoria] = useState(0);
   useEffect(() => { quantiPromemoriaRecensione(profilo.id).then(setPromemoria); }, [profilo.id]);
+  const [leadDaFare, setLeadDaFare] = useState(0);
+  const vedeLead = ["agente", "manager", "admin", "credito"].includes(profilo.ruolo);
+  useEffect(() => { if (vedeLead) quantiLeadDaFare().then(setLeadDaFare); }, [vedeLead]);
+  // Solo per chi lavora i propri lead (non admin e manager): numeri del mese sulla card
+  const numeriPropri = vedeLead && !["admin", "manager"].includes(profilo.ruolo);
+  const [mieiNumeri, setMieiNumeri] = useState(null);
+  useEffect(() => { if (numeriPropri) numeriMeseAgente(profilo.id).then(setMieiNumeri); }, [numeriPropri, profilo.id]);
 
   const riquadri = [
     { id: "documenti", titolo: "Documenti", testo: "Modulistica, procedure e materiali del tuo ruolo", icona: "documenti" },
@@ -71,11 +80,17 @@ export function Home({ profilo, vai, isManager, vedeUtility }) {
   riquadri.unshift({ id: "one-to-one", titolo: "One to One e presenze",
     testo: ["admin", "manager"].includes(profilo.ruolo) ? "One to One di fine mese, presenze a riunioni ed eventi, recensioni e rating agenti" : "Prenota il One to One, compila la verifica mensile e guarda il tuo rating",
     icona: "onetoone" });
+  if (profilo.ruolo === "admin") riquadri.splice(1, 0, { id: "conoscersi", titolo: "Conoscersi",
+    testo: "Riservato a te: il percorso di ogni collaboratore, famiglia e ricorrenze, diario delle One to One", icona: "onetoone" });
   if (["agente", "manager", "admin", "credito"].includes(profilo.ruolo)) {
+    riquadri.unshift({ id: "lead", titolo: ["admin", "manager"].includes(profilo.ruolo) ? "Lead del team" : "I miei lead", testo: "Lead del sito assegnati in base al rating: chiamato, appuntamento, valutazione, incarico, follow up o KO", icona: "richieste",
+      numeri: mieiNumeri && (mieiNumeri.totale === 0 ? "Questo mese: nessun lead assegnato"
+        : `Questo mese: ${mieiNumeri.totale} lead${mieiNumeri.perCanale.length ? " (" + mieiNumeri.perCanale.map(([n, k]) => `${k} ${n}`).join(" · ") + ")" : ""}`) });
     riquadri.unshift({ id: "giornata", titolo: "La mia giornata", testo: "Contatore contatti, piano del giorno e obiettivi personali di produttività", icona: "produttivita" });
   }
   riquadri.unshift({ id: "app", titolo: "App Chirone", testo: "Diario di oggi e Chiedi a Chirone dal telefono: installala sulla schermata Home", icona: "produttivita" });
   if (vedeUtility) riquadri.push({ id: "utility", titolo: "Utility", testo: "Moduli chiavi, assegni e proroghe in PDF; calcolo imposte, mutuo, provvigioni, superfici e usufrutto", icona: "utility" });
+  if (isManager) riquadri.push({ id: "lead-assegnati", titolo: "Lead assegnati", testo: "Lead ricevuti da ogni agente per canale, quota attesa e scostamento, con esportazione CSV", icona: "manager" });
   if (isManager) riquadri.push({ id: "manager", titolo: "Area Manager", testo: "Obiettivi, riunione del lunedì, compensi", icona: "manager" });
   if (isManager) riquadri.push({ id: "inserimenti", titolo: "Manuale di inserimento", testo: "Compila online la scheda del nuovo collaboratore e inviala allo Store Manager", icona: "istruzioni" });
 
@@ -92,8 +107,9 @@ export function Home({ profilo, vai, isManager, vedeUtility }) {
         {riquadri.map((r) => (
           <button key={r.id} className="aa-riquadro" onClick={() => vai(r.id === "social" && daLeggere > 0 ? "copioni" : r.id)}>
             <span className="aa-riquadro-icona"><Icona nome={r.icona} /></span>
-            <strong>{r.titolo}{r.id === "social" && daLeggere > 0 && <em className="cp-bollino">{daLeggere} da leggere</em>}{r.id === "richieste-recensione" && promemoria > 0 && <em className="cp-bollino">{promemoria} da ricordare</em>}</strong>
+            <strong>{r.titolo}{r.id === "social" && daLeggere > 0 && <em className="cp-bollino">{daLeggere} da leggere</em>}{r.id === "richieste-recensione" && promemoria > 0 && <em className="cp-bollino">{promemoria} da ricordare</em>}{r.id === "lead" && leadDaFare > 0 && <em className="cp-bollino">{leadDaFare} da fare</em>}</strong>
             <span>{r.testo}</span>
+            {r.numeri && <small className="aa-riquadro-numeri">{r.numeri}</small>}
           </button>
         ))}
       </div>
@@ -262,13 +278,6 @@ export function Documenti({ vai, isManager }) {
   return (
     <>
       <Intestazione occhiello="Archivio" titolo="Documenti" testo="Vedi solo le cartelle abilitate per il tuo ruolo. I link ai file scadono dopo 5 minuti: non inoltrarli." />
-      <button className="aa-card aa-cartella-link" onClick={() => vai("comunicazioni")}>
-        <div>
-          <h2 className="aa-h2">Comunicazioni</h2>
-          <p className="aa-nota">Circolari e avvisi dello store con i loro allegati</p>
-        </div>
-        <span className="aa-link">Apri →</span>
-      </button>
       {cartelle === null ? <p className="aa-nota">Caricamento…</p> : cartelle.map((c) => (
         <React.Fragment key={c.id}>
           <Cartella cartella={c} vai={vai} />

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import TelefonoInternazionale from "../components/TelefonoInternazionale";
 import { Helmet } from "react-helmet-async";
 import { Trappola, sembraBot } from '../utils/antispam';
 
@@ -368,7 +369,7 @@ export default function PartnerWeUnit() {
                   </div>
                   <div className="pw-field"><label htmlFor="pw-nome">Nome *</label><input id="pw-nome" value={form.nome} onChange={set("nome")} autoComplete="given-name" /></div>
                   <div className="pw-field"><label htmlFor="pw-cognome">Cognome</label><input id="pw-cognome" value={form.cognome} onChange={set("cognome")} autoComplete="family-name" /></div>
-                  <div className="pw-field"><label htmlFor="pw-tel">Telefono *</label><input id="pw-tel" type="tel" value={form.telefono} onChange={set("telefono")} autoComplete="tel" /></div>
+                  <div className="pw-field"><label htmlFor="pw-tel">Telefono *</label><TelefonoInternazionale id="pw-tel" value={form.telefono} onChange={set("telefono")} /></div>
                   <div className="pw-field"><label htmlFor="pw-email">Email *</label><input id="pw-email" type="email" value={form.email} onChange={set("email")} autoComplete="email" /></div>
                   <div className="pw-field"><label htmlFor="pw-citta">Città / zona</label><input id="pw-citta" value={form.citta} onChange={set("citta")} placeholder="Es. Napoli, Vomero" /></div>
                   <div className="pw-field">

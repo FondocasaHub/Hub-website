@@ -1,4 +1,5 @@
 import { useState } from "react";
+import TelefonoInternazionale from "./TelefonoInternazionale";
 import { Trappola, sembraBot } from "../utils/antispam";
 
 /*
@@ -87,7 +88,7 @@ export default function ModuloValutazioneQuartiere({ quartiere, slug }) {
           <p className="q-form-note">Compila il form — ti richiamiamo entro 24 ore lavorative.</p>
           <div className="q-form-grid">
             <div className="q-field"><label>Nome e Cognome *</label><input value={form.nome} onChange={set("nome")} placeholder="Mario Rossi"/></div>
-            <div className="q-field"><label>Telefono *</label><input type="tel" inputMode="tel" pattern="^\+?3?9?[ ]?3\d{2}[ ]?\d{6,7}$" title="Inserisci un numero di cellulare italiano, es. 333 1234567 oppure +39 333 1234567" required value={form.telefono} onChange={set("telefono")} placeholder="+39 333 000 0000"/></div>
+            <div className="q-field"><label>Telefono *</label><TelefonoInternazionale value={form.telefono} onChange={set("telefono")} placeholder="333 000 0000"/></div>
             <div className="q-field q-form-full"><label>Email *</label><input type="email" value={form.email} onChange={set("email")} placeholder="mario@email.it"/></div>
             <div className="q-field q-form-full"><label>Indirizzo immobile</label><input value={form.indirizzo} onChange={set("indirizzo")} placeholder={`es. Via Esempio 12, ${quartiere}`}/></div>
             <div className="q-field q-form-full"><label>Messaggio (opzionale)</label><textarea value={form.messaggio} onChange={set("messaggio")} placeholder="Raccontaci brevemente la tua richiesta..."/></div>

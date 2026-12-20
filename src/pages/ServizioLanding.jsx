@@ -17,7 +17,7 @@ export default function ServizioLanding({ navigate, colors, dati }) {
       'serviceType': dati.servizio,
       'description': dati.descrizioneSchema,
       'url': url,
-      'areaServed': { '@type': 'City', 'name': 'Napoli' },
+      'areaServed': dati.areaServed || { '@type': 'City', 'name': 'Napoli' },
       'provider': ORG_REF,
     },
     {
@@ -58,7 +58,9 @@ export default function ServizioLanding({ navigate, colors, dati }) {
         </section>
 
         <section style={{ padding: '70px 20px 20px', maxWidth: 900, margin: '0 auto' }}>
-          {dati.intro.map((p, i) => <p key={i} style={testo}>{p}</p>)}
+          {dati.intro.map((p, i) => typeof p === 'string'
+            ? <p key={i} style={testo}>{p}</p>
+            : <p key={i} style={testo}>{p.prima}<a href={p.link.href} onClick={(e) => { e.preventDefault(); navigate(p.link.pagina); }} style={{ color: NAVY, fontWeight: 600 }}>{p.link.testo}</a>{p.dopo}</p>)}
         </section>
 
         <section style={{ padding: '50px 20px', maxWidth: 1100, margin: '0 auto' }}>

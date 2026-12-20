@@ -24,6 +24,9 @@ const num = (s) => Number(String(s).replace(/[^\d]/g, ""));
 const it = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const NUMERI = { 2: "due", 3: "tre", 4: "quattro", 5: "cinque" };
 const somma = (r) => r[1] + r[2];
+const PARTENZA = { quartiere: "Vomero", dal: "dal Vomero", uscita: "2026-12-06" };
+const prima = q.nome === PARTENZA.quartiere;
+const conE = (a) => a.join(", ").replace(/, ([^,]*)$/, " e $1");
 
 const strade = q.prezzi.map(([via, v25, v26, centrale, intervallo]) => {
   const [min, max] = intervallo.split("–").map(num);
@@ -40,10 +43,10 @@ const RISPOSTA = `Nelle ${q.vendite} vendite di appartamenti che abbiamo rilevat
 
 const FAQ = [
   [`Quanto costa al metro quadro una casa ${q.alQuartiere}?`, `${RISPOSTA} Per strada: ${elenco}. Sono valori indicativi: il prezzo di una casa dipende anche da piano, affaccio, stato e documenti.`],
-  [`Qual è la strada più cara ${q.alQuartiere} tra quelle analizzate?`, `Nel nostro campione è ${alta.via}, con un valore centrale di ${alta.centrale} su ${alta.v25 + alta.v26} vendite. Abbiamo analizzato ${NUMERI[strade.length] || strade.length} strade con i palazzi vicini: non è una classifica di tutto il quartiere.`],
+  [`Qual è la strada più cara ${q.alQuartiere} tra quelle analizzate?`, q.faqStrada || `Nel nostro campione è ${alta.via}, con un valore centrale di ${alta.centrale} su ${alta.v25 + alta.v26} vendite. Abbiamo analizzato ${NUMERI[strade.length] || strade.length} strade con i palazzi vicini: non è una classifica di tutto il quartiere.`],
   ["Perché i prezzi di vendita sono diversi da quelli degli annunci?", "L'annuncio riporta il prezzo richiesto dal proprietario. Il prezzo di vendita è quello scritto nell'atto, dopo la trattativa. Anche le quotazioni OMI sono un'altra cosa: sono intervalli per zona calcolati dall'Agenzia delle Entrate."],
   ["Posso usare questi valori per stabilire il prezzo della mia casa?", "Solo come primo riferimento. Nella stessa strada la differenza tra la vendita più bassa e la più alta è molto ampia. Per una valutazione servono un sopralluogo e il controllo dei documenti."],
-  ["Quando escono i prezzi degli altri quartieri?", `La rubrica parte con il numero di HUB 24 di domenica ${it(q.uscita)}. Ogni domenica è dedicata a un quartiere di Napoli. Per riceverla basta iscriversi gratis a HUB 24.`],
+  ["Quando escono i prezzi degli altri quartieri?", `${prima ? `La rubrica parte con il numero di HUB 24 di domenica ${it(q.uscita)}.` : `La rubrica è partita ${PARTENZA.dal} con il numero di HUB 24 di domenica ${it(PARTENZA.uscita)}.`} Ogni domenica è dedicata a un quartiere di Napoli. Per riceverla basta iscriversi gratis a HUB 24.`],
 ];
 
 const ld = {
@@ -74,11 +77,14 @@ const ld = {
 };
 
 // Grafico: per ogni strada la linea va dalla vendita più bassa alla più alta, il punto è il valore centrale.
-const MIN = 2000, MAX = 7000, x = (v) => (((v - MIN) / (MAX - MIN)) * 100).toFixed(2);
+const [MIN, MAX] = q.scala || [2000, 7000];
+const TACCHE = Array.from({ length: (MAX - MIN) / 1000 + 1 }, (_, i) => MIN + i * 1000);
+if (strade.some((s) => s.min < MIN || s.max > MAX)) throw new Error("Il grafico non contiene tutti i valori: allargare la scala");
+const x = (v) => (((v - MIN) / (MAX - MIN)) * 100).toFixed(2);
 const grafico = `<figure class="graf" aria-label="Dal valore più basso al più alto per strada, con il valore centrale">
   <figcaption>Euro al metro quadro: la linea va dalla vendita più bassa alla più alta, il punto è il valore centrale</figcaption>
 ${strade.map((s) => `  <div class="riga" tabindex="0" title="${esc(`${s.via}: da ${s.intervallo}, valore centrale ${s.centrale}`)}"><span class="via">${esc(s.via)}</span><span class="asse"><i class="lin" style="left:${x(s.min)}%;right:${(100 - x(s.max)).toFixed(2)}%"></i><i class="pun" style="left:${x(s.med)}%"></i><b style="left:${x(s.med)}%">${esc(s.centrale.replace(" €/mq", ""))}</b></span></div>`).join("\n")}
-  <div class="riga scala" aria-hidden="true"><span class="via"></span><span class="asse">${[2000, 3000, 4000, 5000, 6000, 7000].map((v) => `<em style="left:${x(v)}%">${v.toLocaleString("it-IT", { useGrouping: "always" })}</em>`).join("")}</span></div>
+  <div class="riga scala" aria-hidden="true"><span class="via"></span><span class="asse">${TACCHE.map((v) => `<em style="left:${x(v)}%">${v.toLocaleString("it-IT", { useGrouping: "always" })}</em>`).join("")}</span></div>
 </figure>`;
 
 const tabStrade = `<div class="tbl"><table>
@@ -185,20 +191,20 @@ ${css}
   </div>
   <section>
     <h2>Quanto costa una casa ${esc(q.alQuartiere)}, strada per strada?</h2>
-    <p>${esc(`Tra le ${NUMERI[strade.length] || strade.length} strade analizzate il valore centrale più alto è in ${alta.via.replace(/^Via/, "via").replace(/^Piazza/, "piazza")}: ${alta.centrale}. In ogni strada, però, le vendite più basse e quelle più alte sono molto lontane tra loro.`)}</p>
+    <p>${esc(q.testoStrade || `Tra le ${NUMERI[strade.length] || strade.length} strade analizzate il valore centrale più alto è in ${alta.via.replace(/^Via/, "via").replace(/^Piazza/, "piazza")}: ${alta.centrale}. In ogni strada, però, le vendite più basse e quelle più alte sono molto lontane tra loro.`)}</p>
     ${grafico}
     ${conEtichette(tabStrade, ["Vendite 2025", "Vendite 2026", "Valore centrale", "Dal più basso al più alto"])}
     <p class="nota">${esc(q.notaPrezzi)}</p>
   </section>
   <section>
     <h2>Le case piccole costano di più al metro quadro?</h2>
-    <p>Nel nostro campione sì. Gli appartamenti fino a 80 mq hanno il valore centrale più alto, quelli oltre 120 mq il più basso. Il prezzo totale, invece, cresce con la superficie.</p>
+    <p>${esc(q.testoFasce || "Nel nostro campione sì. Gli appartamenti fino a 80 mq hanno il valore centrale più alto, quelli oltre 120 mq il più basso. Il prezzo totale, invece, cresce con la superficie.")}</p>
     <div class="tbl"><table>
       <caption>Le stesse ${q.vendite} vendite, divise per superficie</caption>
       <thead><tr><th scope="col">Superficie</th><th scope="col">Vendite</th><th scope="col">Valore centrale</th></tr></thead>
       <tbody>${q.fasce.map(([f, n, v]) => `<tr><th scope="row">${esc(f)}</th><td>${n}</td><td><strong>${esc(v)}</strong></td></tr>`).join("")}</tbody>
     </table></div>
-    <p class="nota">Con 8, 15 e 17 vendite per gruppo è un'indicazione, non una regola: contano anche strada, piano e stato della casa.</p>
+    <p class="nota">Con ${conE(q.fasce.map((r) => r[1]))} vendite per gruppo è un'indicazione, non una regola: contano anche strada, piano e stato della casa.</p>
   </section>
   <section>
     <h2>Vendite, quotazioni e annunci: perché i numeri sono diversi</h2>
@@ -206,14 +212,14 @@ ${css}
     <div class="tre">
       <div><h3>Prezzi di vendita</h3><p>Quelli scritti negli atti. Sono i ${q.centrale} €/mq di questa pagina, su ${q.vendite} vendite.</p></div>
       <div><h3>Quotazioni OMI</h3><p>Intervalli per zona dell'Agenzia delle Entrate. Non sono il prezzo di una singola casa.</p></div>
-      <div><h3>Prezzi degli annunci</h3><p>Quanto chiede chi vende: ${q.annunci.valore} €/mq a ${q.annunci.mese} secondo Immobiliare.it, <a href="${q.annunci.file}">citato in HUB 24 n. ${q.annunci.numero}</a>.</p></div>
+      <div><h3>Prezzi degli annunci</h3><p>${q.annunci ? `Quanto chiede chi vende: ${q.annunci.valore} €/mq a ${q.annunci.mese} secondo Immobiliare.it, <a href="${q.annunci.file}">citato in HUB 24 n. ${q.annunci.numero}</a>.` : "Quanto chiede chi vende, prima della trattativa. Il prezzo scritto nell'atto può essere diverso."}</p></div>
     </div>
     ${conEtichette(`<div class="tbl"><table>
-      <caption>Quotazioni ufficiali e numero di vendite nelle zone ${esc(q.delQuartiere)} e dintorni</caption>
+      <caption>${esc(q.titoloOmi || `Quotazioni ufficiali e numero di vendite nelle zone ${q.delQuartiere} e dintorni`)}</caption>
       <thead><tr><th scope="col">Zona dell'Agenzia delle Entrate</th><th scope="col">Quotazione, 1° semestre 2026</th><th scope="col">Abitazioni vendute nel 2025</th></tr></thead>
       <tbody>${q.omi.map(([z, v, n]) => `<tr><th scope="row">${esc(z)}</th><td>${esc(v)}</td><td>${esc(n)}</td></tr>`).join("")}</tbody>
     </table></div>`, ["Quotazione", "Vendute nel 2025"])}
-    <p class="nota">Fonte: Agenzia delle Entrate, Osservatorio del Mercato Immobiliare: <a href="https://www1.agenziaentrate.gov.it/servizi/Consultazione/ricerca.htm" rel="noopener">quotazioni del 1° semestre 2026</a> per abitazioni civili in stato normale e <a href="https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/omi/pubblicazioni/statistiche-regionali" rel="noopener">Statistiche regionali 2026 Campania</a>. Tra parentesi la variazione sul 2024. Le vendite sono transazioni normalizzate: mezza casa venduta conta 0,5. Le zone comprendono anche una parte dell'Arenella.</p>
+    <p class="nota">Fonte: Agenzia delle Entrate, Osservatorio del Mercato Immobiliare: <a href="https://www1.agenziaentrate.gov.it/servizi/Consultazione/ricerca.htm" rel="noopener">quotazioni del 1° semestre 2026</a> per abitazioni civili in stato normale e <a href="https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/omi/pubblicazioni/statistiche-regionali" rel="noopener">Statistiche regionali 2026 Campania</a>. Tra parentesi la variazione sul 2024. Le vendite sono transazioni normalizzate: mezza casa venduta conta 0,5. ${esc(q.notaOmi || "Le zone comprendono anche una parte dell'Arenella.")}</p>
   </section>
   <section>
     <h2>Che cosa significa per te</h2>
@@ -226,7 +232,7 @@ ${css}
 </div>
 <section class="serie"><div class="wrap">
   <h2>Ogni domenica un quartiere di Napoli</h2>
-  <p>Si parte ${esc(q.alQuartiere.replace("al ", "dal "))}, con il numero di domenica ${it(q.uscita)}. Nelle settimane successive HUB 24 pubblica i prezzi degli altri quartieri, con lo stesso metodo: vendite reali, numero di casi, fonte e data.</p>
+  <p>${prima ? `Si parte ${PARTENZA.dal}, con il numero di domenica ${it(q.uscita)}. Nelle settimane successive HUB 24 pubblica` : `La rubrica è partita ${PARTENZA.dal}. I prezzi ${esc(q.delQuartiere)} escono con il numero di domenica ${it(q.uscita)}. Nelle altre settimane HUB 24 pubblica`} i prezzi degli altri quartieri, con lo stesso metodo: vendite reali, numero di casi, fonte e data.</p>
   <ul>${QUARTIERI.map(([n, s]) => { const f = fs.existsSync(`public/hub24/prezzi-case-${s}.html`); return s === q.slug ? `<li class="ora" aria-current="page">${n}</li>` : `<li>${f ? `<a href="/hub24/prezzi-case-${s}">${n}</a>` : n}</li>`; }).join("")}</ul>
   <p><a class="bt oro" href="/hub24">Iscriviti gratis a HUB 24</a></p>
   <p class="nota">Una email ogni domenica mattina. Ti disiscrivi quando vuoi.</p>
@@ -247,12 +253,14 @@ ${FAQ.map(([d, r]) => `  <div><h3>${esc(d)}</h3><p>${esc(r)}</p></div>`).join("\
 fs.writeFileSync(`public/hub24/prezzi-case-${q.slug}.html`, pagina);
 
 // Sezione per il numero della domenica: usa le classi già presenti nel modello di HUB 24.
+// Già usciti: i quartieri con un blocco datato prima di questo numero.
+const usciti = QUARTIERI.filter(([, s]) => fs.readdirSync("scripts/hub24-prezzi/blocchi").some((f) => f.endsWith(`-${s}.html`) && f.slice(0, 10) < q.uscita));
 const blocco = `<!-- prezzi-quartieri:inizio (generato da scripts/hub24-prezzi/genera.mjs) -->
 <section class="page" id="prezzi">
   <div class="page-label"><b>I prezzi dei quartieri</b><span>${esc(q.nome)}</span></div>
   <div class="grid">
     <article class="c7">
-      <p class="kicker">Nuova rubrica</p>
+      <p class="kicker">${prima ? "Nuova rubrica" : "Ogni domenica un quartiere"}</p>
       <h2>${esc(q.nome)}, ${q.centrale} euro al metro quadro: i prezzi di vendita strada per strada</h2>
       <p>${esc(RISPOSTA)}</p>
       <div class="tbl"><table>
@@ -264,7 +272,7 @@ const blocco = `<!-- prezzi-quartieri:inizio (generato da scripts/hub24-prezzi/g
     <aside class="c5 vr">
       <div class="box">
         <h3>Ogni domenica un quartiere</h3>
-        <p>Da oggi HUB 24 pubblica ogni settimana i prezzi di vendita di un quartiere di Napoli. Si comincia ${esc(q.alQuartiere.replace("al ", "dal "))}. Seguiranno ${QUARTIERI.filter(([, s]) => s !== q.slug).map(([n]) => n).join(", ").replace(/, ([^,]*)$/, " e $1")}.</p>
+        <p>${prima ? `Da oggi HUB 24 pubblica ogni settimana i prezzi di vendita di un quartiere di Napoli. Si comincia ${PARTENZA.dal}.` : `HUB 24 pubblica ogni settimana i prezzi di vendita di un quartiere di Napoli. Già usciti: ${conE(usciti.map(([n, s]) => `<a href="${SITE}/hub24/prezzi-case-${s}">${n}</a>`))}.`} Seguiranno ${conE(QUARTIERI.filter((r) => r[1] !== q.slug && !usciti.includes(r)).map(([n]) => n))}.</p>
         <p><a href="${URL}"><strong>Tutti i prezzi ${esc(q.delQuartiere)}: intervalli, superfici e quotazioni ufficiali</strong></a></p>
       </div>
     </aside>

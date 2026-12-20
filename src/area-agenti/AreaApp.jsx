@@ -3,7 +3,7 @@ import { supabase, LINK_TYPE, LINK_ERROR } from "./supabase";
 import { Accesso, NuovaPassword } from "./Accesso.jsx";
 import { Home, Documenti, Istruzioni, Crm, Produttivita, AreaManager } from "./Pagine.jsx";
 import Gestione from "./Gestione.jsx";
-import { PaginaComunicazioni } from "./Comunicazioni.jsx";
+import { PaginaComunicazioni, useComunicazioniDaLeggere } from "./Comunicazioni.jsx";
 import { PaginaAccordo, GestioneAccordi } from "./Accordi.jsx";
 import { ElencoReport, NuovoReport, DettaglioReport } from "./Compensi.jsx";
 import { ElencoRichieste, NuovaRichiesta, DettaglioRichiesta } from "./Richieste.jsx";
@@ -14,12 +14,15 @@ import { ElencoInserimenti, SchedaInserimento } from "./Inserimenti.jsx";
 import { ElencoValutazioni, SchedaValutazione } from "./Valutazioni.jsx";
 import Utility from "./Utility.jsx";
 import { ElencoIncarichiRicerca, SchedaIncaricoRicerca } from "./IncarichiRicerca.jsx";
+import { ElencoLead, SchedaLead } from "./Lead.jsx";
+import LeadAssegnati from "./LeadAssegnati.jsx";
 import RevisionePrezzo from "./RevisionePrezzo.jsx";
 import { ElencoImmobili, SchedaImmobile, PaginaReport } from "./Immobili.jsx";
 import Chirone from "./Chirone.jsx";
 import AssistenteLog from "./AssistenteLog.jsx";
 import MiaGiornata from "./MiaGiornata.jsx";
 import OneToOne from "./OneToOne.jsx";
+import { PaginaConoscersi } from "./Conoscersi.jsx";
 import AppChirone from "./AppChirone.jsx";
 import { SchedaCopione } from "./Copioni.jsx";
 import FirmaEmail from "./FirmaEmail.jsx";
@@ -130,6 +133,7 @@ export default function AreaApp() {
   const isAdmin = profilo.ruolo === "admin";
   const isManager = isAdmin || profilo.ruolo === "manager";
   const vedeUtility = profilo.ruolo !== "staff";
+  const vedeLead = ["agente", "manager", "admin", "credito"].includes(profilo.ruolo);
   const gestoreMarketing = isManager || (profilo.ruolo === "staff" && profilo.reparto === "marketing");
   const crm = strumenti.filter((s) => s.categoria === "crm");
   const produttivita = strumenti.filter((s) => s.categoria === "produttivita");
@@ -150,6 +154,7 @@ export default function AreaApp() {
     case "assistente-log": contenuto = isAdmin ? <AssistenteLog /> : <NonAutorizzato vai={vai} />; break;
     case "giornata": contenuto = ["agente", "manager", "admin", "credito"].includes(profilo.ruolo) ? <MiaGiornata profilo={profilo} /> : <NonAutorizzato vai={vai} />; break;
     case "one-to-one": contenuto = <OneToOne profilo={profilo} />; break;
+    case "conoscersi": contenuto = isAdmin ? <PaginaConoscersi profilo={profilo} /> : <NonAutorizzato vai={vai} />; break;
     case "richieste-recensione": contenuto = <RichiesteRecensione profilo={profilo} />; break;
     case "app": contenuto = <AppChirone profilo={profilo} vai={vai} />; break;
     case "copioni": contenuto = <Social key="copioni" vai={vai} iniziale="copioni" />; break;
@@ -162,6 +167,8 @@ export default function AreaApp() {
     case "utility": contenuto = vedeUtility ? <Utility profilo={profilo} /> : <NonAutorizzato vai={vai} />; break;
     case "valutazioni": contenuto = <ElencoValutazioni profilo={profilo} vai={vai} />; break;
     case "revisione-prezzo": contenuto = <RevisionePrezzo profilo={profilo} vai={vai} />; break;
+    case "lead": contenuto = vedeLead ? <ElencoLead profilo={profilo} vai={vai} /> : <NonAutorizzato vai={vai} />; break;
+    case "lead-assegnati": contenuto = isManager ? <LeadAssegnati profilo={profilo} vai={vai} /> : <NonAutorizzato vai={vai} />; break;
     case "incarichi-ricerca": contenuto = <ElencoIncarichiRicerca profilo={profilo} vai={vai} />; break;
     case "immobili": contenuto = vedeUtility ? <ElencoImmobili profilo={profilo} vai={vai} /> : <NonAutorizzato vai={vai} />; break;
     case "compensi": contenuto = <ElencoReport profilo={profilo} vai={vai} />; break;
@@ -172,6 +179,7 @@ export default function AreaApp() {
       if (vedeUtility && /^immobili\/\d+\/report$/.test(pagina)) { contenuto = <PaginaReport id={pagina.split("/")[1]} vai={vai} />; break; }
       if (/^inserimenti\/\d+$/.test(pagina)) { contenuto = isManager ? <SchedaInserimento id={pagina.split("/")[1]} profilo={profilo} vai={vai} /> : <NonAutorizzato vai={vai} />; break; }
       if (/^valutazioni\/\d+$/.test(pagina)) { contenuto = <SchedaValutazione id={pagina.split("/")[1]} profilo={profilo} vai={vai} />; break; }
+      if (/^lead\/\d+$/.test(pagina)) { contenuto = vedeLead ? <SchedaLead id={pagina.split("/")[1]} profilo={profilo} vai={vai} /> : <NonAutorizzato vai={vai} />; break; }
       if (/^incarichi-ricerca\/\d+$/.test(pagina)) { contenuto = <SchedaIncaricoRicerca id={pagina.split("/")[1]} profilo={profilo} vai={vai} />; break; }
       if (/^compensi\/\d+$/.test(pagina)) { contenuto = <DettaglioReport id={pagina.split("/")[1]} profilo={profilo} vai={vai} />; break; }
       if (/^copioni\/[a-z0-9][a-z0-9-]{1,80}$/.test(pagina)) { contenuto = <SchedaCopione id={pagina.split("/")[1]} profilo={profilo} vai={vai} />; break; }
@@ -203,6 +211,7 @@ export default function AreaApp() {
 function Barra({ profilo, pagina, vai, esci, produttivita, isManager, isAdmin, vedeUtility }) {
   const [menuMobile, setMenuMobile] = useState(false);
   const [tendina, setTendina] = useState(false);
+  const daLeggere = useComunicazioniDaLeggere(profilo, pagina);
 
   useEffect(() => {
     if (!tendina) return;
@@ -213,15 +222,17 @@ function Barra({ profilo, pagina, vai, esci, produttivita, isManager, isAdmin, v
 
   const voci = [
     { id: "", label: "Home" },
+    { id: "comunicazioni", label: "Comunicazioni", badge: daLeggere },
     { id: "documenti", label: "Documenti" },
     { id: "istruzioni", label: "Istruzioni" },
     { id: "crm", label: "CRM" },
     { id: "richieste", label: "Richieste" },
     { id: "compensi", label: "Compensi" },
   ];
-  if (vedeUtility) voci.splice(4, 0, { id: "immobili", label: "Immobili" });
+  if (vedeUtility) voci.splice(5, 0, { id: "immobili", label: "Immobili" });
   if (vedeUtility) voci.push({ id: "utility", label: "Utility" });
   voci.push({ id: "fatturato", label: "Fatturato" });
+  if (isManager) voci.push({ id: "lead-assegnati", label: "Lead assegnati" });
   if (isManager) voci.push({ id: "manager", label: "Area Manager" });
   if (isAdmin) voci.push({ id: "jarvis", label: "Jarvis" });
   if (isAdmin) voci.push({ id: "gestione", label: "Gestione" });
@@ -238,11 +249,14 @@ function Barra({ profilo, pagina, vai, esci, produttivita, isManager, isAdmin, v
 
         <button className="aa-hamburger" onClick={() => setMenuMobile(!menuMobile)} aria-label="Apri menu">
           <span /><span /><span />
+          {daLeggere > 0 && <i className="aa-badge aa-badge-menu">{daLeggere}</i>}
         </button>
 
         <nav className={`aa-nav ${menuMobile ? "aperto" : ""}`}>
-          {voci.slice(0, 6).map((v) => (
-            <button key={v.id} className={pagina === v.id || (v.id && pagina.startsWith(v.id + "/")) ? "attivo" : ""} onClick={() => clic(v.id)}>{v.label}</button>
+          {voci.slice(0, 7).map((v) => (
+            <button key={v.id} className={pagina === v.id || (v.id && pagina.startsWith(v.id + "/")) ? "attivo" : ""} onClick={() => clic(v.id)}>
+              {v.label}{v.badge > 0 && <span className="aa-badge" aria-label={`${v.badge} da leggere`}>{v.badge}</span>}
+            </button>
           ))}
 
           <div className="aa-tendina-wrap">
@@ -263,7 +277,7 @@ function Barra({ profilo, pagina, vai, esci, produttivita, isManager, isAdmin, v
             )}
           </div>
 
-          {voci.slice(6).map((v) => (
+          {voci.slice(7).map((v) => (
             <button key={v.id} className={pagina === v.id ? "attivo" : ""} onClick={() => clic(v.id)}>{v.label}</button>
           ))}
 

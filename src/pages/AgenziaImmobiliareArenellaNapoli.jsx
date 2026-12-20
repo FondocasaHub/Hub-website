@@ -1,4 +1,5 @@
 import QuartiereLandingPage from "../components/QuartiereLandingPage";
+import { PREZZI, TITOLO_PREZZI, NOTA_PREZZI } from "../utils/prezziArenella";
 
 /*
  * Landing "agenzia immobiliare a Napoli, Arenella".
@@ -51,17 +52,14 @@ export default function AgenziaImmobiliareArenellaNapoli() {
         "La domanda arriva soprattutto da famiglie che cercano più metratura rispetto al Vomero centrale mantenendo un accesso rapido ai suoi servizi, scuole e collegamenti: un profilo di acquirente che valuta il quartiere come alternativa più accessibile senza rinunciare alla collina. Non mancano anche giovani coppie al primo acquisto, attratte da un mercato con margini di trattativa spesso più ampi rispetto al Vomero centrale.",
         "Per chi vende, la preparazione documentale resta il passaggio più delicato, specialmente negli edifici più datati dove nel tempo possono essersi accumulate difformità catastali minori. Verificare la regolarità urbanistica prima di mettere l'immobile sul mercato evita rallentamenti in fase di rogito e rafforza la posizione negoziale del venditore, soprattutto in una zona dove il confronto con altre proposte simili è frequente.",
       ]}
-      priceTableTitle="Valori del venduto per strada"
-      priceTableNote="Valori indicativi, in corso di aggiornamento. Non sostituiscono la valutazione del singolo immobile: per una stima riferita al tuo serve un sopralluogo."
-      priceTable={[
-        { via: "Via Piscicelli", tipico: "3.415 €/mq", massimo: "4.078 €/mq" },
-        { via: "Via San Giacomo dei Capri", tipico: "3.300 €/mq", massimo: "4.079 €/mq" },
-        { via: "Via Domenico Fontana", tipico: "3.066 €/mq", massimo: "4.093 €/mq" },
-      ]}
+      priceTableTitle={TITOLO_PREZZI}
+      priceTableHeaders={["Valore centrale", "Dal più basso al più alto"]}
+      priceTableNote={<>{NOTA_PREZZI} Il dettaglio è in <a href="/hub24/prezzi-case-arenella" style={{ color: "#C9A15A" }}>prezzi delle case all'Arenella su HUB 24</a>.</>}
+      priceTable={PREZZI.map(([via, , , centrale, intervallo]) => ({ via, tipico: centrale, massimo: intervallo }))}
       faq={[
         {
           q: "Quanto vale un appartamento all'Arenella?",
-          a: "Generalmente meno del Vomero centrale, ma comunque in una fascia medio-alta per Napoli. Come valori indicativi, in via Piscicelli siamo intorno a 3.415 €/mq, in via San Giacomo dei Capri intorno a 3.300 e in via Domenico Fontana intorno a 3.066, con punte che in tutte e tre superano i 4.000. Richiedi una valutazione gratuita per una stima riferita al tuo immobile.",
+          a: "Nelle 35 vendite di appartamenti che abbiamo rilevato in tre strade dell'Arenella e nei palazzi vicini, da gennaio 2025 a settembre 2026, il valore centrale è 3.330 €/mq: metà delle case è stata venduta sopra e metà sotto. Via Piscicelli 3.340 €/mq, via San Giacomo dei Capri 3.380 e via Domenico Fontana 3.280. È un campione (fonte: elaborazione FondoCasa Hub su dati euromq, 3 dicembre 2026). Per la tua casa servono un sopralluogo e il controllo dei documenti.",
         },
         {
           q: "L'Arenella è considerata parte del Vomero?",

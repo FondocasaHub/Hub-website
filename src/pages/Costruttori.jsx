@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import TelefonoInternazionale from "../components/TelefonoInternazionale";
 import { Helmet } from "react-helmet-async";
 import { Trappola, sembraBot } from '../utils/antispam';
 import { ANNO_INIZIO_TITOLARE, DATA_COSTITUZIONE_TESTO, ORG_REF, RAGIONE_SOCIALE, SITE, TEAM, TITOLARE } from '../config/azienda';
@@ -172,8 +173,9 @@ const URL_PAGINA = `${SITE}/costruttori`;
 const TITOLO = "Commercializzazione cantieri a Napoli | FondoCasa Hub";
 const DESCRIZIONE = "FondoCasa Hub Costruttori affianca imprese edili e sviluppatori a Napoli e provincia: analisi del progetto, marketing, vendita delle unità e supporto sul mutuo.";
 
-// Le condizioni economiche (percentuale, maturazione, durata dell'esclusiva)
-// non vanno pubblicate finché non c'è la validazione legale.
+// Le condizioni economiche (percentuale, durata dell'esclusiva) non vanno pubblicate
+// finché non c'è la validazione legale. La maturazione sì (decisione del titolare, 20/12/2026):
+// la provvigione è dovuta all'accettazione della proposta di acquisto (art. 1755 c.c.).
 const AREE = [
   { id: "analisi", titolo: "Analisi e acquisizione del cantiere", voci: ["Analisi dell'iniziativa immobiliare", "Numero e caratteristiche delle unità", "Mercato di riferimento", "Concorrenza nella zona", "Posizionamento commerciale", "Piano preliminare di commercializzazione"] },
   { id: "prodotto", titolo: "Costruzione del prodotto commerciale", voci: ["Nome del progetto", "Rendering e presentazioni", "Fotografie e video", "Brochure commerciale", "Schede delle singole unità", "Listino concordato con il costruttore"] },
@@ -193,7 +195,7 @@ const METODO = [
 const FAQ = [
   ["Di cosa si occupa FondoCasa Hub Costruttori?", "È la divisione di FondoCasa Hub dedicata a imprese edili, costruttori e sviluppatori. Segue la commercializzazione di interi cantieri: analisi del progetto, materiali di vendita, marketing, gestione degli acquirenti e supporto sul mutuo."],
   ["In quali zone lavorate?", "A Napoli e provincia. La sede è in Via Pietro Mascagni 35, al Vomero."],
-  ["L'incarico è in esclusiva?", "Sì, in esclusiva sull'intero intervento. Così listino, disponibilità e trattative hanno un solo riferimento commerciale. Durata e condizioni sono definite nel contratto d'incarico."],
+  ["L'incarico è in esclusiva?", "Sì, in esclusiva sull'intero intervento. Così listino, disponibilità e trattative hanno un solo riferimento commerciale. Durata e condizioni sono definite nel contratto d'incarico. La provvigione di mediazione è dovuta all'accettazione della proposta di acquisto, quando l'affare è concluso (art. 1755 del Codice civile)."],
   ["Quando conviene coinvolgervi?", "Anche prima di mettere in vendita le unità. In quella fase si possono preparare con più calma posizionamento, listino e materiali. Possiamo analizzare anche un cantiere già avviato o con unità ancora disponibili."],
   ["Come verificate la capacità di spesa degli acquirenti?", "Con un'analisi preliminare della sostenibilità finanziaria e, se serve un mutuo, con una prequalifica. È un'indicazione e non un'approvazione: la decisione sul finanziamento spetta sempre alla banca."],
   ["Come vengo aggiornato sull'andamento delle vendite?", "Con un report mensile sul cantiere: unità disponibili, contatti, visite, proposte e vendite, insieme alle attività di marketing svolte."],
@@ -484,7 +486,7 @@ export default function Costruttori() {
                 <p className="c-form-note">Compila il form — ti richiamiamo entro 24 ore lavorative.</p>
                 <div className="c-form-grid">
                   <div className="c-field"><label>Nome e Cognome *</label><input value={form.nome} onChange={set("nome")} placeholder="Mario Rossi"/></div>
-                  <div className="c-field"><label>Telefono *</label><input type="tel" inputMode="tel" pattern="^\+?3?9?[ ]?3\d{2}[ ]?\d{6,7}$" title="Inserisci un numero di cellulare italiano, es. 333 1234567 oppure +39 333 1234567" required value={form.telefono} onChange={set("telefono")} placeholder="+39 333 000 0000"/></div>
+                  <div className="c-field"><label>Telefono *</label><TelefonoInternazionale value={form.telefono} onChange={set("telefono")} placeholder="333 000 0000"/></div>
                   <div className="c-field c-form-full"><label>Email *</label><input type="email" value={form.email} onChange={set("email")} placeholder="mario@costruzioni.it"/></div>
                   <div className="c-field c-form-full"><label>Nome del Cantiere / Progetto</label><input value={form.cantiere} onChange={set("cantiere")} placeholder="es. Residenza Le Torri"/></div>
                   <div className="c-field"><label>Numero di Unità</label>

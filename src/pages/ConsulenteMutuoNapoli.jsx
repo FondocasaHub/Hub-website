@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import TelefonoInternazionale from "../components/TelefonoInternazionale";
 import { Trappola, sembraBot } from '../utils/antispam';
 import { ORG_REF } from '../config/azienda';
 
@@ -201,7 +202,7 @@ export default function ConsulenteMutuoNapoliPage({ navigate, colors }) {
           <h2 style={{ fontSize: '28px', fontWeight: 700, marginBottom: 40, fontFamily: 'Jost' }}>Richiedi una Consulenza Gratuita</h2>
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 20, maxWidth: 500, margin: '0 auto' }}>
             <input type="text" name="nome" placeholder="Nome" required style={{ padding: '14px 18px', border: 'none', borderRadius: 4, fontSize: 15, fontFamily: 'Jost' }} />
-            <input type="tel" name="telefono" placeholder="Telefono (es. 333 1234567)" inputMode="tel" pattern="^\+?3?9?[ ]?3\d{2}[ ]?\d{6,7}$" title="Inserisci un numero di cellulare italiano, es. 333 1234567 oppure +39 333 1234567" required style={{ padding: '14px 18px', border: 'none', borderRadius: 4, fontSize: 15, fontFamily: 'Jost' }} />
+            <TelefonoInternazionale name="telefono" placeholder="Telefono (es. 333 1234567)" style={{ padding: '14px 18px', border: 'none', borderRadius: 4, fontSize: 15, fontFamily: 'Jost' }} coloreErrore="#ffb4a8" />
             <input type="email" name="email" placeholder="Email" required style={{ padding: '14px 18px', border: 'none', borderRadius: 4, fontSize: 15, fontFamily: 'Jost' }} />
             <textarea name="messaggio" placeholder="Il tuo messaggio..." rows="4" style={{ padding: '14px 18px', border: 'none', borderRadius: 4, fontSize: 15, fontFamily: 'Jost', resize: 'vertical' }} />
             <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 13, lineHeight: 1.5, cursor: 'pointer' }}>

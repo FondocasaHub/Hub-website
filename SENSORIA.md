@@ -218,7 +218,7 @@ le aste). Questa sezione spiega cosa aggiunge la PR «Regali e porta dei contatt
 | `public/vendo/` | **Pagina del regalo VENDO**: chi commenta VENDO sotto i video riceve il link, lascia l'email, si iscrive a HUB 24 e scarica subito il PDF «Vendere casa da solo a Napoli: la lista completa» (dal 30/11 sera, v3: niente WhatsApp finché non c'è l'API; nome e cellulare facoltativi, valutazione facoltativa). Statica, come `/hub24`. Le prossime CTA con un regalo (AGENZIA, ZERO…) useranno la stessa pagina e lo stesso modulo, con un altro PDF |
 | `supabase/contatti.sql` | Tabella `contatti` e due viste: `contatti_da_chiamare` e `contatti_marketing` |
 | `supabase/functions/contatti/` | **Porta dei contatti**: una funzione sola per regali, moduli dei siti degli immobili (prima FC 7 sul nostro n8n), ManyChat Instagram/Facebook (prima FC 8) e WhatsApp |
-| `supabase/functions/_shared/email.ts` | Gli aiuti email di `hub24-newsletter` (copiati, `hub24-newsletter` non cambia) |
+| `supabase/functions/_shared/email.ts` | Invio email con l'API di Brevo (secret `BREVO_API_KEY`; senza, ripiega sul vecchio SMTP). Lo usano `hub24-newsletter`, `contatti`, `rubrica-proclamazione` e le notifiche lead/mutuo |
 | `src/components/RegaloVendo.jsx` | Riquadro «Ricevi la lista» in `/vendi-casa-vomero`, nelle 8 pagine dei quartieri e (in HTML) in fondo ai 3 articoli del blog sul vendere |
 
 ### 8.2 La divisione in due

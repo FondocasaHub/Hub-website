@@ -167,7 +167,7 @@
       <div class="grid">
         <div class="field"><label for="nome">Nome</label><input id="nome" type="text" autocomplete="given-name"></div>
         <div class="field"><label for="cognome">Cognome</label><input id="cognome" type="text" autocomplete="family-name"></div>
-        <div class="field"><label for="tel">Telefono</label><input id="tel" type="tel" autocomplete="tel" placeholder="+39 …"></div>
+        <div class="field"><label for="tel">Telefono</label><input id="tel" type="tel" autocomplete="tel-national" placeholder="333 123 4567"></div>
         <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="nome@esempio.it"></div>
       </div>
     </div>
@@ -320,7 +320,9 @@
   <p id="sendmsg" role="status" hidden></p>
 </div>
 
+<script src="/js/telefono-internazionale.js"></script>
 <script>
+  TelefonoInternazionale.monta(document.getElementById("tel"));
 (function(){
   const $ = id => document.getElementById(id);
   const APERTURA = Date.now(); // antispam: nessuno compila la scheda in meno di 3 secondi
@@ -368,7 +370,7 @@
       'Data: ' + sel('m-data') + ' | Consulente: ' + sel('m-agente') + ' | Fonte: ' + sel('m-fonte'),
       '',
       'Cliente: ' + [val('nome'), val('cognome')].join(' ').trim(),
-      'Telefono: ' + sel('tel') + ' | Email: ' + sel('email'),
+      'Telefono: ' + (TelefonoInternazionale.valore($('tel')) || sel('tel')) + ' | Email: ' + sel('email'),
       '',
       'Cerca: ' + sel('tipologia') + ' – zone ' + sel('zone') + ' – ' + sel('mq') + ' mq – ' + sel('locali') + ' – bagni ' + sel('bagni'),
       'Dotazioni: ' + (dot||'—') + ' | Finalità: ' + sel('finalita') + ' | Tempi: ' + sel('tempi'),
@@ -405,6 +407,7 @@
     req.forEach(id => $(id).closest('.field').classList.toggle('missing', missing.includes(id)));
     msg.hidden = false; msg.className = 'err';
     if (missing.length){ msg.textContent = 'Compila nome, cognome, telefono ed email per inviare la richiesta.'; $(missing[0]).focus(); return; }
+    if (!TelefonoInternazionale.valore($('tel'))){ msg.textContent = 'Controlla il telefono: scegli il prefisso del paese e scrivi un numero valido.'; $('tel').closest('.field').classList.add('missing'); $('tel').focus(); return; }
     if (!/^\S+@\S+\.\S+$/.test($('email').value.trim())){ msg.textContent = "Controlla l'indirizzo email."; $('email').focus(); return; }
     if (!$('p1').checked){ msg.textContent = "Per inviare serve il consenso al trattamento dei dati."; $('p1').focus(); return; }
     const r = calc(), v = id => ($(id).value||'').trim();
@@ -427,7 +430,7 @@
       categoria: 'Cerca casa – Scheda completa',
       nome: (v('nome') + ' ' + v('cognome')).trim(),
       email: v('email'),
-      telefono: v('tel'),
+      telefono: TelefonoInternazionale.valore($('tel')),
       budget: r.t ? Math.round(r.t).toLocaleString('it-IT') + ' €' : (v('dichiarato') || '—'),
       mq: v('mq') || '—',
       indirizzo_immobile: v('zone') || '—',

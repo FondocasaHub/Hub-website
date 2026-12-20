@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import TelefonoInternazionale from "./TelefonoInternazionale";
 import { Helmet } from "react-helmet-async";
 import RegaloVendo from "./RegaloVendo";
 import { Trappola, sembraBot } from "../utils/antispam";
@@ -205,6 +206,7 @@ export default function QuartiereLandingPage({
   priceTable = [],
   priceTableTitle,
   priceTableNote,
+  priceTableHeaders = ["Valore ricorrente", "Punta massima"],
   whyUsTitle,
   whyUsPoints = [],
   faq = [],
@@ -405,8 +407,7 @@ export default function QuartiereLandingPage({
               <thead>
                 <tr>
                   <th scope="col">Strada</th>
-                  <th scope="col">Valore ricorrente</th>
-                  <th scope="col">Punta massima</th>
+                  {priceTableHeaders.map((h) => <th scope="col" key={h}>{h}</th>)}
                 </tr>
               </thead>
               <tbody>
@@ -492,7 +493,7 @@ export default function QuartiereLandingPage({
                 <p className="q-form-note">Compila il form — ti richiamiamo entro 24 ore lavorative.</p>
                 <div className="q-form-grid">
                   <div className="q-field"><label>Nome e Cognome *</label><input value={form.nome} onChange={set("nome")} placeholder="Mario Rossi"/></div>
-                  <div className="q-field"><label>Telefono *</label><input type="tel" inputMode="tel" pattern="^\+?3?9?[ ]?3\d{2}[ ]?\d{6,7}$" title="Inserisci un numero di cellulare italiano, es. 333 1234567 oppure +39 333 1234567" required value={form.telefono} onChange={set("telefono")} placeholder="+39 333 000 0000"/></div>
+                  <div className="q-field"><label>Telefono *</label><TelefonoInternazionale value={form.telefono} onChange={set("telefono")} placeholder="333 000 0000"/></div>
                   <div className="q-field q-form-full"><label>Email *</label><input type="email" value={form.email} onChange={set("email")} placeholder="mario@email.it"/></div>
                   <div className="q-field q-form-full"><label>Indirizzo immobile</label><input value={form.indirizzo} onChange={set("indirizzo")} placeholder={`es. Via Esempio 12, ${quartiere}`}/></div>
                   <div className="q-field q-form-full"><label>Messaggio (opzionale)</label><textarea value={form.messaggio} onChange={set("messaggio")} placeholder="Raccontaci brevemente la tua richiesta..."/></div>

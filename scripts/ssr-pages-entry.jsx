@@ -82,6 +82,7 @@ const PAGES = {
   "blog-cedolare-secca-5-canone-concordato-2027-napoli": BlogPage,
   "blog-condono-edilizio-2027-manovra-napoli": BlogPage,
   "blog-mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli": BlogPage,
+  "blog-condono-pratiche-pendenti-silenzio-assenso-napoli": BlogPage,
   "blog-prezzo-reale-rogito-sanzioni-plusvalenza-napoli": BlogPage,
 };
 
@@ -112,6 +113,7 @@ const CON_FOOTER = new Set([
   'blog-cedolare-secca-5-canone-concordato-2027-napoli',
   'blog-condono-edilizio-2027-manovra-napoli',
   'blog-mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli',
+  'blog-condono-pratiche-pendenti-silenzio-assenso-napoli',
   'blog-prezzo-reale-rogito-sanzioni-plusvalenza-napoli',
 ]);
 const PAGE_PROPS = {
@@ -149,6 +151,7 @@ const PAGE_PROPS = {
   "blog-cedolare-secca-5-canone-concordato-2027-napoli": { navigate: noop, colors: COLORS, initialSlug: "cedolare-secca-5-canone-concordato-2027-napoli" },
   "blog-condono-edilizio-2027-manovra-napoli": { navigate: noop, colors: COLORS, initialSlug: "condono-edilizio-2027-manovra-napoli" },
   "blog-mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli": { navigate: noop, colors: COLORS, initialSlug: "mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli" },
+  "blog-condono-pratiche-pendenti-silenzio-assenso-napoli": { navigate: noop, colors: COLORS, initialSlug: "condono-pratiche-pendenti-silenzio-assenso-napoli" },
   "blog-prezzo-reale-rogito-sanzioni-plusvalenza-napoli": { navigate: noop, colors: COLORS, initialSlug: "prezzo-reale-rogito-sanzioni-plusvalenza-napoli" },
 };
 

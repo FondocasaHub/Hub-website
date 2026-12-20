@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://www.fondocasahub.com/blog</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -49,6 +49,12 @@
     <priority>0.5</priority>
   </url>
   <!-- Blog Articles -->
+  <url>
+    <loc>https://www.fondocasahub.com/blog/condono-pratiche-pendenti-silenzio-assenso-napoli</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://www.fondocasahub.com/blog/prezzo-reale-rogito-sanzioni-plusvalenza-napoli</loc>
     <lastmod>2026-12-09</lastmod>
@@ -264,6 +270,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.fondocasahub.com/hub24/prezzi-case-arenella</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.fondocasahub.com/hub24/prezzi-case-chiaia</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.fondocasahub.com/immobili</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -307,6 +323,24 @@
   <url>
     <loc>https://www.fondocasahub.com/immobili/SH-11_parco-desiree-curti/</loc>
     <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.fondocasahub.com/immobili/SH-13_garage-soccavo-napoli/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.fondocasahub.com/immobili/SH-12_capannone-capodimonte-napoli/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.fondocasahub.com/immobili/SH-15_discesa-sanita-napoli/</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>

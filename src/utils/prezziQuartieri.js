@@ -7,12 +7,18 @@
 // Chiaia e Mergellina sono riprese da prezziChiaia.js (stesso metodo, rilevazione del 18/12/2026).
 // Sotto i 5 atti il dato va presentato come indicativo: oggi nessuna area è sotto quella soglia.
 import { PREZZI as PREZZI_CHIAIA, RILEVATO_IL as RILEVATO_CHIAIA } from "./prezziChiaia";
+import { PREZZI as PREZZI_BAGNOLI, RILEVATO_IL as RILEVATO_BAGNOLI } from "./prezziBagnoli";
 
 export const RILEVATO_IL = "2026-12-20";
 
 const chiaia = (strada) => {
   const riga = PREZZI_CHIAIA.find((r) => r[0] === strada);
   return { strada, atti: riga[1], fascia: riga[2], rilevato: RILEVATO_CHIAIA };
+};
+
+const bagnoli = (strada) => {
+  const riga = PREZZI_BAGNOLI.find((r) => r[0] === strada);
+  return { strada, atti: riga[1], fascia: riga[2], rilevato: RILEVATO_BAGNOLI };
 };
 
 // indirizzo = punto di partenza della ricerca euromq (raggio 250 m)
@@ -44,6 +50,7 @@ export const ZONE = {
   soccavo: [
     { strada: "Via Epomeo", indirizzo: "Via Epomeo 100", atti: 30, fascia: "1.958 – 2.625 €/mq", rilevato: RILEVATO_IL },
   ],
+  bagnoli: [bagnoli("Via Diocleziano"), bagnoli("Viale Campi Flegrei")],
 };
 
 const MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];

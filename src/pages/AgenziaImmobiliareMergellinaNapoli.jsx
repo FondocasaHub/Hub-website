@@ -16,12 +16,12 @@ export default function AgenziaImmobiliareMergellinaNapoli() {
       heroTitle={<>Agenzia immobiliare a Napoli,<br/>zona <span className="accent">Mergellina</span>.</>}
       heroSubtitle="Compra o vendi casa a Mergellina con un'agenzia guidata dal CEO e fondatore attivo dal 1999 sul mercato immobiliare di Napoli. Valutazione gratuita e servizio integrato immobiliare, mutuo e assicurazione."
       heroPills={["Esperienza dal 1999", "Valutazione gratuita", "Via Pietro Mascagni 35"]}
-      alsoServesAreas={["Vomero", "Chiaia", "Posillipo", "Arenella", "Fuorigrotta"]}
+      alsoServesAreas={["Chiaia", "Posillipo", "Vomero", "Fuorigrotta", "Arenella"]}
       nearbyAreas={[
         { name: "Chiaia", slug: "chiaia" },
         { name: "Posillipo", slug: "posillipo" },
         { name: "Vomero", slug: "vomero" },
-        { name: "Arenella", slug: "arenella" },
+        { name: "Fuorigrotta", slug: "fuorigrotta" },
       ]}
       whyUsPoints={[
         {
@@ -46,11 +46,11 @@ export default function AgenziaImmobiliareMergellinaNapoli() {
         },
       ]}
       marketText={[
-        "Mergellina è il quartiere affacciato sul mare tra Chiaia e Posillipo, riconoscibile dal porticciolo con l'approdo degli aliscafi per Capri, Ischia e Procida, dalla passeggiata di via Caracciolo e da piazza Sannazaro. È uno dei punti di riferimento della vita serale napoletana, con ristoranti di pesce, locali storici e un lungomare tra i più frequentati della città, ma resta anche uno snodo di collegamento: da qui parte la funicolare di Mergellina, che sale fino al Vomero in pochi minuti.",
-        "Il patrimonio immobiliare è composto in prevalenza da palazzi dei primi del Novecento e del dopoguerra lungo via Mergellina e via Caracciolo, spesso con vista mare sul golfo e su Posillipo, accanto a qualche edificio più recente nelle traverse verso l'interno. Gli affacci sul mare e i piani alti pesano molto sul valore, più che in altre zone della città: due appartamenti nello stesso palazzo possono avere prezzi anche molto diversi a seconda del lato e del piano.",
-        "Sul fronte dei prezzi, a Mergellina il range è ampio quanto a Chiaia: conta il palazzo, l'affaccio, il piano e lo stato della casa. Per questo partiamo dalle vendite vicino a due riferimenti del quartiere, che trovi nella tabella con fonte e data.",
-        "La domanda arriva sia da chi cerca la residenza principale con vista mare o funicolare a due passi, sia da chi investe in un immobile da destinare alla locazione turistica, vista la vicinanza al porto degli aliscafi e al lungomare. Prima di procedere con un investimento a scopo locativo resta comunque opportuno verificare la normativa comunale e condominiale aggiornata sugli affitti brevi.",
-        "Per chi vende un immobile a Mergellina, trattandosi spesso di palazzi storici vicini alla costa, conviene verificare in anticipo eventuali vincoli paesaggistici legati alla fascia costiera, oltre alla provenienza, alla planimetria e ai titoli edilizi: lo stesso controllo documentale che consigliamo prima di pubblicare l'annuncio in ogni zona di Napoli.",
+        "Mergellina è il quartiere affacciato sul golfo che collega il lungomare di Chiaia alla collina di Posillipo, stretto tra il porticciolo turistico, piazza Sannazaro e la stazione della funicolare che sale verso il Vomero. La sua posizione, a pochi passi dalla Villa Comunale e dal lungomare di via Caracciolo, ne fa una delle zone più richieste sia da chi cerca la residenza principale con vista mare sia da chi investe in un immobile da destinare alla locazione turistica, complice anche la presenza dell'approdo degli aliscafi per le isole del golfo.",
+        "Il patrimonio immobiliare è composto in buona parte da palazzine residenziali degli anni '30-'60, spesso con balconi e affacci sul golfo verso Capri e Posillipo, insieme a qualche edificio più signorile verso il confine con Chiaia. Non mancano piccoli condomini più moderni nelle traverse interne, mentre gli immobili con vista mare diretta su via Caracciolo e via Mergellina restano i più ricercati e i più cari della zona. Come altrove a Napoli, lo stato dell'edificio, il piano e l'affaccio incidono sul valore più della semplice metratura.",
+        "Sul fronte dei prezzi, a Mergellina una media sola dice poco: i valori cambiano molto tra le vie a ridosso del mare e quelle più interne verso Piedigrotta. Per questo partiamo dalle vendite vicino a tre strade simbolo del quartiere, che trovi nella tabella con fonte e data.",
+        "La domanda arriva sia da acquirenti napoletani che cercano la vicinanza al mare e ai collegamenti con Vomero e Posillipo, sia da chi investe in immobili da destinare alla locazione turistica, vista l'attrattività del lungomare e del porticciolo. Prima di procedere con un investimento a scopo locativo è comunque opportuno verificare la normativa comunale e condominiale aggiornata, che negli ultimi anni ha introdotto vincoli più stringenti in diverse aree della città.",
+        "Per chi vende un immobile a Mergellina, conviene controllare provenienza, planimetria e titoli edilizi prima di pubblicare l'annuncio: trattandosi spesso di edifici datati, nel tempo possono essersi accumulate piccole difformità catastali che è meglio sanare prima della trattativa, per non rallentare il rogito.",
       ]}
       priceTableTitle={TITOLO_PREZZI}
       priceTableHeaders={["Vendite", "Metà centrale delle vendite"]}
@@ -59,32 +59,24 @@ export default function AgenziaImmobiliareMergellinaNapoli() {
       faq={[
         {
           q: "Quanto vale un appartamento a Mergellina?",
-          a: "Dipende molto dalla strada, dallo stato, dal piano e dalla vista mare. Nelle compravendite di appartamenti degli ultimi 24 mesi la metà centrale delle vendite va da 4.200 a 5.510 €/mq vicino a via Mergellina (12 vendite) e da 3.180 a 5.320 €/mq vicino a piazza Sannazaro (18). Fonte: euromq, compravendite, dati rilevati il 20 dicembre 2026. Sono valori indicativi: per la tua casa servono un sopralluogo e il controllo dei documenti.",
-        },
-        {
-          q: "Mergellina è considerata parte di Chiaia?",
-          a: "Amministrativamente Mergellina rientra nella municipalità di Chiaia, ma è un quartiere riconoscibile a sé, con un'identità propria legata al porticciolo degli aliscafi, al lungomare e alla funicolare.",
+          a: "Dipende molto dalla strada, dallo stato, dal piano e dalla vista sul golfo. Nelle compravendite di appartamenti degli ultimi 24 mesi la metà centrale delle vendite va da 3.175 a 5.253 €/mq vicino a via Mergellina (18 vendite), da 3.175 a 5.318 €/mq vicino a via Sannazaro (18) e da 3.247 a 4.369 €/mq vicino a via Piedigrotta (30). Fonte: euromq, compravendite, dati rilevati il 20 dicembre 2026. Sono valori indicativi: per la tua casa servono un sopralluogo e il controllo dei documenti.",
         },
         {
           q: "Mergellina è adatta per un investimento locativo?",
-          a: "Sì, per la vicinanza al porto degli aliscafi e al lungomare, ma è opportuno verificare la normativa comunale e condominiale aggiornata sugli affitti brevi prima di acquistare a scopo di investimento.",
+          a: "Sì, per la forte attrattività turistica del lungomare e del porticciolo, ma è opportuno verificare la normativa comunale e condominiale aggiornata sugli affitti brevi prima di acquistare a scopo di investimento.",
         },
         {
-          q: "Come si raggiunge Mergellina dal Vomero e dal resto di Napoli?",
-          a: "Mergellina è collegata al Vomero dalla funicolare omonima, oltre che da diverse linee bus, ed è raggiungibile a piedi da Chiaia lungo via Caracciolo in pochi minuti.",
+          q: "Come si raggiunge Mergellina dal Vomero e da Posillipo?",
+          a: "Mergellina è collegata al Vomero dalla funicolare omonima ed è il punto di passaggio naturale verso la collina di Posillipo, oltre che verso Chiaia lungo il lungomare di via Caracciolo.",
         },
         {
-          q: "Quanto tempo serve per vendere casa a Mergellina?",
-          a: "Dipende soprattutto dal prezzo di partenza, dalla documentazione e dal marketing dell'immobile. Con Zero Vincoli 60, riservata ai primi 100 clienti a partire dal 3 dicembre 2026 e agli immobili idonei valutati dal nostro team vendita, pubblichiamo l'annuncio entro 15 giorni dalla firma e dopo 60 giorni dalla pubblicazione puoi recedere dall'incarico senza penali se non sei soddisfatto del servizio o se non abbiamo svolto le attività previste. Non è una garanzia di vendita in 60 giorni. Un immobile con carte in regola e prezzo in linea con il mercato si vende generalmente più rapidamente.",
+          q: "Da dove partono gli aliscafi per Capri e le isole del golfo?",
+          a: "Dal porticciolo di Mergellina, uno dei punti di riferimento del quartiere insieme a piazza Sannazaro e alla Villa Comunale.",
         },
       ]}
       seo={{
         title: "Agenzia Immobiliare a Napoli, Mergellina | FondoCasa Hub",
         description: "Compra o vendi casa a Napoli, zona Mergellina, con FondoCasa Hub: CEO e fondatore nel settore dal 1999 e valutazioni su dati reali di mercato. Richiedi una consulenza.",
-        // Manca ancora un'immagine dedicata a Mergellina in public/images/og/:
-        // riusiamo quella di Chiaia (quartiere confinante) per evitare un'anteprima
-        // rotta sui social. Da sostituire quando sarà pronta una og-image propria.
-        ogImage: "https://www.fondocasahub.com/images/og/quartiere-chiaia.jpg",
       }}
     />
   );

@@ -10,6 +10,7 @@ import { HelmetProvider } from "react-helmet-async";
 import AgenziaImmobiliareVomeroNapoli from "../src/pages/AgenziaImmobiliareVomeroNapoli.jsx";
 import AgenziaImmobiliareArenellaNapoli from "../src/pages/AgenziaImmobiliareArenellaNapoli.jsx";
 import AgenziaImmobiliareChiaiaNapoli from "../src/pages/AgenziaImmobiliareChiaiaNapoli.jsx";
+import AgenziaImmobiliareMergellinaNapoli from "../src/pages/AgenziaImmobiliareMergellinaNapoli.jsx";
 import AgenziaImmobiliarePosillipoNapoli from "../src/pages/AgenziaImmobiliarePosillipoNapoli.jsx";
 import AgenziaImmobiliareFuorigrottaNapoli from "../src/pages/AgenziaImmobiliareFuorigrottaNapoli.jsx";
 import AgenziaImmobiliareColliAmineiNapoli from "../src/pages/AgenziaImmobiliareColliAmineiNapoli.jsx";
@@ -42,6 +43,7 @@ const PAGES = {
   "agenzia-immobiliare-vomero-napoli": AgenziaImmobiliareVomeroNapoli,
   "agenzia-immobiliare-arenella-napoli": AgenziaImmobiliareArenellaNapoli,
   "agenzia-immobiliare-chiaia-napoli": AgenziaImmobiliareChiaiaNapoli,
+  "agenzia-immobiliare-mergellina-napoli": AgenziaImmobiliareMergellinaNapoli,
   "agenzia-immobiliare-posillipo-napoli": AgenziaImmobiliarePosillipoNapoli,
   "agenzia-immobiliare-fuorigrotta-napoli": AgenziaImmobiliareFuorigrottaNapoli,
   "agenzia-immobiliare-colli-aminei-napoli": AgenziaImmobiliareColliAmineiNapoli,

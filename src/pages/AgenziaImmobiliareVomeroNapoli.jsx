@@ -389,6 +389,7 @@ export default function AgenziaImmobiliareVomeroNapoli() {
               <a href="/agenzia-immobiliare-arenella-napoli">Arenella</a>
               <a href="/agenzia-immobiliare-colli-aminei-napoli">Colli Aminei</a>
               <a href="/agenzia-immobiliare-chiaia-napoli">Chiaia</a>
+              <a href="/agenzia-immobiliare-mergellina-napoli">Mergellina</a>
               <a href="/agenzia-immobiliare-posillipo-napoli">Posillipo</a>
               <a href="/agenzia-immobiliare-fuorigrotta-napoli">Fuorigrotta</a>
               <a href="/agenzia-immobiliare-soccavo-napoli">Soccavo</a>

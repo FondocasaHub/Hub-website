@@ -886,3 +886,25 @@ button.ot-cerchio { cursor: pointer; padding: 0; font: inherit; }
 .ot-cliccabile:not(.ot-fatto) { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.25); }
 .ot-cliccabile:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 button.ot-cerchio:disabled { cursor: wait; opacity: .7; }
+
+/* Conoscersi (percorso personale dei collaboratori, solo admin) */
+.cn-ricorrenze { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cn-ricorrenze li { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; padding: 8px 12px; background: var(--cream); border-left: 3px solid var(--gold); border-radius: 6px; }
+.cn-ricorrenze strong { min-width: 110px; color: var(--navy); }
+.cn-ricorrenze small { color: var(--tenue); margin-left: auto; }
+.cn-barra { display: inline-block; width: 70px; height: 7px; border-radius: 4px; background: var(--linea); vertical-align: middle; overflow: hidden; }
+.cn-barra span { display: block; height: 100%; background: var(--gold); }
+.cn-riga { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.cn-riga input, .cn-riga select { flex: 1 1 140px; }
+.cn-eta { font-weight: 400; color: var(--tenue); min-width: 60px; }
+.cn-aggiungi { justify-self: start; }
+.cn-consenso { margin-bottom: 12px; }
+.cn-stato { margin-right: auto; align-self: center; }
+.cn-diario { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
+.cn-diario li { padding: 12px 14px; border: 1px solid var(--linea); border-radius: 8px; background: #fff; }
+.cn-diario li.cn-verifica { background: var(--cream); }
+.cn-diario p { margin: 6px 0 0; white-space: pre-wrap; }
+.cn-diario-testa { display: flex; gap: 10px; align-items: baseline; }
+.cn-diario-testa .aa-link { margin-left: auto; }
+.cn-tipo { font-size: 13px; color: var(--tenue); }
+.cn-impegni { color: var(--tenue); }

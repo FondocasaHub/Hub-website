@@ -858,3 +858,23 @@ th.la-num { text-align: right; }
 .aa-badge { display: inline-block; min-width: 18px; margin-left: 6px; padding: 1px 6px; border-radius: 10px; background: #C0392B; color: #fff; font-size: 11px; font-style: normal; font-weight: 700; line-height: 16px; text-align: center; vertical-align: 1px; }
 .aa-hamburger { position: relative; }
 .aa-badge-menu { position: absolute; top: -4px; right: -6px; margin: 0; }
+
+/* Il mio obiettivo 2027 (tris degli incarichi) */
+.ot-card { border-top: 3px solid var(--gold); }
+.ot-testa { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: flex-start; }
+.ot-numeri { display: flex; gap: 12px; }
+.ot-numeri div { background: var(--cream); border: 1px solid var(--gold); border-radius: 10px; padding: 8px 14px; text-align: center; min-width: 110px; }
+.ot-numeri small { display: block; font-size: 11px; color: var(--tenue); text-transform: uppercase; letter-spacing: .04em; }
+.ot-numeri strong { font-size: 20px; color: var(--navy); font-variant-numeric: tabular-nums; }
+.ot-numeri strong span { font-size: 14px; color: var(--tenue); }
+.ot-trimestri { display: grid; gap: 8px; margin-top: 14px; }
+.ot-trimestre { display: flex; gap: 12px; align-items: center; background: rgba(10, 31, 61, 0.04); border-radius: 10px; padding: 8px 12px; }
+.ot-etichetta { min-width: 78px; display: flex; flex-direction: column; font-size: 13px; color: var(--navy); }
+.ot-etichetta span { font-size: 11px; color: var(--tenue); }
+.ot-cerchi { display: flex; flex-wrap: wrap; gap: 8px; }
+.ot-cerchio { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--navy); background: #fff; display: inline-flex; align-items: center; justify-content: center; position: relative; }
+.ot-cerchio em { font-style: normal; font-size: 10px; color: #B7BDC8; }
+.ot-cerchio svg { width: 34px; height: 34px; position: absolute; }
+.ot-cerchio svg path { stroke: #D32F2F; stroke-width: 5; stroke-linecap: round; fill: none; }
+@media (prefers-reduced-motion: no-preference) { .ot-fatto svg path { stroke-dasharray: 60; animation: ot-x .5s ease-out; } }
+@keyframes ot-x { from { stroke-dashoffset: 60; } to { stroke-dashoffset: 0; } }

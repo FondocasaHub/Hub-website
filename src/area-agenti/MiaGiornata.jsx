@@ -9,6 +9,7 @@ import {
 import { PercorsoOggi, PercorsiTeam } from "./Percorso.jsx";
 import { CompitiAssegnati, CancelloTeam, RoutineGiorno } from "./Cancello.jsx";
 import RubricaHub24 from "./RubricaHub24.jsx";
+import ObiettivoTris from "./ObiettivoTris.jsx";
 
 const NUMERI = [
   ["appuntamenti", "Appuntamenti di acquisizione"],
@@ -134,6 +135,7 @@ export default function MiaGiornata({ profilo }) {
         <p className="aa-sottotitolo">Il Modulo Giornaliero Contatti in digitale: compilalo durante la giornata. Vendilo resta il CRM ufficiale, da aggiornare entro le 22:00.</p>
       </div>
 
+      <ObiettivoTris profilo={profilo} />
       <RubricaHub24 profilo={profilo} />
       <PercorsoOggi profilo={profilo} oggi={oggi} aggiornato={storico} />
       <CompitiAssegnati profilo={profilo} />

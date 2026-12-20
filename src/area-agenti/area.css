@@ -908,3 +908,12 @@ button.ot-cerchio:disabled { cursor: wait; opacity: .7; }
 .cn-diario-testa .aa-link { margin-left: auto; }
 .cn-tipo { font-size: 13px; color: var(--tenue); }
 .cn-impegni { color: var(--tenue); }
+.cn-ruota-box { display: grid; grid-template-columns: minmax(260px, 360px) 1fr; gap: 20px; align-items: start; margin-bottom: 16px; }
+@media (max-width: 760px) { .cn-ruota-box { grid-template-columns: 1fr; } }
+.cn-ruota { width: 100%; height: auto; overflow: visible; }
+.cn-ruota-anello { fill: none; stroke: var(--linea); }
+.cn-ruota-raggio { stroke: var(--linea); }
+.cn-ruota-nome { font-size: 12px; fill: var(--tenue); }
+.cn-ruota-ultima { fill: rgba(193, 154, 91, 0.35); stroke: var(--gold); stroke-width: 2; }
+.cn-ruota-prima { fill: none; stroke: var(--navy); stroke-width: 1.2; stroke-dasharray: 4 3; opacity: 0.6; }
+.cn-ruota-voti { grid-template-columns: repeat(2, 1fr); }

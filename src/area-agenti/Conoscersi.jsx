@@ -38,6 +38,33 @@ const PERSONALE = [
   ["famiglia", "Famiglia: compagno/a e note utili (solo quello che ha voluto condividere)"],
 ];
 const TIPI = ["one to one", "colloquio", "ricorrenza", "altro"];
+// Ruota della vita: voto di soddisfazione da 1 a 10 per area (solo il voto, nessun dettaglio).
+const RUOTA = [
+  ["lavoro", "Lavoro e carriera"], ["soldi", "Soldi"], ["benessere", "Salute e benessere"], ["famiglia", "Famiglia"],
+  ["amore", "Amore e relazioni"], ["amici", "Amici e vita sociale"], ["crescita", "Crescita personale"], ["svago", "Tempo libero"],
+];
+
+function Ruota({ ultima, prima }) {
+  const C = 160, R = 120, n = RUOTA.length;
+  const punto = (i, v) => { const a = (Math.PI * 2 * i) / n - Math.PI / 2; return [C + Math.cos(a) * R * (v / 10), C + Math.sin(a) * R * (v / 10)]; };
+  const poligono = (val) => RUOTA.map(([k], i) => punto(i, Number(val?.[k] || 0)).join(",")).join(" ");
+  return (
+    <svg viewBox="-75 -15 470 350" className="cn-ruota" role="img" aria-label="Ruota della vita">
+      {[2, 4, 6, 8, 10].map((v) => <circle key={v} cx={C} cy={C} r={(R * v) / 10} className="cn-ruota-anello" />)}
+      {RUOTA.map(([k, nome], i) => {
+        const [x, y] = punto(i, 10); const [tx, ty] = punto(i, 11.6);
+        return (
+          <g key={k}>
+            <line x1={C} y1={C} x2={x} y2={y} className="cn-ruota-raggio" />
+            <text x={tx} y={ty} textAnchor={Math.abs(tx - C) < 8 ? "middle" : tx > C ? "start" : "end"} dominantBaseline="middle" className="cn-ruota-nome">{nome}</text>
+          </g>
+        );
+      })}
+      {prima && <polygon points={poligono(prima.valori)} className="cn-ruota-prima" />}
+      {ultima && <polygon points={poligono(ultima.valori)} className="cn-ruota-ultima" />}
+    </svg>
+  );
+}
 const CAMPI_TESTO = [...SEZIONI.flatMap((s) => s.campi.map((c) => c[0])), ...PERSONALE.map((c) => c[0])];
 
 const oggi = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
@@ -169,7 +196,19 @@ function Persona({ persona, riga, onIndietro }) {
   const [verifiche, setVerifiche] = useState([]);
   const [nuova, setNuova] = useState({ data: oggi(), tipo: "one to one", emerso: "", impegni: "" });
   const [ricarica, setRicarica] = useState(0);
+  const [ruota, setRuota] = useState({ data: oggi(), valori: {} });
   const nome = persona.nome.split(" ")[0];
+  const ruote = [...(dati.ruote || [])].sort((a, b) => b.data.localeCompare(a.data));
+  async function aggiungiRuota() {
+    if (RUOTA.some(([k]) => !ruota.valori[k])) { window.alert("Dai un voto a tutte le otto aree."); return; }
+    const nuovi = { ...dati, ruote: [...(dati.ruote || []).filter((x) => x.data !== ruota.data), ruota] };
+    setDati(nuovi); await salva(nuovi); setRuota({ data: oggi(), valori: {} });
+  }
+  async function togliRuota(d) {
+    if (!window.confirm(`Togli la ruota del ${dataBella(d)}?`)) return;
+    const nuovi = { ...dati, ruote: (dati.ruote || []).filter((x) => x.data !== d) };
+    setDati(nuovi); await salva(nuovi);
+  }
 
   useEffect(() => {
     supabase.from("persona_note").select("*").eq("profilo", persona.id).order("data", { ascending: false }).order("id", { ascending: false })
@@ -181,11 +220,12 @@ function Persona({ persona, riga, onIndietro }) {
   const metti = (k, v) => { setDati((d) => ({ ...d, [k]: v })); setStato("modificato"); };
   const mettiLista = (lista, i, k, v) => metti(lista, dati[lista].map((x, j) => (j === i ? { ...x, [k]: v } : x)));
 
-  async function salva() {
+  async function salva(nuovi) {
+    const base = nuovi || dati;
     setStato("salvo");
-    const pulito = { ...dati, figli: (dati.figli || []).filter((f) => f.nome || f.nascita), ricorrenze: (dati.ricorrenze || []).filter((r) => r.cosa || r.data) };
+    const pulito = { ...base, figli: (base.figli || []).filter((f) => f.nome || f.nascita), ricorrenze: (base.ricorrenze || []).filter((r) => r.cosa || r.data) };
     const { error } = await supabase.from("persona_collaboratori").upsert({
-      profilo: persona.id, dati: pulito, consenso_il: dati.consenso ? (riga?.consenso_il || oggi()) : null, aggiornato_il: new Date().toISOString(),
+      profilo: persona.id, dati: pulito, consenso_il: base.consenso ? (riga?.consenso_il || oggi()) : null, aggiornato_il: new Date().toISOString(),
     });
     if (error) { setStato("errore: " + error.message); return; }
     setSalvato(new Date().toISOString()); setStato("salvato");
@@ -268,9 +308,45 @@ function Persona({ persona, riga, onIndietro }) {
         <p className="aa-nota">Non annotare informazioni su salute, religione o opinioni politiche.</p>
       </section>
 
+      <section className="aa-card">
+        <h3 className="oo-h3"><span className="aa-sezione-n">7</span>Ruota della vita</h3>
+        {!dati.consenso ? <p className="aa-nota">Si apre con il consenso (sezione 6).</p> : (
+          <>
+            <p className="aa-nota">Quanto è soddisfatto/a oggi di ogni area, da 1 a 10. Si fa al primo incontro e poi ogni tanto per vedere come cambia: in oro l'ultima, tratteggiata la precedente. Solo il voto, nessun dettaglio.</p>
+            <div className="cn-ruota-box">
+              <Ruota ultima={ruote[0]} prima={ruote[1]} />
+              <div>
+                <div className="aa-griglia-campi cn-ruota-voti">
+                  <label className="aa-campo aa-campo-largo"><span>Data</span>
+                    <input type="date" value={ruota.data} onChange={(e) => setRuota({ ...ruota, data: e.target.value })} /></label>
+                  {RUOTA.map(([k, n]) => (
+                    <label key={k} className="aa-campo"><span>{n}</span>
+                      <select value={ruota.valori[k] || ""} onChange={(e) => setRuota({ ...ruota, valori: { ...ruota.valori, [k]: Number(e.target.value) } })}>
+                        <option value="">–</option>{[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((v) => <option key={v} value={v}>{v}</option>)}
+                      </select></label>
+                  ))}
+                </div>
+                <p><button className="aa-btn aa-btn-pieno" onClick={aggiungiRuota}>Salva la ruota</button></p>
+              </div>
+            </div>
+            {ruote.length > 0 && (
+              <div className="oo-scorri">
+                <table className="aa-tabella">
+                  <thead><tr><th>Data</th>{RUOTA.map(([k, n]) => <th key={k}>{n}</th>)}<th /></tr></thead>
+                  <tbody>{ruote.map((r) => (
+                    <tr key={r.data}><td>{dataBella(r.data)}</td>{RUOTA.map(([k]) => <td key={k}>{r.valori[k]}</td>)}
+                      <td><button className="aa-link aa-link-rosso" onClick={() => togliRuota(r.data)}>togli</button></td></tr>
+                  ))}</tbody>
+                </table>
+              </div>
+            )}
+          </>
+        )}
+      </section>
+
       <div className="aa-modulo-azioni">
         <span className="aa-nota cn-stato">{stato === "salvo" ? "Salvo…" : stato === "salvato" ? "Salvato" : stato === "modificato" ? "Modifiche da salvare" : stato}</span>
-        <button className="aa-btn aa-btn-pieno" onClick={salva} disabled={stato === "salvo"}>Salva il quadro di {nome}</button>
+        <button className="aa-btn aa-btn-pieno" onClick={() => salva()} disabled={stato === "salvo"}>Salva il quadro di {nome}</button>
       </div>
 
       <section className="aa-card">

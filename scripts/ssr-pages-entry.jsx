@@ -83,6 +83,7 @@ const PAGES = {
   "blog-condono-edilizio-2027-manovra-napoli": BlogPage,
   "blog-mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli": BlogPage,
   "blog-condono-pratiche-pendenti-silenzio-assenso-napoli": BlogPage,
+  "blog-prezzo-reale-rogito-sanzioni-plusvalenza-napoli": BlogPage,
 };
 
 // navigate() e' gestito da App.jsx lato client: in prerender e' un no-op,
@@ -113,6 +114,7 @@ const CON_FOOTER = new Set([
   'blog-condono-edilizio-2027-manovra-napoli',
   'blog-mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli',
   'blog-condono-pratiche-pendenti-silenzio-assenso-napoli',
+  'blog-prezzo-reale-rogito-sanzioni-plusvalenza-napoli',
 ]);
 const PAGE_PROPS = {
   "vomero": { navigate: noop, colors: COLORS },
@@ -150,6 +152,7 @@ const PAGE_PROPS = {
   "blog-condono-edilizio-2027-manovra-napoli": { navigate: noop, colors: COLORS, initialSlug: "condono-edilizio-2027-manovra-napoli" },
   "blog-mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli": { navigate: noop, colors: COLORS, initialSlug: "mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli" },
   "blog-condono-pratiche-pendenti-silenzio-assenso-napoli": { navigate: noop, colors: COLORS, initialSlug: "condono-pratiche-pendenti-silenzio-assenso-napoli" },
+  "blog-prezzo-reale-rogito-sanzioni-plusvalenza-napoli": { navigate: noop, colors: COLORS, initialSlug: "prezzo-reale-rogito-sanzioni-plusvalenza-napoli" },
 };
 
 export function renderSsrPage(slug) {

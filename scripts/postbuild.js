@@ -194,6 +194,13 @@ const PAGE_META = {
     canonical: 'https://www.fondocasahub.com/blog/condono-pratiche-pendenti-silenzio-assenso-napoli',
     image: 'https://www.fondocasahub.com/images/blog/condono-pratiche-pendenti-silenzio-assenso-napoli.jpg',
     imageAlt: 'Copertina: condono, pratiche pendenti, il silenzio-assenso e quanto si paga'
+  },
+  'blog-prezzo-reale-rogito-sanzioni-plusvalenza-napoli': {
+    title: 'Prezzo nel rogito: sanzioni fino al 100% dal 2027',
+    desc: 'Chi dichiara nel rogito meno di quanto incassa e paga la plusvalenza al 26% rischia dal 2027 sanzioni fino al 100%. Cosa cambia a Napoli e un esempio.',
+    canonical: 'https://www.fondocasahub.com/blog/prezzo-reale-rogito-sanzioni-plusvalenza-napoli',
+    image: 'https://www.fondocasahub.com/images/blog/prezzo-reale-rogito-sanzioni-plusvalenza-napoli.jpg',
+    imageAlt: 'Copertina: prezzo nel rogito, sanzioni fino al 100% a chi lo dichiara più basso'
   }
 };
 

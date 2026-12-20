@@ -20,6 +20,7 @@ export const PAGE_URLS = {
   'agenzia-immobiliare-vomero-napoli': '/agenzia-immobiliare-vomero-napoli',
   'agenzia-immobiliare-arenella-napoli': '/agenzia-immobiliare-arenella-napoli',
   'agenzia-immobiliare-chiaia-napoli': '/agenzia-immobiliare-chiaia-napoli',
+  'agenzia-immobiliare-mergellina-napoli': '/agenzia-immobiliare-mergellina-napoli',
   'agenzia-immobiliare-posillipo-napoli': '/agenzia-immobiliare-posillipo-napoli',
   'agenzia-immobiliare-fuorigrotta-napoli': '/agenzia-immobiliare-fuorigrotta-napoli',
   'agenzia-immobiliare-colli-aminei-napoli': '/agenzia-immobiliare-colli-aminei-napoli',

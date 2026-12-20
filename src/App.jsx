@@ -22,6 +22,7 @@ import CostruttoPage from "./pages/Costruttori";
 import AgenziaImmobiliareVomeroNapoli from "./pages/AgenziaImmobiliareVomeroNapoli";
 import AgenziaImmobiliareArenellaNapoli from "./pages/AgenziaImmobiliareArenellaNapoli";
 import AgenziaImmobiliareChiaiaNapoli from "./pages/AgenziaImmobiliareChiaiaNapoli";
+import AgenziaImmobiliareMergellinaNapoli from "./pages/AgenziaImmobiliareMergellinaNapoli";
 import AgenziaImmobiliarePosillipoNapoli from "./pages/AgenziaImmobiliarePosillipoNapoli";
 import AgenziaImmobiliareFuorigrottaNapoli from "./pages/AgenziaImmobiliareFuorigrottaNapoli";
 import AgenziaImmobiliareColliAmineiNapoli from "./pages/AgenziaImmobiliareColliAmineiNapoli";
@@ -255,6 +256,7 @@ const URL_TO_PAGE = {
   '/agenzia-immobiliare-vomero-napoli': 'agenzia-immobiliare-vomero-napoli',
   '/agenzia-immobiliare-arenella-napoli': 'agenzia-immobiliare-arenella-napoli',
   '/agenzia-immobiliare-chiaia-napoli': 'agenzia-immobiliare-chiaia-napoli',
+  '/agenzia-immobiliare-mergellina-napoli': 'agenzia-immobiliare-mergellina-napoli',
   '/agenzia-immobiliare-posillipo-napoli': 'agenzia-immobiliare-posillipo-napoli',
   '/agenzia-immobiliare-fuorigrotta-napoli': 'agenzia-immobiliare-fuorigrotta-napoli',
   '/agenzia-immobiliare-colli-aminei-napoli': 'agenzia-immobiliare-colli-aminei-napoli',
@@ -275,7 +277,8 @@ const URL_TO_PAGE = {
 const STANDALONE_PAGES = [
   'zero-vincoli-60', 'costruttori', 'partner-weunit', 'vendi-casa-vomero', 'consulente-mutuo-napoli',
   'agenzia-immobiliare-vomero-napoli', 'agenzia-immobiliare-arenella-napoli',
-  'agenzia-immobiliare-chiaia-napoli', 'agenzia-immobiliare-posillipo-napoli',
+  'agenzia-immobiliare-chiaia-napoli', 'agenzia-immobiliare-mergellina-napoli',
+  'agenzia-immobiliare-posillipo-napoli',
   'agenzia-immobiliare-fuorigrotta-napoli', 'agenzia-immobiliare-colli-aminei-napoli',
   'agenzia-immobiliare-centro-storico-napoli',
   'agenzia-immobiliare-soccavo-napoli',
@@ -351,7 +354,8 @@ export default function App() {
     'costruttori', 'partner-weunit', 'vendi-casa-vomero', 'consulente-mutuo-napoli',
     'aste-immobiliari-napoli', 'ristruttura-e-rivendi', 'affitti-vomero-napoli',
     'agenzia-immobiliare-vomero-napoli', 'agenzia-immobiliare-arenella-napoli',
-    'agenzia-immobiliare-chiaia-napoli', 'agenzia-immobiliare-posillipo-napoli',
+    'agenzia-immobiliare-chiaia-napoli', 'agenzia-immobiliare-mergellina-napoli',
+    'agenzia-immobiliare-posillipo-napoli',
     'agenzia-immobiliare-fuorigrotta-napoli', 'agenzia-immobiliare-colli-aminei-napoli',
     'agenzia-immobiliare-centro-storico-napoli',
     'agenzia-immobiliare-soccavo-napoli',
@@ -542,6 +546,7 @@ export default function App() {
       {page === "agenzia-immobiliare-vomero-napoli" && <AgenziaImmobiliareVomeroNapoli />}
       {page === "agenzia-immobiliare-arenella-napoli" && <AgenziaImmobiliareArenellaNapoli />}
       {page === "agenzia-immobiliare-chiaia-napoli" && <AgenziaImmobiliareChiaiaNapoli />}
+      {page === "agenzia-immobiliare-mergellina-napoli" && <AgenziaImmobiliareMergellinaNapoli />}
       {page === "agenzia-immobiliare-posillipo-napoli" && <AgenziaImmobiliarePosillipoNapoli />}
       {page === "agenzia-immobiliare-fuorigrotta-napoli" && <AgenziaImmobiliareFuorigrottaNapoli />}
       {page === "agenzia-immobiliare-colli-aminei-napoli" && <AgenziaImmobiliareColliAmineiNapoli />}
@@ -1103,6 +1108,7 @@ export function HomePage({ navigate, colors }) {
               { slug: "vomero", nome: "Vomero", desc: "Il quartiere residenziale più richiesto di Napoli. HUB ha sede qui, in Via Pietro Mascagni 35.", prezzo: true },
               { slug: "arenella", nome: "Arenella", desc: "La collina a ridosso del Vomero: stessa qualità della vita, prezzi più accessibili.", prezzo: true },
               { slug: "chiaia", nome: "Chiaia", desc: "Il quartiere più elegante di Napoli, tra Riviera e Via dei Mille.", prezzo: true },
+              { slug: "mergellina", nome: "Mergellina", desc: "Il lungomare tra Chiaia e Posillipo, porticciolo e funicolare per il Vomero.", prezzo: true },
               { slug: "posillipo", nome: "Posillipo", desc: "Il segmento premium di Napoli: ville con vista mare e appartamenti esclusivi.", prezzo: true },
               { slug: "fuorigrotta", nome: "Fuorigrotta", desc: "Napoli Ovest: Mostra d'Oltremare, stadio e Città della Scienza, ben collegata.", prezzo: true },
               { slug: "colli-aminei", nome: "Colli Aminei", desc: "Zona residenziale a nord, vicino ai grandi ospedali e alla Metro Linea 1.", prezzo: true },
@@ -2505,6 +2511,7 @@ const QUARTIERE_FOOTER_LINKS = [
   { slug: "vomero", nome: "Vomero" },
   { slug: "arenella", nome: "Arenella" },
   { slug: "chiaia", nome: "Chiaia" },
+  { slug: "mergellina", nome: "Mergellina" },
   { slug: "posillipo", nome: "Posillipo" },
   { slug: "fuorigrotta", nome: "Fuorigrotta" },
   { slug: "colli-aminei", nome: "Colli Aminei" },

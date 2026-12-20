@@ -36,6 +36,7 @@ export const SSR_PAGES = [
   { slug: 'agenzia-immobiliare-vomero-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
   { slug: 'agenzia-immobiliare-arenella-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
   { slug: 'agenzia-immobiliare-chiaia-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
+  { slug: 'agenzia-immobiliare-mergellina-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
   { slug: 'agenzia-immobiliare-posillipo-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
   { slug: 'agenzia-immobiliare-fuorigrotta-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
   { slug: 'agenzia-immobiliare-colli-aminei-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },

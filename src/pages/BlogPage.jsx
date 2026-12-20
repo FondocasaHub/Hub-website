@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { ORG_AUTORE } from '../config/azienda';
 import NavLink from '../components/NavLink';
+import { ZONE as PZ, fonte as fonteEmq, riga as rigaEmq, NOTA_METODO as NOTA_EMQ, RILEVATO_IL as RILEVATO_EMQ, dataEstesa as dataEmq } from '../utils/prezziQuartieri';
 
 // Meta della pagina elenco /blog (uguali a PAGE_META['blog'] in scripts/postbuild.js)
 const BLOG_META = {
@@ -366,7 +367,7 @@ export const ARTICLES = [
       <p>Non garantiamo la vendita in 60 giorni: nessuna agenzia seria può farlo, perché dipende da mercato, prezzo e immobile. Garantiamo per iscritto una cosa diversa e verificabile: l'applicazione completa del nostro metodo e del nostro processo, come da capitolato, e la libertà di andartene se il servizio non è all'altezza.</p>
 
       <h2>Quanto costa</h2>
-      <p>Non ci sono costi di attivazione né penali in caso di recesso nei termini previsti. Le condizioni economiche sono scritte nell'incarico: te le spieghiamo prima della firma.</p>
+      <p>Non ci sono costi di attivazione né penali in caso di recesso nei termini previsti. Le condizioni economiche sono scritte nell'incarico: te le spieghiamo prima della firma. La provvigione di mediazione è dovuta all'accettazione della proposta di acquisto, quando l'affare è concluso (art. 1755 del Codice civile).</p>
 
       <h2>Chi può aderire</h2>
       <p>L'accesso dipende dall'immobile: non tutti rientrano. Il nostro team vendita valuta prezzo, condizioni manutentive, esposizione e zona. Lo facciamo durante la <a href="/comincia">valutazione gratuita</a> e te lo diciamo subito, prima di qualsiasi firma. Lavoriamo in tutta Napoli, con sede in Via Pietro Mascagni 35 al Vomero; la fase iniziale si può gestire anche da remoto.</p>
@@ -1015,6 +1016,7 @@ export const ARTICLES = [
     title: "Prezzi delle case a Napoli: andamento del mercato immobiliare 2026",
     excerpt: "Analisi aggiornata dei prezzi al metro quadro per quartiere a Napoli nel 2026. Vomero, Chiaia, Posillipo, Centro Storico: dove conviene comprare e cosa aspettarsi.",
     date: "2026-05-19",
+    dateModified: RILEVATO_EMQ,
     category: "Mercato Immobiliare",
     readTime: "7 min",
     content: `
@@ -1022,17 +1024,19 @@ export const ARTICLES = [
       <p>Il 2026 conferma la solidità del mercato immobiliare napoletano. Dopo anni di crescita moderata, Napoli si posiziona come una delle città italiane con il miglior rapporto qualità/prezzo per gli immobili residenziali, attirando sia acquirenti locali sia investitori nazionali e internazionali.</p>
 
       <h3>Prezzi per quartiere a Napoli nel 2026</h3>
-      <p>Ecco una panoramica dei valori medi al metro quadro per immobili ristrutturati:</p>
+      <p>Ecco i prezzi di vendita reali al metro quadro, presi dagli atti di compravendita di appartamenti, strada per strada (metà centrale delle vendite, case in ogni stato):</p>
       <ul>
-        <li><strong>Posillipo:</strong> 4.500 – 6.900 €/mq sul venduto reale (le ville di pregio fanno storia a sé e si valutano caso per caso)</li>
-        <li><strong>Chiaia / Riviera:</strong> 4.500 – 7.500 €/mq (posizioni fronte mare fino a 8.000 €/mq)</li>
-        <li><strong>Vomero:</strong> 3.800 – 5.500 €/mq (alta domanda, offerta limitata)</li>
-        <li><strong>Mergellina:</strong> 3.500 – 5.000 €/mq</li>
-        <li><strong>Arenella:</strong> 2.800 – 4.000 €/mq</li>
-        <li><strong>Centro Storico (ristrutturato):</strong> 2.500 – 4.500 €/mq</li>
-        <li><strong>Centro Storico (da ristrutturare):</strong> 1.200 – 2.500 €/mq</li>
-        <li><strong>Fuorigrotta / Bagnoli:</strong> 1.800 – 3.200 €/mq</li>
+        <li><strong>Posillipo:</strong> ${PZ.posillipo.map(rigaEmq).join("; ")}. Le ville si valutano caso per caso.</li>
+        <li><strong>Chiaia:</strong> ${PZ.chiaia.map(rigaEmq).join("; ")}</li>
+        <li><strong>Vomero:</strong> ${PZ.vomero.map(rigaEmq).join("; ")}</li>
+        <li><strong>Mergellina:</strong> ${PZ.mergellina.map(rigaEmq).join("; ")}</li>
+        <li><strong>Arenella:</strong> ${PZ.arenella.map(rigaEmq).join("; ")}</li>
+        <li><strong>Centro Storico:</strong> ${PZ["centro-storico"].map(rigaEmq).join("; ")}</li>
+        <li><strong>Fuorigrotta:</strong> ${PZ.fuorigrotta.map(rigaEmq).join("; ")}</li>
+        <li><strong>Colli Aminei:</strong> ${PZ["colli-aminei"].map(rigaEmq).join("; ")}</li>
+        <li><strong>Soccavo:</strong> ${PZ.soccavo.map(rigaEmq).join("; ")}</li>
       </ul>
+      <p><small>${fonteEmq()} (Chiaia e Mergellina: rilevazione del ${dataEmq(PZ.chiaia[0].rilevato)}). ${NOTA_EMQ}</small></p>
 
       <h3>Tendenze 2026: cosa sta succedendo</h3>
       <p>Il mercato napoletano nel 2026 mostra alcune tendenze chiare:</p>
@@ -1045,7 +1049,7 @@ export const ARTICLES = [
 
       <h3>Conviene comprare casa a Napoli nel 2026?</h3>
       <p>Per chi acquista per abitare: sì, soprattutto con mutuo a tasso fisso. I prezzi napoletani restano competitivi rispetto a Roma, Milano e alle principali città europee affacciate sul Mediterraneo.</p>
-      <p>Per chi investe: il rendimento da affitto breve nel Centro Storico e a Chiaia supera ancora il 6-7% annuo lordo, con buone prospettive di rivalutazione.</p>
+      <p>Per chi investe: il rendimento di un affitto va calcolato sul singolo immobile, con i costi, le tasse e le regole sugli affitti brevi.</p>
 
       <h3>Ottieni una valutazione precisa</h3>
       <p>I dati medi sono utili come orientamento, ma il valore reale di un immobile dipende da decine di variabili specifiche. HUB offre valutazioni gratuite basate su dati reali di vendita nella stessa zona e nello stesso periodo.</p>
@@ -1184,7 +1188,7 @@ export const ARTICLES = [
     title: "Migliori quartieri dove abitare a Napoli nel 2026",
     excerpt: "Vomero, Posillipo, Chiaia, Centro Storico: confronto tra i quartieri di Napoli per qualità della vita, prezzi e servizi. Guida completa di HUB.",
     date: "2025-04-28",
-    dateModified: "2026-11-08",
+    dateModified: RILEVATO_EMQ,
     category: "Mercato Immobiliare",
     readTime: "10 min",
     content: `
@@ -1192,19 +1196,20 @@ export const ARTICLES = [
       <p>Napoli è una città di quartieri, ognuno con la sua identità, i suoi prezzi e la sua qualità della vita. Scegliere dove abitare è una decisione fondamentale che dipende da molti fattori: budget, stile di vita, vicinanza al lavoro e ai servizi.</p>
 
       <h3>Vomero: il quartiere più richiesto</h3>
-      <p>Il Vomero è il quartiere residenziale per eccellenza di Napoli: alto sul mare, con aria fresca, ottimi collegamenti (funicolare e metro) e una vasta offerta di negozi e ristoranti. I prezzi rispecchiano la domanda: 3.500-5.500 €/mq per gli appartamenti ristrutturati.</p>
+      <p>Il Vomero è il quartiere residenziale per eccellenza di Napoli: alto sul mare, con aria fresca, ottimi collegamenti (funicolare e metro) e una vasta offerta di negozi e ristoranti. Sul venduto: ${PZ.vomero.map(rigaEmq).join("; ")} (${fonteEmq()}).</p>
 
       <h3>Posillipo: lusso e vista mare</h3>
-      <p>Il quartiere più esclusivo di Napoli. Case con vista sul Golfo, ville panoramiche e residenze di pregio. Sul venduto reale i prezzi vanno da 4.500 a 6.900 €/mq; le ville più pregiate fanno storia a sé e si valutano caso per caso.</p>
+      <p>Il quartiere più esclusivo di Napoli. Case con vista sul Golfo, ville panoramiche e residenze di pregio. Sul venduto degli appartamenti: ${PZ.posillipo.map(rigaEmq).join("; ")} (${fonteEmq()}). Le ville si valutano caso per caso.</p>
 
       <h3>Chiaia: eleganza e vivibilità</h3>
-      <p>Chiaia è il quartiere più elegante di Napoli, con la Riviera e i negozi di lusso. Molto richiesto da giovani professionisti e famiglie. Prezzi tra 4.000 e 7.000 €/mq nelle posizioni migliori.</p>
+      <p>Chiaia è il quartiere più elegante di Napoli, con la Riviera e i negozi di lusso. Molto richiesto da giovani professionisti e famiglie. Sul venduto: ${PZ.chiaia.map(rigaEmq).join("; ")} (${fonteEmq(PZ.chiaia[0].rilevato)}).</p>
 
       <h3>Centro Storico: opportunità e cultura</h3>
-      <p>Per chi ama la vita urbana intensa e non disdegna la ristrutturazione, il Centro Storico UNESCO offre opportunità interessanti a prezzi più accessibili: 1.700-3.100 €/mq sul venduto reale, a seconda delle condizioni.</p>
+      <p>Per chi ama la vita urbana intensa e non disdegna la ristrutturazione, il Centro Storico UNESCO offre opportunità interessanti a prezzi più accessibili. Sul venduto: ${PZ["centro-storico"].map(rigaEmq).join("; ")} (${fonteEmq()}), a seconda delle condizioni.</p>
 
       <h3>Fuorigrotta e Bagnoli: qualità a prezzi contenuti</h3>
-      <p>Zone in evoluzione, con prezzi tra 1.800 e 3.200 €/mq, buoni collegamenti (metro linea 6) e progetti di riqualificazione in corso.</p>
+      <p>Zone in evoluzione, con buoni collegamenti (metro linea 6) e progetti di riqualificazione in corso. A Fuorigrotta, sul venduto: ${PZ.fuorigrotta.map(rigaEmq).join("; ")} (${fonteEmq()}).</p>
+      <p><small>Le fasce sono la metà centrale delle compravendite di appartamenti intorno alla strada indicata. Sono valori indicativi: non sostituiscono la valutazione del singolo immobile e non sono una promessa di prezzo.</small></p>
 
       <h3>Come scegliere il quartiere giusto?</h3>
       <p>HUB offre una consulenza gratuita per orientarti nella scelta del quartiere più adatto alle tue esigenze e al tuo budget. Contattaci per parlare con un consulente esperto del mercato napoletano.</p>

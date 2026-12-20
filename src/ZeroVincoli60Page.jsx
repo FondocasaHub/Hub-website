@@ -424,7 +424,7 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
           gap: 24,
         }}>
           {[
-            { value: 'Dal 1999', label: 'esperienza del titolare' },
+            { value: 'Dal 1999', label: 'esperienza del CEO e fondatore' },
             { value: '3.500', label: 'famiglie servite' },
             { value: '60 giorni', label: 'per decidere' },
             { value: '0 €', label: 'di penale' },

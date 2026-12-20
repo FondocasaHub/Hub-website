@@ -428,7 +428,7 @@ export default function Costruttori() {
         <div className="c-eyebrow">Organizzazione e competenze</div>
         <h2 className="c-title">Chi lavora al tuo progetto.</h2>
         <p className="c-sub">
-          FondoCasa Hub riunisce {TEAM.totale} professionisti e collaboratori. Il titolare, {TITOLARE}, opera nel settore immobiliare e creditizio dal {ANNO_INIZIO_TITOLARE}; la società {RAGIONE_SOCIALE} è stata costituita il {DATA_COSTITUZIONE_TESTO}. <a className="c-link" href="/chi-siamo">Scopri chi siamo</a>.
+          FondoCasa Hub riunisce {TEAM.totale} professionisti e collaboratori. Il CEO e fondatore, {TITOLARE}, opera nel settore immobiliare e creditizio dal {ANNO_INIZIO_TITOLARE}; la società {RAGIONE_SOCIALE} è stata costituita il {DATA_COSTITUZIONE_TESTO}. <a className="c-link" href="/chi-siamo">Scopri chi siamo</a>.
         </p>
         <div className="c-team-grid">
           {[

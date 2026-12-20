@@ -7,6 +7,14 @@
  *   - /hub24           -> ultimo numero + archivio gia' scritti nell'HTML
  *                         (la pagina li riempie via fetch: un crawler che non
  *                         esegue JS vedeva solo "Caricamento…")
+ *   - /cercacasa       -> JSON-LD WebPage + BreadcrumbList, piu' meta robots
+ *                         esplicito (mancava del tutto)
+ *   - /vendo           -> JSON-LD WebPage + BreadcrumbList (il meta robots
+ *                         esplicito c'era gia')
+ *
+ * Tocca solo l'<head>: titolo, meta description, meta robots e JSON-LD. Il
+ * modulo del form (markup, id, script di invio) in queste pagine non viene
+ * mai letto ne' modificato.
  *
  * Ogni dato arriva dai file della pagina (index.json, dati.js, title, meta
  * description, og:image): niente e' inventato. Se un dato manca, quel campo
@@ -18,7 +26,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { ORG_AUTORE } from "../src/config/azienda.js";
+import { ORG_AUTORE, ORG_REF, WEBSITE_ID } from "../src/config/azienda.js";
 
 const DIST = path.resolve("dist");
 const SITE = "https://www.fondocasahub.com";
@@ -264,7 +272,89 @@ function enrichHub24() {
   log(`hub24: pre-renderizzati ultimo numero (n. ${n.numero}) e archivio (${list.length} uscite)`);
 }
 
-for (const [name, fn] of [["immobili", enrichImmobili], ["hub24", enrichHub24]]) {
+function enrichCercaCasa() {
+  const file = path.join(DIST, "cercacasa.html");
+  if (!exists(file)) return log("cercacasa: file assente, salto");
+  let html = read(file);
+
+  if (!/<meta\s+name="robots"/i.test(html)) {
+    html = html.replace(/(<meta name="description"[^>]*>)/, `$1\n<meta name="robots" content="index, follow">`);
+    log("cercacasa: aggiunto meta robots esplicito (index, follow)");
+  }
+
+  if (!hasLd(html)) {
+    const name = pick(html, /<title>([\s\S]*?)<\/title>/) || "Cerca Casa a Napoli";
+    const desc = pick(html, /<meta name="description" content="([^"]*)"/);
+    const page = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": `${SITE}/cercacasa#pagina`,
+          url: `${SITE}/cercacasa`,
+          name,
+          ...(desc ? { description: desc } : {}),
+          inLanguage: "it-IT",
+          isPartOf: { "@id": WEBSITE_ID },
+          about: ORG_REF,
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+            { "@type": "ListItem", position: 2, name: "Cerca casa", item: `${SITE}/cercacasa` },
+          ],
+        },
+      ],
+    };
+    html = addToHead(html, ldTag(page));
+    log("cercacasa: JSON-LD aggiunto (WebPage + BreadcrumbList)");
+  }
+
+  write(file, html);
+}
+
+function enrichVendo() {
+  const file = path.join(DIST, "vendo", "index.html");
+  if (!exists(file)) return log("vendo: file assente, salto");
+  let html = read(file);
+  if (hasLd(html)) return log("vendo: JSON-LD gia' presente, salto");
+
+  const name = pick(html, /<title>([\s\S]*?)<\/title>/) || "Vendi casa da solo a Napoli";
+  const desc = pick(html, /<meta name="description" content="([^"]*)"/);
+  const page = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${SITE}/vendo#pagina`,
+        url: `${SITE}/vendo`,
+        name,
+        ...(desc ? { description: desc } : {}),
+        inLanguage: "it-IT",
+        isPartOf: { "@id": WEBSITE_ID },
+        about: ORG_REF,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+          { "@type": "ListItem", position: 2, name: "Vendi casa da solo", item: `${SITE}/vendo` },
+        ],
+      },
+    ],
+  };
+  html = addToHead(html, ldTag(page));
+  log("vendo: JSON-LD aggiunto (WebPage + BreadcrumbList)");
+  write(file, html);
+}
+
+for (const [name, fn] of [
+  ["immobili", enrichImmobili],
+  ["hub24", enrichHub24],
+  ["cercacasa", enrichCercaCasa],
+  ["vendo", enrichVendo],
+]) {
   try {
     fn();
   } catch (e) {

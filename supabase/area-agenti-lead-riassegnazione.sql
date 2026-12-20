@@ -133,7 +133,7 @@ begin
   for l in
     select a.* from public.lead_assegnazioni a
     join public.lead_canali c on c.canale = a.canale
-    where a.stato = 'nuovo' and c.modo <> 'fisso'
+    where a.stato = 'nuovo' and c.modo not in ('fisso', 'alternato')  -- 20/12/2026: i lead acquirenti non si riassegnano (sollecito)
       and a.assegnato_il < now() - make_interval(hours => p_ore)
     order by a.id
     for update of a skip locked

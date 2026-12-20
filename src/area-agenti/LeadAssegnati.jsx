@@ -231,7 +231,7 @@ export default function LeadAssegnati({ profilo, vai }) {
         <p className="aa-occhiello">Lead dal sito</p>
         <h1 className="aa-titolo">Lead assegnati</h1>
         <p className="aa-sottotitolo">
-          Quanti lead ha ricevuto ogni agente, per canale, rispetto alla quota attesa dal rating.
+          Quanti lead ha ricevuto ogni agente, per canale, rispetto alla quota attesa. Cerca casa: rotazione 1 a 1 tra le buyer, i lead dei siti immobile alla buyer del team dell'incarico.
           {isAdmin ? " Vedi tutto lo store." : " Vedi i lead del tuo team."}
         </p>
       </div>
@@ -425,7 +425,7 @@ export function RiepilogoPersonale({ profilo }) {
         <p className="aa-nota">
           Quota attesa: {canaliQuota.map((c) => `${nomeCanale(c)} ${percentuale(quote[c])}`).join(" · ")}.
           È la parte dei lead del canale che ti spetta (ultimo valore del periodo):
-          per Vendo casa e Cerca casa dipende dal tuo rating del mese precedente.
+          per Vendo casa dipende dal tuo rating del mese precedente; Cerca casa va a rotazione 1 a 1 tra le buyer, e i lead dei siti immobile alla buyer del team che ha l'incarico.
         </p>
       )}
     </section>

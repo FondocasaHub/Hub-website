@@ -8,7 +8,7 @@ import { Trappola, sembraBot } from '../utils/antispam';
 const MAKE_WEBHOOK = "https://hook.eu1.make.com/507vkzxdwhzarldhimpglnqj8jqnoax5";
 
 const styles = `
-  @import url('https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800&display=swap');
+  /* Font caricato da index.html (link preconnect+stylesheet), non più via @import qui */
 
   .pw-root { font-family: 'Jost', sans-serif; background: #0A1628; color: #FCFDFD; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
   .pw-root * { box-sizing: border-box; }

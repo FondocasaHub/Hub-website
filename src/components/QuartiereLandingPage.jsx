@@ -38,7 +38,7 @@ const POSTAL_CODE = "80128";
 const DEFAULT_GEO = { lat: 40.8446157, lng: 14.2207702 };
 
 const styles = `
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Jost:wght@300;400;500;600&display=swap');
+  /* Font caricato da index.html (link preconnect+stylesheet), non più via @import qui */
 
   .q-root { font-family: 'Jost', sans-serif; background: #0A1628; color: #F8F8F8; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 

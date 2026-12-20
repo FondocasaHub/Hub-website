@@ -140,7 +140,7 @@ const faqSchema = {
 };
 
 const stili = `
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Jost:wght@300;400;500;600&display=swap');
+  /* Font caricato da index.html (link preconnect+stylesheet), non più via @import qui */
   .v-root { font-family: 'Jost', sans-serif; background: #0A1628; color: #F8F8F8; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
   .v-root section[id] { scroll-margin-top: 80px; }
   .v-root a:focus-visible, .v-root summary:focus-visible, .v-root button:focus-visible { outline: 2px solid #E2C97E; outline-offset: 3px; }

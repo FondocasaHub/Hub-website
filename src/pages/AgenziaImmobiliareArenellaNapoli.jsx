@@ -14,7 +14,7 @@ export default function AgenziaImmobiliareArenellaNapoli() {
       slug="arenella"
       heroEyebrow="Agenzia Immobiliare a Napoli, Arenella"
       heroTitle={<>Agenzia immobiliare a Napoli,<br/>zona <span className="accent">Arenella</span>.</>}
-      heroSubtitle="Compra o vendi casa all'Arenella con un'agenzia che ha sede sulla collina del Vomero, guidata da un titolare attivo dal 1999. Valutazione gratuita e servizio integrato immobiliare, mutuo e assicurazione."
+      heroSubtitle="Compra o vendi casa all'Arenella con un'agenzia che ha sede sulla collina del Vomero, guidata dal CEO e fondatore attivo dal 1999. Valutazione gratuita e servizio integrato immobiliare, mutuo e assicurazione."
       heroPills={["Esperienza dal 1999", "Valutazione gratuita", "Via Pietro Mascagni 35"]}
       alsoServesAreas={["Vomero", "Chiaia", "Posillipo", "Fuorigrotta", "Colli Aminei"]}
       nearbyAreas={[
@@ -76,7 +76,7 @@ export default function AgenziaImmobiliareArenellaNapoli() {
       ]}
       seo={{
         title: "Agenzia Immobiliare a Napoli, Arenella | FondoCasa Hub",
-        description: "Compra o vendi casa a Napoli, zona Arenella, con FondoCasa Hub: titolare nel settore dal 1999 e conoscenza diretta del quartiere. Richiedi una valutazione gratuita.",
+        description: "Compra o vendi casa a Napoli, zona Arenella, con FondoCasa Hub: CEO e fondatore nel settore dal 1999 e conoscenza diretta del quartiere. Richiedi una valutazione gratuita.",
       }}
     />
   );

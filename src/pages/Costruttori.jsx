@@ -7,7 +7,7 @@ import { ANNO_INIZIO_TITOLARE, DATA_COSTITUZIONE_TESTO, ORG_REF, RAGIONE_SOCIALE
 const MAKE_WEBHOOK = "https://hook.eu1.make.com/f5y10qwk1czp77a9vbgk9e2vxqpoyycg";
 
 const styles = `
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Jost:wght@300;400;500;600&display=swap');
+  /* Font caricato da index.html (link preconnect+stylesheet), non più via @import qui */
 
   .c-root { font-family: 'Jost', sans-serif; background: #0A1628; color: #F8F8F8; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 
@@ -429,7 +429,7 @@ export default function Costruttori() {
         <div className="c-eyebrow">Organizzazione e competenze</div>
         <h2 className="c-title">Chi lavora al tuo progetto.</h2>
         <p className="c-sub">
-          FondoCasa Hub riunisce {TEAM.totale} professionisti e collaboratori. Il titolare, {TITOLARE}, opera nel settore immobiliare e creditizio dal {ANNO_INIZIO_TITOLARE}; la società {RAGIONE_SOCIALE} è stata costituita il {DATA_COSTITUZIONE_TESTO}. <a className="c-link" href="/chi-siamo">Scopri chi siamo</a>.
+          FondoCasa Hub riunisce {TEAM.totale} professionisti e collaboratori. Il CEO e fondatore, {TITOLARE}, opera nel settore immobiliare e creditizio dal {ANNO_INIZIO_TITOLARE}; la società {RAGIONE_SOCIALE} è stata costituita il {DATA_COSTITUZIONE_TESTO}. <a className="c-link" href="/chi-siamo">Scopri chi siamo</a>.
         </p>
         <div className="c-team-grid">
           {[

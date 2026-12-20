@@ -8,7 +8,7 @@ import { Trappola, sembraBot } from '../utils/antispam';
 const MAKE_WEBHOOK = "https://hook.eu1.make.com/507vkzxdwhzarldhimpglnqj8jqnoax5";
 
 const styles = `
-  @import url('https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800&display=swap');
+  /* Font caricato da index.html (link preconnect+stylesheet), non più via @import qui */
 
   .pw-root { font-family: 'Jost', sans-serif; background: #0A1628; color: #FCFDFD; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
   .pw-root * { box-sizing: border-box; }
@@ -253,7 +253,7 @@ export default function PartnerWeUnit() {
           <div className="pw-why">
             <div><h3>Un solo interlocutore</h3><p>Immobiliare, credito e assicurazione nello stesso store: il cliente resta con te e con noi dall'inizio al rogito.</p></div>
             <div><h3>Il mutuo resta in WeUnit</h3><p>Nessuna sovrapposizione: la parte creditizia la continui a seguire tu, l'Hub si occupa della vendita.</p></div>
-            <div><h3>Un metodo già rodato</h3><p>Incarichi in esclusiva, marketing dedicato a ogni immobile e un team guidato da un titolare nel settore dal 1999.</p></div>
+            <div><h3>Un metodo già rodato</h3><p>Incarichi in esclusiva, marketing dedicato a ogni immobile e un team guidato dal CEO e fondatore nel settore dal 1999.</p></div>
           </div>
         </section>
       </div>

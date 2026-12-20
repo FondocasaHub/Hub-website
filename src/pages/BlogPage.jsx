@@ -455,7 +455,7 @@ export const ARTICLES = [
     content: `
       <h2>Come vendere casa a Napoli: la guida definitiva</h2>
       <p>Vendere una casa a Napoli non è solo una questione di prezzo. È una strategia che richiede preparazione, conoscenza del mercato locale e decisioni intelligenti in ogni fase. Questa guida ti porterà passo dopo passo attraverso il processo di vendita, dalle scelte iniziali fino al rogito.</p>
-      <p>HUB, guidata da un titolare nel mercato napoletano dal 1999, ha assistito 3.500 famiglie. Ecco il metodo dei 7 pilastri che abbiamo sviluppato.</p>
+      <p>HUB, guidata dal CEO e fondatore nel mercato napoletano dal 1999, ha assistito 3.500 famiglie. Ecco il metodo dei 7 pilastri che abbiamo sviluppato.</p>
 
       <h3>Fase 1: La preparazione - Rendere la casa pronta alla vendita</h3>
       <p>La prima impressione è cruciale. Gli acquirenti decidono se una casa "piace" nei primi 15 secondi di visita. Prima di metterla sul mercato:</p>
@@ -565,7 +565,7 @@ export const ARTICLES = [
       <p><strong>Via Pietro Mascagni 35 - Vomero, Napoli</strong><br/>
       <strong>Tel. 081 18653202</strong><br/>
       <strong>WhatsApp</strong> - scrivici direttamente per una risposta veloce</p>
-      <p>Il nostro titolare segue compravendite a Napoli dal 1999. Aiutiamo le famiglie napoletane a vendere proteggendo i loro diritti ogni passo del cammino.</p>
+      <p>Il nostro CEO e fondatore segue compravendite a Napoli dal 1999. Aiutiamo le famiglie napoletane a vendere proteggendo i loro diritti ogni passo del cammino.</p>
       <div style="background:#0A1628;color:#F5EFE4;border-radius:16px;padding:24px;margin:36px 0 8px">
         <p style="margin:0 0 6px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#C9A15A;font-weight:600">Gratis, in PDF</p>
         <p style="margin:0 0 8px;font-size:20px;font-weight:700;line-height:1.3;color:#F5EFE4">Vuoi provarci da solo? Scarica la lista completa per vendere casa a Napoli</p>
@@ -996,7 +996,7 @@ export const ARTICLES = [
       <p><strong>Consiglio:</strong> Non aspettare il momento della vendita per raccogliere documenti. Raccoglili oggi, verifica con un geometra, risolvi i problemi. Quando deciderai di vendere, sarai pronto in 24 ore.</p>
 
       <h3>HUB ti aiuta nella documentazione</h3>
-      <p>La documentazione è il nostro pane quotidiano. Dal 1999 il nostro titolare segue anche pratiche con irregolarità documentali a Napoli. Se hai domande su quali documenti servono per la TUA casa specifica, contattaci per una consulenza gratuita.</p>
+      <p>La documentazione è il nostro pane quotidiano. Dal 1999 il nostro CEO e fondatore segue anche pratiche con irregolarità documentali a Napoli. Se hai domande su quali documenti servono per la TUA casa specifica, contattaci per una consulenza gratuita.</p>
       <p>Non sottovalutare questa fase: una vendita veloce parte da una documentazione completa e regolare.</p>
       <div style="background:#0A1628;color:#F5EFE4;border-radius:16px;padding:24px;margin:36px 0 8px">
         <p style="margin:0 0 6px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#C9A15A;font-weight:600">Gratis, in PDF</p>

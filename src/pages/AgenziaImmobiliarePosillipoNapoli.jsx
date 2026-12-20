@@ -13,7 +13,7 @@ export default function AgenziaImmobiliarePosillipoNapoli() {
       slug="posillipo"
       heroEyebrow="Agenzia Immobiliare a Napoli, Posillipo"
       heroTitle={<>Agenzia immobiliare a Napoli,<br/>zona <span className="accent">Posillipo</span>.</>}
-      heroSubtitle="Compra o vendi casa a Posillipo con un'agenzia guidata da un titolare attivo dal 1999 su Napoli, con riservatezza nella gestione degli immobili di pregio. Valutazione gratuita e servizio integrato."
+      heroSubtitle="Compra o vendi casa a Posillipo con un'agenzia guidata dal CEO e fondatore attivo dal 1999 su Napoli, con riservatezza nella gestione degli immobili di pregio. Valutazione gratuita e servizio integrato."
       heroPills={["Esperienza dal 1999", "Valutazione gratuita", "Via Pietro Mascagni 35"]}
       alsoServesAreas={["Vomero", "Chiaia", "Fuorigrotta", "Arenella", "Colli Aminei"]}
       nearbyAreas={[
@@ -26,7 +26,7 @@ export default function AgenziaImmobiliarePosillipoNapoli() {
         {
           icon: "🏠",
           title: "Esperienza dal 1999 sul mercato di Napoli",
-          desc: "Dalla sede di Via Pietro Mascagni 35 seguiamo anche le compravendite di pregio a Posillipo, con il metodo costruito sull'esperienza del titolare, nel settore dal 1999.",
+          desc: "Dalla sede di Via Pietro Mascagni 35 seguiamo anche le compravendite di pregio a Posillipo, con il metodo costruito sull'esperienza del CEO e fondatore, nel settore dal 1999.",
         },
         {
           icon: "📊",
@@ -78,7 +78,7 @@ export default function AgenziaImmobiliarePosillipoNapoli() {
       ]}
       seo={{
         title: "Agenzia Immobiliare a Napoli, Posillipo | FondoCasa Hub",
-        description: "Compra o vendi casa a Napoli, zona Posillipo, con FondoCasa Hub: titolare nel settore dal 1999 e vendite di pregio. Richiedi una valutazione gratuita e riservata.",
+        description: "Compra o vendi casa a Napoli, zona Posillipo, con FondoCasa Hub: CEO e fondatore nel settore dal 1999 e vendite di pregio. Richiedi una valutazione gratuita e riservata.",
       }}
     />
   );

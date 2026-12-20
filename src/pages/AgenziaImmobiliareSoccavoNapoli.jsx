@@ -14,7 +14,7 @@ export default function AgenziaImmobiliareSoccavoNapoli() {
       slug="soccavo"
       heroEyebrow="Agenzia Immobiliare a Napoli, Soccavo"
       heroTitle={<>Agenzia immobiliare a Napoli,<br/>zona <span className="accent">Soccavo</span>.</>}
-      heroSubtitle="Compra o vendi casa a Soccavo con un'agenzia guidata da un titolare attivo dal 1999 sul mercato di Napoli. Valutazione gratuita su dati reali del venduto e servizio integrato immobiliare, mutuo e assicurazione."
+      heroSubtitle="Compra o vendi casa a Soccavo con un'agenzia guidata dal CEO e fondatore attivo dal 1999 sul mercato di Napoli. Valutazione gratuita su dati reali del venduto e servizio integrato immobiliare, mutuo e assicurazione."
       heroPills={["Esperienza dal 1999", "Valutazione gratuita", "Via Pietro Mascagni 35"]}
       alsoServesAreas={["Vomero", "Chiaia", "Posillipo", "Arenella", "Fuorigrotta", "Colli Aminei", "Centro Storico"]}
       nearbyAreas={[
@@ -27,7 +27,7 @@ export default function AgenziaImmobiliareSoccavoNapoli() {
         {
           icon: "🏠",
           title: "Esperienza dal 1999 sul mercato di Napoli",
-          desc: "Dalla sede di Via Pietro Mascagni 35 seguiamo compravendite anche a Soccavo, con il metodo costruito sull'esperienza del titolare, nel settore dal 1999.",
+          desc: "Dalla sede di Via Pietro Mascagni 35 seguiamo compravendite anche a Soccavo, con il metodo costruito sull'esperienza del CEO e fondatore, nel settore dal 1999.",
         },
         {
           icon: "📊",
@@ -78,7 +78,7 @@ export default function AgenziaImmobiliareSoccavoNapoli() {
       ]}
       seo={{
         title: "Agenzia Immobiliare a Napoli, Soccavo | FondoCasa Hub",
-        description: "Compra o vendi casa a Soccavo, Napoli, con FondoCasa Hub: titolare nel settore dal 1999 e valori del venduto reale per strada. Richiedi una consulenza gratuita.",
+        description: "Compra o vendi casa a Soccavo, Napoli, con FondoCasa Hub: CEO e fondatore nel settore dal 1999 e valori del venduto reale per strada. Richiedi una consulenza gratuita.",
       }}
     />
   );

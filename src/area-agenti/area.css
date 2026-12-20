@@ -878,3 +878,11 @@ th.la-num { text-align: right; }
 .ot-cerchio svg path { stroke: #D32F2F; stroke-width: 5; stroke-linecap: round; fill: none; }
 @media (prefers-reduced-motion: no-preference) { .ot-fatto svg path { stroke-dasharray: 60; animation: ot-x .5s ease-out; } }
 @keyframes ot-x { from { stroke-dashoffset: 60; } to { stroke-dashoffset: 0; } }
+.ot-griglia { margin-top: 16px; }
+.ot-griglia-testa { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.ot-conto { font-size: 20px; color: var(--navy); font-variant-numeric: tabular-nums; }
+.ot-conto span { font-size: 14px; color: var(--tenue); }
+button.ot-cerchio { cursor: pointer; padding: 0; font: inherit; }
+.ot-cliccabile:not(.ot-fatto) { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.25); }
+.ot-cliccabile:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+button.ot-cerchio:disabled { cursor: wait; opacity: .7; }

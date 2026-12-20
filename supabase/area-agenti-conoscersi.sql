@@ -25,3 +25,19 @@ create policy "conoscersi: solo admin" on public.persona_collaboratori for all t
 create policy "conoscersi note: solo admin" on public.persona_note for all to authenticated using (public.sono_admin()) with check (public.sono_admin());
 grant select, insert, update, delete on public.persona_collaboratori, public.persona_note to authenticated;
 grant usage on sequence public.persona_note_id_seq to authenticated;
+
+-- «Le mie date» (20/12/2026, migrazione persona_date_collaboratori): le compila il collaboratore, l'admin le legge.
+create table if not exists public.persona_date (
+  profilo uuid primary key default auth.uid() references public.profiles(id) on delete cascade,
+  compleanno date,
+  figli jsonb not null default '[]'::jsonb,
+  ricorrenze jsonb not null default '[]'::jsonb,
+  consenso_il date not null default current_date,
+  aggiornato_il timestamptz not null default now()
+);
+alter table public.persona_date enable row level security;
+create policy "le mie date: vedo le mie, l'admin tutte" on public.persona_date for select to authenticated using (profilo = auth.uid() or public.sono_admin());
+create policy "le mie date: inserisco le mie" on public.persona_date for insert to authenticated with check (profilo = auth.uid());
+create policy "le mie date: aggiorno le mie" on public.persona_date for update to authenticated using (profilo = auth.uid()) with check (profilo = auth.uid());
+create policy "le mie date: tolgo le mie" on public.persona_date for delete to authenticated using (profilo = auth.uid());
+grant select, insert, update, delete on public.persona_date to authenticated;

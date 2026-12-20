@@ -8,6 +8,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { supabase } from "./supabase";
 import PresenzeRating from "./Presenze.jsx";
 import Conoscersi from "./Conoscersi.jsx";
+import LeMieDate from "./LeMieDate.jsx";
 
 const INDICATORI = [
   ["contatti", "Contatti fatti"],
@@ -83,6 +84,7 @@ export default function OneToOne({ profilo }) {
   const coach = ["admin", "manager"].includes(profilo.ruolo);
   const schede = [
     prenota && { id: "mio", nome: "Il mio One to One" },
+    prenota && { id: "date", nome: "Le mie date" },
     coach && { id: "team", nome: profilo.ruolo === "admin" ? "Tutti" : "Il mio team" },
     profilo.ruolo === "admin" && { id: "conoscersi", nome: "Conoscersi" },
     profilo.ruolo === "admin" && { id: "impostazioni", nome: "Orari e calendario" },
@@ -98,6 +100,7 @@ export default function OneToOne({ profilo }) {
         <h1 className="aa-titolo">One to One e presenze</h1>
         <p className="aa-sottotitolo">{modo === "presenze"
           ? "Segna le presenze a riunioni settimanali, One to One, fine mese, formazione FondoCasa, convention ed eventi Agente Strategico."
+          : modo === "date" ? "Compleanni, figli e date importanti: aggiornale tu, le vedete solo tu e Nicola."
           : modo === "conoscersi" ? "Il percorso di ogni collaboratore: chi è, che cosa lo motiva, la sua famiglia e che cosa emerge a ogni One to One. Lo vedi solo tu."
           : modo === "rating" ? "Fatturato, recensioni Google e presenze: il rating di ogni agente."
           : "L'ultimo giorno lavorativo del mese, dalle 11:00. Prenota il tuo orario e compila la verifica mensile prima dell'incontro."}</p>
@@ -110,6 +113,7 @@ export default function OneToOne({ profilo }) {
       {modo === "mio" && <MioOneToOne profilo={profilo} />}
       {modo === "team" && <Team profilo={profilo} />}
       {modo === "conoscersi" && <Conoscersi profilo={profilo} />}
+      {modo === "date" && <LeMieDate profilo={profilo} />}
       {modo === "impostazioni" && <Impostazioni />}
       {modo === "presenze" && <PresenzeRating key="presenze" profilo={profilo} sezione="presenze" />}
       {modo === "rating" && <PresenzeRating key="rating" profilo={profilo} sezione="rating" />}

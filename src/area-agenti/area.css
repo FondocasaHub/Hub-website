@@ -908,3 +908,7 @@ button.ot-cerchio:disabled { cursor: wait; opacity: .7; }
 .cn-diario-testa .aa-link { margin-left: auto; }
 .cn-tipo { font-size: 13px; color: var(--tenue); }
 .cn-impegni { color: var(--tenue); }
+.cn-sue { margin: 4px 0 14px; padding: 10px 14px; background: var(--cream); border-left: 3px solid var(--gold); border-radius: 6px; font-size: 15px; }
+.cn-sue ul { margin: 6px 0 0; padding-left: 18px; }
+.cn-sue small { color: var(--tenue); }
+.cn-azioni { display: flex; gap: 12px; align-items: center; justify-content: flex-end; margin-top: 16px; }

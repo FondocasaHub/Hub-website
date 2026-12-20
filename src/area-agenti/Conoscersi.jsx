@@ -61,6 +61,15 @@ function prossima(dataIso) {
 
 const eta = (d) => { const p = prossima(d); if (!p || p.anni === null) return ""; const n = p.giorni === 0 ? p.anni : p.anni - 1; return n >= 0 ? `${n} ann${n === 1 ? "o" : "i"}` : ""; };
 
+// unisce le date scritte da Nicola (con consenso) e quelle inserite dal collaboratore in «Le mie date»
+function dateUnite(dati, sue) {
+  const mie = dati?.consenso ? dati : {};
+  const chiave = (x) => `${(x.nome || x.cosa || "").trim().toLowerCase()}|${x.nascita || x.data || ""}`;
+  const unisci = (a = [], b = []) => { const visti = new Set(); return [...b, ...a].filter((x) => { const k = chiave(x); if (visti.has(k)) return false; visti.add(k); return true; }); };
+  return { consenso: !!(mie.consenso || sue), compleanno: sue?.compleanno || mie.compleanno || "",
+    figli: unisci(mie.figli, sue?.figli), ricorrenze: unisci(mie.ricorrenze, sue?.ricorrenze) };
+}
+
 function ricorrenzeDi(nome, dati) {
   const out = [];
   if (!dati?.consenso) return out;
@@ -81,6 +90,7 @@ export default function Conoscersi({ profilo }) {
   const [persone, setPersone] = useState(null);
   const [schede, setSchede] = useState({});
   const [ultime, setUltime] = useState({});
+  const [loro, setLoro] = useState({});
   const [aperto, setAperto] = useState(null);
   const [errore, setErrore] = useState("");
   const [ricarica, setRicarica] = useState(0);
@@ -90,8 +100,10 @@ export default function Conoscersi({ profilo }) {
       supabase.from("profiles").select("id, nome, team, ruolo, email").eq("attivo", true).neq("ruolo", "admin").order("nome"),
       supabase.from("persona_collaboratori").select("profilo, dati, consenso_il, aggiornato_il"),
       supabase.from("persona_note").select("profilo, data").order("data", { ascending: false }),
-    ]).then(([p, s, n]) => {
-      const e = p.error || s.error || n.error;
+      supabase.from("persona_date").select("*"),
+    ]).then(([p, s, n, d]) => {
+      const e = p.error || s.error || n.error || d.error;
+      setLoro(Object.fromEntries((d.data || []).map((r) => [r.profilo, r])));
       if (e) setErrore(e.message);
       setPersone((p.data || []).filter((x) => String(x.email || "").toLowerCase().endsWith("@fondocasa.it")));
       setSchede(Object.fromEntries((s.data || []).map((r) => [r.profilo, r])));
@@ -100,12 +112,12 @@ export default function Conoscersi({ profilo }) {
   }, [ricarica]);
 
   const prossime = useMemo(() => (persone || [])
-    .flatMap((p) => ricorrenzeDi(p.nome.split(" ")[0], schede[p.id]?.dati))
-    .filter((r) => r.giorni <= 45).sort((a, b) => a.giorni - b.giorni), [persone, schede]);
+    .flatMap((p) => ricorrenzeDi(p.nome.split(" ")[0], dateUnite(schede[p.id]?.dati, loro[p.id])))
+    .filter((r) => r.giorni <= 45).sort((a, b) => a.giorni - b.giorni), [persone, schede, loro]);
 
   if (profilo.ruolo !== "admin") return <p className="aa-nota">Questa sezione è riservata.</p>;
   if (persone === null) return <div className="aa-spinner" aria-label="Caricamento" />;
-  if (aperto) return <Persona persona={aperto} riga={schede[aperto.id]} onIndietro={() => { setAperto(null); setRicarica((x) => x + 1); }} />;
+  if (aperto) return <Persona persona={aperto} riga={schede[aperto.id]} sue={loro[aperto.id]} onIndietro={() => { setAperto(null); setRicarica((x) => x + 1); }} />;
 
   return (
     <>
@@ -135,7 +147,7 @@ export default function Conoscersi({ profilo }) {
                     <td><strong>{p.nome}</strong>{p.team && <small className="oo-team"> · {p.team}</small>}</td>
                     <td><span className="cn-barra"><span style={{ width: `${c}%` }} /></span> {c}%</td>
                     <td>{ultime[p.id] ? dataBella(ultime[p.id]) : <span className="oo-meno">nessuna</span>}</td>
-                    <td>{s?.dati?.consenso ? "sì" : <span className="oo-meno">da chiedere</span>}</td>
+                    <td>{s?.dati?.consenso || loro[p.id] ? "sì" : <span className="oo-meno">da chiedere</span>}</td>
                   </tr>
                 );
               })}
@@ -147,7 +159,7 @@ export default function Conoscersi({ profilo }) {
   );
 }
 
-function Persona({ persona, riga, onIndietro }) {
+function Persona({ persona, riga, sue, onIndietro }) {
   const [dati, setDati] = useState(() => ({ figli: [], ricorrenze: [], ...(riga?.dati || {}) }));
   const [salvato, setSalvato] = useState(riga?.aggiornato_il || null);
   const [stato, setStato] = useState("");
@@ -221,6 +233,16 @@ function Persona({ persona, riga, onIndietro }) {
           <input type="checkbox" checked={!!dati.consenso} onChange={(e) => metti("consenso", e.target.checked)} />
           {nome} ha accettato di condividere queste informazioni personali{riga?.consenso_il ? ` (dal ${dataBella(riga.consenso_il)})` : ""}
         </label>
+        {sue && (
+          <div className="cn-sue">
+            <strong>Inserite da {nome} in «Le mie date»</strong> <small>(aggiornate il {dataBella(sue.aggiornato_il.slice(0, 10))})</small>
+            <ul>
+              {sue.compleanno && <li>Compleanno: {dataBella(sue.compleanno)}</li>}
+              {(sue.figli || []).map((f, j) => <li key={"f" + j}>{f.nome}, {f.relazione || "figlio/a"}{f.nascita ? `: nato/a il ${dataBella(f.nascita)} (${eta(f.nascita)})` : ""}</li>)}
+              {(sue.ricorrenze || []).map((r, j) => <li key={"r" + j}>{r.cosa}{r.data ? `: ${giornoMese(r.data)}` : ""}</li>)}
+            </ul>
+          </div>
+        )}
         {!dati.consenso ? <p className="aa-nota">Chiedi il consenso prima di annotare compleanni, famiglia e passioni: senza la spunta la sezione resta chiusa.</p> : (
           <div className="aa-griglia-campi">
             <label className="aa-campo"><span>Compleanno di {nome}</span>

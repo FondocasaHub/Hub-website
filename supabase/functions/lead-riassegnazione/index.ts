@@ -10,6 +10,8 @@
 // 20/12/2026 (Nicola): i lead acquirenti (canale buyer, Cerca casa e siti immobile) NON si riassegnano.
 //   Dopo 12 ore senza stato la buyer riceve un sollecito (in copia il suo team manager e info@), poi uno ogni 24 ore
 //   finché lo stato resta "nuovo". Funzione SQL sollecita_lead_buyer, file supabase/area-agenti-lead-buyer-2026-12-20.sql.
+// 21/12/2026 (Nicola): ore per canale (colonna lead_canali.ore_riassegnazione): campagne 12, privati 24, incarichi in scadenza 30 giorni (720 ore).
+//   Gli incarichi in scadenza riassegnati vanno in UNA email per consulente che li riceve (possono essere decine insieme).
 // Secrets: BREVO_SMTP_USER / BREVO_SMTP_PASS; SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY sono automatici.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 import { esc, mandaEmail } from "../_shared/email.ts";
@@ -18,11 +20,12 @@ const ORE = 12;
 const CONOSCENZA = "info@fondocasahub.com";
 const STORE = "na.vomero@fondocasa.it";
 const PAGINA = "https://www.fondocasahub.com/area-agenti/lead";
-const CANALI: Record<string, string> = { listing: "Venditore", buyer: "Acquirente", mutuo: "Mutuo" };
+const CANALI: Record<string, string> = { listing: "Venditore", buyer: "Acquirente", mutuo: "Mutuo", privati: "Privato", scadenze: "Incarico in scadenza" };
 
 const risposta = (corpo: unknown, status = 200) =>
   new Response(JSON.stringify(corpo), { status, headers: { "Content-Type": "application/json" } });
 const aziendale = (e?: string | null) => (e && /@fondocasa\.it$/i.test(e) ? e.toLowerCase() : null);
+const durata = (ore?: number | null) => { const h = ore ?? ORE; return h >= 48 && h % 24 === 0 ? `${h / 24} giorni` : `${h} ore`; };
 const quando = (iso: string) =>
   new Date(iso).toLocaleString("it-IT", { timeZone: "Europe/Rome", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 
@@ -30,6 +33,7 @@ type Riga = {
   lead_id: number; canale: string; fonte: string | null; creato_il: string; cliente_nome: string | null;
   cliente_telefono: string | null; cliente_email: string | null; cliente_zona: string | null; messaggio: string | null;
   da_nome: string | null; da_email: string | null; da_team: string | null; a_nome: string | null; a_email: string | null; a_team: string | null;
+  ore: number | null; dettagli: Record<string, unknown> | null;
 };
 
 function html(r: Riga, avviso = "") {
@@ -39,7 +43,7 @@ function html(r: Riga, avviso = "") {
   return `<div style="font-family:Arial,Helvetica,sans-serif;color:#1B1714;font-size:15px;line-height:1.5;max-width:600px">
 ${avviso ? `<p style="background:#FFF4D6;padding:10px 12px;font-size:13px">${avviso}</p>` : ""}
 <p style="margin:0 0 12px;font-size:18px;font-weight:bold;color:#0A1628">Lead riassegnato a ${esc(r.a_nome)}</p>
-<p style="margin:0 0 12px">${esc(r.da_nome)} non ha segnato nessuno stato in «I miei lead» entro ${ORE} ore dall'assegnazione, quindi il lead passa a <strong>${esc(r.a_nome)}</strong>. Chiama il cliente subito e aggiorna lo stato il giorno stesso.</p>
+<p style="margin:0 0 12px">${esc(r.da_nome)} non ha segnato nessuno stato in «I miei lead» entro ${durata(r.ore)} dall'assegnazione, quindi il lead passa a <strong>${esc(r.a_nome)}</strong>. Chiama il cliente subito e aggiorna lo stato il giorno stesso.</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 12px">
 ${riga("Tipo", esc(CANALI[r.canale] ?? r.canale))}
 ${riga("Arrivato il", esc(quando(r.creato_il)))}
@@ -103,7 +107,34 @@ Deno.serve(async (req) => {
       (manager ?? []).filter((m) => team && m.team === team).map((m) => aziendale(m.email)).filter(Boolean) as string[];
 
     const esiti: unknown[] = [];
-    for (const r of elenco) {
+    // Incarichi in scadenza: una sola email per consulente che li riceve
+    const scad = elenco.filter((r) => r.canale === "scadenze");
+    for (const a_email of [...new Set(scad.map((r) => r.a_email))]) {
+      const gruppo = scad.filter((r) => r.a_email === a_email);
+      const g0 = gruppo[0];
+      const dest = [aziendale(g0.a_email) ?? STORE, ...gruppo.map((r) => aziendale(r.da_email)), ...managerDi(g0.a_team),
+        ...gruppo.flatMap((r) => managerDi(r.da_team)), CONOSCENZA].filter((x, i, a) => x && a.indexOf(x) === i) as string[];
+      const td = "padding:4px 6px;border-bottom:1px solid #E8E2DA;font-size:13px";
+      const righe = gruppo.slice(0, 40).map((r) => {
+        const d = r.dettagli ?? {};
+        return `<tr><td style="${td}">${esc(d.zona ?? r.cliente_zona)}</td><td style="${td}">${esc(d.titolo)}</td><td style="${td}">${esc(d.agenzia)}</td>`
+          + `<td style="${td}">${esc(r.da_nome)}</td><td style="${td}"><a href="${esc(d.link)}">annuncio</a> · <a href="${PAGINA}/${r.lead_id}">lead</a></td></tr>`;
+      }).join("");
+      const html = `<div style="font-family:Arial,Helvetica,sans-serif;color:#1B1714;font-size:15px;line-height:1.5;max-width:760px">
+${prova ? `<p style="background:#FFF4D6;padding:10px 12px;font-size:13px"><strong>PROVA</strong> – nessuna modifica fatta. Nell'invio vero questa email andrebbe a: ${esc(dest.join(", "))}.</p>` : ""}
+<p style="margin:0 0 12px;font-size:18px;font-weight:bold;color:#0A1628">${gruppo.length} incarichi in scadenza passano a ${esc(g0.a_nome)}</p>
+<p style="margin:0 0 12px">Chi li aveva non ha segnato nessuno stato in «I miei lead» entro ${durata(g0.ore)}, quindi passano a <strong>${esc(g0.a_nome)}</strong>. Da ora sono tuoi: segna uno stato su ciascuno entro ${durata(g0.ore)}, altrimenti passano al collega successivo. Una volta lavorati restano sempre tuoi.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%"><tr><th align="left">Zona</th><th align="left">Immobile</th><th align="left">Agenzia</th><th align="left">Era di</th><th></th></tr>${righe}</table>
+${gruppo.length > 40 ? `<p>E altri ${gruppo.length - 40} in «I miei lead» dell'Area Agenti.</p>` : ""}
+<p style="margin:16px 0 0;font-size:12px;color:#5E5148">Email automatica dall'Area Agenti di FC Punto Hub.</p></div>`;
+      try {
+        await mandaEmail(prova ? [CONOSCENZA] : dest, `${prova ? "[PROVA] " : ""}${gruppo.length} incarichi in scadenza passano a ${g0.a_nome}`, html);
+        esiti.push({ scadenze: gruppo.length, a: g0.a_nome, ok: true });
+      } catch (e) {
+        esiti.push({ scadenze: gruppo.length, a: g0.a_nome, ok: false, errore: String((e as Error)?.message ?? e).slice(0, 300) });
+      }
+    }
+    for (const r of elenco.filter((x) => x.canale !== "scadenze")) {
       const dest = [aziendale(r.a_email) ?? STORE, aziendale(r.da_email), ...managerDi(r.a_team), ...managerDi(r.da_team), CONOSCENZA]
         .filter((x, i, a) => x && a.indexOf(x) === i) as string[];
       const oggetto = `${prova ? "[PROVA] " : ""}Lead riassegnato a ${r.a_nome}: ${r.cliente_nome ?? "cliente"} (${CANALI[r.canale] ?? r.canale})`;

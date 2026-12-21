@@ -19,7 +19,7 @@ export const STATI_LEAD = [
   ["ko", "KO"],
 ];
 export const MOTIVI_KO = ["Non risponde", "Non interessato", "Già con altra agenzia", "Fuori zona", "Altro"];
-const CANALI = { listing: "Venditore", buyer: "Acquirente", mutuo: "Mutuo" };
+const CANALI = { listing: "Venditore", buyer: "Acquirente", mutuo: "Mutuo", privati: "Privato", scadenze: "Incarico in scadenza" };
 const FONTI = { zv60: "Zero Vincoli 60", "vendo-casa": "Vendo casa / Valutazione", "cerca-casa": "Cerca casa", mutuo: "Mutuo" };
 
 const nomeStato = (s) => (STATI_LEAD.find(([k]) => k === s) || [s, s])[1];

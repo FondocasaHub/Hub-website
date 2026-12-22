@@ -7,6 +7,7 @@ import React from "react";
 import ReactDOMServer from "react-dom/server";
 import { HelmetProvider } from "react-helmet-async";
 
+import AgenziaImmobiliareNapoli from "../src/pages/AgenziaImmobiliareNapoli.jsx";
 import AgenziaImmobiliareVomeroNapoli from "../src/pages/AgenziaImmobiliareVomeroNapoli.jsx";
 import AgenziaImmobiliareArenellaNapoli from "../src/pages/AgenziaImmobiliareArenellaNapoli.jsx";
 import AgenziaImmobiliareChiaiaNapoli from "../src/pages/AgenziaImmobiliareChiaiaNapoli.jsx";
@@ -41,6 +42,7 @@ import AffittiVomeroNapoli from "../src/pages/AffittiVomeroNapoli.jsx";
 import ValutaIlTuoImmobile from "../src/pages/ValutaIlTuoImmobile.jsx";
 
 const PAGES = {
+  "agenzia-immobiliare-napoli": AgenziaImmobiliareNapoli,
   "agenzia-immobiliare-vomero-napoli": AgenziaImmobiliareVomeroNapoli,
   "agenzia-immobiliare-arenella-napoli": AgenziaImmobiliareArenellaNapoli,
   "agenzia-immobiliare-chiaia-napoli": AgenziaImmobiliareChiaiaNapoli,

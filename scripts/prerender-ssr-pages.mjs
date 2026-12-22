@@ -33,6 +33,7 @@ if (!fs.existsSync(templatePath)) {
 // Slug -> tipi JSON-LD attesi nel proprio blocco pagina (usato solo per la
 // validazione del report finale, non incide sul rendering).
 export const SSR_PAGES = [
+  { slug: 'agenzia-immobiliare-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
   { slug: 'agenzia-immobiliare-vomero-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
   { slug: 'agenzia-immobiliare-arenella-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
   { slug: 'agenzia-immobiliare-chiaia-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },

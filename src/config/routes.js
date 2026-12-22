@@ -17,6 +17,7 @@ export const PAGE_URLS = {
   'consulente-mutuo-napoli': '/consulente-mutuo-napoli',
   'aste-immobiliari-napoli': '/aste-immobiliari-napoli',
   'ristruttura-e-rivendi': '/ristruttura-e-rivendi',
+  'agenzia-immobiliare-napoli': '/agenzia-immobiliare-napoli',
   'agenzia-immobiliare-vomero-napoli': '/agenzia-immobiliare-vomero-napoli',
   'agenzia-immobiliare-arenella-napoli': '/agenzia-immobiliare-arenella-napoli',
   'agenzia-immobiliare-chiaia-napoli': '/agenzia-immobiliare-chiaia-napoli',

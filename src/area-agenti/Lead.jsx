@@ -19,7 +19,7 @@ export const STATI_LEAD = [
   ["ko", "KO"],
 ];
 export const MOTIVI_KO = ["Non risponde", "Non interessato", "Già con altra agenzia", "Fuori zona", "Altro"];
-const CANALI = { listing: "Venditore", buyer: "Acquirente", mutuo: "Mutuo" };
+const CANALI = { listing: "Venditore", buyer: "Acquirente", mutuo: "Mutuo", privati: "Privato", scadenze: "Incarico in scadenza" };
 const FONTI = { zv60: "Zero Vincoli 60", "vendo-casa": "Vendo casa / Valutazione", "cerca-casa": "Cerca casa", mutuo: "Mutuo" };
 
 const nomeStato = (s) => (STATI_LEAD.find(([k]) => k === s) || [s, s])[1];
@@ -164,6 +164,14 @@ const ETICHETTE = {
 const NASCOSTI = new Set(["nome", "nome_solo", "cognome", "email", "telefono", "phone", "zona", "quartiere", "zone", "messaggio", "note",
   "marketing_consent", "consenso_marketing", "privacy", "fonte", "origine"]);
 
+// Gli indirizzi web nel testo (es. il link all'annuncio degli incarichi in scadenza) diventano cliccabili e si aprono in una nuova scheda.
+const URL_WEB = /(https?:\/\/[^\s]+?)(?=[.,;)]?(?:\s|$))/g;
+function ConLink({ testo }) {
+  const pezzi = String(testo ?? "").split(URL_WEB);
+  return pezzi.map((p, i) => (i % 2 === 1 ? <a key={i} href={p} target="_blank" rel="noreferrer">{p}</a> : p));
+}
+const linkSicuro = (v) => (typeof v === "string" && /^https?:\/\//.test(v) ? v : null);
+
 export function SchedaLead({ id, profilo, vai }) {
   const [l, setL] = useState(undefined);
   const [storico, setStorico] = useState([]);
@@ -203,6 +211,7 @@ export function SchedaLead({ id, profilo, vai }) {
   };
 
   const tel = (l.cliente_telefono || "").replace(/[^\d+]/g, "");
+  const linkAnnuncio = linkSicuro(l.dettagli?.link);
   const altri = Object.entries(l.dettagli || {}).filter(([k, v]) => !NASCOSTI.has(k) && v !== null && v !== "" && typeof v !== "object");
 
   return (
@@ -221,10 +230,18 @@ export function SchedaLead({ id, profilo, vai }) {
             {tel && <> · <a href={`https://wa.me/${tel.replace(/^\+/, "")}`} target="_blank" rel="noreferrer">WhatsApp</a></>}</p>
           <p><strong>Email:</strong> {l.cliente_email ? <a href={`mailto:${l.cliente_email}`}>{l.cliente_email}</a> : "—"}</p>
           <p><strong>Zona:</strong> {l.cliente_zona || "—"}</p>
-          {l.messaggio && <p style={{ whiteSpace: "pre-line" }}><strong>Messaggio:</strong> {l.messaggio}</p>}
+          {linkAnnuncio && (
+            <p><a className="aa-btn aa-btn-pieno" href={linkAnnuncio} target="_blank" rel="noreferrer">Apri l'annuncio{l.dettagli?.portale ? ` su ${l.dettagli.portale === "idealista" ? "Idealista" : "Immobiliare.it"}` : ""} ↗</a></p>
+          )}
+          {l.messaggio && <p style={{ whiteSpace: "pre-line" }}><strong>Messaggio:</strong> <ConLink testo={l.messaggio} /></p>}
           {altri.length > 0 && (
             <table className="aa-tabella" style={{ marginTop: 8 }}>
-              <tbody>{altri.map(([k, v]) => <tr key={k}><td className="aa-nota">{ETICHETTE[k] || k.replace(/_/g, " ")}</td><td>{String(v)}</td></tr>)}</tbody>
+              <tbody>{altri.map(([k, v]) => (
+                <tr key={k}><td className="aa-nota">{ETICHETTE[k] || k.replace(/_/g, " ")}</td>
+                  <td>{k === "titolo" && linkAnnuncio
+                    ? <a href={linkAnnuncio} target="_blank" rel="noreferrer">{String(v)}</a>
+                    : <ConLink testo={v} />}</td></tr>
+              ))}</tbody>
             </table>
           )}
           <p className="aa-nota" style={{ marginTop: 12 }}>Registra il cliente anche in Vendilo con la fonte del lead.</p>

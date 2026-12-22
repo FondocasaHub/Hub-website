@@ -19,6 +19,7 @@ import ConsulenteMutuoNapoliPage from "./pages/ConsulenteMutuoNapoli";
 import ServizioLanding from "./pages/ServizioLanding";
 import { ASTE, RISTRUTTURA } from "./pages/serviziContenuti";
 import CostruttoPage from "./pages/Costruttori";
+import AgenziaImmobiliareNapoli from "./pages/AgenziaImmobiliareNapoli";
 import AgenziaImmobiliareVomeroNapoli from "./pages/AgenziaImmobiliareVomeroNapoli";
 import AgenziaImmobiliareArenellaNapoli from "./pages/AgenziaImmobiliareArenellaNapoli";
 import AgenziaImmobiliareChiaiaNapoli from "./pages/AgenziaImmobiliareChiaiaNapoli";
@@ -254,6 +255,7 @@ const URL_TO_PAGE = {
   '/consulente-mutuo-napoli': 'consulente-mutuo-napoli',
   '/aste-immobiliari-napoli': 'aste-immobiliari-napoli',
   '/ristruttura-e-rivendi': 'ristruttura-e-rivendi',
+  '/agenzia-immobiliare-napoli': 'agenzia-immobiliare-napoli',
   '/agenzia-immobiliare-vomero-napoli': 'agenzia-immobiliare-vomero-napoli',
   '/agenzia-immobiliare-arenella-napoli': 'agenzia-immobiliare-arenella-napoli',
   '/agenzia-immobiliare-chiaia-napoli': 'agenzia-immobiliare-chiaia-napoli',
@@ -278,6 +280,7 @@ const URL_TO_PAGE = {
 // la navbar/footer condivisi di App.jsx (altrimenti si sovrappongono).
 const STANDALONE_PAGES = [
   'zero-vincoli-60', 'costruttori', 'partner-weunit', 'vendi-casa-vomero', 'consulente-mutuo-napoli',
+  'agenzia-immobiliare-napoli',
   'agenzia-immobiliare-vomero-napoli', 'agenzia-immobiliare-arenella-napoli',
   'agenzia-immobiliare-chiaia-napoli', 'agenzia-immobiliare-mergellina-napoli',
   'agenzia-immobiliare-posillipo-napoli',
@@ -356,6 +359,7 @@ export default function App() {
   const PAGES_WITH_OWN_HELMET = [
     'costruttori', 'partner-weunit', 'vendi-casa-vomero', 'consulente-mutuo-napoli',
     'aste-immobiliari-napoli', 'ristruttura-e-rivendi', 'affitti-vomero-napoli',
+    'agenzia-immobiliare-napoli',
     'agenzia-immobiliare-vomero-napoli', 'agenzia-immobiliare-arenella-napoli',
     'agenzia-immobiliare-chiaia-napoli', 'agenzia-immobiliare-mergellina-napoli',
     'agenzia-immobiliare-posillipo-napoli',
@@ -547,6 +551,7 @@ export default function App() {
       {page === "zero-vincoli-60" && <ZeroVincoli60Page navigate={navigate} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
       {page === "costruttori" && <CostruttoPage />}
       {page === "partner-weunit" && <PartnerWeUnit />}
+      {page === "agenzia-immobiliare-napoli" && <AgenziaImmobiliareNapoli />}
       {page === "agenzia-immobiliare-vomero-napoli" && <AgenziaImmobiliareVomeroNapoli />}
       {page === "agenzia-immobiliare-arenella-napoli" && <AgenziaImmobiliareArenellaNapoli />}
       {page === "agenzia-immobiliare-chiaia-napoli" && <AgenziaImmobiliareChiaiaNapoli />}

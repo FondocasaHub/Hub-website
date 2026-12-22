@@ -88,7 +88,7 @@ const FAQ = [
   },
   {
     q: "Chi compra può avere assistenza per il mutuo?",
-    a: "Sì. Nella stessa sede opera WeUnit per la mediazione creditizia: l'acquirente può verificare il proprio budget e confrontare le soluzioni di mutuo. La decisione sul finanziamento spetta sempre alla banca.",
+    a: "Sì. Nella stessa sede opera WeUnit Spa, broker del credito che confronta oltre 20 banche: l'acquirente può fare la prequalifica creditizia direttamente in agenzia e confrontare le soluzioni di mutuo. La decisione sul finanziamento spetta sempre alla banca.",
   },
   {
     q: "FondoCasa Hub si occupa anche di affitti al Vomero?",
@@ -355,7 +355,10 @@ export default function AgenziaImmobiliareVomeroNapoli() {
               Partiamo da quello che ti serve davvero: zona, spazi, piano, collegamenti e budget. Ti proponiamo gli immobili in linea con la ricerca, organizziamo le visite e ti aiutiamo a leggere le informazioni disponibili prima di fare una proposta.
             </p>
             <p className="v-testo">
-              Se ti serve un finanziamento, è utile verificare il budget prima di iniziare le visite: puoi farlo con un <a href="/consulente-mutuo-napoli">consulente per il mutuo a Napoli</a>. Seguiamo anche chi vuole acquistare tramite <a href="/aste-immobiliari-napoli">aste immobiliari a Napoli</a> e chi cerca <a href="/costruttori">nuove costruzioni</a>.
+              Se ti serve un finanziamento, è utile verificare il budget prima di iniziare le visite. Nella stessa sede trovi la prequalifica creditizia con WeUnit Spa, broker del credito che confronta oltre 20 banche: puoi farla direttamente in agenzia o approfondire con il nostro <a href="/consulente-mutuo-napoli">consulente per il mutuo a Napoli</a>.
+            </p>
+            <p className="v-testo">
+              Seguiamo anche chi vuole acquistare tramite <a href="/aste-immobiliari-napoli">aste immobiliari a Napoli</a> e chi cerca <a href="/costruttori">nuove costruzioni</a>.
             </p>
             <p className="v-testo">
               Cerchi una casa in affitto o vuoi affittare la tua? Trovi tutto nella pagina dedicata agli <a href="/affitti-vomero-napoli">affitti al Vomero</a>.
@@ -369,7 +372,7 @@ export default function AgenziaImmobiliareVomeroNapoli() {
             <p className="v-testo">Tre attività distinte, ciascuna con il proprio ruolo. Scegli tu se e quali utilizzare.</p>
             <div className="v-griglia">
               <div><h3>FondoCasa Hub</h3><p>Intermediazione immobiliare: vendita, acquisto e locazioni residenziali e commerciali.</p></div>
-              <div><h3>WeUnit</h3><p>Mediazione creditizia per chi deve finanziare l'acquisto. L'approvazione del mutuo spetta alla banca.</p></div>
+              <div><h3>WeUnit</h3><p>Broker del credito, con oltre 20 banche confrontate: prequalifica creditizia in sede per chi deve finanziare l'acquisto. L'approvazione del mutuo spetta alla banca.</p></div>
               <div><h3>Henia</h3><p>Consulenza assicurativa per la casa, il mutuo e la protezione della famiglia.</p></div>
             </div>
           </div>
@@ -385,6 +388,9 @@ export default function AgenziaImmobiliareVomeroNapoli() {
               {AREE.map(([t, d]) => <div key={t}><h3>{t}</h3><p>{d}</p></div>)}
             </div>
             <h3 style={{ marginTop: 44 }}>Lavoriamo in tutta Napoli</h3>
+            <p className="v-testo">
+              Vuoi il quadro completo di tutte le zone che seguiamo? Vai alla pagina <a href="/agenzia-immobiliare-napoli">Agenzia immobiliare a Napoli</a>.
+            </p>
             <div className="v-zone">
               <a href="/agenzia-immobiliare-arenella-napoli">Arenella</a>
               <a href="/agenzia-immobiliare-colli-aminei-napoli">Colli Aminei</a>

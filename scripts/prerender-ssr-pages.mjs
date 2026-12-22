@@ -36,11 +36,13 @@ export const SSR_PAGES = [
   { slug: 'agenzia-immobiliare-vomero-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
   { slug: 'agenzia-immobiliare-arenella-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
   { slug: 'agenzia-immobiliare-chiaia-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
+  { slug: 'agenzia-immobiliare-mergellina-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
   { slug: 'agenzia-immobiliare-posillipo-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
   { slug: 'agenzia-immobiliare-fuorigrotta-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
   { slug: 'agenzia-immobiliare-colli-aminei-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
   { slug: 'agenzia-immobiliare-centro-storico-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
   { slug: 'agenzia-immobiliare-soccavo-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
+  { slug: 'agenzia-immobiliare-bagnoli-napoli', expectTypes: ['WebPage', 'Service', 'FAQPage'] },
   { slug: 'valuta-il-tuo-immobile', expectTypes: ['Service', 'BreadcrumbList'] },
   // Le vecchie pagine /vomero, /chiaia, /posillipo, /centro-storico sono
   // reindirizzate alle landing corrispondenti: non vanno piu' prerenderizzate.

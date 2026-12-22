@@ -16,8 +16,9 @@ export default function AgenziaImmobiliareChiaiaNapoli() {
       heroTitle={<>Agenzia immobiliare a Napoli,<br/>zona <span className="accent">Chiaia</span>.</>}
       heroSubtitle="Compra o vendi casa a Chiaia con un'agenzia guidata dal CEO e fondatore attivo dal 1999 sul mercato immobiliare di Napoli. Valutazione gratuita e servizio integrato immobiliare, mutuo e assicurazione."
       heroPills={["Esperienza dal 1999", "Valutazione gratuita", "Via Pietro Mascagni 35"]}
-      alsoServesAreas={["Vomero", "Posillipo", "Fuorigrotta", "Arenella", "Colli Aminei"]}
+      alsoServesAreas={["Vomero", "Posillipo", "Mergellina", "Fuorigrotta", "Arenella", "Colli Aminei"]}
       nearbyAreas={[
+        { name: "Mergellina", slug: "mergellina" },
         { name: "Posillipo", slug: "posillipo" },
         { name: "Vomero", slug: "vomero" },
         { name: "Fuorigrotta", slug: "fuorigrotta" },

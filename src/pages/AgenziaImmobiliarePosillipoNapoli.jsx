@@ -15,9 +15,10 @@ export default function AgenziaImmobiliarePosillipoNapoli() {
       heroTitle={<>Agenzia immobiliare a Napoli,<br/>zona <span className="accent">Posillipo</span>.</>}
       heroSubtitle="Compra o vendi casa a Posillipo con un'agenzia guidata dal CEO e fondatore attivo dal 1999 su Napoli, con riservatezza nella gestione degli immobili di pregio. Valutazione gratuita e servizio integrato."
       heroPills={["Esperienza dal 1999", "Valutazione gratuita", "Via Pietro Mascagni 35"]}
-      alsoServesAreas={["Vomero", "Chiaia", "Fuorigrotta", "Arenella", "Colli Aminei"]}
+      alsoServesAreas={["Vomero", "Chiaia", "Mergellina", "Fuorigrotta", "Arenella", "Colli Aminei"]}
       nearbyAreas={[
         { name: "Chiaia", slug: "chiaia" },
+        { name: "Mergellina", slug: "mergellina" },
         { name: "Fuorigrotta", slug: "fuorigrotta" },
         { name: "Vomero", slug: "vomero" },
         { name: "Arenella", slug: "arenella" },

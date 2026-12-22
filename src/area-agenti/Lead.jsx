@@ -172,6 +172,54 @@ function ConLink({ testo }) {
 }
 const linkSicuro = (v) => (typeof v === "string" && /^https?:\/\//.test(v) ? v : null);
 
+// Incarichi in scadenza: il consulente salva nome, cognome, telefono ed email (facoltativa) del proprietario,
+// presi dalla notizia sviluppata su quell'immobile. Funzione lead_salva_proprietario (22/12/2026).
+// WhatsApp vuole il prefisso internazionale: +39… o 0039… restano, un cellulare italiano scritto senza prefisso (3…) prende il 39.
+const numeroWa = (t) => (t.startsWith("+") ? t.slice(1) : t.startsWith("00") ? t.slice(2) : /^3\d{8,9}$/.test(t) ? `39${t}` : t);
+function DatiProprietario({ p }) {
+  if (!p) return null;
+  const t = (p.telefono || "").replace(/[^\d+]/g, "");
+  return (
+    <div style={{ margin: "12px 0", padding: "10px 12px", border: "1px solid var(--gold)", borderRadius: 6 }}>
+      <p style={{ margin: 0 }}><strong>Proprietario:</strong> {[p.nome, p.cognome].filter(Boolean).join(" ")}</p>
+      <p style={{ margin: "4px 0 0" }}><strong>Telefono:</strong> {t ? <a href={`tel:${t}`}>{p.telefono}</a> : "—"}
+        {t && <> · <a href={`https://wa.me/${numeroWa(t)}`} target="_blank" rel="noreferrer">WhatsApp</a></>}</p>
+      <p style={{ margin: "4px 0 0" }}><strong>Email:</strong> {p.email ? <a href={`mailto:${p.email}`}>{p.email}</a> : "—"}</p>
+    </div>
+  );
+}
+
+function FormProprietario({ l, salvato }) {
+  const p = l.dettagli?.proprietario || {};
+  const [f, setF] = useState({ nome: p.nome || "", cognome: p.cognome || "", telefono: p.telefono || "", email: p.email || "" });
+  const [msg, setMsg] = useState({ testo: "", errore: false });
+  const [salvando, setSalvando] = useState(false);
+  const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+  const salva = async () => {
+    if (!f.nome.trim() || !f.cognome.trim() || !f.telefono.trim()) return setMsg({ testo: "Servono nome, cognome e telefono.", errore: true });
+    setSalvando(true);
+    const { error } = await supabase.rpc("lead_salva_proprietario", {
+      p_id: l.id, p_nome: f.nome, p_cognome: f.cognome, p_telefono: f.telefono, p_email: f.email || null,
+    });
+    setSalvando(false);
+    if (error) return setMsg({ testo: error.message, errore: true });
+    setMsg({ testo: "Proprietario salvato.", errore: false });
+    salvato();
+  };
+  return (
+    <div className="aa-form" style={{ marginTop: 20, paddingTop: 16, borderTop: "1px solid var(--linea, #E8E2DA)" }}>
+      <h3 className="aa-h2" style={{ fontSize: 16, margin: "0 0 4px" }}>Proprietario (dalla notizia)</h3>
+      <p className="aa-nota" style={{ margin: "0 0 8px" }}>Quando hai sviluppato la notizia su questo immobile, inserisci qui i dati del proprietario.</p>
+      <label className="aa-campo"><span>Nome</span><input value={f.nome} maxLength={80} autoComplete="off" onChange={set("nome")} /></label>
+      <label className="aa-campo"><span>Cognome</span><input value={f.cognome} maxLength={80} autoComplete="off" onChange={set("cognome")} /></label>
+      <label className="aa-campo"><span>Telefono</span><input type="tel" value={f.telefono} maxLength={25} autoComplete="off" onChange={set("telefono")} /></label>
+      <label className="aa-campo"><span>Email (facoltativa)</span><input type="email" value={f.email} maxLength={200} autoComplete="off" onChange={set("email")} /></label>
+      <button className="aa-btn" disabled={salvando} onClick={salva}>{salvando ? "Salvo…" : p.telefono ? "Aggiorna proprietario" : "Salva proprietario"}</button>
+      {msg.testo && <p className={msg.errore ? "aa-errore" : "aa-ok"}>{msg.testo}</p>}
+    </div>
+  );
+}
+
 export function SchedaLead({ id, profilo, vai }) {
   const [l, setL] = useState(undefined);
   const [storico, setStorico] = useState([]);
@@ -230,6 +278,7 @@ export function SchedaLead({ id, profilo, vai }) {
             {tel && <> · <a href={`https://wa.me/${tel.replace(/^\+/, "")}`} target="_blank" rel="noreferrer">WhatsApp</a></>}</p>
           <p><strong>Email:</strong> {l.cliente_email ? <a href={`mailto:${l.cliente_email}`}>{l.cliente_email}</a> : "—"}</p>
           <p><strong>Zona:</strong> {l.cliente_zona || "—"}</p>
+          {l.canale === "scadenze" && <DatiProprietario p={l.dettagli?.proprietario} />}
           {linkAnnuncio && (
             <p><a className="aa-btn aa-btn-pieno" href={linkAnnuncio} target="_blank" rel="noreferrer">Apri l'annuncio{l.dettagli?.portale ? ` su ${l.dettagli.portale === "idealista" ? "Idealista" : "Immobiliare.it"}` : ""} ↗</a></p>
           )}
@@ -274,6 +323,7 @@ export function SchedaLead({ id, profilo, vai }) {
             <button className="aa-btn aa-btn-pieno" disabled={salvando} onClick={salva}>{salvando ? "Salvo…" : "Salva il passo"}</button>
             {msg.testo && <p className={msg.errore ? "aa-errore" : "aa-ok"}>{msg.testo}</p>}
           </div>
+          {l.canale === "scadenze" && <FormProprietario key={l.id} l={l} salvato={carica} />}
         </section>
       </div>
 

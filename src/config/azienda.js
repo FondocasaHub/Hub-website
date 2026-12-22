@@ -34,6 +34,19 @@ export const DATA_COSTITUZIONE_TESTO = '28 maggio 2025';
 // @id della persona Nicola Nigido, definita come founder in index.html.
 export const TITOLARE_ID = `${SITE}/#nicola-nigido`;
 
+// Autore reale (Person) per gli articoli del blog, invece della sola Organization:
+// Google e i motori AI valutano E-E-A-T anche su chi scrive, non solo su chi pubblica.
+// Stesso @id usato in index.html, così le due dichiarazioni si riferiscono alla stessa entità.
+export const AUTORE_PERSONA = {
+  '@type': 'Person',
+  '@id': TITOLARE_ID,
+  name: TITOLARE,
+  jobTitle: 'Amministratore',
+  description: `Nel settore immobiliare e creditizio dal ${ANNO_INIZIO_TITOLARE}.`,
+  url: `${SITE}/chi-siamo`,
+  worksFor: ORG_REF,
+};
+
 // Composizione del team (confermata dal titolare, dicembre 2026): 21 professionisti
 // e collaboratori, NON 21 dipendenti. Non usare mai "dipendenti" né numberOfEmployees
 // nel JSON-LD: molte persone non hanno un rapporto di lavoro subordinato con la Srl.

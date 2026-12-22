@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { ORG_AUTORE } from '../config/azienda';
+import { ORG_AUTORE, AUTORE_PERSONA } from '../config/azienda';
 import NavLink from '../components/NavLink';
 import { ZONE as PZ, fonte as fonteEmq, riga as rigaEmq, NOTA_METODO as NOTA_EMQ, RILEVATO_IL as RILEVATO_EMQ, dataEstesa as dataEmq } from '../utils/prezziQuartieri';
 
@@ -219,8 +219,8 @@ export const ARTICLES = [
   },
   {
     slug: "condono-edilizio-2027-manovra-napoli",
-    metaTitle: "Condono edilizio 2027: cosa cambia a Napoli",
-    metaDescription: "Condono edilizio nella Manovra 2027: pratiche pendenti, riapertura del 2003 e piccole difformità. Cosa è solo proposta e cosa vale oggi per chi vende a Napoli.",
+    metaTitle: "Condono edilizio 2027 in Campania: cosa cambia a Napoli",
+    metaDescription: "Condono edilizio 2027 in Campania: pratiche pendenti, riapertura del 2003, piccole difformità. Cosa è proposta e cosa vale oggi per chi vende casa a Napoli.",
     title: "Condono edilizio 2027 nella Manovra: cosa cambia per chi vende casa a Napoli",
     excerpt: "Condono edilizio nella Manovra 2027: pratiche pendenti, riapertura del 2003 e piccole difformità. Cosa è solo proposta e cosa vale oggi per chi vende a Napoli.",
     date: "2026-11-24",
@@ -1360,7 +1360,7 @@ export default function BlogPage({ navigate, colors, initialSlug = null }) {
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
-  const AUTORE = ORG_AUTORE;
+  const AUTORE = AUTORE_PERSONA;
 
   const articoloCorrente = ARTICLES.find((a) => a.slug === selectedArticle);
 
@@ -1461,7 +1461,10 @@ export default function BlogPage({ navigate, colors, initialSlug = null }) {
           {art.image && (
             <img src={art.image.replace("https://www.fondocasahub.com", "")} alt={art.imageAlt} width="1200" height="630" style={{ width: "100%", height: "auto", borderRadius: 4, marginBottom: 24, display: "block" }} />
           )}
-          <div style={{ fontSize: 13, color: "rgba(10,31,61,0.5)", marginBottom: 40 }}>{art.dateModified ? 'Aggiornato il' : 'Pubblicato il'} {new Date(art.dateModified || art.date).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })} · HUB Napoli</div>
+          <div style={{ fontSize: 13, color: "rgba(10,31,61,0.5)", marginBottom: 40 }}>
+            Di <a href="/chi-siamo" onClick={(e) => { e.preventDefault(); navigate('chi-siamo'); }} style={{ color: "inherit", textDecoration: "underline" }}>Nicola Nigido</a>
+            {" · "}{art.dateModified ? 'Aggiornato il' : 'Pubblicato il'} {new Date(art.dateModified || art.date).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })} · HUB Napoli
+          </div>
           <div
             style={{ fontSize: 16, lineHeight: 1.9, color: NAVY }}
             dangerouslySetInnerHTML={{ __html: art.content

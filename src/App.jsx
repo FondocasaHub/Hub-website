@@ -38,6 +38,7 @@ import { PAGE_URLS, urlDiPagina } from './config/routes';
 import { ZONE as PREZZI_ZONE, fonte, NOTA_METODO } from './utils/prezziQuartieri';
 import NavLink from './components/NavLink';
 import AffittiVomeroNapoli from './pages/AffittiVomeroNapoli';
+import { conCampagna } from "./lib/campagna.js";
 
 // === LOGO HUB ===
 const HUB_LOGO = "/images/logo-hub-inline.png";
@@ -1825,6 +1826,7 @@ export function CominciaQuiPage({ colors }) {
           obiettivo: data.obiettivo,
           tempi: data.tempi,
           zona: data.zona,
+          note: conCampagna(''),
           marketing_consent: data.marketing ? 'Sì' : 'No',
           _subject: 'Lead qualificato HUB Napoli – Comincia Da Qui',
           _replyto: data.email,

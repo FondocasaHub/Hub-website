@@ -399,6 +399,13 @@
 
   try { const d = $('m-data'); if (!d.value) d.valueAsDate = new Date(); } catch(e){}
 
+  // Campagna da cui arriva il cliente: stesse regole di src/lib/campagna.js (filtro «Da campagna» in Area Agenti)
+  function campagna(){
+    const q = new URLSearchParams(location.search), t = k => (q.get(k) || '').replace(/[·\n\r]/g, ' ').trim().slice(0, 80);
+    const google = ['gclid','gbraid','wbraid'].some(k => q.get(k)), fonte = t('utm_source');
+    if ((!fonte || fonte.toLowerCase() === 'sito') && !google) return '';
+    return ' · Fonte: ' + (google ? 'google' : fonte) + (t('utm_campaign') ? ' · Campagna: ' + t('utm_campaign') : '');
+  }
   const WEBHOOK_ACQUIRENTI = "https://hook.eu1.make.com/lkvlgk1e2yr78s3o2nt2l24h2qbt8f56";
   $('send').addEventListener('click', async () => {
     const msg = $('sendmsg'), btn = $('send');
@@ -434,7 +441,7 @@
       budget: r.t ? Math.round(r.t).toLocaleString('it-IT') + ' €' : (v('dichiarato') || '—'),
       mq: v('mq') || '—',
       indirizzo_immobile: v('zone') || '—',
-      note: riepilogo(),
+      note: riepilogo() + campagna(),
       nome_solo: v('nome'), cognome: v('cognome'), codice_fiscale: '',
       zone: v('zone'), tipologia: v('tipologia'), tempistiche: v('tempi'), finalita: v('finalita'),
       modalita_acquisto: modi.join(', ') || '—',

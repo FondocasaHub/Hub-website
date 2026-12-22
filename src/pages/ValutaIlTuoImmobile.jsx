@@ -3,6 +3,7 @@ import TelefonoInternazionale from "../components/TelefonoInternazionale";
 import { Helmet } from "react-helmet-async";
 import { Trappola, sembraBot } from "../utils/antispam";
 import { ORG_REF } from '../config/azienda';
+import { conCampagna } from "../lib/campagna.js";
 
 /*
  * Landing "/valuta-il-tuo-immobile" — strumento di valutazione a step.
@@ -205,6 +206,7 @@ export default function ValutaIlTuoImmobile() {
           piano: form.piano,
           ascensore: form.ascensore ? "Sì" : "No",
           stato: form.stato,
+          note: conCampagna(""),
           nome: form.nome,
           telefono: form.telefono,
           email: form.email,

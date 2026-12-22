@@ -2,6 +2,7 @@ import { Helmet } from 'react-helmet-async';
 import TelefonoInternazionale from "../components/TelefonoInternazionale";
 import { Trappola, sembraBot } from '../utils/antispam';
 import { ORG_REF } from '../config/azienda';
+import { conCampagna } from "../lib/campagna.js";
 
 const FAQ_MUTUO = [
   { q: "Quanto costa la consulenza WeUnit?", a: "La consulenza e la prequalifica sono gratuite: analizziamo il tuo profilo e confrontiamo le offerte senza costi. Solo a mutuo erogato è previsto un compenso di mediazione dall'1% al 3% dell'importo erogato, in base all'istituto e alla tipologia di pratica, che ti comunichiamo per iscritto prima di procedere. Lavorando sul risultato, abbiamo interesse a chiudere in fretta e bene." },
@@ -27,7 +28,7 @@ export default function ConsulenteMutuoNapoliPage({ navigate, colors }) {
       nome: formData.get('nome'),
       telefono: formData.get('telefono'),
       email: formData.get('email'),
-      messaggio: formData.get('messaggio'),
+      messaggio: conCampagna(formData.get('messaggio')),
       marketing_consent: formData.get('marketing') ? 'Sì' : 'No',
     };
     try {

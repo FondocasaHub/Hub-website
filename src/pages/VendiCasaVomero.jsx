@@ -3,6 +3,7 @@ import TelefonoInternazionale from "../components/TelefonoInternazionale";
 import RegaloVendo from '../components/RegaloVendo';
 import { Trappola, sembraBot } from '../utils/antispam';
 import { PREZZI, TITOLO_PREZZI, NOTA_PREZZI } from '../utils/prezziVomero';
+import { conCampagna } from "../lib/campagna.js";
 
 const STILE_TH = (colore, bordo) => ({ textAlign: 'left', padding: '12px 14px', borderBottom: `2px solid ${bordo}`, color: colore, fontSize: 12, letterSpacing: 1, textTransform: 'uppercase' });
 const STILE_TD = { padding: '12px 14px', borderBottom: '1px solid #e2e2e2' };
@@ -29,7 +30,7 @@ export default function VendiCasaVomeroPage({ navigate, colors }) {
       email: formData.get('email'),
       phone: formData.get('telefono'),
       zona: formData.get('indirizzo'),
-      note: formData.get('messaggio') || '—',
+      note: conCampagna(formData.get('messaggio') || '—'),
       categoria: 'Vendi Casa Vomero',
       marketing_consent: formData.get('marketing') ? 'Sì' : 'No',
     };

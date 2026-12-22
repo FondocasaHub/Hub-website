@@ -4,6 +4,7 @@ import { Helmet } from "react-helmet-async";
 import RegaloVendo from "./RegaloVendo";
 import { Trappola, sembraBot } from "../utils/antispam";
 import { ORG_REF, WEBSITE_ID } from '../config/azienda';
+import { conCampagna } from "../lib/campagna.js";
 
 /*
  * Componente di pagina riutilizzabile per le landing "agenzia immobiliare
@@ -254,7 +255,7 @@ export default function QuartiereLandingPage({
           email: form.email,
           phone: form.telefono,
           zona: form.indirizzo || quartiere,
-          note: form.messaggio || "—",
+          note: conCampagna(form.messaggio || "—"),
           quartiere,
           pagina: `landing-agenzia-immobiliare-${slug}`,
           marketing_consent: form.marketing ? "Sì" : "No",

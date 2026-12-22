@@ -1,6 +1,7 @@
 import { useState } from "react";
 import TelefonoInternazionale from "./TelefonoInternazionale";
 import { Trappola, sembraBot } from "../utils/antispam";
+import { conCampagna } from "../lib/campagna.js";
 
 const NAVY = "#0A1F3D";
 const NAVY_DEEP = "#061229";
@@ -63,7 +64,9 @@ export default function ContactForms() {
           email:     form.email,
           telefono:  form.telefono,
           marketing_consent: active !== "lavora" && form.marketing ? "Sì" : "No",
-          note:      form.note || "—",
+          note:      active === "lavora" ? (form.note || "—") : conCampagna(form.note || "—"),
+          // il modulo Mutuo in Make legge «messaggio», non «note»
+          ...(active === "mutuo" ? { messaggio: conCampagna(form.note || "") } : {}),
           budget:    active !== "lavora" ? (form.budget || "—") : "—",
           zona_operativa: active === "lavora" ? (form.budget || "—") : "—",
           zona_target: active === "lavora" ? (form.indirizzo || "—") : "—",

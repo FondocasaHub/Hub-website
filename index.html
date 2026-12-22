@@ -78,7 +78,13 @@
     <!-- Schema.org: entità aziendale unica. Le altre pagine vi rimandano con
          "@id": "https://www.fondocasahub.com/#organizzazione" (src/config/azienda.js).
          foundingDate = costituzione di FC Punto Hub Srl; il 1999 è l'inizio
-         dell'attività del titolare (founder), non della società. -->
+         dell'attività del titolare (founder), non della società.
+         aggregateRating: istantanea reale da /api/recensioni (Google Places,
+         scheda "Fc Punto Hub Napoli Vomero") presa il 20/12/2026 — 4,9 su 56
+         recensioni. Non è aggiornata in automatico: va rinfrescata a mano ogni
+         tanto leggendo di nuovo quell'endpoint, altrimenti il conteggio
+         invecchia (il widget recensioni della home invece è già live). -->
+
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -148,6 +154,13 @@
         "description": "Nel settore immobiliare e creditizio dal 1999."
       },
       "priceRange": "€€",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "56",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
       "areaServed": [
         {
           "@type": "City",

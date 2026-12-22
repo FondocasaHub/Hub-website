@@ -303,7 +303,10 @@ export default function AgenziaImmobiliareNapoli() {
               Partiamo da quello che ti serve davvero: zona, spazi, piano, collegamenti e budget. Ti proponiamo gli immobili in linea con la ricerca, organizziamo le visite e ti aiutiamo a leggere le informazioni disponibili prima di fare una proposta.
             </p>
             <p className="v-testo">
-              Se ti serve un finanziamento, è utile verificare il budget prima di iniziare le visite: puoi farlo con un <a href="/consulente-mutuo-napoli">consulente per il mutuo a Napoli</a>. Seguiamo anche chi vuole acquistare tramite <a href="/aste-immobiliari-napoli">aste immobiliari a Napoli</a> e chi cerca <a href="/costruttori">nuove costruzioni</a>.
+              Se ti serve un finanziamento, è utile verificare il budget prima di iniziare le visite. Nella stessa sede trovi la prequalifica creditizia con WeUnit Spa, broker del credito che confronta oltre 20 banche: puoi farla direttamente in agenzia o approfondire con il nostro <a href="/consulente-mutuo-napoli">consulente per il mutuo a Napoli</a>.
+            </p>
+            <p className="v-testo">
+              Seguiamo anche chi vuole acquistare tramite <a href="/aste-immobiliari-napoli">aste immobiliari a Napoli</a> e chi cerca <a href="/costruttori">nuove costruzioni</a>.
             </p>
             <p className="v-testo">
               Cerchi un affitto al Vomero? C'è una <a href="/affitti-vomero-napoli">pagina dedicata agli affitti</a>. Seguiamo locazioni residenziali e commerciali anche nelle altre zone della città.
@@ -337,7 +340,7 @@ export default function AgenziaImmobiliareNapoli() {
             <p className="v-testo">Tre attività distinte, ciascuna con il proprio ruolo. Scegli tu se e quali utilizzare.</p>
             <div className="v-griglia">
               <div><h3>FondoCasa Hub</h3><p>Intermediazione immobiliare: vendita, acquisto e locazioni residenziali e commerciali.</p></div>
-              <div><h3>WeUnit</h3><p>Mediazione creditizia per chi deve finanziare l'acquisto. L'approvazione del mutuo spetta alla banca.</p></div>
+              <div><h3>WeUnit</h3><p>Broker del credito, con oltre 20 banche confrontate: prequalifica creditizia in sede per chi deve finanziare l'acquisto. L'approvazione del mutuo spetta alla banca.</p></div>
               <div><h3>Henia</h3><p>Consulenza assicurativa per la casa, il mutuo e la protezione della famiglia.</p></div>
             </div>
           </div>

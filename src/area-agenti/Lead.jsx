@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { supabase } from "./supabase";
 import { RiepilogoPersonale } from "./LeadAssegnati.jsx";
+import { FONTI_LEAD, fonteLead } from "./fonteLead.js";
 
 // I miei lead — richiesta di Nicola del 9/12/2026.
 // I lead del sito assegnati in automatico (assegna_lead) diventano schede di lavoro:
@@ -31,11 +32,26 @@ const oreDa = (iso) => (iso ? (Date.now() - new Date(iso).getTime()) / 3600000 :
 // Cosa richiede attenzione: nuovo non ancora lavorato, oppure follow up arrivato a scadenza.
 export const daFare = (l) => l.stato === "nuovo" || (l.stato === "follow_up" && l.follow_up_il && l.follow_up_il <= oggi());
 
-export async function quantiLeadDaFare() {
-  const { data, error } = await supabase.rpc("lead_da_lavorare");
-  if (error || !data) return 0;
-  return data.filter(daFare).length;
+// Le risposte arrivano a pagine di 1000 righe: con gli incarichi in scadenza lo store ne supera il numero,
+// e fermandosi alla prima pagina i lead meno recenti (privati compresi) resterebbero fuori.
+async function leggiLead() {
+  const righe = [];
+  for (let pag = 0; ; pag++) {
+    const { data, error } = await supabase.rpc("lead_da_lavorare")
+      .order("creato_il", { ascending: false }).order("id", { ascending: false })
+      .range(pag * 1000, pag * 1000 + 999);
+    if (error) throw error;
+    righe.push(...(data || []));
+    if (!data || data.length < 1000) return righe;
+  }
 }
+
+export async function quantiLeadDaFare() {
+  try { return (await leggiLead()).filter(daFare).length; } catch { return 0; }
+}
+
+// Fonte scelta: resta quando si apre una scheda e si torna all'elenco.
+let ultimaFonte = "";
 
 function Stato({ l }) {
   let cls = "aa-ir-tag";
@@ -56,18 +72,17 @@ export function ElencoLead({ profilo, vai }) {
   const [filtro, setFiltro] = useState("aperti");
   const [agente, setAgente] = useState("");
   const [cerca, setCerca] = useState("");
+  const [fonte, setFonte] = useState(ultimaFonte);
+  const scegliFonte = (f) => { ultimaFonte = f; setFonte(f); };
   const vedeAltri = ["admin", "manager"].includes(profilo.ruolo);
 
   useEffect(() => {
-    supabase.rpc("lead_da_lavorare").then(({ data, error }) => {
-      if (error) setErrore(error.message);
-      setLista(data || []);
-    });
+    leggiLead().then(setLista).catch((e) => { setErrore(e.message || String(e)); setLista([]); });
   }, []);
 
   const agenti = [...new Map((lista || []).map((l) => [l.user_id, l.agente_nome])).entries()].sort((a, b) => String(a[1]).localeCompare(String(b[1])));
   const q = cerca.toLowerCase();
-  const visibili = (lista || []).filter((l) => {
+  const senzaFonte = (lista || []).filter((l) => {
     if (filtro === "dafare" && !daFare(l)) return false;
     if (filtro === "aperti" && ["incarico", "ko"].includes(l.stato)) return false;
     if (STATI_LEAD.some(([k]) => k === filtro) && l.stato !== filtro) return false;
@@ -75,7 +90,8 @@ export function ElencoLead({ profilo, vai }) {
     if (q && !`${l.cliente_nome || ""} ${l.cliente_zona || ""} ${l.agente_nome || ""} ${l.cliente_telefono || ""}`.toLowerCase().includes(q)) return false;
     return true;
   });
-  const conta = (f) => (lista || []).filter(f).length;
+  const visibili = fonte ? senzaFonte.filter((l) => fonteLead(l) === fonte) : senzaFonte;
+  const conta = (f) => (lista || []).filter((l) => (!fonte || fonteLead(l) === fonte) && f(l)).length;
 
   return (
     <>
@@ -108,6 +124,13 @@ export function ElencoLead({ profilo, vai }) {
       </div>
 
       <section className="aa-card">
+        <div role="group" aria-label="Fonte del lead" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>
+          {[["", "Tutte le fonti"], ...FONTI_LEAD].map(([k, n]) => (
+            <button key={k} type="button" className={`aa-btn${fonte === k ? " aa-btn-pieno" : ""}`} aria-pressed={fonte === k} onClick={() => scegliFonte(k)}>
+              {n} ({lista === null ? "…" : k ? senzaFonte.filter((l) => fonteLead(l) === k).length : senzaFonte.length})
+            </button>
+          ))}
+        </div>
         <div className="aa-form aa-form-riga" style={{ marginBottom: 12 }}>
           <label>Mostra
             <select value={filtro} onChange={(e) => setFiltro(e.target.value)}>
@@ -229,7 +252,7 @@ export function SchedaLead({ id, profilo, vai }) {
 
   const carica = async () => {
     const [{ data }, { data: ev }] = await Promise.all([
-      supabase.rpc("lead_da_lavorare"),
+      supabase.rpc("lead_da_lavorare").eq("id", Number(id)),
       supabase.rpc("lead_storico", { p_id: Number(id) }),
     ]);
     setL((data || []).find((x) => String(x.id) === String(id)) || null);

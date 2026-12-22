@@ -278,7 +278,9 @@ Deno.serve(async (req) => {
           postaMake(MAKE_ACQUIRENTI, {
             categoria: "Cerca casa", origine: "sito-immobile", marketing_consent: "No", nome, email: email ?? "—", telefono,
             note: [risposte.titolo_pagina ?? immobile, risposte.temperatura, risposte.quando && `quando: ${risposte.quando}`,
-              risposte.mutuo && `mutuo: ${risposte.mutuo}`, risposte.vendere && `deve vendere: ${risposte.vendere}`, body.pagina].filter(Boolean).join(" · "),
+              risposte.mutuo && `mutuo: ${risposte.mutuo}`, risposte.vendere && `deve vendere: ${risposte.vendere}`, body.pagina,
+              // «Fonte: …» fa finire il lead tra quelli «Da campagna» nell'Area Agenti (src/area-agenti/fonteLead.js)
+              body.utm_source && `Fonte: ${testo(body.utm_source, 80)}`, body.utm_campaign && `Campagna: ${testo(body.utm_campaign, 80)}`].filter(Boolean).join(" · "),
             budget: "—", mq: "—", indirizzo_immobile: immobile, _subject: `Cerca casa (${immobile}) – HUB Napoli`,
           }),
         ]);

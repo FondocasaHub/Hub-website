@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import { trackFormSubmit } from './utils/trackingEvents';
 import { Trappola, sembraBot } from './utils/antispam';
 import { ORG_REF, WEBSITE_ID } from './config/azienda';
+import { conCampagna } from "./lib/campagna.js";
 
 const FAQ_ZV60 = [
   { q: "Chi può aderire a Zero Vincoli 60?", a: "La promozione è riservata ai primi 100 clienti che aderiscono a partire dal 3 dicembre 2026, se l'immobile è idoneo. L'idoneità la valuta il nostro team vendita, prima della firma, in base a quattro elementi: prezzo, condizioni manutentive, esposizione e zona. Le condizioni restano le stesse: 60 giorni per giudicare il nostro lavoro e recesso senza penali se non sei soddisfatto o se non abbiamo svolto le attività previste dal contratto." },
@@ -126,6 +127,7 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
         telefono: formData.telefono.trim(),
         indirizzo: formData.indirizzo.trim(),
         categoria: 'Zero-Vincoli-60',
+        fonte: conCampagna(''),
         marketing_consent: formData.marketing ? 'Sì' : 'No',
       };
       const res = await fetch('https://hook.eu1.make.com/b6m4govnf6kvwdigs3kqdffpjm3asoxv', {

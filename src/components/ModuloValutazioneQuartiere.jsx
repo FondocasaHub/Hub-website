@@ -1,6 +1,7 @@
 import { useState } from "react";
 import TelefonoInternazionale from "./TelefonoInternazionale";
 import { Trappola, sembraBot } from "../utils/antispam";
+import { conCampagna } from "../lib/campagna.js";
 
 /*
  * Modulo di valutazione delle landing di quartiere.
@@ -61,7 +62,7 @@ export default function ModuloValutazioneQuartiere({ quartiere, slug }) {
           email: form.email,
           phone: form.telefono,
           zona: form.indirizzo || quartiere,
-          note: form.messaggio || "—",
+          note: conCampagna(form.messaggio || "—"),
           quartiere,
           pagina: `landing-agenzia-immobiliare-${slug}`,
           marketing_consent: form.marketing ? "Sì" : "No",

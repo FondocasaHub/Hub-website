@@ -219,8 +219,8 @@ export const ARTICLES = [
   },
   {
     slug: "condono-edilizio-2027-manovra-napoli",
-    metaTitle: "Condono edilizio 2027: cosa cambia a Napoli",
-    metaDescription: "Condono edilizio nella Manovra 2027: pratiche pendenti, riapertura del 2003 e piccole difformità. Cosa è solo proposta e cosa vale oggi per chi vende a Napoli.",
+    metaTitle: "Condono edilizio 2027 in Campania: cosa cambia a Napoli",
+    metaDescription: "Condono edilizio 2027 in Campania: pratiche pendenti, riapertura del 2003, piccole difformità. Cosa è proposta e cosa vale oggi per chi vende casa a Napoli.",
     title: "Condono edilizio 2027 nella Manovra: cosa cambia per chi vende casa a Napoli",
     excerpt: "Condono edilizio nella Manovra 2027: pratiche pendenti, riapertura del 2003 e piccole difformità. Cosa è solo proposta e cosa vale oggi per chi vende a Napoli.",
     date: "2026-11-24",

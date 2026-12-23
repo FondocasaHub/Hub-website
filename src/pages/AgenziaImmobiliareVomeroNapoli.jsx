@@ -1,6 +1,9 @@
 import { Helmet } from "react-helmet-async";
 import ModuloValutazioneQuartiere, { stiliModulo } from "../components/ModuloValutazioneQuartiere";
 import RegaloVendo from "../components/RegaloVendo";
+import GoogleReviews from "../components/GoogleReviews";
+import { TESTIMONIALS } from "../config/testimonials";
+import COLORS from "../config/colors";
 import { ORG_REF, WEBSITE_ID, SITE, TEAM, FAMIGLIE_ASSISTITE, ANNO_INIZIO_TITOLARE, TITOLARE, RAGIONE_SOCIALE, DATA_COSTITUZIONE_TESTO } from "../config/azienda";
 import { PREZZI, TITOLO_PREZZI, NOTA_PREZZI } from "../utils/prezziVomero";
 
@@ -73,6 +76,14 @@ const FAQ = [
   {
     q: "Come viene valutata una casa al Vomero?",
     a: "Guardiamo i prezzi reali di vendita della zona e li confrontiamo con le caratteristiche della tua casa: strada, piano, ascensore, affaccio, stato, pertinenze e situazione dei documenti. I prezzi reali di vendita sono diversi sia dalle quotazioni OMI, che sono intervalli per zona, sia dai prezzi richiesti negli annunci.",
+  },
+  {
+    q: "Quanto vale una casa al Vomero?",
+    a: `Dipende dalla strada e dalle condizioni dell'immobile. Nelle vendite reali rilevate con euromq il 3 dicembre 2026 il valore centrale va dai ${PREZZI[2][3]} di via Cilea ai ${PREZZI[1][3]} di via Luca Giordano (dati completi nella tabella più in alto in questa pagina). Per una stima sul tuo immobile serve un sopralluogo: la valutazione è gratuita.`,
+  },
+  {
+    q: "Quanto tempo serve per vendere casa al Vomero?",
+    a: "Dipende da zona, prezzo di partenza, documentazione e stato dell'immobile: non diamo una data garantita. Con Zero Vincoli 60, riservata ai primi 100 clienti a partire dal 3 dicembre 2026 e agli immobili idonei, i primi 60 giorni dalla pubblicazione dell'annuncio seguono un piano di attività definito da contratto: se al termine non sei soddisfatto del servizio, o se non abbiamo svolto tutte le attività previste, puoi recedere dall'incarico senza penali.",
   },
   {
     q: "Quali documenti servono per vendere casa?",
@@ -418,6 +429,8 @@ export default function AgenziaImmobiliareVomeroNapoli() {
             </ul>
           </div>
         </section>
+
+        <GoogleReviews colors={COLORS} dark fallback={TESTIMONIALS} titolo={<>Le parole dei <span style={{ color: COLORS.GOLD }}>nostri clienti</span></>} />
 
         <section className="v-sez" id="domande">
           <div className="v-in">

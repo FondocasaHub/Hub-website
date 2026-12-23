@@ -18,12 +18,13 @@ export default function AgenziaImmobiliareCentroStoricoNapoli() {
       heroTitle={<>Agenzia immobiliare a Napoli,<br/>zona <span className="accent">Centro Storico</span>.</>}
       heroSubtitle="Compra o vendi casa nel Centro Storico di Napoli con un'agenzia guidata dal CEO e fondatore attivo dal 1999 sul mercato cittadino. Valutazione gratuita su dati reali del venduto e servizio integrato immobiliare, mutuo e assicurazione."
       heroPills={["Esperienza dal 1999", "Valutazione gratuita", "Via Pietro Mascagni 35"]}
-      alsoServesAreas={["Vomero", "Chiaia", "Posillipo", "Arenella", "Fuorigrotta", "Colli Aminei"]}
+      alsoServesAreas={["Vomero", "Chiaia", "Posillipo", "Arenella", "Fuorigrotta", "Colli Aminei", "San Carlo all'Arena"]}
       nearbyAreas={[
         { name: "Chiaia", slug: "chiaia" },
         { name: "Vomero", slug: "vomero" },
         { name: "Arenella", slug: "arenella" },
         { name: "Posillipo", slug: "posillipo" },
+        { name: "San Carlo all'Arena", slug: "san-carlo-all-arena" },
       ]}
       whyUsPoints={[
         {

@@ -8,6 +8,7 @@
 // Sotto i 5 atti il dato va presentato come indicativo: oggi nessuna area è sotto quella soglia.
 import { PREZZI as PREZZI_CHIAIA, RILEVATO_IL as RILEVATO_CHIAIA } from "./prezziChiaia";
 import { PREZZI as PREZZI_BAGNOLI, RILEVATO_IL as RILEVATO_BAGNOLI } from "./prezziBagnoli";
+import { PREZZI as PREZZI_SAN_CARLO_ALL_ARENA, RILEVATO_IL as RILEVATO_SAN_CARLO_ALL_ARENA } from "./prezziSanCarloAllArena";
 
 export const RILEVATO_IL = "2026-12-20";
 
@@ -19,6 +20,11 @@ const chiaia = (strada) => {
 const bagnoli = (strada) => {
   const riga = PREZZI_BAGNOLI.find((r) => r[0] === strada);
   return { strada, atti: riga[1], fascia: riga[2], rilevato: RILEVATO_BAGNOLI };
+};
+
+const sanCarloAllArena = (strada) => {
+  const riga = PREZZI_SAN_CARLO_ALL_ARENA.find((r) => r[0] === strada);
+  return { strada, atti: riga[1], fascia: riga[2], rilevato: RILEVATO_SAN_CARLO_ALL_ARENA };
 };
 
 // indirizzo = punto di partenza della ricerca euromq (raggio 250 m)
@@ -51,6 +57,7 @@ export const ZONE = {
     { strada: "Via Epomeo", indirizzo: "Via Epomeo 100", atti: 30, fascia: "1.958 – 2.625 €/mq", rilevato: RILEVATO_IL },
   ],
   bagnoli: [bagnoli("Via Diocleziano"), bagnoli("Viale Campi Flegrei")],
+  "san-carlo-all-arena": [sanCarloAllArena("Piazza Carlo III"), sanCarloAllArena("Via Santa Maria ai Monti")],
 };
 
 const MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];

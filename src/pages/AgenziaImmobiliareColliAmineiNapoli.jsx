@@ -15,12 +15,13 @@ export default function AgenziaImmobiliareColliAmineiNapoli() {
       heroTitle={<>Agenzia immobiliare a Napoli,<br/>zona <span className="accent">Colli Aminei</span>.</>}
       heroSubtitle="Compra o vendi casa ai Colli Aminei con un'agenzia guidata dal CEO e fondatore attivo dal 1999 sul mercato immobiliare di Napoli. Valutazione gratuita e servizio integrato immobiliare, mutuo e assicurazione."
       heroPills={["Esperienza dal 1999", "Valutazione gratuita", "Via Pietro Mascagni 35"]}
-      alsoServesAreas={["Vomero", "Chiaia", "Posillipo", "Fuorigrotta", "Arenella"]}
+      alsoServesAreas={["Vomero", "Chiaia", "Posillipo", "Fuorigrotta", "Arenella", "San Carlo all'Arena"]}
       nearbyAreas={[
         { name: "Arenella", slug: "arenella" },
         { name: "Vomero", slug: "vomero" },
         { name: "Chiaia", slug: "chiaia" },
         { name: "Fuorigrotta", slug: "fuorigrotta" },
+        { name: "San Carlo all'Arena", slug: "san-carlo-all-arena" },
       ]}
       whyUsPoints={[
         {

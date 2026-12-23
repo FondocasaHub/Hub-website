@@ -23,7 +23,8 @@ import AgenziaImmobiliareSanCarloAllArenaNapoli from "../src/pages/AgenziaImmobi
 // Pagine di quartiere "storiche": a differenza delle landing
 // agenzia-immobiliare-*, non usano Helmet e ricevono props da App.jsx
 // (navigate + palette). In prerender le props le passa PAGE_PROPS qui sotto.
-import VomeroPage from "../src/pages/VomeroPage.jsx";
+// /vomero reindirizza (vercel.json) alla landing moderna da tempo: il suo
+// componente e' stato rimosso, non e' piu' nella mappa qui sotto.
 import ChiaiaPage from "../src/pages/ChiaiaPage.jsx";
 import PosillpoPage from "../src/pages/PosillpoPage.jsx";
 import CentroStoricoPage from "../src/pages/CentroStoricoPage.jsx";
@@ -56,7 +57,6 @@ const PAGES = {
   "agenzia-immobiliare-bagnoli-napoli": AgenziaImmobiliareBagnoliNapoli,
   "agenzia-immobiliare-san-carlo-all-arena-napoli": AgenziaImmobiliareSanCarloAllArenaNapoli,
   "valuta-il-tuo-immobile": ValutaIlTuoImmobile,
-  "vomero": VomeroPage,
   "chiaia": ChiaiaPage,
   "posillipo": PosillpoPage,
   "centro-storico": CentroStoricoPage,
@@ -101,7 +101,7 @@ const noop = () => {};
 // Le landing di quartiere hanno gia' un footer proprio: qui solo le altre.
 const CON_FOOTER = new Set([
   'index', 'comincia', 'chi-siamo', 'contatti', 'lavora-con-noi',
-  'vomero', 'chiaia', 'posillipo', 'centro-storico',
+  'chiaia', 'posillipo', 'centro-storico',
   'zero-vincoli-60', 'consulente-mutuo-napoli', 'vendi-casa-vomero',
   'aste-immobiliari-napoli', 'ristruttura-e-rivendi', 'il-nostro-metodo', 'affitti-vomero-napoli',
   'costruttori', 'valuta-il-tuo-immobile', 'blog',
@@ -125,7 +125,6 @@ const CON_FOOTER = new Set([
   'blog-prezzo-reale-rogito-sanzioni-plusvalenza-napoli',
 ]);
 const PAGE_PROPS = {
-  "vomero": { navigate: noop, colors: COLORS },
   "chiaia": { navigate: noop, colors: COLORS },
   "posillipo": { navigate: noop, colors: COLORS },
   "centro-storico": { navigate: noop, colors: COLORS },

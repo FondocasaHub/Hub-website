@@ -4,6 +4,7 @@ import { Helmet } from "react-helmet-async";
 import { Trappola, sembraBot } from "../utils/antispam";
 import { ORG_REF } from '../config/azienda';
 import { conCampagna } from "../lib/campagna.js";
+import { inviaRichiestaQuartiere } from "../lib/leadQuartiere.js";
 
 /*
  * Landing "/valuta-il-tuo-immobile" — strumento di valutazione a step.
@@ -13,11 +14,6 @@ import { conCampagna } from "../lib/campagna.js";
  * del traffico è da smartphone): la base è la versione mobile, la media
  * query min-width allarga il layout su schermi più larghi.
  */
-
-// Stesso webhook Make.com della pagina Venditori (WEBHOOK_VENDITORI in
-// src/components/ContactForms.jsx), con origine="valutatore" per distinguere
-// i lead nel funnel.
-const MAKE_WEBHOOK_VENDITORI = "https://hook.eu1.make.com/7fqc30vc6gfaqi4vgsi9neyrwijpxg1d";
 
 const QUARTIERI_OPTIONS = [
   { value: "vomero", label: "Vomero" },
@@ -192,33 +188,22 @@ export default function ValutaIlTuoImmobile() {
   const handleSubmit = async () => {
     if (sembraBot()) { setStatus("success"); return; }
     setStatus("sending");
-    try {
-      await fetch(MAKE_WEBHOOK_VENDITORI, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          origine: "valutatore",
-          categoria: "Valutazione Immobile",
-          tipologia: form.tipologia,
-          indirizzo: form.indirizzo,
-          quartiere: form.quartiere === "altro" ? form.quartiereAltro : form.quartiere,
-          mq: form.mq,
-          piano: form.piano,
-          ascensore: form.ascensore ? "Sì" : "No",
-          stato: form.stato,
-          note: conCampagna(""),
-          nome: form.nome,
-          telefono: form.telefono,
-          email: form.email,
-          privacy: form.privacy,
-          marketing_consent: form.marketing ? "Sì" : "No",
-          timestamp: new Date().toISOString(),
-        }),
-      });
-      setStatus("success");
-    } catch {
-      setStatus("success"); // mostra successo anche in caso CORS — Make riceve comunque
-    }
+    const quartiere = form.quartiere === "altro" ? form.quartiereAltro : form.quartiere;
+    const dettagli = `Tipologia: ${form.tipologia}. ${form.mq} mq, ${form.piano}, ascensore: ${form.ascensore ? "Sì" : "No"}. Stato: ${form.stato}.`;
+    const { ok } = await inviaRichiestaQuartiere({
+      categoria: "Valutazione Immobile",
+      origine: "valutatore",
+      nome: form.nome,
+      email: form.email,
+      telefono: form.telefono,
+      indirizzo: form.indirizzo,
+      zona: quartiere,
+      quartiere,
+      pagina: "valuta-il-tuo-immobile",
+      note: conCampagna(dettagli),
+      marketing_consent: form.marketing ? "Sì" : "No",
+    });
+    setStatus(ok ? "success" : "errore");
   };
 
   const canonicalUrl = "https://www.fondocasahub.com/valuta-il-tuo-immobile";
@@ -289,6 +274,21 @@ export default function ValutaIlTuoImmobile() {
               <div className="v-success-icon">✓</div>
               <h2>Richiesta ricevuta!</h2>
               <p>Un nostro valutatore ti invia la stima completa entro 24 ore lavorative, basata sui prezzi reali di compravendita della tua zona.</p>
+            </div>
+          </div>
+        ) : status === "errore" ? (
+          <div className="v-card">
+            <h1 className="v-h1">Valuta il Tuo Immobile a Napoli</h1>
+            <div className="v-success">
+              <div className="v-success-icon" style={{ background: "#C94C4C" }}>!</div>
+              <h2>Invio non riuscito</h2>
+              <p>Qualcosa è andato storto. Chiamaci o scrivici su WhatsApp, ti rispondiamo subito:</p>
+              <p style={{ marginTop: 14 }}>
+                <a href="tel:+3908118653202" style={{ color: "#C9A84C", fontWeight: 600 }}>081 18653202</a>
+                {" · "}
+                <a href="https://wa.me/393924579047" target="_blank" rel="noopener noreferrer" style={{ color: "#C9A84C", fontWeight: 600 }}>WhatsApp</a>
+              </p>
+              <button type="button" className="v-btn-primary" style={{ marginTop: 18 }} onClick={() => setStatus("idle")}>← Riprova</button>
             </div>
           </div>
         ) : (

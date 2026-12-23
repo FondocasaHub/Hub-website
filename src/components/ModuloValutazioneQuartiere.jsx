@@ -57,8 +57,8 @@ export default function ModuloValutazioneQuartiere({ quartiere, slug }) {
   const set = (k) => (e) => setForm(f => ({ ...f, [k]: e.target.value }));
 
   const handleSubmit = async () => {
-    if (!form.nome || !form.telefono || !form.email) {
-      alert("Compila i campi obbligatori: Nome, Telefono ed Email.");
+    if (!form.nome || !form.telefono || !form.email || !form.indirizzo.trim()) {
+      alert("Compila i campi obbligatori: Nome, Telefono, Email e Indirizzo immobile.");
       return;
     }
     setStatus("sending");
@@ -67,6 +67,7 @@ export default function ModuloValutazioneQuartiere({ quartiere, slug }) {
       nome: form.nome,
       email: form.email,
       telefono: form.telefono,
+      indirizzo: form.indirizzo,
       zona: form.indirizzo || quartiere,
       note: conCampagna(form.messaggio || "—"),
       quartiere,
@@ -110,7 +111,7 @@ export default function ModuloValutazioneQuartiere({ quartiere, slug }) {
             <div className="q-field"><label>Nome e Cognome *</label><input value={form.nome} onChange={set("nome")} placeholder="Mario Rossi"/></div>
             <div className="q-field"><label>Telefono *</label><TelefonoInternazionale value={form.telefono} onChange={set("telefono")} placeholder="333 000 0000"/></div>
             <div className="q-field q-form-full"><label>Email *</label><input type="email" value={form.email} onChange={set("email")} placeholder="mario@email.it"/></div>
-            <div className="q-field q-form-full"><label>Indirizzo immobile</label><input value={form.indirizzo} onChange={set("indirizzo")} placeholder={`es. Via Esempio 12, ${quartiere}`}/></div>
+            <div className="q-field q-form-full"><label>Indirizzo immobile *</label><input value={form.indirizzo} onChange={set("indirizzo")} placeholder={`Via, numero civico (es. Via Esempio 12, ${quartiere})`}/></div>
             <div className="q-field q-form-full"><label>Messaggio (opzionale)</label><textarea value={form.messaggio} onChange={set("messaggio")} placeholder="Raccontaci brevemente la tua richiesta..."/></div>
           </div>
           <label className="q-privacy" style={{ display: "flex", gap: 10, alignItems: "flex-start", cursor: "pointer" }}>

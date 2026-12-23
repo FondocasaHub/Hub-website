@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { HelmetProvider, Helmet } from 'react-helmet-async';
 import TelefonoInternazionale from "../components/TelefonoInternazionale";
 import RegaloVendo from '../components/RegaloVendo';
 import { Trappola, sembraBot } from '../utils/antispam';
 import { PREZZI, TITOLO_PREZZI, NOTA_PREZZI } from '../utils/prezziVomero';
 import { conCampagna } from "../lib/campagna.js";
+import { inviaRichiestaQuartiere } from "../lib/leadQuartiere.js";
 
 const STILE_TH = (colore, bordo) => ({ textAlign: 'left', padding: '12px 14px', borderBottom: `2px solid ${bordo}`, color: colore, fontSize: 12, letterSpacing: 1, textTransform: 'uppercase' });
 const STILE_TD = { padding: '12px 14px', borderBottom: '1px solid #e2e2e2' };
@@ -19,32 +21,31 @@ const FAQ_VENDI = [
 
 export default function VendiCasaVomeroPage({ navigate, colors }) {
   const { NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM } = colors;
+  const [stato, setStato] = useState('idle'); // idle | inviando | errore
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     // Bot: nessun invio e nessuna pagina /grazie (che registrerebbe la conversione)
     if (sembraBot()) return;
     const formData = new FormData(e.target);
-    const data = {
+    const indirizzo = formData.get('indirizzo');
+    setStato('inviando');
+    const { ok } = await inviaRichiestaQuartiere({
+      categoria: 'Vendi Casa Vomero',
       nome: formData.get('nome'),
       email: formData.get('email'),
-      phone: formData.get('telefono'),
-      zona: formData.get('indirizzo'),
+      telefono: formData.get('telefono'),
+      indirizzo,
+      zona: indirizzo,
+      quartiere: 'vomero',
+      pagina: 'vendi-casa-vomero',
       note: conCampagna(formData.get('messaggio') || '—'),
-      categoria: 'Vendi Casa Vomero',
       marketing_consent: formData.get('marketing') ? 'Sì' : 'No',
-    };
-    try {
-      const res = await fetch('https://hook.eu1.make.com/7fqc30vc6gfaqi4vgsi9neyrwijpxg1d', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
-      if (res.ok) {
-        navigate('grazie');
-      }
-    } catch (err) {
-      console.error('Errore invio form:', err);
+    });
+    if (ok) {
+      navigate('grazie');
+    } else {
+      setStato('errore');
     }
   };
 
@@ -206,7 +207,14 @@ export default function VendiCasaVomeroPage({ navigate, colors }) {
             </label>
             <p style={{ fontSize: 13, lineHeight: 1.5, margin: 0, opacity: 0.8 }}>Inviando il modulo ci chiedi di ricontattarti: usiamo i tuoi dati solo per questa richiesta. <a href="/privacy">Privacy Policy</a></p>
             <Trappola />
-            <button type="submit" style={{ padding: '16px 32px', background: GOLD, color: NAVY, border: 'none', borderRadius: 4, fontSize: 16, fontWeight: 700, cursor: 'pointer', fontFamily: 'Jost' }}>Richiedi Valutazione Gratuita</button>
+            {stato === 'errore' && (
+              <p style={{ fontSize: 14, color: '#C94C4C', margin: 0 }}>
+                Invio non riuscito. Chiamaci allo <a href="tel:+3908118653202" style={{ color: '#C94C4C', fontWeight: 700 }}>081 18653202</a> o scrivici su <a href="https://wa.me/393924579047" target="_blank" rel="noopener noreferrer" style={{ color: '#C94C4C', fontWeight: 700 }}>WhatsApp</a>, ti rispondiamo subito.
+              </p>
+            )}
+            <button type="submit" disabled={stato === 'inviando'} style={{ padding: '16px 32px', background: GOLD, color: NAVY, border: 'none', borderRadius: 4, fontSize: 16, fontWeight: 700, cursor: stato === 'inviando' ? 'not-allowed' : 'pointer', opacity: stato === 'inviando' ? 0.6 : 1, fontFamily: 'Jost' }}>
+              {stato === 'inviando' ? 'Invio in corso...' : 'Richiedi Valutazione Gratuita'}
+            </button>
           </form>
         </section>
       </div>

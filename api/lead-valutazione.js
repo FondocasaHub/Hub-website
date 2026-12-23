@@ -31,6 +31,7 @@ export default async function handler(req, res) {
   const quartiere = body.quartiere || null;
   const pagina = body.pagina || 'sconosciuta';
   const zona = body.zona || quartiere || '';
+  const indirizzo = (body.indirizzo || '').trim() || null;
   const marketingConsent = body.marketing_consent === 'Sì' ? 'Sì' : 'No';
   const botConfermato = body.bot_confermato === true;
 
@@ -49,6 +50,7 @@ export default async function handler(req, res) {
           email,
           phone: telefono,
           zona,
+          indirizzo,
           note: body.note || '—',
           quartiere,
           pagina,
@@ -76,6 +78,7 @@ export default async function handler(req, res) {
       cliente_telefono: telefono,
       cliente_email: email,
       zona,
+      indirizzo,
       messaggio: body.note || null,
       marketing_consent: marketingConsent,
       sospetto_bot: !!body.sospetto_bot,

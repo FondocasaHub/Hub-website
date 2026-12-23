@@ -9,7 +9,6 @@ import AuguriNatale from "./components/AuguriNatale";
 import { GA4_ID } from "./config/tracking";
 import { trackPageView } from "./utils/trackingEvents";
 import { TESTIMONIALS } from "./config/testimonials";
-import VomeroPage from "./pages/VomeroPage";
 import PosillpoPage from "./pages/PosillpoPage";
 import ChiaiaPage from "./pages/ChiaiaPage";
 import CentroStoricoPage from "./pages/CentroStoricoPage";
@@ -107,7 +106,6 @@ const URL_TO_PAGE = {
   '/agenzia-immobiliare-san-carlo-all-arena-napoli': 'agenzia-immobiliare-san-carlo-all-arena-napoli',
   '/valuta-il-tuo-immobile': 'valuta-il-tuo-immobile',
   '/grazie': 'grazie',
-  '/vomero': 'vomero',
   '/posillipo': 'posillipo',
   '/chiaia': 'chiaia',
   '/centro-storico': 'centro-storico',
@@ -185,7 +183,6 @@ export default function App() {
     'note-legali': { title: 'Note Legali e Dati Societari | FondoCasa Hub', desc: 'Informazioni societarie, condizioni d\'uso e avvertenze legali di FC Punto Hub Srl, titolare del sito FondoCasa Hub. Consulta tutti i dettagli societari.' },
     'zero-vincoli-60': { title: 'Zero Vincoli 60: Vendi Casa Senza Vincoli | FondoCasa Hub', desc: 'Vendi casa a Napoli con Zero Vincoli 60: metodo e processo garantiti da capitolato e recesso senza penali dopo 60 giorni. Promo per i primi 100 clienti.' },
     'grazie': { title: 'Richiesta Ricevuta | FondoCasa Hub', desc: 'Grazie per averci contattato: un consulente FondoCasa Hub ti richiamerà entro 24 ore lavorative per la tua richiesta su casa, mutuo o assicurazione a Napoli.' },
-    'vomero': { title: 'Agenzia Immobiliare Vomero Napoli | FondoCasa Hub', desc: 'Compra o vendi casa al Vomero con FondoCasa Hub: sede nel quartiere, valutazioni gratuite e consulenza su mutuo e assicurazione. Contattaci.' },
     'posillipo': { title: 'Agenzia Immobiliare Posillipo Napoli | FondoCasa Hub', desc: 'Vuoi comprare o vendere casa a Posillipo? FondoCasa Hub conosce il mercato locale e offre valutazioni gratuite con consulenza su mutuo e assicurazione.' },
     'chiaia': { title: 'Agenzia Immobiliare Chiaia Napoli | FondoCasa Hub', desc: 'FondoCasa Hub segue compravendite immobiliari a Chiaia, Napoli: valutazione gratuita del tuo immobile e assistenza fino al rogito. Richiedi una consulenza.' },
     'centro-storico': { title: 'Agenzia Immobiliare Centro Storico Napoli | FondoCasa Hub', desc: 'Acquista o vendi casa nel Centro Storico di Napoli con FondoCasa Hub: consulenza immobiliare, mutuo e assicurazione integrati. Richiedi info gratuite.' },
@@ -411,7 +408,6 @@ export default function App() {
       {page === "aste-immobiliari-napoli" && <ServizioLanding navigate={navigate} dati={ASTE} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
       {page === "ristruttura-e-rivendi" && <ServizioLanding navigate={navigate} dati={RISTRUTTURA} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
       {page === "grazie" && <GraziePage navigate={navigate} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
-      {page === "vomero" && <VomeroPage navigate={navigate} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
       {page === "posillipo" && <PosillpoPage navigate={navigate} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
       {page === "chiaia" && <ChiaiaPage navigate={navigate} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
       {page === "centro-storico" && <CentroStoricoPage navigate={navigate} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}

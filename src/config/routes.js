@@ -30,7 +30,6 @@ export const PAGE_URLS = {
   'agenzia-immobiliare-bagnoli-napoli': '/agenzia-immobiliare-bagnoli-napoli',
   'valuta-il-tuo-immobile': '/valuta-il-tuo-immobile',
   'grazie': '/grazie',
-  'vomero': '/vomero',
   'posillipo': '/posillipo',
   'chiaia': '/chiaia',
   'centro-storico': '/centro-storico',

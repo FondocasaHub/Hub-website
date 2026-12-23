@@ -1,0 +1,23 @@
+{
+  "numero": 9,
+  "slide": [
+    {"tipo": "gancio", "kicker": "HUB 24 · Numero 9",
+     "titolo": "Tassi su, affitti, <b>Chiaia</b>: <b>3&nbsp;numeri</b> per chi ha casa a Napoli",
+     "sub": "Dall'ultimo numero, per chi vende, compra, affitta o&nbsp;cerca un mutuo."},
+    {"tipo": "dato", "etichetta": "Mutui · BCE da oggi 23/12", "numero": "+20 €",
+     "titolo": "Al mese sulla rata del variabile, da oggi",
+     "testo": "Tasso sui depositi BCE al <b>2,75%</b>. Su 150.000 € in 25 anni la rata passa da circa <b>784 a 804 €</b>. Il fisso segue l'Eurirs: il 20 anni è salito al <b>3,37%</b>.",
+     "nota": "BCE, decisione del 17/12/2026 in vigore dal 23/12 (Teleborsa). Eurirs al 17/12/2026 (Facile.it). Esempio con spread 1%: elaborazione HUB 24, indicativo."},
+    {"tipo": "dato", "etichetta": "Affitti · manovra 2027", "numero": "10% → 5%",
+     "titolo": "La cedolare sul canone concordato si dimezza",
+     "testo": "Per i contratti firmati nel 2027; <b>1%</b> con inquilino under&nbsp;36. Su un canone di 800 € al mese l'imposta scende da 960 a <b>480 € l'anno</b>.",
+     "nota": "Approvata dalla Camera il 22/12/2026 (210 sì), manca il voto del Senato entro il 31/12: non è ancora legge, può cambiare. Fonti: Firenze Post, LiberoReporter (22-23/12/2026). Esempio: calcolo HUB 24."},
+    {"tipo": "dato", "etichetta": "Chiaia · prezzi di vendita reali", "numero": "5.510 €/mq",
+     "titolo": "Il tetto del venduto in via Mergellina. Gli annunci chiedono 6.590",
+     "testo": "Metà centrale delle vendite: <b>4.200–5.510 €/mq</b> in via Mergellina, <b>3.670–6.500</b> a piazza dei Martiri, <b style=\"white-space:nowrap\">3.440–7.470</b> in via dei Mille.",
+     "nota": "Elaborazione FC Punto Hub su compravendite di appartamenti degli ultimi 24 mesi, rilevate con euromq il 18/12/2026. Annunci: prezzi richiesti per case ristrutturate. Valori indicativi, non una promessa di prezzo."},
+    {"tipo": "chiusura", "kicker": "Gratis · ogni domenica alle 8",
+     "titolo": "Ogni domenica i numeri della tua casa",
+     "sub": "Tassi, fisco, affitti e i prezzi di un quartiere in 5 minuti. Iscriviti a HUB 24."}
+  ]
+}

@@ -33,9 +33,21 @@ export function Trappola() {
   );
 }
 
-export function sembraBot() {
+// Segnale forte: il campo esca è stato compilato. Praticamente mai un cliente vero
+// (serve solo a un gestore password o a un bot che riempie tutto), quindi qui è giusto
+// bloccare davvero l'invio verso Make/Brevo.
+export function trappolaCompilata() {
   if (typeof document === "undefined") return false;
-  const compilata = [...document.querySelectorAll("input[data-trappola]")].some((el) => el.value.trim() !== "");
-  const troppoVeloce = Date.now() - APERTURA < TEMPO_MINIMO_MS;
-  return compilata || troppoVeloce;
+  return [...document.querySelectorAll("input[data-trappola]")].some((el) => el.value.trim() !== "");
+}
+
+// Segnale debole: può scattare anche con un cliente vero che arriva da un link diretto
+// al modulo. Va solo registrato per controllo, mai usato per bloccare l'invio.
+export function invioTroppoVeloce() {
+  if (typeof window === "undefined") return false;
+  return Date.now() - APERTURA < TEMPO_MINIMO_MS;
+}
+
+export function sembraBot() {
+  return trappolaCompilata() || invioTroppoVeloce();
 }

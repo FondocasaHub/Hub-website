@@ -2,9 +2,12 @@ import { useEffect, useState } from "react";
 import TelefonoInternazionale from "./TelefonoInternazionale";
 import { Helmet } from "react-helmet-async";
 import RegaloVendo from "./RegaloVendo";
-import { Trappola, sembraBot } from "../utils/antispam";
+import { Trappola } from "../utils/antispam";
 import { ORG_REF, WEBSITE_ID } from '../config/azienda';
 import { conCampagna } from "../lib/campagna.js";
+import { inviaRichiestaQuartiere } from "../lib/leadQuartiere.js";
+import { trackGA4Event, trackFormSubmit } from "../utils/trackingEvents.js";
+import { GA4_EVENTS } from "../config/tracking.js";
 
 /*
  * Componente di pagina riutilizzabile per le landing "agenzia immobiliare
@@ -26,12 +29,9 @@ import { conCampagna } from "../lib/campagna.js";
  *   />
  */
 
-// Stesso webhook Make.com usato dalla pagina Venditori (WEBHOOK_VENDITORI in
-// src/components/ContactForms.jsx e src/pages/VendiCasaVomero.jsx).
-const MAKE_WEBHOOK_VENDITORI = "https://hook.eu1.make.com/7fqc30vc6gfaqi4vgsi9neyrwijpxg1d";
-
 const PHONE = "+3908118653202";
 const PHONE_DISPLAY = "081 18653202";
+const WHATSAPP = "https://wa.me/393924579047";
 const ADDRESS = "Via Pietro Mascagni, 35";
 const CITY = "Napoli";
 const POSTAL_CODE = "80128";
@@ -236,6 +236,12 @@ export default function QuartiereLandingPage({
     return () => { document.head.removeChild(style); obs.disconnect(); };
   }, []);
 
+  const pagina = `landing-agenzia-immobiliare-${slug}`;
+
+  useEffect(() => {
+    trackGA4Event(GA4_EVENTS.MODULO_QUARTIERE_APERTO, { quartiere, pagina });
+  }, [quartiere, pagina]);
+
   const set = (k) => (e) => setForm(f => ({ ...f, [k]: e.target.value }));
 
   const handleSubmit = async () => {
@@ -243,28 +249,24 @@ export default function QuartiereLandingPage({
       alert("Compila i campi obbligatori: Nome, Telefono ed Email.");
       return;
     }
-    if (sembraBot()) { setStatus("success"); return; }
     setStatus("sending");
-    try {
-      await fetch(MAKE_WEBHOOK_VENDITORI, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          categoria: `Vendi Casa ${quartiere}`,
-          nome: form.nome,
-          email: form.email,
-          phone: form.telefono,
-          zona: form.indirizzo || quartiere,
-          note: conCampagna(form.messaggio || "—"),
-          quartiere,
-          pagina: `landing-agenzia-immobiliare-${slug}`,
-          marketing_consent: form.marketing ? "Sì" : "No",
-          timestamp: new Date().toISOString(),
-        }),
-      });
+    const { ok } = await inviaRichiestaQuartiere({
+      categoria: `Vendi Casa ${quartiere}`,
+      nome: form.nome,
+      email: form.email,
+      telefono: form.telefono,
+      zona: form.indirizzo || quartiere,
+      note: conCampagna(form.messaggio || "—"),
+      quartiere,
+      pagina,
+      marketing_consent: form.marketing ? "Sì" : "No",
+    });
+    if (ok) {
+      trackFormSubmit("valutazione_immobiliare");
       setStatus("success");
-    } catch {
-      setStatus("success"); // mostra successo anche in caso CORS — Make riceve comunque
+    } else {
+      trackGA4Event(GA4_EVENTS.MODULO_QUARTIERE_FALLITO, { quartiere, pagina });
+      setStatus("error");
     }
   };
 
@@ -506,6 +508,18 @@ export default function QuartiereLandingPage({
                 <div className="q-success-icon">✓</div>
                 <h3>Richiesta inviata!</h3>
                 <p>Il nostro team ti contatterà entro 24 ore lavorative per organizzare la valutazione gratuita a {quartiere}.</p>
+              </div>
+            ) : status === "error" ? (
+              <div className="q-success">
+                <div className="q-success-icon" style={{ background: "#C94C4C" }}>!</div>
+                <h3>Invio non riuscito</h3>
+                <p>Qualcosa è andato storto. Chiamaci o scrivici su WhatsApp, ti rispondiamo subito:</p>
+                <p style={{ marginTop: 14 }}>
+                  <a href={`tel:${PHONE}`} style={{ color: "#C9A84C", fontWeight: 600 }}>{PHONE_DISPLAY}</a>
+                  {" · "}
+                  <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" style={{ color: "#C9A84C", fontWeight: 600 }}>WhatsApp</a>
+                </p>
+                <button className="q-btn-submit" style={{ marginTop: 18 }} onClick={() => setStatus("idle")}>← Riprova</button>
               </div>
             ) : (
               <>

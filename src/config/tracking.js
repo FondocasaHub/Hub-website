@@ -25,4 +25,6 @@ export const GA4_EVENTS = {
   PAGE_VIEW: 'page_view',
   VALUTAZIONE_REQUEST: 'valutazione_immobiliare_request',
   ZERO_VINCOLI_REQUEST: 'zero_vincoli_60_request',
+  MODULO_QUARTIERE_APERTO: 'modulo_quartiere_aperto',
+  MODULO_QUARTIERE_FALLITO: 'modulo_quartiere_fallito',
 };

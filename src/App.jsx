@@ -30,6 +30,7 @@ import AgenziaImmobiliareColliAmineiNapoli from "./pages/AgenziaImmobiliareColli
 import AgenziaImmobiliareCentroStoricoNapoli from "./pages/AgenziaImmobiliareCentroStoricoNapoli";
 import AgenziaImmobiliareSoccavoNapoli from "./pages/AgenziaImmobiliareSoccavoNapoli";
 import AgenziaImmobiliareBagnoliNapoli from "./pages/AgenziaImmobiliareBagnoliNapoli";
+import AgenziaImmobiliareSanCarloAllArenaNapoli from "./pages/AgenziaImmobiliareSanCarloAllArenaNapoli";
 import ValutaIlTuoImmobile from "./pages/ValutaIlTuoImmobile";
 import PartnerWeUnit from "./pages/PartnerWeUnit";
 import { Trappola, sembraBot } from "./utils/antispam";
@@ -267,6 +268,7 @@ const URL_TO_PAGE = {
   '/agenzia-immobiliare-centro-storico-napoli': 'agenzia-immobiliare-centro-storico-napoli',
   '/agenzia-immobiliare-soccavo-napoli': 'agenzia-immobiliare-soccavo-napoli',
   '/agenzia-immobiliare-bagnoli-napoli': 'agenzia-immobiliare-bagnoli-napoli',
+  '/agenzia-immobiliare-san-carlo-all-arena-napoli': 'agenzia-immobiliare-san-carlo-all-arena-napoli',
   '/valuta-il-tuo-immobile': 'valuta-il-tuo-immobile',
   '/grazie': 'grazie',
   '/vomero': 'vomero',
@@ -289,6 +291,7 @@ const STANDALONE_PAGES = [
   'agenzia-immobiliare-centro-storico-napoli',
   'agenzia-immobiliare-soccavo-napoli',
   'agenzia-immobiliare-bagnoli-napoli',
+  'agenzia-immobiliare-san-carlo-all-arena-napoli',
   'valuta-il-tuo-immobile',
 ];
 
@@ -368,6 +371,7 @@ export default function App() {
     'agenzia-immobiliare-centro-storico-napoli',
     'agenzia-immobiliare-soccavo-napoli',
     'agenzia-immobiliare-bagnoli-napoli',
+    'agenzia-immobiliare-san-carlo-all-arena-napoli',
     'valuta-il-tuo-immobile',
   ];
 
@@ -563,6 +567,7 @@ export default function App() {
       {page === "agenzia-immobiliare-centro-storico-napoli" && <AgenziaImmobiliareCentroStoricoNapoli />}
       {page === "agenzia-immobiliare-soccavo-napoli" && <AgenziaImmobiliareSoccavoNapoli />}
       {page === "agenzia-immobiliare-bagnoli-napoli" && <AgenziaImmobiliareBagnoliNapoli />}
+      {page === "agenzia-immobiliare-san-carlo-all-arena-napoli" && <AgenziaImmobiliareSanCarloAllArenaNapoli />}
       {page === "valuta-il-tuo-immobile" && <ValutaIlTuoImmobile />}
       {page === "vendi-casa-vomero" && <VendiCasaVomeroPage navigate={navigate} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
       {page === "consulente-mutuo-napoli" && <ConsulenteMutuoNapoliPage navigate={navigate} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
@@ -1126,6 +1131,7 @@ export function HomePage({ navigate, colors }) {
               { slug: "centro-storico", nome: "Centro Storico", desc: "Patrimonio UNESCO: Decumani, San Domenico Maggiore e via Duomo. Valori diversi da strada a strada.", prezzo: true },
               { slug: "soccavo", nome: "Soccavo", desc: "Napoli ovest, intorno a via Epomeo, ben collegata dalla Circumflegrea.", prezzo: true },
               { slug: "bagnoli", nome: "Bagnoli", desc: "Il quartiere costiero in trasformazione, tra ex area Italsider, Città della Scienza e lungomare.", prezzo: true },
+              { slug: "san-carlo-all-arena", nome: "San Carlo all'Arena", desc: "A nord del centro storico, tra piazza Carlo III, via Foria e Capodimonte: stazione Museo della Linea 1 a pochi passi.", prezzo: true },
             ].map(q => {
               const pageKey = `agenzia-immobiliare-${q.slug}-napoli`;
               const venduto = q.prezzo ? (PREZZI_ZONE[q.slug] || [])[0] : null;
@@ -2531,6 +2537,7 @@ const QUARTIERE_FOOTER_LINKS = [
   { slug: "centro-storico", nome: "Centro Storico" },
   { slug: "soccavo", nome: "Soccavo" },
   { slug: "bagnoli", nome: "Bagnoli" },
+  { slug: "san-carlo-all-arena", nome: "San Carlo all'Arena" },
 ];
 
 export function Footer({ navigate, colors }) {

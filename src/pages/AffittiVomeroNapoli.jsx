@@ -278,7 +278,7 @@ export default function AffittiVomeroNapoli({ navigate, colors }) {
             <a href="https://wa.me/393924579047" target="_blank" rel="noopener noreferrer" style={{ ...btn, background: 'transparent', color: CREAM, border: `1px solid ${GOLD}` }}>WhatsApp</a>
           </div>
           <p style={{ fontSize: 14, opacity: 0.75, marginTop: 28 }}>
-            Vuoi invece vendere? <NavLink to="valuta-il-tuo-immobile" navigate={navigate} style={{ color: GOLD, fontWeight: 600 }}>Richiedi una valutazione gratuita</NavLink>.
+            Vuoi invece vendere? <NavLink to="valuta-il-tuo-immobile" navigate={navigate} style={{ color: GOLD, fontWeight: 600 }}>Richiedi una valutazione gratuita</NavLink>. Vuoi conoscere tutti i servizi dell'agenzia al Vomero? Vai alla pagina <NavLink to="agenzia-immobiliare-vomero-napoli" navigate={navigate} style={{ color: GOLD, fontWeight: 600 }}>Agenzia immobiliare al Vomero</NavLink>.
           </p>
         </section>
       </div>

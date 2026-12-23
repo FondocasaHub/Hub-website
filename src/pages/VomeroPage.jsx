@@ -1,4 +1,5 @@
 import React from "react";
+import { PREZZI, TITOLO_PREZZI, NOTA_PREZZI } from "../utils/prezziVomero";
 
 const PHONE = "+3908118653202";
 const PHONE_DISPLAY = "081 18653202";
@@ -59,6 +60,9 @@ export default function VomeroPage({ navigate, colors }) {
             HUB ha sede al Vomero di Napoli in Via Pietro Mascagni 35.
             Compravendita immobiliare, mediazione creditizia e consulenza assicurativa sotto lo stesso tetto.
           </p>
+          <p style={{ fontSize: 15, lineHeight: 1.7, opacity: 0.7, marginBottom: 12 }}>
+            Cerchi l'agenzia e i servizi? Vai alla pagina <a href="/agenzia-immobiliare-vomero-napoli" style={{ color: GOLD }}>Agenzia immobiliare al Vomero</a>, a chi deve <a href="/vendi-casa-vomero" style={{ color: GOLD }}>vendere casa</a> o a chi cerca <a href="/affitti-vomero-napoli" style={{ color: GOLD }}>un affitto</a>.
+          </p>
           <button
             onClick={() => navigate("comincia")}
             style={{ background: GOLD, color: NAVY, border: "none", padding: "16px 40px", fontSize: 14, letterSpacing: 1.5, fontWeight: 700, cursor: "pointer", borderRadius: 3, textTransform: "uppercase" }}
@@ -81,7 +85,7 @@ export default function VomeroPage({ navigate, colors }) {
         </h2>
         <p style={{ fontSize: 16, lineHeight: 1.9, marginBottom: 20 }}>
           Il <strong>Vomero</strong> è uno dei quartieri residenziali più richiesti di Napoli.
-          Con valori immobiliari che oscillano tra <strong>3.500 e 5.500 €/mq</strong> per gli appartamenti ristrutturati,
+          I prezzi variano molto da una strada all'altra (li trovi qui sotto, con la fonte): per questo
           vendere o comprare casa al Vomero richiede una conoscenza profonda del mercato locale e un metodo professionale.
         </p>
         <p style={{ fontSize: 16, lineHeight: 1.9, marginBottom: 20 }}>
@@ -98,14 +102,34 @@ export default function VomeroPage({ navigate, colors }) {
           Prezzi delle case al Vomero di Napoli
         </h2>
         <p style={{ fontSize: 16, lineHeight: 1.9, marginBottom: 20 }}>
-          I prezzi al Vomero variano in base a posizione, piano, condizioni e vicinanza ai servizi:
+          I prezzi al Vomero variano in base a strada, piano, condizioni e vicinanza ai servizi. Partiamo dai prezzi
+          a cui le case sono state davvero vendute, non da quelli richiesti negli annunci:
         </p>
-        <ul style={{ fontSize: 16, lineHeight: 2, paddingLeft: 24, marginBottom: 40 }}>
-          <li><strong>Vomero Alto / Belvedere:</strong> 4.500 – 5.500 €/mq (ristrutturato)</li>
-          <li><strong>Piazza Vanvitelli / Via Scarlatti:</strong> 3.800 – 5.000 €/mq</li>
-          <li><strong>Antignano / Maronti:</strong> 3.000 – 4.200 €/mq</li>
-          <li><strong>Da ristruturare:</strong> sconto medio del 25-35% rispetto ai valori ristrutturati</li>
-        </ul>
+        <div style={{ overflowX: "auto", marginBottom: 12 }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 15 }}>
+            <caption style={{ textAlign: "left", fontWeight: 600, paddingBottom: 10 }}>{TITOLO_PREZZI}</caption>
+            <thead>
+              <tr>
+                {["Strada", "Vendite rilevate", "Valore centrale", "Dal più basso al più alto"].map((h) => (
+                  <th key={h} scope="col" style={{ textAlign: "left", padding: "12px 14px", borderBottom: `2px solid ${GOLD}` }}>{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {PREZZI.map(([via, v2025, v2026, centrale, intervallo]) => (
+                <tr key={via}>
+                  <th scope="row" style={{ textAlign: "left", padding: "12px 14px", borderBottom: "1px solid #e2e2e2", fontWeight: 600 }}>{via}</th>
+                  <td style={{ padding: "12px 14px", borderBottom: "1px solid #e2e2e2" }}>{`${v2025} nel 2025, ${v2026} nel 2026`}</td>
+                  <td style={{ padding: "12px 14px", borderBottom: "1px solid #e2e2e2" }}>{centrale}</td>
+                  <td style={{ padding: "12px 14px", borderBottom: "1px solid #e2e2e2" }}>{intervallo}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p style={{ fontSize: 13, lineHeight: 1.7, opacity: 0.7, marginBottom: 40 }}>
+          {NOTA_PREZZI}
+        </p>
 
         <h2 style={{ fontSize: "1.6rem", fontWeight: 700, color: NAVY, marginBottom: 20 }}>
           Domande frequenti – Immobiliare Vomero

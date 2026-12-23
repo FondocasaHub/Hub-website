@@ -158,6 +158,9 @@ export default function VendiCasaVomeroPage({ navigate, colors }) {
             La sede è in Via Pietro Mascagni 35, al Vomero: se preferisci parlarne di persona prima di affidare
             l'incarico, puoi passare in agenzia o chiamarci al 081 18653202.
           </p>
+          <p style={{ fontSize: 15, lineHeight: 1.9, marginTop: 16, opacity: 0.85 }}>
+            Vuoi conoscere tutti i servizi dell'agenzia? Vai alla pagina <a href="/agenzia-immobiliare-vomero-napoli" style={{ color: NAVY, fontWeight: 600 }}>Agenzia immobiliare al Vomero</a>. Cerchi invece casa in affitto o vuoi affittare la tua? Trovi tutto nella pagina dedicata agli <a href="/affitti-vomero-napoli" style={{ color: NAVY, fontWeight: 600 }}>affitti al Vomero</a>.
+          </p>
         </section>
 
         <div style={{ padding: '0 20px' }}><RegaloVendo pagina="vendi-casa-vomero" /></div>

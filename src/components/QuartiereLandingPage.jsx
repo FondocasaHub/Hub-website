@@ -452,6 +452,29 @@ export default function QuartiereLandingPage({
         </div>
       </section>
 
+      {/* IMMOBILIARE, MUTUO E ASSICURAZIONE NELLA STESSA SEDE */}
+      <section className="q-section q-section-dark q-reveal">
+        <div className="q-eyebrow">Nella stessa sede</div>
+        <h2 className="q-title">Immobiliare, mutuo e assicurazione nella stessa sede</h2>
+        <p style={{ fontSize: '1rem', lineHeight: 1.8, color: 'rgba(248,248,248,0.7)', maxWidth: 780, marginBottom: 28 }}>
+          Tre attività distinte, ciascuna con il proprio ruolo. Scegli tu se e quali utilizzare.
+        </p>
+        <div className="q-why-grid">
+          <div className="q-why-card">
+            <h3>FondoCasa Hub</h3>
+            <p>Intermediazione immobiliare a {quartiere}: vendita, acquisto e locazioni residenziali e commerciali.</p>
+          </div>
+          <div className="q-why-card">
+            <h3>WeUnit</h3>
+            <p>Broker del credito, con oltre 20 banche confrontate: prequalifica creditizia in sede per chi deve finanziare l'acquisto. L'approvazione del mutuo spetta alla banca.</p>
+          </div>
+          <div className="q-why-card">
+            <h3>Henia</h3>
+            <p>Consulenza assicurativa per la casa, il mutuo e la protezione della famiglia.</p>
+          </div>
+        </div>
+      </section>
+
       {/* RISORSE UTILI — link interni contestuali, non CTA di form */}
       <section className="q-section q-reveal">
         <div className="q-eyebrow">Risorse utili</div>

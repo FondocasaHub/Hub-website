@@ -294,7 +294,7 @@ export default function QuartiereLandingPage({
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.fondocasahub.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Quartieri" },
+          { "@type": "ListItem", "position": 2, "name": "Quartieri", "item": "https://www.fondocasahub.com/agenzia-immobiliare-napoli#quartieri" },
           { "@type": "ListItem", "position": 3, "name": `Agenzia immobiliare ${quartiere}`, "item": canonicalUrl },
         ],
       },
@@ -365,7 +365,7 @@ export default function QuartiereLandingPage({
           <nav aria-label="breadcrumb" style={{ fontSize: '0.8rem', color: 'rgba(248,248,248,0.55)', marginBottom: 18, fontFamily: "'Jost', sans-serif" }}>
             <a href="/" style={{ color: 'rgba(248,248,248,0.55)', textDecoration: 'none' }}>Home</a>
             <span style={{ margin: '0 8px' }}>›</span>
-            <span>Quartieri</span>
+            <a href="/agenzia-immobiliare-napoli#quartieri" style={{ color: 'rgba(248,248,248,0.55)', textDecoration: 'none' }}>Quartieri</a>
             <span style={{ margin: '0 8px' }}>›</span>
             <span style={{ color: '#C9A84C' }}>{quartiere}</span>
           </nav>

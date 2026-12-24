@@ -18,7 +18,8 @@ const TZ = "Europe/Rome";
 const FISSE = new Set(["01-01", "01-06", "04-25", "05-01", "06-02", "08-15", "11-01", "12-08", "12-24", "12-25", "12-26", "12-31"]);
 
 // Copia delle righe di public.giorni_chiusura al 24/12/2026. Serve solo finché la tabella non è
-// leggibile dal sito: se la lettura restituisce righe, valgono quelle (più queste).
+// leggibile dal sito (regola in supabase/area-agenti-giorni-chiusura-lettura-2026-12-25.sql):
+// se la lettura restituisce righe, valgono quelle (più queste).
 export const CHIUSURE_NOTE = ["2026-12-27", "2027-03-29", "2028-04-17"];
 
 // Regole dei canali come in lead_canali al 24/12/2026, usate quando la tabella non è leggibile

@@ -26,6 +26,9 @@ const risposta = (corpo: unknown, status = 200) =>
   new Response(JSON.stringify(corpo), { status, headers: { "Content-Type": "application/json" } });
 const aziendale = (e?: string | null) => (e && /@fondocasa\.it$/i.test(e) ? e.toLowerCase() : null);
 const durata = (ore?: number | null) => { const h = ore ?? ORE; return h >= 48 && h % 24 === 0 ? `${h / 24} giorni` : `${h} ore`; };
+// Dal 24/12/2026 le ore si contano solo nei giorni di apertura dello store (ore_aperte_da),
+// tranne gli incarichi in scadenza, che restano a ore di calendario (lead_canali.solo_giorni_aperti).
+const contate = (canale: string) => (canale === "scadenze" ? "" : " di apertura dello store");
 const quando = (iso: string) =>
   new Date(iso).toLocaleString("it-IT", { timeZone: "Europe/Rome", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 
@@ -43,7 +46,7 @@ function html(r: Riga, avviso = "") {
   return `<div style="font-family:Arial,Helvetica,sans-serif;color:#1B1714;font-size:15px;line-height:1.5;max-width:600px">
 ${avviso ? `<p style="background:#FFF4D6;padding:10px 12px;font-size:13px">${avviso}</p>` : ""}
 <p style="margin:0 0 12px;font-size:18px;font-weight:bold;color:#0A1628">Lead riassegnato a ${esc(r.a_nome)}</p>
-<p style="margin:0 0 12px">${esc(r.da_nome)} non ha segnato nessuno stato in «I miei lead» entro ${durata(r.ore)} dall'assegnazione, quindi il lead passa a <strong>${esc(r.a_nome)}</strong>. Chiama il cliente subito e aggiorna lo stato il giorno stesso.</p>
+<p style="margin:0 0 12px">${esc(r.da_nome)} non ha segnato nessuno stato in «I miei lead» entro ${durata(r.ore)}${contate(r.canale)} dall'assegnazione, quindi il lead passa a <strong>${esc(r.a_nome)}</strong>. Chiama il cliente subito e aggiorna lo stato il giorno stesso.</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 12px">
 ${riga("Tipo", esc(CANALI[r.canale] ?? r.canale))}
 ${riga("Arrivato il", esc(quando(r.creato_il)))}
@@ -72,7 +75,7 @@ function htmlSollecito(r: Sollecito, avviso = "") {
   return `<div style="font-family:Arial,Helvetica,sans-serif;color:#1B1714;font-size:15px;line-height:1.5;max-width:600px">
 ${avviso ? `<p style="background:#FFF4D6;padding:10px 12px;font-size:13px">${avviso}</p>` : ""}
 <p style="margin:0 0 12px;font-size:18px;font-weight:bold;color:#0A1628">Lead acquirente da lavorare${esc(volta)}</p>
-<p style="margin:0 0 12px">${esc(r.a_nome)}, questo lead è assegnato a te e in «I miei lead» non ha ancora uno stato dopo ${ORE} ore. Chiama il cliente oggi e aggiorna lo stato (chiamato, appuntamento, follow up o KO). Il lead resta tuo: finché lo stato non cambia riceverai un promemoria al giorno.</p>
+<p style="margin:0 0 12px">${esc(r.a_nome)}, questo lead è assegnato a te e in «I miei lead» non ha ancora uno stato dopo ${ORE} ore${contate(r.canale)}. Chiama il cliente oggi e aggiorna lo stato (chiamato, appuntamento, follow up o KO). Il lead resta tuo: finché lo stato non cambia riceverai un promemoria al giorno.</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 12px">
 ${riga("Tipo", esc(CANALI[r.canale] ?? r.canale))}
 ${riga("Arrivato il", esc(quando(r.creato_il)))}

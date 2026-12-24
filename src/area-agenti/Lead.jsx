@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { supabase } from "./supabase";
 import { RiepilogoPersonale } from "./LeadAssegnati.jsx";
 import { FONTI_LEAD, fonteLead } from "./fonteLead.js";
+import { leggiTempiLead, tempoLead, durataBreve, giornoChiuso, giornoRoma, CHIUSURE_NOTE } from "./oreAperte.js";
 
 // I miei lead — richiesta di Nicola del 9/12/2026.
 // I lead del sito assegnati in automatico (assegna_lead) diventano schede di lavoro:
@@ -27,7 +28,6 @@ const nomeStato = (s) => (STATI_LEAD.find(([k]) => k === s) || [s, s])[1];
 const oggi = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
 const dataIT = (iso) => (iso ? new Date(iso + (iso.length === 10 ? "T12:00" : "")).toLocaleDateString("it-IT") : "");
 const dataOraIT = (iso) => (iso ? new Date(iso).toLocaleString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "");
-const oreDa = (iso) => (iso ? (Date.now() - new Date(iso).getTime()) / 3600000 : 0);
 
 // Cosa richiede attenzione: nuovo non ancora lavorato, oppure follow up arrivato a scadenza.
 export const daFare = (l) => l.stato === "nuovo" || (l.stato === "follow_up" && l.follow_up_il && l.follow_up_il <= oggi());
@@ -53,10 +53,33 @@ export async function quantiLeadDaFare() {
 // Fonte scelta: resta quando si apre una scheda e si torna all'elenco.
 let ultimaFonte = "";
 
-function Stato({ l }) {
+// Tempi dei lead (giorni di chiusura, regole dei canali, inizio del conteggio) e ora corrente,
+// aggiornata ogni minuto perché il conto alla rovescia resti giusto a pagina aperta.
+function useTempiLead() {
+  const [tempi, setTempi] = useState(null);
+  const [ora, setOra] = useState(Date.now());
+  useEffect(() => {
+    let vivo = true;
+    leggiTempiLead().then((t) => { if (vivo) setTempi(t); });
+    const timer = setInterval(() => setOra(Date.now()), 60000);
+    return () => { vivo = false; clearInterval(timer); };
+  }, []);
+  return { tempi, ora };
+}
+
+// Lead «da chiamare»: ambra nelle prime 2 ore contate, poi rosso; accanto il tempo che manca
+// alla riassegnazione (o al sollecito della buyer), «in ritardo» quando è passato,
+// «in pausa: store chiuso» nei giorni di chiusura per i canali che contano solo i giorni aperti.
+function Stato({ l, tempi, ora }) {
   let cls = "aa-ir-tag";
   let extra = "";
-  if (l.stato === "nuovo") { cls += oreDa(l.creato_il) > 2 ? " aa-ir-rosso" : " aa-ir-ambra"; }
+  if (l.stato === "nuovo") {
+    const t = tempoLead(l, tempi, ora);
+    cls += t.pausa ? " aa-ir-ambra" : t.ore > 2 || (t.rimaste != null && t.rimaste <= 0) ? " aa-ir-rosso" : " aa-ir-ambra";
+    if (t.pausa) extra = " · in pausa: store chiuso";
+    else if (t.rimaste != null && t.rimaste <= 0) extra = " · in ritardo";
+    else if (t.rimaste != null) extra = ` · ${durataBreve(t.rimaste)} ${t.azione === "sollecito" ? "al sollecito" : "alla riassegnazione"}`;
+  }
   if (l.stato === "follow_up" && l.follow_up_il) {
     extra = ` · ${dataIT(l.follow_up_il)}`;
     if (l.follow_up_il <= oggi()) cls += " aa-ir-rosso";
@@ -75,6 +98,8 @@ export function ElencoLead({ profilo, vai }) {
   const [fonte, setFonte] = useState(ultimaFonte);
   const scegliFonte = (f) => { ultimaFonte = f; setFonte(f); };
   const vedeAltri = ["admin", "manager"].includes(profilo.ruolo);
+  const { tempi, ora } = useTempiLead();
+  const oggiChiuso = giornoChiuso(giornoRoma(ora), tempi?.extra || new Set(CHIUSURE_NOTE));
 
   useEffect(() => {
     leggiLead().then(setLista).catch((e) => { setErrore(e.message || String(e)); setLista([]); });
@@ -102,9 +127,17 @@ export function ElencoLead({ profilo, vai }) {
         <p className="aa-sottotitolo">
           I lead del sito assegnati in automatico in base al rating. Chiama il cliente appena arriva il lead
           e segna ogni passo: chiamato, appuntamento, valutazione consegnata, incarico, follow up o KO.
+          Le ore per segnare lo stato si contano solo nei giorni di apertura dello store (domeniche e festivi esclusi).
           {vedeAltri && " Vedi i lead del tuo team" + (profilo.ruolo === "admin" ? " e di tutto lo store." : ".")}
         </p>
       </div>
+
+      {oggiChiuso && (
+        <p className="aa-box-info">
+          <strong>Oggi lo store è chiuso.</strong> Il conteggio delle ore dei lead è in pausa e nessun lead viene riassegnato:
+          riparte alle 9:00 del prossimo giorno di apertura. Fanno eccezione gli incarichi in scadenza, che contano i giorni di calendario.
+        </p>
+      )}
 
       {!vedeAltri && <RiepilogoPersonale profilo={profilo} />}
 
@@ -164,7 +197,7 @@ export function ElencoLead({ profilo, vai }) {
                     <td><strong>{l.cliente_nome || "Senza nome"}</strong><br /><small className="aa-nota">{l.cliente_telefono || l.cliente_email || ""}</small></td>
                     <td>{CANALI[l.canale] || l.canale}<br /><small className="aa-nota">{FONTI[l.fonte] || l.fonte || ""}</small></td>
                     <td>{l.cliente_zona || "—"}</td>
-                    <td><Stato l={l} /></td>
+                    <td><Stato l={l} tempi={tempi} ora={ora} /></td>
                     {vedeAltri && <td>{l.user_id === profilo.id ? "Tu" : l.agente_nome}<br /><small className="aa-nota">{l.agente_team || ""}</small></td>}
                   </tr>
                 ))}
@@ -249,6 +282,7 @@ export function SchedaLead({ id, profilo, vai }) {
   const [nuovo, setNuovo] = useState({ stato: "", nota: "", follow_up: "", ko_motivo: "" });
   const [msg, setMsg] = useState({ testo: "", errore: false });
   const [salvando, setSalvando] = useState(false);
+  const { tempi, ora } = useTempiLead();
 
   const carica = async () => {
     const [{ data }, { data: ev }] = await Promise.all([
@@ -291,7 +325,7 @@ export function SchedaLead({ id, profilo, vai }) {
       <div className="aa-intestazione">
         <p className="aa-occhiello">{CANALI[l.canale] || l.canale} · {FONTI[l.fonte] || l.fonte || "sito"} · arrivato il {dataOraIT(l.creato_il)}</p>
         <h1 className="aa-titolo">{l.cliente_nome || "Cliente senza nome"}</h1>
-        <p className="aa-sottotitolo"><Stato l={l} />{l.user_id !== profilo.id && <> · assegnato a <strong>{l.agente_nome}</strong>{l.agente_team ? ` (${l.agente_team})` : ""}</>}</p>
+        <p className="aa-sottotitolo"><Stato l={l} tempi={tempi} ora={ora} />{l.user_id !== profilo.id && <> · assegnato a <strong>{l.agente_nome}</strong>{l.agente_team ? ` (${l.agente_team})` : ""}</>}</p>
       </div>
 
       <div className="aa-due-colonne">

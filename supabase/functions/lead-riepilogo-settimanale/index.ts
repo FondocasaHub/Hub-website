@@ -54,9 +54,9 @@ ${dentro}
 function htmlAgente(a: Agente, r: Riepilogo, avviso = "") {
   const riga = (k: string, v: unknown) => `<tr><td style="padding:4px 16px 4px 0;color:#5E5148">${esc(k)}</td><td style="padding:4px 0;font-weight:bold">${v}</td></tr>`;
   const allarmi: string[] = [];
-  if (a.daLavorare) allarmi.push(`Hai <strong>${a.daLavorare}</strong> lead ancora senza stato: chiamali oggi, dopo 12 ore passano a un collega.`);
+  if (a.daLavorare) allarmi.push(`Hai <strong>${a.daLavorare}</strong> lead ancora senza stato: chiamali oggi, dopo 12 ore di apertura dello store passano a un collega.`);
   if (a.followUpScaduti) allarmi.push(`Hai <strong>${a.followUpScaduti}</strong> follow up con la data del richiamo già passata.`);
-  if (a.persiPerRiassegnazione) allarmi.push(`${a.persiPerRiassegnazione} lead ti sono stati tolti perché non avevi segnato lo stato entro 12 ore.`);
+  if (a.persiPerRiassegnazione) allarmi.push(`${a.persiPerRiassegnazione} lead ti sono stati tolti perché non avevi segnato lo stato entro 12 ore di apertura dello store.`);
   return cornice(`I tuoi lead della settimana ${gm(r.dal)}–${gm(r.al)}`, `
 <p style="margin:0 0 12px">Ciao ${esc(a.nome.split(" ")[0])}, ecco i lead del sito che hai ricevuto la settimana scorsa e a che punto sono oggi.</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 12px">

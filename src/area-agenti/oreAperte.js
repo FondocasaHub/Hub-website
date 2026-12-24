@@ -8,18 +8,18 @@ import { supabase } from "./supabase";
 //     dopo un giorno chiuso il conteggio riparte alle 9:00;
 //   le ore partono da coalesce(conteggio_da, assegnato_il);
 //   lead_canali.solo_giorni_aperti = false (solo «scadenze») → ore di calendario.
-// Qui il conto si rifà in JavaScript perché dal browser giorni_chiusura non si legge
-// (RLS senza regola di lettura): chiamate dal sito, giorno_chiuso e ore_aperte_da
-// non vedrebbero Pasquetta e le chiusure straordinarie.
+// Il conto si fa in JavaScript per non chiamare il database per ogni lead. Fino al 25/12/2026
+// giorni_chiusura non era leggibile dal sito (RLS senza regola): ora c'è giorni_chiusura_lettura
+// e le righe si leggono qui sotto.
 
 const TZ = "Europe/Rome";
 
 // Date fisse di chiusura (MM-GG), come in giorno_chiuso().
 const FISSE = new Set(["01-01", "01-06", "04-25", "05-01", "06-02", "08-15", "11-01", "12-08", "12-24", "12-25", "12-26", "12-31"]);
 
-// Copia delle righe di public.giorni_chiusura al 24/12/2026. Serve solo finché la tabella non è
-// leggibile dal sito (regola in supabase/area-agenti-giorni-chiusura-lettura-2026-12-25.sql):
-// se la lettura restituisce righe, valgono quelle (più queste).
+// Copia delle righe di public.giorni_chiusura al 24/12/2026, di riserva se la lettura non riesce.
+// La tabella è leggibile dal 25/12/2026 (supabase/area-agenti-giorni-chiusura-lettura-2026-12-25.sql):
+// le chiusure nuove si aggiungono lì, non serve aggiungerle qui.
 export const CHIUSURE_NOTE = ["2026-12-27", "2027-03-29", "2028-04-17"];
 
 // Regole dei canali come in lead_canali al 24/12/2026, usate quando la tabella non è leggibile

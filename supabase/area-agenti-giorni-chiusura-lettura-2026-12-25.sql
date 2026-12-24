@@ -1,5 +1,7 @@
 -- Giorni di chiusura leggibili dall'Area Agenti (25/12/2026).
--- NON ANCORA APPLICATA: si applica solo con l'ok di Nicola (migrazione giorni_chiusura_lettura).
+-- Applicata il 25/12/2026 con l'ok di Nicola (migrazione giorni_chiusura_lettura). Verifica fatta subito dopo:
+-- da utente collegato giorno_chiuso('2027-03-29') = true, 3 righe visibili, 0 ore a Pasquetta;
+-- da anonimo 0 righe; una cancellazione da utente collegato non tocca nessuna riga.
 --
 -- Perché: public.giorni_chiusura ha la RLS attiva e nessuna regola. Le funzioni del server
 -- (riassegna_lead_scaduti, sollecita_lead_buyer: security definer) la leggono, ma chiamate dal sito

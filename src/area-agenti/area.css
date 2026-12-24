@@ -599,6 +599,19 @@ a { color: inherit; }
 .ac-barra { height: 8px; background: rgba(252, 253, 253, 0.15); border-radius: 999px; overflow: hidden; }
 .ac-barra span { display: block; height: 100%; background: var(--ac-oro); border-radius: 999px; transition: width 0.2s ease; }
 .ac-barra span.ok { background: #4CAF7A; }
+.ac-anno { display: grid; gap: 12px; background: var(--ac-navy); color: var(--ac-bianco); border-radius: 18px; padding: 18px; }
+.ac-anno-testa { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.ac-anno h2 { font-size: 19px; color: var(--ac-bianco); }
+.ac-anno select { min-width: 0; max-width: 60%; height: 44px; padding: 0 10px; border-radius: 12px; border: 1px solid rgba(201, 168, 76, 0.6); background: var(--ac-navy); color: var(--ac-bianco); font: inherit; font-size: 16px; }
+.ac-anno-conto { display: flex; align-items: center; gap: 12px; }
+.ac-anno-conto strong { font-size: 52px; line-height: 1; color: var(--ac-oro); font-variant-numeric: tabular-nums; }
+.ac-anno-conto span { font-size: 18px; font-weight: 600; }
+.ac-anno-conto small { display: block; font-size: 14px; font-weight: 400; opacity: 0.75; }
+.ac-anno-voce { display: grid; gap: 6px; padding-top: 4px; }
+.ac-anno-voce > div:not(.ac-barra) { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.ac-anno-voce strong { font-size: 22px; font-variant-numeric: tabular-nums; }
+.ac-anno-voce small { font-size: 14px; font-weight: 400; opacity: 0.75; }
+.ac-barra span.tenue { background: rgba(252, 253, 253, 0.55); }
 .ac-tasti { display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 8px; }
 .ac-tasti button { height: 58px; border-radius: 14px; border: 1px solid rgba(201, 168, 76, 0.6); background: transparent; color: var(--ac-bianco); font-size: 22px; font-weight: 700; font-family: inherit; cursor: pointer; }
 .ac-tasti button.pieno { background: var(--ac-oro); color: var(--ac-navy); border-color: var(--ac-oro); font-size: 26px; }

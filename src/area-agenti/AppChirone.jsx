@@ -6,6 +6,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { supabase } from "./supabase";
 import { OBIETTIVI_PREDEFINITI, LISTE_PIANO, calcolaObiettivi, oggiRoma } from "./produttivita";
 import { supportoVoce, creaRiconoscimento } from "./voce";
+import ObiettivoAnno from "./ObiettivoAnno";
 
 const ICONA = "/images/chirone-app-192.png";
 const RUOLI_DIARIO = ["agente", "manager", "admin", "credito"];
@@ -45,6 +46,8 @@ export default function AppChirone({ profilo, vai }) {
           <h1>{nome ? `Ciao ${nome}` : "Ciao"}</h1>
         </div>
       </section>
+
+      <ObiettivoAnno profilo={profilo} />
 
       <Installa />
 

@@ -911,7 +911,7 @@ export function HomePage({ navigate, colors }) {
               { title: "Cerchi casa a Napoli?", desc: "Comincia da qui e ti facciamo trovare l'immobile giusto, con il mutuo già pronto.", cta: "Comincia →", href: urlDiPagina("comincia"), action: () => navigate("comincia") },
               { title: "Vuoi conoscerci meglio?", desc: "Scopri chi siamo, il nostro team e perché 3.500 famiglie ci hanno scelto.", cta: "Chi siamo →", href: urlDiPagina("chi-siamo"), action: () => navigate("chi-siamo") },
               { title: "Vuoi lavorare con noi?", desc: "Ti formiamo, ti diamo gli strumenti, ti accompagniamo. Scopri la carriera in HUB.", cta: "Carriera →", href: urlDiPagina("carriera"), action: () => navigate("carriera") },
-              { title: "Sei un costruttore?", desc: "Una divisione dedicata alla commercializzazione del tuo cantiere a Napoli e provincia, dall'analisi del progetto alla vendita delle unità.", cta: "Scopri il servizio →", href: urlDiPagina("costruttori"), action: () => navigate("costruttori"), gold: true }
+              { title: "Sei un costruttore?", desc: "Una divisione dedicata alla commercializzazione del tuo cantiere in tutta Italia, dall'analisi del progetto alla vendita delle unità.", cta: "Scopri il servizio →", href: urlDiPagina("costruttori"), action: () => navigate("costruttori"), gold: true }
             ].map((c, i) => {
               const Tag = c.href ? "a" : "div";
               return (

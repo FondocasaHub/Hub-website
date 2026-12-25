@@ -185,7 +185,7 @@ const styles = `
 
 const URL_PAGINA = `${SITE}/costruttori`;
 const TITOLO = "Commercializzazione cantieri a Napoli | FondoCasa Hub";
-const DESCRIZIONE = "FondoCasa Hub Costruttori affianca imprese edili e sviluppatori a Napoli e provincia: analisi del progetto, marketing, vendita delle unità e supporto sul mutuo.";
+const DESCRIZIONE = "FondoCasa Hub Costruttori affianca imprese edili e sviluppatori in tutta Italia: analisi del progetto, marketing, vendita delle unità e supporto sul mutuo.";
 
 // Le condizioni economiche (percentuale, durata dell'esclusiva) non vanno pubblicate
 // finché non c'è la validazione legale. La maturazione sì (decisione del titolare, 20/12/2026):
@@ -193,7 +193,7 @@ const DESCRIZIONE = "FondoCasa Hub Costruttori affianca imprese edili e sviluppa
 const AREE = [
   { id: "analisi", titolo: "Analisi e acquisizione del cantiere", voci: ["Analisi dell'iniziativa immobiliare", "Numero e caratteristiche delle unità", "Mercato di riferimento", "Concorrenza nella zona", "Posizionamento commerciale", "Piano preliminare di commercializzazione"] },
   { id: "prodotto", titolo: "Costruzione del prodotto commerciale", voci: ["Nome del progetto", "Rendering e presentazioni", "Fotografie e video", "Brochure commerciale", "Schede delle singole unità", "Listino concordato con il costruttore"] },
-  { id: "marketing", titolo: "Marketing e generazione dei contatti", voci: ["Landing page dedicata al cantiere", "Campagne Meta e Google", "Pubblicazione sui portali immobiliari", "Database clienti FondoCasa Hub", "Campagne di remarketing", "Video e contenuti social"] },
+  { id: "marketing", titolo: "Marketing e generazione dei contatti", voci: ["Landing page dedicata al cantiere", "Campagne Meta e Google", "Portali immobiliari in posizione premium", "Database clienti FondoCasa Hub", "Campagne di remarketing", "Video e contenuti social"] },
   { id: "vendita", titolo: "Commercializzazione e vendita", voci: ["Gestione dei contatti", "Qualificazione degli acquirenti", "Organizzazione degli appuntamenti", "Visite in cantiere e showroom", "Gestione delle trattative", "Raccolta e gestione delle proposte", "Assistenza nella compravendita"] },
   { id: "credito", titolo: "Supporto creditizio", voci: ["Analisi preliminare della sostenibilità finanziaria", "Prequalifica dei potenziali acquirenti", "Consulenza sul mutuo", "Accompagnamento nella richiesta di finanziamento", "Coordinamento con il costruttore"] },
 ];
@@ -232,8 +232,8 @@ const PACCHETTO = [
   ["Riprese con il drone, mezza giornata", 250],
   ["Schede delle unità e piano pagamenti", 300],
   ["Pagina dedicata al cantiere", 1000],
-  ["Pubblicazione sui portali", 400],
-  ["Campagne Google e Meta, 3 mesi", 3600],
+  ["Annunci sui portali in posizione premium", 400],
+  ["Campagne Google e Meta, 3 mesi (importo indicativo)", 3600],
   ["Gestione dei contatti e report, 3 mesi", 900],
 ];
 const euro = (n) => `${String(n).replace(/\B(?=(\d{3})+$)/g, ".")} €`;
@@ -241,7 +241,7 @@ const TOTALE_PACCHETTO = euro(PACCHETTO.reduce((t, [, n]) => t + n, 0));
 
 const FAQ = [
   ["Di cosa si occupa FondoCasa Hub Costruttori?", "È HUB Development, la divisione di FondoCasa Hub dedicata a imprese edili, costruttori e sviluppatori. Segue la commercializzazione di interi cantieri: analisi del progetto, materiali di vendita, marketing, gestione degli acquirenti e supporto sul mutuo."],
-  ["In quali zone lavorate?", "A Napoli e provincia. La sede è in Via Pietro Mascagni 35, al Vomero."],
+  ["In quali zone lavorate?", "Su tutto il territorio nazionale. La sede è a Napoli, in Via Pietro Mascagni 35, al Vomero."],
   ["L'incarico è in esclusiva?", "Sì, in esclusiva sull'intero intervento. Così listino, disponibilità e trattative hanno un solo riferimento commerciale. Durata e condizioni sono definite nel contratto d'incarico. La provvigione di mediazione è dovuta all'accettazione della proposta di acquisto, quando l'affare è concluso (art. 1755 del Codice civile)."],
   ["Quando conviene coinvolgervi?", "Anche prima di mettere in vendita le unità. In quella fase si possono preparare con più calma posizionamento, listino e materiali. Possiamo analizzare anche un cantiere già avviato o con unità ancora disponibili."],
   ["Come verificate la capacità di spesa degli acquirenti?", "Con un'analisi preliminare della sostenibilità finanziaria e, se serve un mutuo, con una prequalifica. È un'indicazione e non un'approvazione: la decisione sul finanziamento spetta sempre alla banca."],
@@ -258,7 +258,7 @@ const JSON_LD = [
       serviceType: "Commercializzazione di cantieri e nuove costruzioni",
       description: DESCRIZIONE,
       provider: ORG_REF,
-      areaServed: { "@type": "AdministrativeArea", name: "Città metropolitana di Napoli" },
+      areaServed: { "@type": "Country", name: "Italia" },
       audience: { "@type": "BusinessAudience", audienceType: "Imprese edili, costruttori e sviluppatori immobiliari" },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
@@ -406,7 +406,7 @@ export default function Costruttori() {
         <div className="c-eyebrow">La divisione</div>
         <h2 className="c-title">Una divisione dedicata solo <br/>a costruttori e sviluppatori.</h2>
         <p className="c-sub" style={{ marginBottom: 20 }}>
-          HUB Development è la divisione di FondoCasa Hub per i costruttori. Lavora a Napoli e provincia con imprese edili, costruttori e sviluppatori. Non segue il singolo appartamento da rivendere: segue la commercializzazione dell'intero cantiere, con incarico in esclusiva.
+          HUB Development è la divisione di FondoCasa Hub per i costruttori. Lavora su tutto il territorio nazionale con imprese edili, costruttori e sviluppatori. Non segue il singolo appartamento da rivendere: segue la commercializzazione dell'intero cantiere, con incarico in esclusiva.
         </p>
         <p className="c-sub" style={{ marginBottom: 0 }}>
           Entriamo nel progetto dall'analisi iniziale e restiamo fino alla compravendita delle singole unità.
@@ -488,14 +488,14 @@ export default function Costruttori() {
         <h2 className="c-title">{TOTALE_PACCHETTO} di servizi. <br/>Li sosteniamo noi.</h2>
         <p className="c-sub" style={{ marginBottom: 32 }}>Con l'incarico in esclusiva sul cantiere, i costi dei primi 3 mesi di commercializzazione sono a carico nostro. HUB Development è pagata solo con il compenso previsto dall'incarico.</p>
         <table className="c-listino">
-          <thead><tr><th scope="col">Servizio</th><th scope="col">Listino</th></tr></thead>
+          <thead><tr><th scope="col">Servizio</th><th scope="col">Listino, IVA esclusa</th></tr></thead>
           <tbody>{PACCHETTO.map(([v, n]) => <tr key={v}><td>{v}</td><td>{euro(n)}</td></tr>)}</tbody>
           <tfoot>
             <tr><th scope="row">Valore totale</th><td>{TOTALE_PACCHETTO}</td></tr>
             <tr className="c-listino-zero"><th scope="row">A tuo carico con l'esclusiva</th><td>0 €</td></tr>
           </tfoot>
         </table>
-        <p className="c-note">Prezzi di listino soggetti a conferma nell'incarico, dove sono scritte attività e condizioni. Sono esclusi il compenso e i premi delle polizze assicurative.</p>
+        <p className="c-note">Prezzi di listino IVA esclusa, soggetti a conferma nell'incarico, dove sono scritte attività e condizioni. Il budget delle campagne lo definisce il nostro marketing e può variare in base ai risultati. Sono esclusi il compenso e i premi delle polizze assicurative.</p>
       </section>
 
       {/* MARKETING E TECNOLOGIA */}
@@ -506,7 +506,7 @@ export default function Costruttori() {
         <div className="c-mkt-grid" style={{ marginBottom: 0 }}>
           {[
             ["Far vedere il progetto", "Rendering, fotografie, video e schede delle unità raccontano spazi, finiture e contesto."],
-            ["Raggiungere gli acquirenti", "Landing page del cantiere, campagne Meta e Google, portali immobiliari e contatti del nostro database che hanno dato il consenso."],
+            ["Raggiungere gli acquirenti", "Landing page del cantiere, campagne Meta e Google, portali immobiliari in posizione premium e contatti del nostro database che hanno dato il consenso."],
             ["Seguire ogni contatto", "Richieste, appuntamenti, visite e proposte vengono registrati, così si vede da dove arrivano i contatti e a che punto sono."],
           ].map(([t, d]) => (
             <div key={t} className="c-mkt-card" style={{ background: "#1E2D45" }}><h3>{t}</h3><p>{d}</p></div>
@@ -555,7 +555,7 @@ export default function Costruttori() {
       {/* FAQ */}
       <section className="c-section" id="domande">
         <div className="c-eyebrow">Domande frequenti</div>
-        <h2 className="c-title" style={{ marginBottom: 40 }}>Vendere un cantiere a Napoli: <br/>le domande dei costruttori.</h2>
+        <h2 className="c-title" style={{ marginBottom: 40 }}>Vendere un cantiere: <br/>le domande dei costruttori.</h2>
         <div className="c-faq">
           {FAQ.map(([q, a]) => (
             <details key={q}><summary><h3>{q}</h3></summary><p>{a}</p></details>

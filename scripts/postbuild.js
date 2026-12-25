@@ -90,7 +90,7 @@ const PAGE_META = {
   },
   'costruttori': {
     title: 'Commercializzazione cantieri a Napoli | FondoCasa Hub',
-    desc: 'FondoCasa Hub Costruttori affianca imprese edili e sviluppatori a Napoli e provincia: analisi del progetto, marketing, vendita delle unità e supporto sul mutuo.',
+    desc: 'FondoCasa Hub Costruttori affianca imprese edili e sviluppatori in tutta Italia: analisi del progetto, marketing, vendita delle unità e supporto sul mutuo.',
     canonical: 'https://www.fondocasahub.com/costruttori'
   },
   'zero-vincoli-60': {

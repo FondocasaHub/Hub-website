@@ -36,6 +36,13 @@ const styles = `
   .c-btn-secondary { border: 1px solid rgba(201,168,76,0.2); color: #F8F8F8; font-family: 'Jost', sans-serif; font-weight: 600; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 16px 36px; border-radius: 2px; text-decoration: none; transition: border-color 0.2s, color 0.2s; display: inline-flex; align-items: center; gap: 10px; }
   .c-btn-secondary:hover { border-color: #C9A84C; color: #C9A84C; }
   .c-hero-right { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; padding: 80px 80px 80px 40px; }
+  .c-hero-logo { width: 230px; height: auto; margin-bottom: 32px; }
+  .c-film-video { display: block; width: 100%; max-width: 1080px; height: auto; aspect-ratio: 16/9; background: #000; border: 1px solid rgba(201,168,76,0.25); margin: 24px 0 16px; }
+  .c-tempi { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2px; margin-bottom: 24px; }
+  .c-tempi > div { background: #0A1628; padding: 28px; border-top: 2px solid #C9A84C; }
+  .c-tempi strong { font-size: 1.2rem; font-weight: 600; color: #C9A84C; }
+  .c-tempi p { margin-top: 8px; font-size: 0.98rem; line-height: 1.6; color: rgba(248,248,248,0.78); }
+
   /* SECTIONS */
   .c-section { padding: 100px 80px; }
   .c-section-dark { background: #1E2D45; }
@@ -184,21 +191,42 @@ const AREE = [
   { id: "credito", titolo: "Supporto creditizio", voci: ["Analisi preliminare della sostenibilità finanziaria", "Prequalifica dei potenziali acquirenti", "Consulenza sul mutuo", "Accompagnamento nella richiesta di finanziamento", "Coordinamento con il costruttore"] },
 ];
 
+// Metodo HUB Development: 10 fasi (manuale del costruttore, ed. 20/12/2026).
 const METODO = [
-  ["Incontro e analisi", "Guardiamo insieme progetto, unità, stato dei lavori e documenti disponibili."],
-  ["Piano di commercializzazione", "Definiamo posizionamento, materiali, canali e calendario. Il listino si concorda con te."],
-  ["Incarico in esclusiva", "L'incarico riguarda l'intero intervento. Attività, durata e condizioni sono scritte nel contratto, prima di iniziare."],
-  ["Preparazione e lancio", "Prepariamo immagini, schede delle unità e landing page, poi avviamo la promozione."],
-  ["Vendita e aggiornamenti", "Gestiamo contatti, visite e proposte. Ogni mese ricevi un report sull'andamento del cantiere."],
+  ["Primo confronto", "Ci racconti progetto, obiettivi e criticità. Ricevi l'elenco dei documenti che servono."],
+  ["Analisi", "Studiamo prodotto, zona, compravendite e progetti concorrenti. Ricevi una scheda con punti di forza, rischi e prezzi di mercato."],
+  ["Posizionamento e proposta", "Definiamo target, listino consigliato, piano pagamenti e piano di lancio in una proposta scritta."],
+  ["Incarico in esclusiva", "Unità, durata, compenso, obblighi e report sono scritti nel contratto, prima di iniziare."],
+  ["Contenuti", "Prepariamo video, render animati, foto e schede delle unità. Li approvi tu prima dell'uscita."],
+  ["Lancio e campagne", "Pubblichiamo la pagina del cantiere e gli annunci, poi avviamo Google e Meta."],
+  ["Gestione dei contatti", "Rispondiamo, qualifichiamo gli interessati, fissiamo le visite e registriamo tutto."],
+  ["Rete di vendita", "Attiviamo gli agenti e coordiniamo le trattative. Accetti o rifiuti tu ogni proposta."],
+  ["Credito", "Prequalifichiamo gli acquirenti che hanno bisogno di un mutuo."],
+  ["Report e decisioni", "Ogni lunedì ricevi i numeri; ogni mese ci incontriamo per decidere le correzioni."],
 ];
 
+// Obiettivi di servizio, non garanzie: la nota sotto la griglia va sempre mostrata.
+const TEMPI = [
+  ["7 giorni lavorativi", "Analisi del progetto, dai documenti completi"],
+  ["+3 giorni lavorativi", "Proposta di commercializzazione scritta"],
+  ["Entro 10 giorni lavorativi", "Pagina del cantiere e annunci online, dopo la firma"],
+  ["Entro 15 giorni lavorativi", "Avvio delle campagne, dopo la firma"],
+  ["Entro 24 ore lavorative", "Primo richiamo di ogni contatto"],
+  ["Ogni lunedì", "Report con contatti, visite, proposte e campagne"],
+];
+
+// I prezzi di listino e il "€ 0 con l'esclusiva" del kit sono condizioni economiche:
+// restano fuori dalla pagina fino alla validazione legale.
+const PACCHETTO = ["Analisi di mercato e prezzi", "Video del progetto dai render", "Racconto del cantiere in video", "Reel per i social", "Riprese con il drone", "Schede delle unità e piano pagamenti", "Pagina dedicata al cantiere", "Pubblicazione sui portali", "Campagne Google e Meta", "Gestione dei contatti e report"];
+
 const FAQ = [
-  ["Di cosa si occupa FondoCasa Hub Costruttori?", "È la divisione di FondoCasa Hub dedicata a imprese edili, costruttori e sviluppatori. Segue la commercializzazione di interi cantieri: analisi del progetto, materiali di vendita, marketing, gestione degli acquirenti e supporto sul mutuo."],
+  ["Di cosa si occupa FondoCasa Hub Costruttori?", "È HUB Development, la divisione di FondoCasa Hub dedicata a imprese edili, costruttori e sviluppatori. Segue la commercializzazione di interi cantieri: analisi del progetto, materiali di vendita, marketing, gestione degli acquirenti e supporto sul mutuo."],
   ["In quali zone lavorate?", "A Napoli e provincia. La sede è in Via Pietro Mascagni 35, al Vomero."],
   ["L'incarico è in esclusiva?", "Sì, in esclusiva sull'intero intervento. Così listino, disponibilità e trattative hanno un solo riferimento commerciale. Durata e condizioni sono definite nel contratto d'incarico. La provvigione di mediazione è dovuta all'accettazione della proposta di acquisto, quando l'affare è concluso (art. 1755 del Codice civile)."],
   ["Quando conviene coinvolgervi?", "Anche prima di mettere in vendita le unità. In quella fase si possono preparare con più calma posizionamento, listino e materiali. Possiamo analizzare anche un cantiere già avviato o con unità ancora disponibili."],
   ["Come verificate la capacità di spesa degli acquirenti?", "Con un'analisi preliminare della sostenibilità finanziaria e, se serve un mutuo, con una prequalifica. È un'indicazione e non un'approvazione: la decisione sul finanziamento spetta sempre alla banca."],
-  ["Come vengo aggiornato sull'andamento delle vendite?", "Con un report mensile sul cantiere: unità disponibili, contatti, visite, proposte e vendite, insieme alle attività di marketing svolte."],
+  ["Come vengo aggiornato sull'andamento delle vendite?", "Ogni lunedì con un report: contatti arrivati, visite, proposte, unità riservate e andamento delle campagne. Una volta al mese ci incontriamo per rivedere i risultati e decidere le correzioni."],
+  ["Chi approva prezzi, testi e immagini?", "Il costruttore. HUB Development propone ed esegue, ma prezzi, testi, render e uscite partono solo dopo la tua approvazione scritta."],
   ["Quali informazioni servono per presentare un cantiere?", "Per iniziare bastano la località, il numero di unità previste e lo stato del progetto. Planimetrie, capitolato, titoli edilizi e listino, se già disponibili, si vedono durante l'analisi."],
 ];
 
@@ -315,6 +343,7 @@ export default function Costruttori() {
         <div className="c-hero-grid" />
         <div className="c-hero-left">
           <p className="c-crumb"><a href="/">Home</a> / Costruttori</p>
+          <img className="c-hero-logo" src="/images/logo-hub-development.png" alt="HUB Development" width="835" height="320" />
           <p className="c-hero-eyebrow">FondoCasa Hub Costruttori</p>
           <h1 className="c-hero-title">
             Il partner commerciale per la vendita <span className="accent">dei tuoi progetti immobiliari.</span>
@@ -342,12 +371,22 @@ export default function Costruttori() {
         </div>
       </section>
 
+      {/* FILM */}
+      <section className="c-section c-film" id="film">
+        <div className="c-eyebrow">HUB Development</div>
+        <h2 className="c-title">Dalla visione alla vendita.</h2>
+        <video className="c-film-video" controls playsInline preload="none" poster="/costruttori/film-hub-development.webp" width="1280" height="720" aria-label="Film di presentazione di HUB Development, 28 secondi">
+          <source src="/costruttori/film-hub-development.mp4" type="video/mp4" />
+        </video>
+        <p className="c-note">Immagini realizzate con l'intelligenza artificiale a scopo illustrativo: non ritraggono un cantiere reale.</p>
+      </section>
+
       {/* LA DIVISIONE */}
       <section className="c-section c-section-dark c-reveal">
         <div className="c-eyebrow">La divisione</div>
         <h2 className="c-title">Una divisione dedicata solo <br/>a costruttori e sviluppatori.</h2>
         <p className="c-sub" style={{ marginBottom: 20 }}>
-          FondoCasa Hub Costruttori lavora a Napoli e provincia con imprese edili, costruttori e sviluppatori. Non segue il singolo appartamento da rivendere: segue la commercializzazione dell'intero cantiere, con incarico in esclusiva.
+          HUB Development è la divisione di FondoCasa Hub per i costruttori. Lavora a Napoli e provincia con imprese edili, costruttori e sviluppatori. Non segue il singolo appartamento da rivendere: segue la commercializzazione dell'intero cantiere, con incarico in esclusiva.
         </p>
         <p className="c-sub" style={{ marginBottom: 0 }}>
           Entriamo nel progetto dall'analisi iniziale e restiamo fino alla compravendita delle singole unità.
@@ -364,7 +403,7 @@ export default function Costruttori() {
             ["Un solo riferimento", "Analisi, marketing, visite, trattative e credito sono coordinati dalla stessa squadra. Tu hai un solo interlocutore."],
             ["Un piano prima degli annunci", "Si parte da mercato, concorrenza e posizionamento. La pubblicazione sui portali è solo uno dei passaggi."],
             ["Acquirenti qualificati", "Raccogliamo esigenze e capacità di spesa prima delle visite, per concentrare il tempo su chi può essere interessato davvero."],
-            ["Informazioni chiare", "Ogni mese un report riepiloga disponibilità, contatti, visite, proposte e attività di marketing."],
+            ["Informazioni chiare", "Ogni lunedì un report riepiloga contatti, visite, proposte e campagne. Ogni mese c'è un incontro di revisione."],
           ].map(([t, d]) => (
             <div key={t} className="c-prob-card" style={{ background: "#1E2D45" }}><h3>{t}</h3><p>{d}</p></div>
           ))}
@@ -398,6 +437,24 @@ export default function Costruttori() {
         </ol>
       </section>
 
+      {/* TEMPI */}
+      <section className="c-section c-section-dark" id="tempi">
+        <div className="c-eyebrow">I tempi</div>
+        <h2 className="c-title" style={{ marginBottom: 40 }}>Sai sempre cosa succede, <br/>e quando.</h2>
+        <div className="c-tempi">
+          {TEMPI.map(([t, d]) => <div key={d}><strong>{t}</strong><p>{d}</p></div>)}
+        </div>
+        <p className="c-note">Sono obiettivi di servizio, calcolati da quando documenti e materiali sono completi. Non sono garanzie di vendita.</p>
+      </section>
+
+      {/* KIT DEL CANTIERE */}
+      <section className="c-section" id="kit">
+        <div className="c-eyebrow">Il kit del cantiere</div>
+        <h2 className="c-title">Che cosa prepariamo <br/>per vendere il tuo progetto.</h2>
+        <p className="c-sub" style={{ marginBottom: 32 }}>Le attività e le condizioni di ogni progetto sono scritte nell'incarico. Al primo incontro ricevi il kit di presentazione completo.</p>
+        <ul className="c-area-items">{PACCHETTO.map((v) => <li key={v}>{v}</li>)}</ul>
+      </section>
+
       {/* MARKETING E TECNOLOGIA */}
       <section className="c-section c-section-dark c-reveal">
         <div className="c-eyebrow">Marketing e tecnologia</div>
@@ -422,6 +479,14 @@ export default function Costruttori() {
           Gli acquirenti interessati possono chiedere un'analisi preliminare della sostenibilità finanziaria e una prequalifica. La consulenza sul mutuo è curata con WeUnit, mediazione creditizia iscritta all'OAM con il numero M28. Se vuoi sapere come funziona, leggi la pagina sul <a className="c-link" href="/consulente-mutuo-napoli">consulente per il mutuo a Napoli</a>.
         </p>
         <p className="c-note">La prequalifica è un'indicazione preliminare e non garantisce il finanziamento. La decisione finale spetta alla banca. L'acquirente resta libero di rivolgersi alla banca o al consulente che preferisce.</p>
+      </section>
+
+      {/* COPERTURE */}
+      <section className="c-section" id="coperture">
+        <div className="c-eyebrow">Coperture assicurative</div>
+        <h2 className="c-title">Fideiussione e polizza <br/>decennale postuma.</h2>
+        <p className="c-sub" style={{ marginBottom: 20 }}>Per gli immobili da costruire il D.Lgs. 122/2005 prevede tutele a favore di chi compra. Se non sono già attive, puoi chiedere un preventivo a Henia, il broker assicurativo del nostro gruppo.</p>
+        <p className="c-note">I premi si pagano alla compagnia e non rientrano nel servizio di commercializzazione. Gli obblighi del singolo progetto si verificano con il notaio.</p>
       </section>
 
       {/* ORGANIZZAZIONE */}

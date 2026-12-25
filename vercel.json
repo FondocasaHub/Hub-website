@@ -9,6 +9,16 @@
   },
   "redirects": [
     {
+      "source": "/development",
+      "destination": "/costruttori",
+      "permanent": true
+    },
+    {
+      "source": "/development/",
+      "destination": "/costruttori",
+      "permanent": true
+    },
+    {
       "source": "/hub-development",
       "destination": "/costruttori",
       "permanent": true

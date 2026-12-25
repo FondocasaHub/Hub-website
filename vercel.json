@@ -9,6 +9,16 @@
   },
   "redirects": [
     {
+      "source": "/hub-development",
+      "destination": "/costruttori",
+      "permanent": true
+    },
+    {
+      "source": "/hub-development/",
+      "destination": "/costruttori",
+      "permanent": true
+    },
+    {
       "source": "/Speciale-Costruttori-2026.pdf",
       "destination": "/costruttori",
       "permanent": false

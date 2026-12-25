@@ -412,7 +412,7 @@ function Dati({ d, admin, colleghi, puo, ricarica, setErrore }) {
         <section className="aa-card"><h2 className="aa-h2">Registro</h2>
           {!d.registro.length ? <p className="aa-nota">Qui compaiono gli ingressi del costruttore e i cambi di prezzo.</p> : (
             <ul className="aa-lista-avvisi">{d.registro.map((r) => (
-              <li key={r.id}>{new Date(r.quando).toLocaleString("it-IT", { dateStyle: "short", timeStyle: "short" })} · {r.azione === "prezzo" ? `Prezzo ${r.dettaglio}` : r.azione === "accesso" ? "Il costruttore è entrato" : "Codice di ingresso richiesto"}</li>
+              <li key={r.id}>{new Date(r.quando).toLocaleString("it-IT", { dateStyle: "short", timeStyle: "short" })} · {r.azione === "prezzo" ? `Prezzo ${r.dettaglio}` : r.azione === "accesso" ? "Il costruttore è entrato" : r.azione === "cancellazione" ? `Dati cancellati: ${r.dettaglio}` : "Codice di ingresso richiesto"}</li>
             ))}</ul>
           )}
         </section>

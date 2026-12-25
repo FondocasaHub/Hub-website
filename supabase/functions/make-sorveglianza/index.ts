@@ -26,7 +26,7 @@ const LINK = (id: number) => `https://eu1.make.com/${TEAM}/scenarios/${id}/edit`
 const risposta = (c: unknown, status = 200) =>
   new Response(JSON.stringify(c), { status, headers: { "Content-Type": "application/json" } });
 
-type Stato = { scenario_id: number; nome: string; attivo: boolean; invalido: boolean; coda: number };
+type Stato = { scenario_id: number; nome: string; attivo: boolean; invalido: boolean; coda: number; cambiato_il?: string };
 
 async function leggiScenari(token: string): Promise<Stato[]> {
   const tutti: Stato[] = [];
@@ -98,7 +98,9 @@ Deno.serve(async (req) => {
     const righe = ora.map((s) => {
       const p = prec.get(s.scenario_id);
       const cambiato = !p || p.attivo !== s.attivo || p.invalido !== s.invalido || (p.coda > 0) !== (s.coda > 0);
-      return { ...s, visto_il: adesso, ...(cambiato ? { cambiato_il: adesso } : {}) };
+      // cambiato_il va scritto in tutte le righe: se manca solo in alcune, il salvataggio in blocco lo mette a null,
+      // la colonna è obbligatoria e il giro fallisce prima dell'avviso (successo dal 20 al 25/12/2026).
+      return { ...s, visto_il: adesso, cambiato_il: cambiato ? adesso : p!.cambiato_il };
     });
     const { error: e1 } = await db.from("make_sorveglianza").upsert(righe, { onConflict: "scenario_id" });
     if (e1) throw e1;

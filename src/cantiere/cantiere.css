@@ -72,6 +72,11 @@
 .hc-login input.hc-codice { font-size: 26px; letter-spacing: .25em; text-align: center; font-variant-numeric: tabular-nums; }
 .hc-login .hc-btn { background: var(--o); color: var(--n); width: 100%; }
 .hc-login .hc-link { color: var(--s); margin-top: 12px; display: block; }
+.hc .hc-privacy { margin-top: 22px; font-size: 14px; }
+.hc-privacy a { color: var(--b); }
+.hc-info-testa { padding-bottom: 24px; }
+.hc-info p { max-width: 72ch; }
+.hc-info a { color: var(--n); }
 .hc .hc-errore { color: #FFC9BA; margin-bottom: 12px; }
 @media (max-width: 720px) {
   .hc-num, .hc-unita { grid-template-columns: 1fr 1fr; }

@@ -25,6 +25,7 @@ const corpoEmail = (codice: string) => `<div style="font-family:Arial,Helvetica,
 <p style="margin:0 0 12px">Buongiorno,<br>ecco il codice per entrare nell'area del tuo cantiere:</p>
 <p style="margin:18px 0;text-align:center;font-size:32px;font-weight:bold;letter-spacing:6px">${esc(codice)}</p>
 <p style="margin:0">Scrivilo nella pagina da cui l'hai chiesto. Vale una sola volta e per poco tempo. Non darlo a nessuno: noi non te lo chiederemo mai. Se non l'hai chiesto tu, ignora questa email.</p>
+<p style="margin:14px 0 0;font-size:13px;color:#55607A">Come usiamo i tuoi dati: <a href="https://www.fondocasahub.com/area-costruttore?informativa" style="color:#0A1628">informativa privacy</a>.</p>
 </td></tr>
 <tr><td align="center" style="background:#0A1628;padding:18px 20px 10px"><img src="https://www.fondocasahub.com/images/email/piedino-email.png" width="440" alt="Fondocasa · weunit.it · Henia" style="display:block;width:100%;max-width:440px;height:auto;border:0"></td></tr>
 <tr><td align="center" style="background:#0A1628;padding:4px 20px 16px;font-size:11px;color:#C9CED8">FC Punto Hub Srl · Via Pietro Mascagni 35, Napoli · 081 18653202</td></tr>

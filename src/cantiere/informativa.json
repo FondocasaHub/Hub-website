@@ -1,0 +1,45 @@
+{
+  "versione": "25/12/2026",
+  "punti": [
+    [
+      "Chi tratta i tuoi dati",
+      "Il titolare del trattamento è <b>FC Punto Hub S.r.l.</b>, sede legale Via del Commercio 11-12, 17038 Villanova d'Albenga (SV), sede operativa Via Pietro Mascagni 35, 80128 Napoli, P.IVA 01924140096. Per la privacy scrivi a na.vomero@fondocasa.it o alla PEC fcpuntohub@pec.it."
+    ],
+    [
+      "A chi è rivolta",
+      "Alle persone che il costruttore indica per entrare nell'area riservata del proprio cantiere."
+    ],
+    [
+      "Quali dati usiamo e da dove arrivano",
+      "<b>Email</b> e, se indicato, <b>nome</b>: ce li dà il costruttore quando ti abilita, oppure tu. <b>Registro</b>: data e ora delle richieste di codice e degli ingressi. <b>Dati tecnici</b> di collegamento, come l'indirizzo IP, trattati dai servizi che fanno funzionare la pagina. Non chiediamo password né dati particolari."
+    ],
+    [
+      "Perché li usiamo e su quale base",
+      "Per mandarti il codice, farti entrare e mostrarti l'andamento del cantiere, come previsto dall'incarico: legittimo interesse nostro e del costruttore a eseguire l'incarico (art. 6.1.f GDPR), oppure esecuzione del contratto se sei tu a firmarlo (art. 6.1.b). Per proteggere l'area e ricostruire gli accessi: legittimo interesse alla sicurezza (art. 6.1.f). Non li usiamo per pubblicità né per decisioni automatizzate."
+    ],
+    [
+      "Se non li fornisci",
+      "L'email serve per ricevere il codice: senza, non puoi entrare. Il costruttore riceve comunque le informazioni previste dall'incarico con altri mezzi."
+    ],
+    [
+      "Chi li vede",
+      "Lo store manager e il responsabile del cantiere. Il team manager di riferimento consulta il cantiere. Usiamo fornitori che lavorano per nostro conto: Supabase (accessi e dati, server in Irlanda), Vercel (pubblicazione della pagina), Brevo (invio del codice). La pagina carica i caratteri da Google Fonts, che riceve l'indirizzo IP. Non vendiamo i dati e non li diffondiamo."
+    ],
+    [
+      "Trasferimenti fuori dall'Unione europea",
+      "Alcuni fornitori hanno sede o assistenza negli Stati Uniti. In questi casi il trasferimento avviene con le garanzie del GDPR: decisione di adeguatezza o clausole contrattuali tipo."
+    ],
+    [
+      "Per quanto tempo",
+      "L'accesso si chiude 30 giorni dopo la fine dell'incarico, o prima se il costruttore ce lo chiede. Email, nome e registro sono cancellati entro 12 mesi dalla chiusura, salvo obblighi di legge o necessità di difesa in giudizio."
+    ],
+    [
+      "Cosa resta nel tuo dispositivo",
+      "Il browser conserva solo il dato tecnico che ti tiene collegato. Si cancella quando esci. Nell'area non usiamo strumenti di pubblicità o di statistica."
+    ],
+    [
+      "I tuoi diritti",
+      "Puoi chiedere di vedere, correggere, cancellare o limitare i tuoi dati, e riceverne copia nei casi previsti. <b>Puoi opporti</b> ai trattamenti basati sul legittimo interesse. Scrivi ai recapiti qui sopra. Puoi anche presentare reclamo al Garante per la protezione dei dati personali (www.garanteprivacy.it)."
+    ]
+  ]
+}

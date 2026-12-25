@@ -179,7 +179,7 @@ export default function AreaCantiere({ dati, avviso, azioni }) {
       <div className="hc-corpo"><div className="hc-w"><Vista d={dati} /></div></div>
       <div className="hc-piede"><div className="hc-w">
         <img src="/images/immobile/piedino.png" alt="Fondocasa, WeUnit, Henia: il nostro gruppo" />
-        <p>FC Punto Hub S.r.l., Via Pietro Mascagni 35, Napoli · <a href="tel:+3908118653202">081 18653202</a></p>
+        <p>FC Punto Hub S.r.l., Via Pietro Mascagni 35, Napoli · <a href="tel:+3908118653202">081 18653202</a> · <a href="/area-costruttore?informativa" target="_blank" rel="noopener">Informativa privacy</a></p>
       </div></div>
     </div>
   );

@@ -5,11 +5,13 @@ import { createRoot } from "react-dom/client";
 import { createClient } from "@supabase/supabase-js";
 import AreaCantiere from "./AreaCantiere.jsx";
 import esempio from "./esempio.js";
+import Informativa from "./Informativa.jsx";
 
 const supabase = createClient("https://iymxkvrgkhfaqcyxjsyz.supabase.co", "sb_publishable_NBu5yxfOtUSRW-ZYFL4JgQ_QBOxIVYT", {
   auth: { storageKey: "hub-area-costruttore", persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
 });
-const ESEMPIO = new URLSearchParams(window.location.search).has("esempio");
+const PARAMETRI = new URLSearchParams(window.location.search);
+const ESEMPIO = PARAMETRI.has("esempio");
 
 const Guscio = ({ children }) => (
   <div className="hc"><div className="hc-login"><div>
@@ -59,6 +61,7 @@ function Ingresso() {
           <button type="button" className="hc-link" onClick={() => { setPasso("email"); setStato({ attesa: false, errore: "" }); }}>Cambia email o chiedi un nuovo codice</button>
         </form>
       )}
+      <p className="hc-privacy">Leggi l'<a href="/area-costruttore?informativa" target="_blank" rel="noopener">informativa privacy</a>.</p>
     </Guscio>
   );
 }
@@ -121,5 +124,5 @@ function Pagina() {
 }
 
 createRoot(document.getElementById("root")).render(
-  ESEMPIO ? <AreaCantiere dati={esempio} avviso="Esempio con cantiere, numeri e date inventati" /> : <Pagina />
+  PARAMETRI.has("informativa") ? <Informativa /> : ESEMPIO ? <AreaCantiere dati={esempio} avviso="Esempio con cantiere, numeri e date inventati" /> : <Pagina />
 );

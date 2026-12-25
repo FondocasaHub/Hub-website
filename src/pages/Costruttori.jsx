@@ -245,7 +245,7 @@ const FAQ = [
   ["L'incarico è in esclusiva?", "Sì, in esclusiva sull'intero intervento. Così listino, disponibilità e trattative hanno un solo riferimento commerciale. Durata e condizioni sono definite nel contratto d'incarico. La provvigione di mediazione è dovuta all'accettazione della proposta di acquisto, quando l'affare è concluso (art. 1755 del Codice civile)."],
   ["Quando conviene coinvolgervi?", "Anche prima di mettere in vendita le unità. In quella fase si possono preparare con più calma posizionamento, listino e materiali. Possiamo analizzare anche un cantiere già avviato o con unità ancora disponibili."],
   ["Come verificate la capacità di spesa degli acquirenti?", "Con un'analisi preliminare della sostenibilità finanziaria e, se serve un mutuo, con una prequalifica. È un'indicazione e non un'approvazione: la decisione sul finanziamento spetta sempre alla banca."],
-  ["Come vengo aggiornato sull'andamento delle vendite?", "Ogni lunedì con un report: contatti arrivati, visite, proposte, unità riservate e andamento delle campagne. Una volta al mese ci incontriamo per rivedere i risultati e decidere le correzioni."],
+  ["Come vengo aggiornato sull'andamento delle vendite?", "Ogni lunedì con un report: contatti arrivati, visite, proposte, unità riservate e andamento delle campagne. Una volta al mese ci incontriamo per rivedere i risultati e decidere le correzioni. Avrai anche un'area riservata per verificare l'avanzamento del lavoro e delle vendite."],
   ["Chi approva prezzi, testi e immagini?", "Il costruttore. HUB Development propone ed esegue, ma prezzi, testi, render e uscite partono solo dopo la tua approvazione scritta."],
   ["Quali informazioni servono per presentare un cantiere?", "Per iniziare bastano la località, il numero di unità previste e lo stato del progetto. Planimetrie, capitolato, titoli edilizi e listino, se già disponibili, si vedono durante l'analisi."],
 ];
@@ -467,8 +467,23 @@ export default function Costruttori() {
         <p className="c-note">Sono obiettivi di servizio, calcolati da quando documenti e materiali sono completi. Non sono garanzie di vendita.</p>
       </section>
 
+      {/* AREA RISERVATA DEL COSTRUTTORE */}
+      <section className="c-section" id="area-riservata">
+        <div className="c-eyebrow">Area riservata</div>
+        <h2 className="c-title">Il tuo cantiere, <br/>sempre sotto controllo.</h2>
+        <p className="c-sub">Con l'incarico avrai un'area riservata dove verificare lo stato di avanzamento del nostro lavoro e delle vendite.</p>
+        <div className="c-prob-grid" style={{ marginBottom: 0 }}>
+          {[
+            ["Avanzamento del lavoro", "Le attività concluse, quelle in corso e i prossimi passi: contenuti, pubblicazioni e campagne."],
+            ["Avanzamento delle vendite", "Le unità disponibili, riservate e vendute, con contatti, visite e proposte."],
+          ].map(([t, d]) => (
+            <div key={t} className="c-prob-card" style={{ background: "#1E2D45" }}><h3>{t}</h3><p>{d}</p></div>
+          ))}
+        </div>
+      </section>
+
       {/* KIT DEL CANTIERE */}
-      <section className="c-section" id="kit">
+      <section className="c-section c-section-dark" id="kit">
         <div className="c-eyebrow">Il kit del cantiere</div>
         <h2 className="c-title">{TOTALE_PACCHETTO} di servizi. <br/>Li sosteniamo noi.</h2>
         <p className="c-sub" style={{ marginBottom: 32 }}>Con l'incarico in esclusiva sul cantiere, i costi dei primi 3 mesi di commercializzazione sono a carico nostro. HUB Development è pagata solo con il compenso previsto dall'incarico.</p>
@@ -484,7 +499,7 @@ export default function Costruttori() {
       </section>
 
       {/* MARKETING E TECNOLOGIA */}
-      <section className="c-section c-section-dark c-reveal">
+      <section className="c-section c-reveal">
         <div className="c-eyebrow">Marketing e tecnologia</div>
         <h2 className="c-title">Marketing immobiliare <br/>per imprese edili.</h2>
         <p className="c-sub">Chi compra su progetto deve poter capire che cosa acquista. Per questo i materiali vengono prima delle campagne.</p>
@@ -494,13 +509,13 @@ export default function Costruttori() {
             ["Raggiungere gli acquirenti", "Landing page del cantiere, campagne Meta e Google, portali immobiliari e contatti del nostro database che hanno dato il consenso."],
             ["Seguire ogni contatto", "Richieste, appuntamenti, visite e proposte vengono registrati, così si vede da dove arrivano i contatti e a che punto sono."],
           ].map(([t, d]) => (
-            <div key={t} className="c-mkt-card"><h3>{t}</h3><p>{d}</p></div>
+            <div key={t} className="c-mkt-card" style={{ background: "#1E2D45" }}><h3>{t}</h3><p>{d}</p></div>
           ))}
         </div>
       </section>
 
       {/* CREDITO */}
-      <section className="c-section c-reveal">
+      <section className="c-section c-section-dark c-reveal">
         <div className="c-eyebrow">Consulenza creditizia</div>
         <h2 className="c-title">Il mutuo si affronta prima, <br/>non a trattativa chiusa.</h2>
         <p className="c-sub" style={{ marginBottom: 20 }}>

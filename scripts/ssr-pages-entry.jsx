@@ -92,6 +92,7 @@ const PAGES = {
   "blog-mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli": BlogPage,
   "blog-condono-pratiche-pendenti-silenzio-assenso-napoli": BlogPage,
   "blog-prezzo-reale-rogito-sanzioni-plusvalenza-napoli": BlogPage,
+  "blog-bce-tassi-2-75-rata-mutuo-surroga-napoli": BlogPage,
 };
 
 // navigate() e' gestito da App.jsx lato client: in prerender e' un no-op,
@@ -123,6 +124,7 @@ const CON_FOOTER = new Set([
   'blog-mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli',
   'blog-condono-pratiche-pendenti-silenzio-assenso-napoli',
   'blog-prezzo-reale-rogito-sanzioni-plusvalenza-napoli',
+  'blog-bce-tassi-2-75-rata-mutuo-surroga-napoli',
 ]);
 const PAGE_PROPS = {
   "chiaia": { navigate: noop, colors: COLORS },
@@ -160,6 +162,7 @@ const PAGE_PROPS = {
   "blog-mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli": { navigate: noop, colors: COLORS, initialSlug: "mutuo-fisso-o-variabile-rialzo-bce-dicembre-2026-napoli" },
   "blog-condono-pratiche-pendenti-silenzio-assenso-napoli": { navigate: noop, colors: COLORS, initialSlug: "condono-pratiche-pendenti-silenzio-assenso-napoli" },
   "blog-prezzo-reale-rogito-sanzioni-plusvalenza-napoli": { navigate: noop, colors: COLORS, initialSlug: "prezzo-reale-rogito-sanzioni-plusvalenza-napoli" },
+  "blog-bce-tassi-2-75-rata-mutuo-surroga-napoli": { navigate: noop, colors: COLORS, initialSlug: "bce-tassi-2-75-rata-mutuo-surroga-napoli" },
 };
 
 export function renderSsrPage(slug) {

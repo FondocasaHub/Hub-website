@@ -201,6 +201,13 @@ const PAGE_META = {
     canonical: 'https://www.fondocasahub.com/blog/prezzo-reale-rogito-sanzioni-plusvalenza-napoli',
     image: 'https://www.fondocasahub.com/images/blog/prezzo-reale-rogito-sanzioni-plusvalenza-napoli.jpg',
     imageAlt: 'Copertina: prezzo nel rogito, sanzioni fino al 100% a chi lo dichiara più basso'
+  },
+  'blog-bce-tassi-2-75-rata-mutuo-surroga-napoli': {
+    title: 'BCE al 2,75%: rata del mutuo e surroga a Napoli',
+    desc: 'La BCE porta i depositi al 2,75% dal 23 dicembre: quanto sale la rata del mutuo variabile, cosa succede al fisso e quando conviene la surroga a Napoli.',
+    canonical: 'https://www.fondocasahub.com/blog/bce-tassi-2-75-rata-mutuo-surroga-napoli',
+    image: 'https://www.fondocasahub.com/images/blog/bce-tassi-2-75-rata-mutuo-surroga-napoli.jpg',
+    imageAlt: 'Copertina: BCE al 2,75%, quanto sale la rata del mutuo e quando conviene la surroga'
   }
 };
 

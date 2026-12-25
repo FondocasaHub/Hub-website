@@ -43,6 +43,13 @@ const styles = `
   .c-tempi strong { font-size: 1.2rem; font-weight: 600; color: #C9A84C; }
   .c-tempi p { margin-top: 8px; font-size: 0.98rem; line-height: 1.6; color: rgba(248,248,248,0.78); }
 
+  .c-listino { width: 100%; max-width: 820px; border-collapse: collapse; margin-bottom: 24px; font-size: 1rem; }
+  .c-listino th, .c-listino td { text-align: left; font-weight: 400; padding: 14px 0; border-bottom: 1px solid rgba(201,168,76,0.2); }
+  .c-listino th:last-child, .c-listino td:last-child { text-align: right; white-space: nowrap; padding-left: 20px; }
+  .c-listino thead th { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(248,248,248,0.6); }
+  .c-listino tfoot th, .c-listino tfoot td { font-weight: 600; font-size: 1.1rem; }
+  .c-listino tfoot .c-listino-zero th, .c-listino tfoot .c-listino-zero td { color: #C9A84C; font-size: 1.3rem; }
+
   /* SECTIONS */
   .c-section { padding: 100px 80px; }
   .c-section-dark { background: #1E2D45; }
@@ -215,9 +222,22 @@ const TEMPI = [
   ["Ogni lunedì", "Report con contatti, visite, proposte e campagne"],
 ];
 
-// I prezzi di listino e il "€ 0 con l'esclusiva" del kit sono condizioni economiche:
-// restano fuori dalla pagina fino alla validazione legale.
-const PACCHETTO = ["Analisi di mercato e prezzi", "Video del progetto dai render", "Racconto del cantiere in video", "Reel per i social", "Riprese con il drone", "Schede delle unità e piano pagamenti", "Pagina dedicata al cantiere", "Pubblicazione sui portali", "Campagne Google e Meta", "Gestione dei contatti e report"];
+// Costi sostenuti da FC Punto Hub in cambio dell'esclusiva (titolare, 25/12/2026, dopo il confronto
+// con il legale). Percentuale del compenso e durata dell'incarico restano fuori dalla pagina.
+const PACCHETTO = [
+  ["Analisi di mercato, posizionamento e proposta", 1500],
+  ["Video del progetto dai render", 599],
+  ["Racconto del cantiere in video", 790],
+  ["3 reel per i social", 237],
+  ["Riprese con il drone, mezza giornata", 250],
+  ["Schede delle unità e piano pagamenti", 300],
+  ["Pagina dedicata al cantiere", 1000],
+  ["Pubblicazione sui portali", 400],
+  ["Campagne Google e Meta, 3 mesi", 3600],
+  ["Gestione dei contatti e report, 3 mesi", 900],
+];
+const euro = (n) => `${String(n).replace(/\B(?=(\d{3})+$)/g, ".")} €`;
+const TOTALE_PACCHETTO = euro(PACCHETTO.reduce((t, [, n]) => t + n, 0));
 
 const FAQ = [
   ["Di cosa si occupa FondoCasa Hub Costruttori?", "È HUB Development, la divisione di FondoCasa Hub dedicata a imprese edili, costruttori e sviluppatori. Segue la commercializzazione di interi cantieri: analisi del progetto, materiali di vendita, marketing, gestione degli acquirenti e supporto sul mutuo."],
@@ -450,9 +470,17 @@ export default function Costruttori() {
       {/* KIT DEL CANTIERE */}
       <section className="c-section" id="kit">
         <div className="c-eyebrow">Il kit del cantiere</div>
-        <h2 className="c-title">Che cosa prepariamo <br/>per vendere il tuo progetto.</h2>
-        <p className="c-sub" style={{ marginBottom: 32 }}>Le attività e le condizioni di ogni progetto sono scritte nell'incarico. Al primo incontro ricevi il kit di presentazione completo.</p>
-        <ul className="c-area-items">{PACCHETTO.map((v) => <li key={v}>{v}</li>)}</ul>
+        <h2 className="c-title">{TOTALE_PACCHETTO} di servizi. <br/>Li sosteniamo noi.</h2>
+        <p className="c-sub" style={{ marginBottom: 32 }}>Con l'incarico in esclusiva sul cantiere, i costi dei primi 3 mesi di commercializzazione sono a carico nostro. HUB Development è pagata solo con il compenso previsto dall'incarico.</p>
+        <table className="c-listino">
+          <thead><tr><th scope="col">Servizio</th><th scope="col">Listino</th></tr></thead>
+          <tbody>{PACCHETTO.map(([v, n]) => <tr key={v}><td>{v}</td><td>{euro(n)}</td></tr>)}</tbody>
+          <tfoot>
+            <tr><th scope="row">Valore totale</th><td>{TOTALE_PACCHETTO}</td></tr>
+            <tr className="c-listino-zero"><th scope="row">A tuo carico con l'esclusiva</th><td>0 €</td></tr>
+          </tfoot>
+        </table>
+        <p className="c-note">Prezzi di listino soggetti a conferma nell'incarico, dove sono scritte attività e condizioni. Sono esclusi il compenso e i premi delle polizze assicurative.</p>
       </section>
 
       {/* MARKETING E TECNOLOGIA */}

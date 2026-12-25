@@ -18,6 +18,7 @@ import { ElencoLead, SchedaLead } from "./Lead.jsx";
 import LeadAssegnati from "./LeadAssegnati.jsx";
 import RevisionePrezzo from "./RevisionePrezzo.jsx";
 import { ElencoImmobili, SchedaImmobile, PaginaReport } from "./Immobili.jsx";
+import { ElencoCantieri, SchedaCantiere, useVedeCantieri } from "./Cantieri.jsx";
 import Chirone from "./Chirone.jsx";
 import AssistenteLog from "./AssistenteLog.jsx";
 import MiaGiornata from "./MiaGiornata.jsx";
@@ -74,6 +75,9 @@ export default function AreaApp() {
 
   // Cancello giornaliero (agenti, buyer, credito): briefing del mattino e blocco se mancano i compiti di ieri.
   const [cancello, ricaricaCancello] = useCancello(profilo);
+
+  // Cantieri HUB Development: solo store manager, responsabile e team manager di riferimento.
+  const vedeCantieri = useVedeCantieri(profilo);
 
   // Routing interno (indietro/avanti del browser)
   useEffect(() => {
@@ -171,12 +175,14 @@ export default function AreaApp() {
     case "lead-assegnati": contenuto = isManager ? <LeadAssegnati profilo={profilo} vai={vai} /> : <NonAutorizzato vai={vai} />; break;
     case "incarichi-ricerca": contenuto = <ElencoIncarichiRicerca profilo={profilo} vai={vai} />; break;
     case "immobili": contenuto = vedeUtility ? <ElencoImmobili profilo={profilo} vai={vai} /> : <NonAutorizzato vai={vai} />; break;
+    case "cantieri": contenuto = vedeCantieri === null ? <Caricamento /> : vedeCantieri ? <ElencoCantieri profilo={profilo} vai={vai} /> : <NonAutorizzato vai={vai} />; break;
     case "compensi": contenuto = <ElencoReport profilo={profilo} vai={vai} />; break;
     case "compensi/nuovo": contenuto = <NuovoReport profilo={profilo} vai={vai} />; break;
     case "richieste/nuova": contenuto = <NuovaRichiesta profilo={profilo} vai={vai} />; break;
     default:
       if (vedeUtility && /^immobili\/\d+$/.test(pagina)) { contenuto = <SchedaImmobile id={pagina.split("/")[1]} profilo={profilo} vai={vai} />; break; }
       if (vedeUtility && /^immobili\/\d+\/report$/.test(pagina)) { contenuto = <PaginaReport id={pagina.split("/")[1]} vai={vai} />; break; }
+      if (/^cantieri\/\d+$/.test(pagina)) { contenuto = vedeCantieri === null ? <Caricamento /> : vedeCantieri ? <SchedaCantiere key={pagina} id={pagina.split("/")[1]} profilo={profilo} vai={vai} /> : <NonAutorizzato vai={vai} />; break; }
       if (/^inserimenti\/\d+$/.test(pagina)) { contenuto = isManager ? <SchedaInserimento id={pagina.split("/")[1]} profilo={profilo} vai={vai} /> : <NonAutorizzato vai={vai} />; break; }
       if (/^valutazioni\/\d+$/.test(pagina)) { contenuto = <SchedaValutazione id={pagina.split("/")[1]} profilo={profilo} vai={vai} />; break; }
       if (/^lead\/\d+$/.test(pagina)) { contenuto = vedeLead ? <SchedaLead id={pagina.split("/")[1]} profilo={profilo} vai={vai} /> : <NonAutorizzato vai={vai} />; break; }
@@ -195,7 +201,7 @@ export default function AreaApp() {
   return (
     <div className="aa">
       <Barra profilo={profilo} pagina={pagina} vai={vai} esci={esci}
-        produttivita={produttivita} isManager={isManager} isAdmin={isAdmin} vedeUtility={vedeUtility} />
+        produttivita={produttivita} isManager={isManager} isAdmin={isAdmin} vedeUtility={vedeUtility} vedeCantieri={vedeCantieri} />
       <main className="aa-main">
         {!(cancello?.bloccato && !PAGINE_APERTE.includes(pagina)) && <AvvisoBlocco stato={cancello} vai={vai} ricarica={ricaricaCancello} />}
         {contenuto}
@@ -208,7 +214,7 @@ export default function AreaApp() {
   );
 }
 
-function Barra({ profilo, pagina, vai, esci, produttivita, isManager, isAdmin, vedeUtility }) {
+function Barra({ profilo, pagina, vai, esci, produttivita, isManager, isAdmin, vedeUtility, vedeCantieri }) {
   const [menuMobile, setMenuMobile] = useState(false);
   const [tendina, setTendina] = useState(false);
   const daLeggere = useComunicazioniDaLeggere(profilo, pagina);
@@ -234,6 +240,7 @@ function Barra({ profilo, pagina, vai, esci, produttivita, isManager, isAdmin, v
   voci.push({ id: "fatturato", label: "Fatturato" });
   if (isManager) voci.push({ id: "lead-assegnati", label: "Lead assegnati" });
   if (isManager) voci.push({ id: "manager", label: "Area Manager" });
+  if (vedeCantieri) voci.push({ id: "cantieri", label: "Cantieri" });
   if (isAdmin) voci.push({ id: "jarvis", label: "Jarvis" });
   if (isAdmin) voci.push({ id: "gestione", label: "Gestione" });
 

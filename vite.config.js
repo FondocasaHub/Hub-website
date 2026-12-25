@@ -15,6 +15,8 @@ export default defineConfig({
         areaAgenti: resolve(__dirname, 'area-agenti/index.html'),
         // Minisito della proprietà: entry separato, senza login
         immobile: resolve(__dirname, 'immobile/index.html'),
+        // Area del costruttore (HUB Development): entry separato, accesso con codice via email
+        areaCostruttore: resolve(__dirname, 'area-costruttore/index.html'),
       },
     },
   },

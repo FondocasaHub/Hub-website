@@ -339,6 +339,10 @@
       "destination": "/area-agenti/index.html"
     },
     {
+      "source": "/area-costruttore",
+      "destination": "/area-costruttore/index.html"
+    },
+    {
       "source": "/immobile/:token",
       "destination": "/immobile/index.html"
     },
@@ -404,6 +408,32 @@
         {
           "key": "Referrer-Policy",
           "value": "no-referrer"
+        }
+      ]
+    },
+    {
+      "source": "/area-costruttore",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/area-costruttore/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
         }
       ]
     },

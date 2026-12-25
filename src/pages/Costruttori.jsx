@@ -506,7 +506,7 @@ export default function Costruttori() {
         <div className="c-mkt-grid" style={{ marginBottom: 0 }}>
           {[
             ["Far vedere il progetto", "Rendering, fotografie, video e schede delle unità raccontano spazi, finiture e contesto."],
-            ["Raggiungere gli acquirenti", "Landing page del cantiere, campagne Meta e Google, portali immobiliari in posizione premium e contatti del nostro database che hanno dato il consenso."],
+            ["Raggiungere gli acquirenti", "Landing page del cantiere, campagne Meta e Google, annunci in posizione premium su Immobiliare.it, Idealista, Casa.it e Subito, e contatti del nostro database che hanno dato il consenso."],
             ["Seguire ogni contatto", "Richieste, appuntamenti, visite e proposte vengono registrati, così si vede da dove arrivano i contatti e a che punto sono."],
           ].map(([t, d]) => (
             <div key={t} className="c-mkt-card" style={{ background: "#1E2D45" }}><h3>{t}</h3><p>{d}</p></div>

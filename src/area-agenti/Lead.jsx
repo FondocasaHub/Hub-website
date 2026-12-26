@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { supabase } from "./supabase";
 import { RiepilogoPersonale } from "./LeadAssegnati.jsx";
 import { FONTI_LEAD, fonteLead } from "./fonteLead.js";
-import { leggiTempiLead, tempoLead, durataBreve, giornoChiuso, giornoRoma, CHIUSURE_NOTE } from "./oreAperte.js";
+import { leggiTempiLead, tempoLead, inAttesaLotto, durataBreve, giornoChiuso, giornoRoma, CHIUSURE_NOTE } from "./oreAperte.js";
 
 // I miei lead — richiesta di Nicola del 9/12/2026.
 // I lead del sito assegnati in automatico (assegna_lead) diventano schede di lavoro:
@@ -47,7 +47,10 @@ async function leggiLead() {
 }
 
 export async function quantiLeadDaFare() {
-  try { return (await leggiLead()).filter(daFare).length; } catch { return 0; }
+  try {
+    const [lista, tempi] = await Promise.all([leggiLead(), leggiTempiLead()]);
+    return lista.filter((l) => daFare(l) && !inAttesaLotto(l, tempi)).length;
+  } catch { return 0; }
 }
 
 // Fonte scelta: resta quando si apre una scheda e si torna all'elenco.
@@ -73,6 +76,7 @@ function useTempiLead() {
 function Stato({ l, tempi, ora }) {
   let cls = "aa-ir-tag";
   let extra = "";
+  if (inAttesaLotto(l, tempi)) return <span className={cls}>In attesa del prossimo lotto</span>;
   if (l.stato === "nuovo") {
     const t = tempoLead(l, tempi, ora);
     cls += t.pausa ? " aa-ir-ambra" : t.ore > 2 || (t.rimaste != null && t.rimaste <= 0) ? " aa-ir-rosso" : " aa-ir-ambra";
@@ -106,9 +110,12 @@ export function ElencoLead({ profilo, vai }) {
   }, []);
 
   const agenti = [...new Map((lista || []).map((l) => [l.user_id, l.agente_nome])).entries()].sort((a, b) => String(a[1]).localeCompare(String(b[1])));
+  const daFareOra = (l) => daFare(l) && !inAttesaLotto(l, tempi);
+  const nelLotto = (l) => l.canale === "scadenze" && l.stato === "nuovo" && !!tempi?.lotti?.has(String(l.id));
   const q = cerca.toLowerCase();
   const senzaFonte = (lista || []).filter((l) => {
-    if (filtro === "dafare" && !daFare(l)) return false;
+    if (filtro === "dafare" && !daFareOra(l)) return false;
+    if (filtro === "lotto" && !nelLotto(l)) return false;
     if (filtro === "aperti" && ["incarico", "ko"].includes(l.stato)) return false;
     if (STATI_LEAD.some(([k]) => k === filtro) && l.stato !== filtro) return false;
     if (agente && l.user_id !== agente) return false;
@@ -135,7 +142,7 @@ export function ElencoLead({ profilo, vai }) {
       {oggiChiuso && (
         <p className="aa-box-info">
           <strong>Oggi lo store è chiuso.</strong> Il conteggio delle ore dei lead è in pausa e nessun lead viene riassegnato:
-          riparte alle 9:00 del prossimo giorno di apertura. Fanno eccezione gli incarichi in scadenza, che contano i giorni di calendario.
+          riparte alle 9:00 del prossimo giorno di apertura. Fanno eccezione gli incarichi in scadenza: 30 giorni di calendario da quando entrano nel lotto settimanale.
         </p>
       )}
 
@@ -143,7 +150,8 @@ export function ElencoLead({ profilo, vai }) {
 
       <div className="aa-griglia-numeri" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 12, marginBottom: 16 }}>
         {[
-          ["Da fare oggi", conta(daFare), "dafare"],
+          ["Da fare oggi", conta(daFareOra), "dafare"],
+          ["Lotto incarichi in scadenza", conta(nelLotto), "lotto"],
           ["Da chiamare", conta((l) => l.stato === "nuovo"), "nuovo"],
           ["Follow up", conta((l) => l.stato === "follow_up"), "follow_up"],
           ["Appuntamenti", conta((l) => l.stato === "appuntamento"), "appuntamento"],
@@ -169,6 +177,7 @@ export function ElencoLead({ profilo, vai }) {
             <select value={filtro} onChange={(e) => setFiltro(e.target.value)}>
               <option value="aperti">Aperti (esclusi incarico e KO)</option>
               <option value="dafare">Da fare oggi</option>
+              <option value="lotto">Lotto incarichi in scadenza</option>
               <option value="">Tutti</option>
               {STATI_LEAD.map(([k, n]) => <option key={k} value={k}>{n}</option>)}
             </select>

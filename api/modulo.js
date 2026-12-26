@@ -3,7 +3,7 @@
 //
 // Il browser manda { modulo, pagina, dati, sospetto_bot }: l'endpoint inoltra «dati» così com'è allo scenario
 // Make del modulo e registra sempre il tentativo in Supabase (moduli_tentativi), qualunque sia l'esito.
-// Se Make non risponde il cliente vede l'errore e make-sorveglianza avvisa lo store entro 15 minuti.
+// Se Make non risponde il cliente vede l'errore e lead-riassegnazione avvisa lo store entro 15 minuti.
 // Le landing di quartiere passano ancora da api/lead-valutazione.js, che fa la stessa cosa.
 import { createClient } from '@supabase/supabase-js';
 

@@ -108,25 +108,32 @@ async function leggiCanali() {
 // (vedo_produttivita). Niente dati del cliente: solo id e date.
 async function leggiInizi() {
   const inizi = new Map();
+  const lotti = new Map(); // incarichi in scadenza: giorno di ingresso nel lotto settimanale
   for (let pag = 0; ; pag++) {
     const { data, error } = await supabase.from("lead_assegnazioni")
-      .select("id, assegnato_il, conteggio_da").eq("stato", "nuovo")
+      .select("id, assegnato_il, conteggio_da, lotto_dal").eq("stato", "nuovo")
       .order("id").range(pag * 1000, pag * 1000 + 999);
     if (error) throw error;
-    (data || []).forEach((r) => inizi.set(String(r.id), r.conteggio_da || r.assegnato_il));
-    if (!data || data.length < 1000) return inizi;
+    (data || []).forEach((r) => {
+      inizi.set(String(r.id), r.conteggio_da || r.assegnato_il);
+      if (r.lotto_dal) lotti.set(String(r.id), r.lotto_dal);
+    });
+    if (!data || data.length < 1000) return { inizi, lotti };
   }
 }
 
 // Tutto quello che serve per i tempi dei lead, letto una volta per pagina.
 export async function leggiTempiLead() {
-  const [extra, canali, inizi] = await Promise.all([
+  const [extra, canali, { inizi, lotti }] = await Promise.all([
     leggiChiusure().catch(() => new Set(CHIUSURE_NOTE)),
     leggiCanali().catch(() => ({ ...CANALI_NOTI })),
-    leggiInizi().catch(() => new Map()),
+    leggiInizi().catch(() => ({ inizi: new Map(), lotti: null })),
   ]);
-  return { extra, canali, inizi };
+  return { extra, canali, inizi, lotti };
 }
+
+// Incarico in scadenza non ancora entrato nel lotto settimanale: nessun conteggio, non è da fare oggi.
+export const inAttesaLotto = (l, tempi) => l.canale === "scadenze" && l.stato === "nuovo" && !!tempi?.lotti && !tempi.lotti.has(String(l.id));
 
 /* ---------- Tempo di un lead ---------- */
 // Restituisce null se il lead non è «nuovo». Altrimenti:

@@ -1,7 +1,7 @@
 // «Comincia da qui»: ogni obiettivo va allo scenario Make di chi se ne occupa (26/12/2026).
 // Prima finivano tutti nello scenario delle valutazioni, quindi ai consulenti che seguono i venditori.
-//   comprare → Cerca casa (buyer, a turno) · mutuo → Mutuo (referente) · lavoro → Lavora con noi (candidature)
-//   vendere e assicurazione → Valutazione (consulenti venditori)
+//   comprare → Cerca casa (buyer, a turno) · mutuo e assicurazione → Mutuo (referente mutui; assicurazione: scelta di Nico, 26/12/2026) · lavoro → Lavora con noi (candidature)
+//   vendere → Valutazione (consulenti venditori)
 // Ogni scenario legge nomi di campo diversi: qui si usano quelli del suo modulo principale.
 const HOOK = "https://hook.eu1.make.com/";
 const VENDITORI = HOOK + "7fqc30vc6gfaqi4vgsi9neyrwijpxg1d";
@@ -37,6 +37,8 @@ export function invioComincia(data, campagna = "") {
       return { url: ACQUIRENTI, corpo: { ...comune, zone: data.zona, tempistiche: tempi, note: nota, fonte: "Sito web /comincia" } };
     case "mutuo":
       return { url: MUTUO, corpo: { ...comune, tempi, messaggio: nota } };
+    case "assicurazione":
+      return { url: MUTUO, corpo: { ...comune, tempi, messaggio: `Chiede un'ASSICURAZIONE, non un mutuo · ${nota}` } };
     case "lavoro":
       return {
         url: LAVORA,

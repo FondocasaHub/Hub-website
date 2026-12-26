@@ -4,6 +4,7 @@ import TelefonoInternazionale from "../components/TelefonoInternazionale";
 import { Trappola, sembraBot } from '../utils/antispam';
 import { ORG_REF } from '../config/azienda';
 import { conCampagna } from "../lib/campagna.js";
+import { inviaModulo } from "../lib/inviaModulo.js";
 
 const FAQ_MUTUO = [
   { q: "Quanto costa la consulenza WeUnit?", a: "La consulenza e la prequalifica sono gratuite: analizziamo il tuo profilo e confrontiamo le offerte senza costi. Solo a mutuo erogato è previsto un compenso di mediazione dall'1% al 3% dell'importo erogato, in base all'istituto e alla tipologia di pratica, che ti comunichiamo per iscritto prima di procedere. Lavorando sul risultato, abbiamo interesse a chiudere in fretta e bene." },
@@ -37,12 +38,7 @@ export default function ConsulenteMutuoNapoliPage({ navigate, colors }) {
     };
     setStato('invio');
     try {
-      const res = await fetch('https://hook.eu1.make.com/pqbst79ud4fhpi7b64wcvmsleh1sj9hz', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (!(await inviaModulo('mutuo', data))) throw new Error('invio non riuscito');
       navigate('grazie');
     } catch (err) {
       console.error('Errore invio form:', err);

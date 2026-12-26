@@ -61,11 +61,31 @@ function html(righe: { s: Stato; cosa: string; grave: boolean }[], prova = false
 </table></div>`;
 }
 
+// Moduli del sito che Make non ha ricevuto (moduli_tentativi, esito errore_make): il cliente ha visto l'errore,
+// ma i suoi dati ci sono. Una sola email allo store con i recapiti da richiamare (27/12/2026).
+async function avvisaModuliFalliti() {
+  const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  const { data, error } = await db.from("moduli_tentativi")
+    .select("id, creato_il, pagina, categoria, cliente_nome, cliente_telefono, cliente_email, zona, messaggio")
+    .eq("esito", "errore_make").is("avvisato_il", null).order("id").limit(50);
+  if (error) throw error;
+  if (!data?.length) return;
+  const td = "padding:6px 8px;border-bottom:1px solid #E6DFD2;font-size:13px;vertical-align:top";
+  const righe = data.map((r) => `<tr><td style="${td}">${esc(new Date(r.creato_il).toLocaleString("it-IT", { timeZone: "Europe/Rome" }))}<br>${esc(r.categoria ?? r.pagina)}</td>`
+    + `<td style="${td}"><b>${esc(r.cliente_nome)}</b><br>${esc(r.cliente_telefono)}<br>${esc(r.cliente_email)}</td><td style="${td}">${esc(r.zona)}<br>${esc(r.messaggio)}</td></tr>`).join("");
+  await mandaEmail(["na.vomero@fondocasa.it", CONOSCENZA], `Da richiamare: ${data.length === 1 ? "una richiesta del sito non è entrata" : `${data.length} richieste del sito non sono entrate`} nelle automazioni`,
+    `<div style="font-family:Arial,Helvetica,sans-serif;color:#14213D;max-width:700px"><p style="font-size:18px;font-weight:bold;color:#0A1628">Richieste del sito da richiamare a mano</p>
+<p>L'automazione non ha risposto: il cliente ha visto un errore e la richiesta non è nel registro dei lead. Se ha riprovato, potresti trovarlo già lì.</p>
+<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #E6DFD2">${righe}</table></div>`, "FondoCasa Hub - Area Agenti <info@fondocasahub.com>");
+  await db.from("moduli_tentativi").update({ avvisato_il: new Date().toISOString() }).in("id", data.map((r) => r.id));
+}
+
 Deno.serve(async (req) => {
   try {
     const body = await req.json().catch(() => ({}));
     const prova = body.azione === "prova";
     if (!prova && body.azione !== "controlla") return risposta({ errore: "Azione non valida" }, 400);
+    if (!prova) await avvisaModuliFalliti().catch((e) => console.error("moduli non inviati:", String(e?.message ?? e).slice(0, 300)));
     const token = Deno.env.get("MAKE_API_TOKEN");
     if (!token) return risposta({ ok: true, saltato: "manca il secret MAKE_API_TOKEN" });
 

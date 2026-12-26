@@ -20,7 +20,7 @@ const ORE = 12;
 const CONOSCENZA = "info@fondocasahub.com";
 const STORE = "na.vomero@fondocasa.it";
 const PAGINA = "https://www.fondocasahub.com/area-agenti/lead";
-const CANALI: Record<string, string> = { listing: "Venditore", buyer: "Acquirente", mutuo: "Mutuo", privati: "Privato", scadenze: "Incarico in scadenza" };
+const CANALI: Record<string, string> = { listing: "Venditore", buyer: "Acquirente", mutuo: "Mutuo", privati: "Privato", scadenze: "Incarico in scadenza", costruttori: "Costruttori", lavora: "Candidatura", contatti: "Contatti", partner: "Partner WeUnit" };
 
 const risposta = (corpo: unknown, status = 200) =>
   new Response(JSON.stringify(corpo), { status, headers: { "Content-Type": "application/json" } });
@@ -74,8 +74,8 @@ function htmlSollecito(r: Sollecito, avviso = "") {
   const volta = r.solleciti > 1 ? ` (sollecito n. ${r.solleciti})` : "";
   return `<div style="font-family:Arial,Helvetica,sans-serif;color:#1B1714;font-size:15px;line-height:1.5;max-width:600px">
 ${avviso ? `<p style="background:#FFF4D6;padding:10px 12px;font-size:13px">${avviso}</p>` : ""}
-<p style="margin:0 0 12px;font-size:18px;font-weight:bold;color:#0A1628">Lead acquirente da lavorare${esc(volta)}</p>
-<p style="margin:0 0 12px">${esc(r.a_nome)}, questo lead è assegnato a te e in «I miei lead» non ha ancora uno stato dopo ${ORE} ore${contate(r.canale)}. Chiama il cliente oggi e aggiorna lo stato (chiamato, appuntamento, follow up o KO). Il lead resta tuo: finché lo stato non cambia riceverai un promemoria al giorno.</p>
+<p style="margin:0 0 12px;font-size:18px;font-weight:bold;color:#0A1628">Da lavorare: ${esc(CANALI[r.canale] ?? r.canale)}${esc(volta)}</p>
+<p style="margin:0 0 12px">${esc(r.a_nome)}, questo lead è assegnato a te e in «I miei lead» non ha ancora uno stato dopo ${ORE} ore${contate(r.canale)}. Chiama ${r.canale === "lavora" || r.canale === "partner" ? "il candidato" : "il cliente"} oggi e aggiorna lo stato (chiamato, appuntamento, follow up o KO). Il lead resta tuo: finché lo stato non cambia riceverai un promemoria al giorno.</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 12px">
 ${riga("Tipo", esc(CANALI[r.canale] ?? r.canale))}
 ${riga("Arrivato il", esc(quando(r.creato_il)))}
@@ -154,7 +154,7 @@ ${gruppo.length > 40 ? `<p>E altri ${gruppo.length - 40} in «I miei lead» dell
     for (const r of solleciti) {
       const dest = [aziendale(r.a_email) ?? STORE, ...managerDi(r.a_team), CONOSCENZA]
         .filter((x, i, a) => x && a.indexOf(x) === i) as string[];
-      const oggetto = `${prova ? "[PROVA] " : ""}Sollecito: lead acquirente senza stato, ${r.cliente_nome ?? "cliente"}`;
+      const oggetto = `${prova ? "[PROVA] " : ""}Sollecito: ${CANALI[r.canale] ?? r.canale} senza stato, ${r.cliente_nome ?? "cliente"}`;
       try {
         await mandaEmail(prova ? [CONOSCENZA] : dest, oggetto,
           htmlSollecito(r, prova ? `<strong>PROVA</strong> – nessuna modifica fatta. Nell'invio vero questa email andrebbe a: ${esc(dest.join(", "))}.` : ""));

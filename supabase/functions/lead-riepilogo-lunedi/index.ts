@@ -17,7 +17,7 @@ import { esc, mandaEmail } from "../_shared/email.ts";
 const CONOSCENZA = "info@fondocasahub.com";
 const STORE = "na.vomero@fondocasa.it";
 const PAGINA = "https://www.fondocasahub.com/area-agenti/lead";
-const TIPI: Record<string, string> = { listing: "venditori", privati: "privati", buyer: "acquirenti", mutuo: "mutuo" };
+const TIPI: Record<string, string> = { listing: "venditori", privati: "privati", buyer: "acquirenti", mutuo: "mutuo", costruttori: "costruttori", lavora: "candidature", contatti: "contatti", partner: "partner WeUnit" };
 
 type Riga = { user_id: string; nome: string; team: string; canale: string; nuovi: number; lavorati_settimana: number; totale: number; totale_lavorati: number; da_lavorare: number };
 type Somma = { nuovi: number; lavorati_settimana: number; totale: number; totale_lavorati: number; da_lavorare: number };
@@ -83,7 +83,7 @@ function email(titolo: string, periodo: string, righe: Riga[], teams: string[], 
 ${avviso ? `<tr><td style="padding:12px 20px;background:#FFF4D6;font-size:13px">${avviso}</td></tr>` : ""}
 <tr><td style="padding:16px 20px 4px;font-size:14px;line-height:1.5">
 <p style="margin:0 0 6px;font-size:16px;font-weight:bold;color:#0A1628">Lead assegnati per consulente</p>
-<p style="margin:0;font-size:12px;color:#5B6577">Venditori, privati, acquirenti e mutuo. Sotto il nome: tipo nuovi in settimana / totale.</p>
+<p style="margin:0;font-size:12px;color:#5B6577">Venditori, privati, acquirenti, mutuo, costruttori, contatti e candidature. Sotto il nome: tipo nuovi in settimana / totale.</p>
 ${sezioneLead(righe, teams)}</td></tr>
 <tr><td style="padding:18px 20px 4px;font-size:14px;line-height:1.5">
 <p style="margin:0 0 6px;font-size:16px;font-weight:bold;color:#0A1628">Incarichi in scadenza per team</p>

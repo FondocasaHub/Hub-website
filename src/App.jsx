@@ -41,6 +41,7 @@ import NavLink from './components/NavLink';
 import AffittiVomeroNapoli from './pages/AffittiVomeroNapoli';
 import { conCampagna } from "./lib/campagna.js";
 import { invioComincia } from './lib/invioComincia.js';
+import { inviaModulo } from './lib/inviaModulo.js';
 
 // === LOGO HUB ===
 const HUB_LOGO = "/images/logo-hub-inline.png";
@@ -383,7 +384,7 @@ export default function App() {
       {page === "metodo" && <MetodoPage navigate={navigate} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
       {page === "contatti" && <ContactPage navigate={navigate} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
       {page === "comincia" && <CominciaQuiPage colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
-      {page === "carriera" && <CarrieraPage colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
+      {page === "carriera" && <CarrieraPage navigate={navigate} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
       {page === "privacy" && <PrivacyPage colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
       {page === "cookie" && <CookiePage colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
       {page === "note-legali" && <NoteLegaliPage colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
@@ -1654,13 +1655,8 @@ export function CominciaQuiPage({ colors }) {
     if (sembraBot()) { setSent(true); return; }
     setSending(true);
     try {
-      const { url, corpo } = invioComincia(data, conCampagna(''));
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(corpo)
-      });
-      if (!res.ok) throw new Error('Errore nell\'invio del form');
+      const { modulo, corpo } = invioComincia(data, conCampagna(''));
+      if (!(await inviaModulo(modulo, corpo))) throw new Error('Errore nell\'invio del form');
       setSent(true);
       if (window.fbq) window.fbq('track', 'Lead');
     } catch {
@@ -1848,7 +1844,7 @@ export function CominciaQuiPage({ colors }) {
 // =====================================================
 // CARRIERA
 // =====================================================
-export function CarrieraPage({ colors }) {
+export function CarrieraPage({ colors, navigate }) {
   const { NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM } = colors;
   const [candForm, setCandForm] = useState({
     nome: "", telefono: "", email: "", esperienza: "", area: "", motivazione: "", privacy: false
@@ -1862,10 +1858,7 @@ export function CarrieraPage({ colors }) {
     if (sembraBot()) { setCandSent(true); return; }
     setCandSending(true);
     try {
-      const res = await fetch('https://hook.eu1.make.com/h4ao1l1gmh9v3yhx8kb4mdoj3gve87t9', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
+      const inviato = await inviaModulo('lavora', {
           categoria: 'Candidatura',
           name: candForm.nome,
           email: candForm.email,
@@ -1875,9 +1868,8 @@ export function CarrieraPage({ colors }) {
           motivazione: candForm.motivazione,
           _subject: 'Candidatura HUB Napoli',
           _replyto: candForm.email,
-        })
       });
-      if (!res.ok) throw new Error('Errore nell\'invio del form');
+      if (!inviato) throw new Error('Errore nell\'invio del form');
       setCandSent(true);
     } catch {
       alert('Errore nell\'invio. Riprova o contattaci direttamente.');
@@ -1946,6 +1938,27 @@ export function CarrieraPage({ colors }) {
             <p style={{ marginTop: 28, textAlign: "center", fontSize: 12, color: "rgba(245,239,228,0.5)", fontStyle: "italic" }}>
               Le attività di mediazione creditizia sono riservate a soggetti iscritti OAM. Le attività di intermediazione assicurativa sono riservate a soggetti iscritti RUI/IVASS. I tre rami operano in modo coordinato ma con ruoli, contratti e remunerazioni distinti.
             </p>
+          </div>
+
+          {/* Collaboratori WeUnit: porta alla landing dedicata /partner-weunit (richiesta di Nicola, 27/12/2026) */}
+          <div id="collaboratori-weunit" style={{ padding: 48, marginBottom: 60, borderRadius: 4, border: `1px solid ${GOLD}`, background: "rgba(193,154,91,0.08)" }}>
+            <div className="grid-2-mobile" style={{ display: "grid", gridTemplateColumns: "1.6fr 1fr", gap: 40, alignItems: "center" }}>
+              <div>
+                <span className="badge-gold">Riservato ai collaboratori WeUnit</span>
+                <h3 className="serif" style={{ fontSize: "1.8rem", fontWeight: 700, margin: "20px 0 12px", color: CREAM, lineHeight: 1.2 }}>
+                  Lavori già con WeUnit? Guadagna anche sull'immobiliare.
+                </h3>
+                <p style={{ color: "rgba(245,239,228,0.8)", lineHeight: 1.7, fontSize: 16, margin: 0 }}>
+                  Continui a seguire i mutui dei tuoi clienti e scegli come entrare nell'Hub: <strong>Partner</strong>, segnalando
+                  gli immobili da vendere, oppure <strong>Collaboratore</strong>, nel team immobiliare.
+                </p>
+              </div>
+              <div style={{ textAlign: "center" }}>
+                <NavLink to="partner-weunit" navigate={navigate} className="btn-gold" style={{ display: "inline-block", padding: "16px 28px", borderRadius: 3, fontSize: 14, letterSpacing: 1.5, textTransform: "uppercase", textDecoration: "none" }}>
+                  Scopri le due formule →
+                </NavLink>
+              </div>
+            </div>
           </div>
 
           {/* Form candidatura */}
@@ -2039,22 +2052,18 @@ export function ContactPage({ navigate, colors }) {
     if (sembraBot()) { setSent(true); return; }
 
     try {
-      const emailResponse = await fetch('https://hook.eu1.make.com/vxi6kpwrhgfruxdf9bddsy7gjf5apxy8', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
+      const inviato = await inviaModulo('contatti', {
           categoria: 'Contatti',
           name: form.nome,
           email: form.email,
           phone: form.telefono,
-          message: form.messaggio,
+          message: conCampagna(form.messaggio),
           marketing_consent: form.marketing ? 'Sì' : 'No',
           _subject: 'Richiesta HUB Napoli - sito web',
           _replyto: form.email,
-        })
       });
 
-      if (!emailResponse.ok) {
+      if (!inviato) {
         throw new Error('Errore nell\'invio del form');
       }
 
@@ -2413,6 +2422,7 @@ export function Footer({ navigate, colors }) {
                 Valuta il tuo immobile
               </a>
               <NavLink to="carriera" navigate={navigate} style={{ display: "block" }}>Lavora con noi</NavLink>
+              <NavLink to="partner-weunit" navigate={navigate} style={{ display: "block" }}>Collaboratori WeUnit</NavLink>
               <NavLink to="contatti" navigate={navigate} style={{ display: "block" }}>Contatti</NavLink>
             </div>
           </div>

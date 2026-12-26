@@ -2,6 +2,7 @@ import { useState } from "react";
 import TelefonoInternazionale from "./TelefonoInternazionale";
 import { Trappola, sembraBot } from "../utils/antispam";
 import { conCampagna } from "../lib/campagna.js";
+import { inviaModulo } from "../lib/inviaModulo.js";
 
 const NAVY = "#0A1F3D";
 const NAVY_DEEP = "#061229";
@@ -9,17 +10,12 @@ const GOLD = "#C19A5B";
 const GOLD_BRIGHT = "#D4B27A";
 const CREAM = "#F5EFE4";
 
-// Make.com Webhooks (Brevo Integration)
-const WEBHOOK_VENDITORI = "https://hook.eu1.make.com/7fqc30vc6gfaqi4vgsi9neyrwijpxg1d";    // Vendi casa
-const WEBHOOK_ACQUIRENTI = "https://hook.eu1.make.com/lkvlgk1e2yr78s3o2nt2l24h2qbt8f56";   // Cerca casa
-const WEBHOOK_MUTUO = "https://hook.eu1.make.com/pqbst79ud4fhpi7b64wcvmsleh1sj9hz";        // Mutuo & Credito
-const WEBHOOK_LAVORA = "https://hook.eu1.make.com/h4ao1l1gmh9v3yhx8kb4mdoj3gve87t9";        // Lavora con noi
 
 const CATEGORIE = [
-  { id: "vendi",  label: "Vendi casa",      icon: "🏠", endpoint: WEBHOOK_VENDITORI },
-  { id: "cerca",  label: "Cerca casa",       icon: "🔍", endpoint: WEBHOOK_ACQUIRENTI },
-  { id: "mutuo",  label: "Mutuo & Credito",  icon: "💼", endpoint: WEBHOOK_MUTUO },
-  { id: "lavora", label: "Lavora con noi",   icon: "🤝", endpoint: WEBHOOK_LAVORA },
+  { id: "vendi",  label: "Vendi casa",      icon: "🏠", modulo: "venditori" },
+  { id: "cerca",  label: "Cerca casa",       icon: "🔍", modulo: "acquirenti" },
+  { id: "mutuo",  label: "Mutuo & Credito",  icon: "💼", modulo: "mutuo" },
+  { id: "lavora", label: "Lavora con noi",   icon: "🤝", modulo: "lavora" },
 ];
 
 const EMPTY_FORM = { nome: "", email: "", telefono: "", note: "", budget: "", mq: "", indirizzo: "", privacy: false, marketing: false };
@@ -55,10 +51,7 @@ export default function ContactForms() {
     setSending(true);
     setError("");
     try {
-      const res = await fetch(categoria.endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
+      const inviato = await inviaModulo(categoria.modulo, {
           categoria: categoria.label,
           nome:      form.nome,
           email:     form.email,
@@ -74,9 +67,8 @@ export default function ContactForms() {
           indirizzo_immobile: active !== "lavora" ? (form.indirizzo || "—") : "—",
           _subject:  `${categoria.label} – HUB Napoli`,
           _replyto:  form.email,
-        }),
       });
-      if (!res.ok) throw new Error("Errore nell'invio del form");
+      if (!inviato) throw new Error("Errore nell'invio del form");
       setSent(true);
       if (window.fbq) window.fbq("track", "Lead");
     } catch (err) {

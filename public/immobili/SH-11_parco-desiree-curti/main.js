@@ -199,6 +199,7 @@
   const metti = () => {
     $('#fonte').value = q.get('utm_source') || 'diretto';
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(k => { f[k].value = (q.get(k) || '').slice(0, 150); });
+    if (!f.utm_source.value && ['gclid', 'gbraid', 'wbraid'].some(k => q.get(k))) { f.utm_source.value = 'google'; $('#fonte').value = 'google'; }
   };
   metti();
   modulo.addEventListener('submit', async e => {

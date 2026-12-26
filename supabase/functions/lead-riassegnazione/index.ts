@@ -20,7 +20,7 @@ const ORE = 12;
 const CONOSCENZA = "info@fondocasahub.com";
 const STORE = "na.vomero@fondocasa.it";
 const PAGINA = "https://www.fondocasahub.com/area-agenti/lead";
-const CANALI: Record<string, string> = { listing: "Venditore", buyer: "Acquirente", mutuo: "Mutuo", privati: "Privato", scadenze: "Incarico in scadenza" };
+const CANALI: Record<string, string> = { listing: "Venditore", buyer: "Acquirente", mutuo: "Mutuo", privati: "Privato", scadenze: "Incarico in scadenza", costruttori: "Costruttori", lavora: "Candidatura", contatti: "Contatti", partner: "Partner WeUnit" };
 
 const risposta = (corpo: unknown, status = 200) =>
   new Response(JSON.stringify(corpo), { status, headers: { "Content-Type": "application/json" } });
@@ -74,8 +74,8 @@ function htmlSollecito(r: Sollecito, avviso = "") {
   const volta = r.solleciti > 1 ? ` (sollecito n. ${r.solleciti})` : "";
   return `<div style="font-family:Arial,Helvetica,sans-serif;color:#1B1714;font-size:15px;line-height:1.5;max-width:600px">
 ${avviso ? `<p style="background:#FFF4D6;padding:10px 12px;font-size:13px">${avviso}</p>` : ""}
-<p style="margin:0 0 12px;font-size:18px;font-weight:bold;color:#0A1628">Lead acquirente da lavorare${esc(volta)}</p>
-<p style="margin:0 0 12px">${esc(r.a_nome)}, questo lead è assegnato a te e in «I miei lead» non ha ancora uno stato dopo ${ORE} ore${contate(r.canale)}. Chiama il cliente oggi e aggiorna lo stato (chiamato, appuntamento, follow up o KO). Il lead resta tuo: finché lo stato non cambia riceverai un promemoria al giorno.</p>
+<p style="margin:0 0 12px;font-size:18px;font-weight:bold;color:#0A1628">Da lavorare: ${esc(CANALI[r.canale] ?? r.canale)}${esc(volta)}</p>
+<p style="margin:0 0 12px">${esc(r.a_nome)}, questo lead è assegnato a te e in «I miei lead» non ha ancora uno stato dopo ${ORE} ore${contate(r.canale)}. Chiama ${r.canale === "lavora" || r.canale === "partner" ? "il candidato" : "il cliente"} oggi e aggiorna lo stato (chiamato, appuntamento, follow up o KO). Il lead resta tuo: finché lo stato non cambia riceverai un promemoria al giorno.</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 12px">
 ${riga("Tipo", esc(CANALI[r.canale] ?? r.canale))}
 ${riga("Arrivato il", esc(quando(r.creato_il)))}
@@ -90,6 +90,25 @@ ${riga("Modulo", esc(r.fonte))}
 <p style="margin:16px 0 0;font-size:12px;color:#5E5148">Email automatica dall'Area Agenti di FC Punto Hub: dati del cliente riservati, non inoltrare.</p></div>`;
 }
 
+// Moduli del sito che Make non ha ricevuto (moduli_tentativi, esito errore_make): il cliente ha visto l'errore,
+// ma i suoi dati ci sono. Una sola email allo store con i recapiti da richiamare (27/12/2026).
+async function avvisaModuliFalliti() {
+  const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  const { data, error } = await db.from("moduli_tentativi")
+    .select("id, creato_il, pagina, categoria, cliente_nome, cliente_telefono, cliente_email, zona, messaggio")
+    .eq("esito", "errore_make").is("avvisato_il", null).order("id").limit(50);
+  if (error) throw error;
+  if (!data?.length) return;
+  const td = "padding:6px 8px;border-bottom:1px solid #E6DFD2;font-size:13px;vertical-align:top";
+  const righe = data.map((r) => `<tr><td style="${td}">${esc(new Date(r.creato_il).toLocaleString("it-IT", { timeZone: "Europe/Rome" }))}<br>${esc(r.categoria ?? r.pagina)}</td>`
+    + `<td style="${td}"><b>${esc(r.cliente_nome)}</b><br>${esc(r.cliente_telefono)}<br>${esc(r.cliente_email)}</td><td style="${td}">${esc(r.zona)}<br>${esc(r.messaggio)}</td></tr>`).join("");
+  await mandaEmail(["na.vomero@fondocasa.it", CONOSCENZA], `Da richiamare: ${data.length === 1 ? "una richiesta del sito non è entrata" : `${data.length} richieste del sito non sono entrate`} nelle automazioni`,
+    `<div style="font-family:Arial,Helvetica,sans-serif;color:#14213D;max-width:700px"><p style="font-size:18px;font-weight:bold;color:#0A1628">Richieste del sito da richiamare a mano</p>
+<p>L'automazione non ha risposto: il cliente ha visto un errore e la richiesta non è nel registro dei lead. Se ha riprovato, potresti trovarlo già lì.</p>
+<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #E6DFD2">${righe}</table></div>`, "FondoCasa Hub - Area Agenti <info@fondocasahub.com>");
+  await db.from("moduli_tentativi").update({ avvisato_il: new Date().toISOString() }).in("id", data.map((r) => r.id));
+}
+
 Deno.serve(async (req) => {
   try {
     const body = await req.json().catch(() => ({}));
@@ -97,6 +116,7 @@ Deno.serve(async (req) => {
     if (!prova && body.azione !== "esegui") return risposta({ errore: "Azione non valida" }, 400);
     const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
+    if (!prova) await avvisaModuliFalliti().catch((e) => console.error("moduli non inviati:", String(e?.message ?? e).slice(0, 300)));
     const { data: righe, error } = await db.rpc("riassegna_lead_scaduti", { p_ore: ORE, p_solo_elenco: prova });
     if (error) throw error;
     const elenco = (righe ?? []) as Riga[];
@@ -154,7 +174,7 @@ ${gruppo.length > 40 ? `<p>E altri ${gruppo.length - 40} in «I miei lead» dell
     for (const r of solleciti) {
       const dest = [aziendale(r.a_email) ?? STORE, ...managerDi(r.a_team), CONOSCENZA]
         .filter((x, i, a) => x && a.indexOf(x) === i) as string[];
-      const oggetto = `${prova ? "[PROVA] " : ""}Sollecito: lead acquirente senza stato, ${r.cliente_nome ?? "cliente"}`;
+      const oggetto = `${prova ? "[PROVA] " : ""}Sollecito: ${CANALI[r.canale] ?? r.canale} senza stato, ${r.cliente_nome ?? "cliente"}`;
       try {
         await mandaEmail(prova ? [CONOSCENZA] : dest, oggetto,
           htmlSollecito(r, prova ? `<strong>PROVA</strong> – nessuna modifica fatta. Nell'invio vero questa email andrebbe a: ${esc(dest.join(", "))}.` : ""));

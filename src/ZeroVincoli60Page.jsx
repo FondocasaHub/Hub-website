@@ -5,6 +5,7 @@ import { trackFormSubmit } from './utils/trackingEvents';
 import { Trappola, sembraBot } from './utils/antispam';
 import { ORG_REF, WEBSITE_ID } from './config/azienda';
 import { conCampagna } from "./lib/campagna.js";
+import { inviaModulo } from "./lib/inviaModulo.js";
 
 const FAQ_ZV60 = [
   { q: "Chi può aderire a Zero Vincoli 60?", a: "La promozione è riservata ai primi 100 clienti che aderiscono a partire dal 3 dicembre 2026, se l'immobile è idoneo. L'idoneità la valuta il nostro team vendita, prima della firma, in base a quattro elementi: prezzo, condizioni manutentive, esposizione e zona. Le condizioni restano le stesse: 60 giorni per giudicare il nostro lavoro e recesso senza penali se non sei soddisfatto o se non abbiamo svolto le attività previste dal contratto." },
@@ -130,12 +131,7 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
         fonte: conCampagna(''),
         marketing_consent: formData.marketing ? 'Sì' : 'No',
       };
-      const res = await fetch('https://hook.eu1.make.com/b6m4govnf6kvwdigs3kqdffpjm3asoxv', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      if (!res.ok) throw new Error(`Errore server (${res.status}). Riprova.`);
+      if (!(await inviaModulo('zv60', payload))) throw new Error('Invio non riuscito. Riprova o chiamaci allo 081 18653202.');
       setFormStatus('success');
       trackFormSubmit('zero_vincoli_60');
 

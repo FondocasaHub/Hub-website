@@ -32,6 +32,10 @@ export const CANALI_NOTI = {
   scadenze: { modo: "rating", ore: 720, solo_giorni_aperti: false },
   buyer: { modo: "alternato", ore: null, solo_giorni_aperti: true },
   mutuo: { modo: "fisso", ore: null, solo_giorni_aperti: true },
+  costruttori: { modo: "fisso", ore: null, solo_giorni_aperti: true },
+  lavora: { modo: "alternato", ore: null, solo_giorni_aperti: true, sollecito: true },
+  contatti: { modo: "fisso", ore: null, solo_giorni_aperti: true, sollecito: true },
+  partner: { modo: "fisso", ore: null, solo_giorni_aperti: true, sollecito: true },
 };
 const ORE_PREDEFINITE = 12;
 
@@ -92,9 +96,9 @@ async function leggiChiusure() {
 
 async function leggiCanali() {
   const regole = { ...CANALI_NOTI };
-  const { data } = await supabase.from("lead_canali").select("canale, modo, ore_riassegnazione, solo_giorni_aperti");
+  const { data } = await supabase.from("lead_canali").select("canale, modo, ore_riassegnazione, solo_giorni_aperti, sollecito");
   (data || []).forEach((c) => {
-    regole[c.canale] = { modo: c.modo, ore: c.ore_riassegnazione, solo_giorni_aperti: c.solo_giorni_aperti !== false };
+    regole[c.canale] = { modo: c.modo, ore: c.ore_riassegnazione, solo_giorni_aperti: c.solo_giorni_aperti !== false, sollecito: c.sollecito };
   });
   return regole;
 }
@@ -137,7 +141,7 @@ export function tempoLead(l, tempi, ora = Date.now()) {
   const soloAperti = regola.solo_giorni_aperti !== false;
   const oggiChiuso = giornoChiuso(giornoRoma(ora), extra);
   const ore = soloAperti ? oreAperteDa(inizio, ora, extra) : Math.max(0, (ora - new Date(inizio).getTime()) / 3600000);
-  const azione = regola.modo === "alternato" ? "sollecito" : regola.modo === "fisso" ? null : "riassegnazione";
+  const azione = regola.sollecito || regola.modo === "alternato" ? "sollecito" : regola.modo === "fisso" ? null : "riassegnazione";
   const soglia = azione === "sollecito" ? ORE_PREDEFINITE : azione ? (regola.ore ?? ORE_PREDEFINITE) : null;
   return {
     pausa: soloAperti && oggiChiuso, oggiChiuso, soloAperti, ore, soglia, azione,

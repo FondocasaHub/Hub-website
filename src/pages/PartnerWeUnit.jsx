@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import TelefonoInternazionale from "../components/TelefonoInternazionale";
 import { Helmet } from "react-helmet-async";
 import { Trappola, sembraBot } from '../utils/antispam';
+import { inviaModulo } from '../lib/inviaModulo.js';
 
-// Scenario Make "HUB - Partner WeUnit" (8447388): notifica a info@fondocasahub.com
-// in cc na.vomero@fondocasa.it + email di conferma al candidato.
-const MAKE_WEBHOOK = "https://hook.eu1.make.com/507vkzxdwhzarldhimpglnqj8jqnoax5";
+// Scenario Make "HUB - Partner WeUnit" (8447388): candidatura nel registro lead assegnata a Nicola Nigido,
+// avviso allo store e email di conferma al candidato.
 
 const styles = `
   /* Font caricato da index.html (link preconnect+stylesheet), non più via @import qui */
@@ -203,17 +203,12 @@ export default function PartnerWeUnit() {
         data_invio: new Date().toLocaleString("it-IT", { timeZone: "Europe/Rome" }),
         pagina: "/partner-weunit",
       };
-      const res = await fetch(MAKE_WEBHOOK, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (!res.ok) throw new Error("HTTP " + res.status);
+      if (!(await inviaModulo("partner", payload))) throw new Error("invio non riuscito");
       if (window.gtag) window.gtag("event", "generate_lead", { form_name: "partner_weunit", formula: form.formula });
       setStatus("success");
     } catch (err) {
       setStatus("error");
-      setErrMsg("Invio non riuscito. Riprova o scrivi a info@fondocasahub.com.");
+      setErrMsg("Invio non riuscito. Riprova, chiamaci allo 081 18653202 o scrivi a info@fondocasahub.com.");
     }
   };
 

@@ -259,18 +259,18 @@ ${n.sommario ? `<p style="margin:0 0 12px">${esc(n.sommario)}</p>` : ""}
       const { data: isc } = await db.from("hub24_iscritti").select("token, stato").eq("email", email).maybeSingle();
       if (isc && isc.stato !== "disiscritto") {
         try {
-          const s = smtp();
-          await s.send({
-            from: MITTENTE, to: email, subject: oggettoMime("Conferma la disiscrizione da HUB 24"),
-            ...corpo(layout(
+          // 27/12/2026: chiamava smtp(), oggettoMime() e corpo(), tolte il 13/12 con il passaggio a _shared/email.ts:
+          // l'errore restava nascosto e l'email di conferma non sarebbe mai partita.
+          await invia({
+            from: MITTENTE, to: email, subject: "Conferma la disiscrizione da HUB 24",
+            html: layout(
               `<p style="margin:0 0 12px">Hai chiesto di non ricevere più HUB 24. Per confermare premi il bottone qui sotto.</p>
 <p style="margin:16px 0 20px">${bottone(`${PAGINA}?disiscrivi=${isc.token}`, "Conferma la disiscrizione")}</p>
 <p style="margin:0 0 12px;font-size:14px">Se non l'hai chiesto tu, ignora questa email: resti iscritto.</p>`,
               "Ricevi questa email perché da fondocasahub.com/hub24 è stata chiesta la disiscrizione di questo indirizzo.",
-            )),
+            ),
           });
-          await s.close();
-        } catch (_) { /* la risposta resta uguale */ }
+        } catch (e) { console.error("disiscrizione HUB 24, email non inviata:", String((e as Error)?.message ?? e).slice(0, 300)); /* la risposta resta uguale */ }
       }
       return risposta({ ok: true, conferma: true }); // risposta uguale anche se l'indirizzo non c'era
     }

@@ -3,9 +3,9 @@ import TelefonoInternazionale from "../components/TelefonoInternazionale";
 import { Helmet } from "react-helmet-async";
 import { Trappola, sembraBot } from '../utils/antispam';
 import { conCampagna } from "../lib/campagna.js";
+import { inviaModulo } from "../lib/inviaModulo.js";
 import { ANNO_INIZIO_TITOLARE, DATA_COSTITUZIONE_TESTO, ORG_REF, RAGIONE_SOCIALE, SITE, TEAM, TITOLARE } from '../config/azienda';
 
-const MAKE_WEBHOOK = "https://hook.eu1.make.com/f5y10qwk1czp77a9vbgk9e2vxqpoyycg";
 
 const styles = `
   /* Font caricato da index.html (link preconnect+stylesheet), non più via @import qui */
@@ -321,12 +321,8 @@ export default function Costruttori() {
     if (sembraBot()) { setStatus("success"); return; }
     setStatus("sending");
     try {
-      const res = await fetch(MAKE_WEBHOOK, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ source: "landing-costruttori", ...form, messaggio: conCampagna(form.messaggio), marketing_consent: form.marketing ? "Sì" : "No", timestamp: new Date().toISOString() })
-      });
-      if (!res.ok) throw new Error("Errore nell'invio del form");
+      const inviato = await inviaModulo("costruttori", { source: "landing-costruttori", ...form, messaggio: conCampagna(form.messaggio), marketing_consent: form.marketing ? "Sì" : "No", timestamp: new Date().toISOString() });
+      if (!inviato) throw new Error("Errore nell'invio del form");
       setStatus("success");
     } catch {
       setStatus("error"); // i dati scritti restano nel modulo: chi compila può riprovare

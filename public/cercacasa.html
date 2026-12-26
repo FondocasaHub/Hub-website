@@ -455,7 +455,10 @@
       _replyto: v('email')
     };
     try {
-      const res = await fetch(WEBHOOK_ACQUIRENTI, { method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify(payload) });
+      // Passa da /api/modulo, che conserva una copia della richiesta; stessa riserva di src/lib/inviaModulo.js
+      const posta = (url, corpo) => fetch(url, { method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify(corpo) });
+      let res = await posta('/api/modulo', { modulo:'acquirenti', pagina:'/cercacasa', dati: payload });
+      if ([404, 405, 500].includes(res.status)) res = await posta(WEBHOOK_ACQUIRENTI, payload);
       if (!res.ok) throw new Error('HTTP ' + res.status);
       try { window.dataLayer && window.dataLayer.push({event:'lead_cercacasa'}); } catch(e){}
       const box = document.createElement('div');

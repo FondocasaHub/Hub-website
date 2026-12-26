@@ -150,6 +150,8 @@
     // UTM nascosti: li legge dall'indirizzo con cui si è arrivati (reel, storia, annuncio)
     const q = new URLSearchParams(location.search);
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(k => { if (f[k]) f[k].value = (q.get(k) || '').slice(0, 150); });
+    // Google Ads aggiunge da solo gclid/gbraid/wbraid: senza utm_source la fonte è «google» (come src/lib/campagna.js)
+    if (f.utm_source && !f.utm_source.value && ['gclid', 'gbraid', 'wbraid'].some(k => q.get(k))) f.utm_source.value = 'google';
     // «Entro quanto devi vendere?» compare (ed è obbligatoria) solo se deve anche vendere
     const entro = $('#entro');
     modulo.addEventListener('change', e => {

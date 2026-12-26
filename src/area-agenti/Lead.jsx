@@ -21,8 +21,8 @@ export const STATI_LEAD = [
   ["ko", "KO"],
 ];
 export const MOTIVI_KO = ["Non risponde", "Non interessato", "Già con altra agenzia", "Fuori zona", "Altro"];
-const CANALI = { listing: "Venditore", buyer: "Acquirente", mutuo: "Mutuo", privati: "Privato", scadenze: "Incarico in scadenza" };
-const FONTI = { zv60: "Zero Vincoli 60", "vendo-casa": "Vendo casa / Valutazione", "cerca-casa": "Cerca casa", mutuo: "Mutuo" };
+const CANALI = { listing: "Venditore", buyer: "Acquirente", mutuo: "Mutuo", privati: "Privato", scadenze: "Incarico in scadenza", costruttori: "Costruttori" };
+const FONTI = { zv60: "Zero Vincoli 60", "vendo-casa": "Vendo casa / Valutazione", "cerca-casa": "Cerca casa", mutuo: "Mutuo", costruttori: "Costruttori" };
 
 const nomeStato = (s) => (STATI_LEAD.find(([k]) => k === s) || [s, s])[1];
 const oggi = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });

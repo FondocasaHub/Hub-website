@@ -40,6 +40,7 @@ import { ZONE as PREZZI_ZONE, fonte, NOTA_METODO } from './utils/prezziQuartieri
 import NavLink from './components/NavLink';
 import AffittiVomeroNapoli from './pages/AffittiVomeroNapoli';
 import { conCampagna } from "./lib/campagna.js";
+import { invioComincia } from './lib/invioComincia.js';
 
 // === LOGO HUB ===
 const HUB_LOGO = "/images/logo-hub-inline.png";
@@ -1653,22 +1654,11 @@ export function CominciaQuiPage({ colors }) {
     if (sembraBot()) { setSent(true); return; }
     setSending(true);
     try {
-      const res = await fetch('https://hook.eu1.make.com/7fqc30vc6gfaqi4vgsi9neyrwijpxg1d', {
+      const { url, corpo } = invioComincia(data, conCampagna(''));
+      const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          categoria: 'Comincia Da Qui',
-          nome: data.nome,
-          email: data.email,
-          telefono: data.telefono,
-          obiettivo: data.obiettivo,
-          tempi: data.tempi,
-          zona: data.zona,
-          note: conCampagna(''),
-          marketing_consent: data.marketing ? 'Sì' : 'No',
-          _subject: 'Lead qualificato HUB Napoli – Comincia Da Qui',
-          _replyto: data.email,
-        })
+        body: JSON.stringify(corpo)
       });
       if (!res.ok) throw new Error('Errore nell\'invio del form');
       setSent(true);

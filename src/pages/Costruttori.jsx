@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import TelefonoInternazionale from "../components/TelefonoInternazionale";
 import { Helmet } from "react-helmet-async";
 import { Trappola, sembraBot } from '../utils/antispam';
+import { conCampagna } from "../lib/campagna.js";
 import { ANNO_INIZIO_TITOLARE, DATA_COSTITUZIONE_TESTO, ORG_REF, RAGIONE_SOCIALE, SITE, TEAM, TITOLARE } from '../config/azienda';
 
 const MAKE_WEBHOOK = "https://hook.eu1.make.com/f5y10qwk1czp77a9vbgk9e2vxqpoyycg";
@@ -104,6 +105,8 @@ const styles = `
   .c-field input:focus, .c-field select:focus, .c-field textarea:focus { border-color: #C9A84C; }
   .c-field input::placeholder, .c-field textarea::placeholder { color: rgba(248,248,248,0.3); }
   .c-privacy { font-size: 0.75rem; color: rgba(248,248,248,0.6); margin-top: 14px; line-height: 1.5; }
+  .c-errore { font-size: 0.9rem; line-height: 1.5; color: #ffb4a8; margin-top: 14px; }
+  .c-errore a { color: #C9A84C; }
   .c-privacy a { color: #C9A84C; }
   .c-btn-submit { width: 100%; background: #C9A84C; color: #0A1628; font-family: 'Jost', sans-serif; font-weight: 700; font-size: 0.88rem; letter-spacing: 0.12em; text-transform: uppercase; border: none; cursor: pointer; padding: 18px; margin-top: 18px; border-radius: 2px; transition: background 0.2s; display: flex; align-items: center; justify-content: center; gap: 10px; }
   .c-btn-submit:hover { background: #E2C97E; }
@@ -318,14 +321,15 @@ export default function Costruttori() {
     if (sembraBot()) { setStatus("success"); return; }
     setStatus("sending");
     try {
-      await fetch(MAKE_WEBHOOK, {
+      const res = await fetch(MAKE_WEBHOOK, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ source: "landing-costruttori", ...form, marketing_consent: form.marketing ? "Sì" : "No", timestamp: new Date().toISOString() })
+        body: JSON.stringify({ source: "landing-costruttori", ...form, messaggio: conCampagna(form.messaggio), marketing_consent: form.marketing ? "Sì" : "No", timestamp: new Date().toISOString() })
       });
+      if (!res.ok) throw new Error("Errore nell'invio del form");
       setStatus("success");
     } catch {
-      setStatus("success"); // mostra successo anche in caso CORS — Make riceve comunque
+      setStatus("error"); // i dati scritti restano nel modulo: chi compila può riprovare
     }
   };
 
@@ -612,6 +616,9 @@ export default function Costruttori() {
                 </label>
                 <p className="c-privacy">Inviando il modulo ci chiedi di ricontattarti: usiamo i tuoi dati solo per questa richiesta. <a href="/privacy">Privacy Policy</a></p>
                 <Trappola />
+                {status === "error" && (
+                  <p className="c-errore" role="alert">Invio non riuscito. Riprova tra poco oppure chiamaci allo <a href="tel:+3908118653202">081 18653202</a>.</p>
+                )}
                 <button className="c-btn-submit" onClick={handleSubmit} disabled={status==="sending"}>
                   {status==="sending" ? "⏳ Invio in corso..." : "→ Richiedi Consulenza Gratuita"}
                 </button>

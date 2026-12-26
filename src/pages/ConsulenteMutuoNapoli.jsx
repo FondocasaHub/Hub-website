@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import TelefonoInternazionale from "../components/TelefonoInternazionale";
 import { Trappola, sembraBot } from '../utils/antispam';
@@ -19,8 +20,11 @@ const FAQ_MUTUO = [
 export default function ConsulenteMutuoNapoliPage({ navigate, colors }) {
   const { NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM } = colors;
 
+  const [stato, setStato] = useState('pronto'); // pronto | invio | errore
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (stato === 'invio') return;
     // Bot: nessun invio e nessuna pagina /grazie (che registrerebbe la conversione)
     if (sembraBot()) return;
     const formData = new FormData(e.target);
@@ -31,17 +35,18 @@ export default function ConsulenteMutuoNapoliPage({ navigate, colors }) {
       messaggio: conCampagna(formData.get('messaggio')),
       marketing_consent: formData.get('marketing') ? 'Sì' : 'No',
     };
+    setStato('invio');
     try {
       const res = await fetch('https://hook.eu1.make.com/pqbst79ud4fhpi7b64wcvmsleh1sj9hz', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
-      if (res.ok) {
-        navigate('grazie');
-      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      navigate('grazie');
     } catch (err) {
       console.error('Errore invio form:', err);
+      setStato('errore'); // i dati scritti restano nel modulo: chi compila può riprovare
     }
   };
 
@@ -212,7 +217,10 @@ export default function ConsulenteMutuoNapoliPage({ navigate, colors }) {
             </label>
             <p style={{ fontSize: 13, lineHeight: 1.5, margin: 0, opacity: 0.8 }}>Inviando il modulo ci chiedi di ricontattarti: usiamo i tuoi dati solo per questa richiesta. <a href="/privacy">Privacy Policy</a></p>
             <Trappola />
-            <button type="submit" style={{ padding: '16px 32px', background: GOLD, color: NAVY, border: 'none', borderRadius: 4, fontSize: 16, fontWeight: 700, cursor: 'pointer', fontFamily: 'Jost' }}>Richiedi Consulenza Gratuita</button>
+            {stato === 'errore' && (
+              <p role="alert" style={{ margin: 0, fontSize: 15, lineHeight: 1.5, color: '#ffb4a8' }}>Invio non riuscito. Riprova tra poco oppure chiamaci allo <a href="tel:+3908118653202" style={{ color: GOLD }}>081 18653202</a>.</p>
+            )}
+            <button type="submit" disabled={stato === 'invio'} style={{ padding: '16px 32px', background: GOLD, color: NAVY, border: 'none', borderRadius: 4, fontSize: 16, fontWeight: 700, cursor: stato === 'invio' ? 'wait' : 'pointer', fontFamily: 'Jost' }}>{stato === 'invio' ? 'Invio in corso…' : 'Richiedi Consulenza Gratuita'}</button>
           </form>
         </section>
       </div>

@@ -7,9 +7,9 @@ import { supabase } from "./supabase";
 // il manager solo il proprio team. Qui non si ripetono quei controlli.
 // chiave_lead e i dati del cliente non vengono mai letti.
 
-const ETICHETTE_CANALI = { listing: "Vendo casa / ZV60", buyer: "Cerca casa", mutuo: "Mutuo", privati: "Privati dai portali", scadenze: "Incarichi in scadenza" };
+const ETICHETTE_CANALI = { listing: "Vendo casa / ZV60", buyer: "Cerca casa", mutuo: "Mutuo", privati: "Privati dai portali", scadenze: "Incarichi in scadenza", costruttori: "Costruttori" };
 const ORDINE_CANALI = ["listing", "buyer", "mutuo"];
-const FONTI = { zv60: "Zero Vincoli 60", "vendo-casa": "Vendo casa / Valutazione", "cerca-casa": "Cerca casa", mutuo: "Mutuo" };
+const FONTI = { zv60: "Zero Vincoli 60", "vendo-casa": "Vendo casa / Valutazione", "cerca-casa": "Cerca casa", mutuo: "Mutuo", costruttori: "Costruttori" };
 const LIVELLI = { store_manager: "Store Manager", team_manager: "Team Manager", senior: "Senior", junior: "Junior", new: "New", buyer: "Buyer" };
 const TZ = "Europe/Rome";
 

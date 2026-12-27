@@ -5,7 +5,7 @@ import GoogleReviews from "./components/GoogleReviews";
 import QRCode from "react-qr-code";
 import ZeroVincoli60Page from "./ZeroVincoli60Page";
 import GraziePage from "./GraziePage";
-import AuguriNatale from "./components/AuguriNatale";
+import CampagnaHome from "./components/CampagnaHome";
 import { GA4_ID } from "./config/tracking";
 import { trackPageView } from "./utils/trackingEvents";
 import { TESTIMONIALS } from "./config/testimonials";
@@ -379,7 +379,7 @@ export default function App() {
 
       {/* PAGINE */}
       {page === "home" && <HomePage navigate={navigate} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
-      {page === "home" && <AuguriNatale />}
+      {page === "home" && <CampagnaHome />}
       {page === "chi-siamo" && <ChiSiamoPage colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
       {page === "metodo" && <MetodoPage navigate={navigate} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}
       {page === "contatti" && <ContactPage navigate={navigate} colors={{NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM}} />}

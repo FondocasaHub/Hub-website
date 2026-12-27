@@ -60,6 +60,8 @@ export default function CampagnaHome() {
 
   if (!campagna) return null;
   const { img, alt, azione, telefono } = campagna;
+  // Le pagine del sito si aprono nella stessa scheda, i link esterni (WhatsApp) in una nuova.
+  const apertura = azione && /^https?:/.test(azione.link) ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
   // Telefono: riquadro piccolo in basso (sopra l'icona delle preferenze cookie), la pagina resta leggibile e scorrevole.
   if (compatta) return (
@@ -75,7 +77,7 @@ export default function CampagnaHome() {
         </div>
       </div>
       <div style={{ display: "flex", gap: 8 }}>
-        {azione && <a href={azione.link} target="_blank" rel="noopener noreferrer" onClick={chiudi} style={{ ...pieno, flex: "1.5 1 0", fontSize: 14, padding: "12px 4px" }}>{azione.testo}</a>}
+        {azione && <a href={azione.link} {...apertura} onClick={chiudi} style={{ ...pieno, flex: "1.5 1 0", fontSize: 14, padding: "12px 4px" }}>{azione.testo}</a>}
         <button type="button" onClick={chiudi} style={{ ...vuoto, flex: "1 1 0", fontSize: 14, padding: "12px 4px" }}>Salta</button>
       </div>
     </aside>
@@ -92,7 +94,7 @@ export default function CampagnaHome() {
           style={{ display: "block", width: "auto", maxWidth: "100%", maxHeight: azione ? "calc(100vh - 180px)" : "calc(100vh - 120px)", height: "auto", border: `2px solid ${ORO}`, boxShadow: "0 20px 60px rgba(0,0,0,.5)" }} />
         <div style={{ display: "flex", flexWrap: "wrap", gap: 10, width: "100%", justifyContent: "center" }}>
           {azione && (
-            <a href={azione.link} target="_blank" rel="noopener noreferrer" onClick={chiudi} style={pieno}>{azione.testo}</a>
+            <a href={azione.link} {...apertura} onClick={chiudi} style={pieno}>{azione.testo}</a>
           )}
           <button type="button" onClick={chiudi} autoFocus style={azione ? vuoto : { ...pieno, flex: "0 1 auto", padding: "14px 34px" }}>
             Entra nel sito →

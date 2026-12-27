@@ -31,6 +31,33 @@ export const CAMPAGNE_HOME = [
       link: `https://wa.me/393924579047?text=${encodeURIComponent("Ciao, vorrei segnalare un talento per la campagna Porta un talento in Hub.")}`,
     },
   },
+  {
+    id: "valutazione-gratuita-2027",
+    dal: "2027-02-01T00:00:00+01:00",
+    al: "2027-03-01T00:00:00+01:00",
+    img: "/images/campagne/2027/02-valutazione-gratuita.jpg",
+    alt: "Quanto vale casa tua? Valutazione gratuita: rispondi a 5 domande, un consulente ti contatta entro 24 ore lavorative.",
+    telefono: {
+      img: "/images/campagne/2027/02-valutazione-gratuita-mini.jpg",
+      titolo: "Quanto vale casa tua?",
+      testo: "Valutazione gratuita: 5 domande e un consulente ti contatta entro 24 ore lavorative.",
+    },
+    azione: { testo: "Valuta casa tua", link: "/valuta-il-tuo-immobile" },
+  },
+  {
+    // Promo riservata ai primi 100 clienti: se i posti finiscono prima, togliere questa voce.
+    id: "zero-vincoli-60-2027",
+    dal: "2027-03-01T00:00:00+01:00",
+    al: "2027-04-01T00:00:00+02:00",
+    img: "/images/campagne/2027/03-zero-vincoli-60.jpg",
+    alt: "Vendi casa senza vincoli. Zero Vincoli 60: se dopo 60 giorni dalla pubblicazione dell'annuncio non sei soddisfatto del servizio, esci senza penali. Primi 100 clienti, solo immobili idonei. Incarico in esclusiva di 6 mesi, condizioni sul sito.",
+    telefono: {
+      img: "/images/campagne/2027/03-zero-vincoli-60-mini.jpg",
+      titolo: "Vendi casa senza vincoli",
+      testo: "Non sei soddisfatto dopo 60 giorni di annuncio? Esci senza penali. Primi 100 clienti, immobili idonei.",
+    },
+    azione: { testo: "Scopri come", link: "/zero-vincoli-60" },
+  },
 ];
 
 export function campagnaAttiva(ora = new Date()) {

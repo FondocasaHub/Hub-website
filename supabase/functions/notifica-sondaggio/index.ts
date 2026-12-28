@@ -1,4 +1,4 @@
-// Edge Function "notifica-sondaggio" (28/12/2026) — NON ANCORA PUBBLICATA.
+// Edge Function "notifica-sondaggio" (28/12/2026)
 // Ogni 15 minuti (pg_cron "notifica-sondaggio-15m"), dalle 8 alle 20 di Roma, avvisa chi deve richiamare un cliente:
 // il Team Manager del consulente e lo Store Manager; se il giudizio riguarda un Team Manager, solo lo Store Manager.
 // I destinatari li decide customer_care_avvisi. Nell'email non ci sono voti o risposte: si leggono in Sondaggi clienti.

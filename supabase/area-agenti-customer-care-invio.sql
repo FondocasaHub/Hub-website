@@ -1,5 +1,5 @@
 -- Customer Care — interruttore, registro degli invii e avviso per i voti bassi (28/12/2026, testi approvati da Nicola).
--- NON ANCORA ESEGUITO. Richiede area-agenti-sondaggi.sql.
+-- ESEGUITO il 28/12/2026 (interruttore spento). Richiede area-agenti-sondaggi.sql.
 -- Nasce SPENTO: finché attivo = false non si crea nessun link e non parte nessun messaggio.
 --   Accendere: update public.customer_care_stato set attivo = true;   Spegnere: set attivo = false.
 -- Le email ai clienti le manda lo scenario Make; qui si decide se una email può partire, una volta sola.
@@ -111,7 +111,7 @@ revoke execute on function public.customer_care_blocco(bigint), public.customer_
 grant execute on function public.customer_care_prenota(text, text, bigint, text, text, uuid, text, boolean),
   public.customer_care_esito(bigint, boolean), public.customer_care_promemoria(), public.customer_care_avvisi() to service_role;
 
--- Avviso ai responsabili: ogni 15 minuti. Da eseguire dopo aver pubblicato la funzione notifica-sondaggio.
+-- Avviso ai responsabili: ogni 15 minuti. ESEGUITO il 28/12/2026, dopo aver pubblicato la funzione notifica-sondaggio.
 -- select cron.schedule('notifica-sondaggio-15m', '*/15 * * * *', $cron$
 --   select net.http_post(
 --     url := 'https://iymxkvrgkhfaqcyxjsyz.supabase.co/functions/v1/notifica-sondaggio',

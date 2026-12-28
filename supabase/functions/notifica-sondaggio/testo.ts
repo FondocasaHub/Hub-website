@@ -12,12 +12,19 @@ export const inOrario = (d: Date) => {
   return ora >= 8 && ora < 20;
 };
 
-export function avviso(r: Riga) {
+const STORE = "na.vomero@fondocasa.it";
+// Chi riceve l'avviso in copia, oltre al destinatario (Team Manager o, se manca, Store Manager).
+export const copia = (r: Riga, ruoloConsulente?: string | null) => {
+  if (!ruoloConsulente || ruoloConsulente === "manager" || ruoloConsulente === "admin") return [];
+  return [STORE, ...(r.team_manager && r.store_manager ? [r.store_manager] : [])];
+};
+
+export function avviso(r: Riga, inCopia = false) {
   const titolo = r.richiamare ? "Un cliente da richiamare" : "Un cliente ha una nuova esigenza";
   const cosa = r.richiamare
     ? "Qualcosa non è andato bene, oppure ha chiesto di essere sentito. <strong>Va chiamato entro 24 ore lavorative.</strong> Dopo la telefonata scrivi com'è andata nella pagina: finché non lo fai il caso resta aperto."
     : "Nel sondaggio ha indicato qualcosa di cui ha bisogno. Leggi la risposta e passala a chi deve chiamarlo.";
-  const chi = r.team_manager ? "<br><br>Se ne occupa il <strong>Team Manager</strong>. Lo Store Manager è in copia per conoscenza." : "";
+  const chi = inCopia ? "<br><br>Se ne occupa il <strong>Team Manager</strong>. Lo store è in copia per conoscenza." : "";
   const html = `<div style="font-family:Arial,Helvetica,sans-serif;color:#0A1628;background:#F5EFE4;padding:24px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#FCFDFD;border-radius:10px;overflow:hidden">
 <tr><td align="center" style="background:#0A1628;padding:22px 20px 6px"><img src="https://www.fondocasahub.com/images/email/logo-hub-bianco-email.png" width="96" alt="FondoCasa Hub" style="display:block;width:96px;height:auto;border:0"></td></tr>

@@ -1647,6 +1647,14 @@ export function CominciaQuiPage({ colors }) {
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
 
+  // Dal QR della lettera ai proprietari (/lettera/nome-cognome) si parte già da «Vendere un immobile»: così il
+  // contatto va al consulente che ha consegnato la lettera (Nicola, 28/12/2026). Con «Indietro» si può cambiare.
+  useEffect(() => {
+    if (!conCampagna('').startsWith('Fonte: lettera')) return;
+    setData(d => ({ ...d, obiettivo: d.obiettivo || "vendere" }));
+    setStep(s => (s === 1 ? 2 : s));
+  }, []);
+
   const next = () => setStep(s => s + 1);
   const prev = () => setStep(s => s - 1);
 

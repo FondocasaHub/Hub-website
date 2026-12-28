@@ -972,3 +972,16 @@ button.ot-cerchio:disabled { cursor: wait; opacity: .7; }
   .pr-giorno b { width: 26px; }
   .pr-giorno i { display: inline; width: 34px; }
 }
+
+/* Sondaggi clienti (Customer Care) */
+.sd-scheda { border-top: 1px solid var(--linea); padding: 16px 0; }
+.sd-scheda > .aa-campo { margin: 12px 0; }
+.sd-scheda summary { cursor: pointer; }
+.sd-testata { display: inline-grid; gap: 2px; vertical-align: top; }
+.sd-testata small { color: var(--tenue); font-size: 14px; }
+.sd-testata .sd-esigenza { color: inherit; font-weight: 600; }
+.sd-risposte { margin: 12px 0 0; display: grid; gap: 6px; }
+.sd-risposte > div { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; font-size: 15px; }
+.sd-risposte dt { color: var(--tenue); }
+.sd-risposte dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.sd-problema dd { color: var(--rosso); }

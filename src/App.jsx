@@ -1,3 +1,4 @@
+import { NOTA_SONDAGGIO } from "./lib/testiPrivacy.js";
 import React, { useState, useEffect } from "react";
 import TelefonoInternazionale from "./components/TelefonoInternazionale";
 import ContactForms from "./components/ContactForms";
@@ -1794,8 +1795,9 @@ export function CominciaQuiPage({ colors }) {
                     <input className="input-field" placeholder="Email *" type="email" value={data.email} onChange={e => setData({...data, email: e.target.value})} />
                     <label style={{ display: "flex", gap: 10, fontSize: 12, color: "rgba(10,31,61,0.7)", marginTop: 4 }}>
                       <input type="checkbox" checked={data.privacy} onChange={e => setData({...data, privacy: e.target.checked})} />
-                      <span>Acconsento al trattamento dei dati ai sensi del GDPR per essere ricontattato</span>
+                      <span>Acconsento al trattamento dei dati ai sensi del GDPR per essere ricontattato. <a href="/privacy" target="_blank" rel="noopener" style={{ color: "inherit", textDecoration: "underline" }}>Privacy Policy</a></span>
                     </label>
+                    <p style={{ fontSize: 12, lineHeight: 1.5, margin: 0, color: "rgba(10,31,61,0.7)" }}>{NOTA_SONDAGGIO}</p>
                     <label style={{ display: "flex", gap: 10, fontSize: 12, color: "rgba(10,31,61,0.7)" }}>
                       <input type="checkbox" checked={data.marketing} onChange={e => setData({...data, marketing: e.target.checked})} />
                       <span>Voglio ricevere novità e proposte di FCpuntoHUB per email e WhatsApp (facoltativo).</span>
@@ -2141,6 +2143,7 @@ export function ContactPage({ navigate, colors }) {
                     <input type="checkbox" checked={form.privacy} onChange={e => setForm({ ...form, privacy: e.target.checked })} />
                     <span>Acconsento al trattamento dei miei dati personali ai sensi del GDPR per ricevere una risposta alla richiesta inviata e per le finalità indicate nella <span onClick={() => navigate("privacy")} style={{ color: "#b68a39", textDecoration: "underline", cursor: "pointer" }}>privacy policy</span>.</span>
                   </label>
+                  <p style={{ fontSize: 12, lineHeight: 1.5, margin: 0, color: "rgba(10,31,61,0.7)" }}>{NOTA_SONDAGGIO}</p>
                   <label style={{ display: "flex", gap: 10, fontSize: 12, color: "rgba(10,31,61,0.7)" }}>
                     <input type="checkbox" checked={form.marketing} onChange={e => setForm({ ...form, marketing: e.target.checked })} />
                     <span>Acconsento all'utilizzo dei miei dati per finalità di marketing e al caricamento delle liste contatti su Meta/Facebook per campagne personalizzate.</span>

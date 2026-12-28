@@ -1,3 +1,4 @@
+import { NOTA_SONDAGGIO } from "../lib/testiPrivacy.js";
 import { useState } from "react";
 import TelefonoInternazionale from "./TelefonoInternazionale";
 import { Trappola, sembraBot } from "../utils/antispam";
@@ -262,7 +263,7 @@ export default function ContactForms() {
                       style={{ marginTop: 3, accentColor: GOLD, flexShrink: 0 }}
                     />
                     <span style={{ fontSize: 13, color: "rgba(245,239,228,0.65)", lineHeight: 1.5 }}>
-                      Acconsento al trattamento dei miei dati personali ai sensi del GDPR per essere ricontattato da FondoCasa Hub. *
+                      Acconsento al trattamento dei miei dati personali ai sensi del GDPR per essere ricontattato da FondoCasa Hub. * <a href="/privacy" target="_blank" rel="noopener" style={{ color: "inherit", textDecoration: "underline" }}>Privacy Policy</a>
                     </span>
                   </label>
                   {active !== "lavora" && (
@@ -277,6 +278,10 @@ export default function ContactForms() {
                         Voglio ricevere novità e proposte di FCpuntoHUB per email e WhatsApp (facoltativo).
                       </span>
                     </label>
+                  )}
+
+                  {active !== "lavora" && (
+                    <p style={{ fontSize: 12, lineHeight: 1.5, margin: "0 0 24px", color: "rgba(245,239,228,0.65)" }}>{NOTA_SONDAGGIO}</p>
                   )}
 
                   {error && (

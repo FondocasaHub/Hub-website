@@ -1,3 +1,4 @@
+import { NOTA_SONDAGGIO } from "../lib/testiPrivacy.js";
 import { useEffect, useState } from "react";
 import TelefonoInternazionale from "../components/TelefonoInternazionale";
 import { Helmet } from "react-helmet-async";
@@ -412,6 +413,7 @@ export default function ValutaIlTuoImmobile() {
                     <input type="checkbox" checked={form.marketing} onChange={(e) => set("marketing")(e.target.checked)} />
                     <span>Voglio ricevere novità e proposte di FCpuntoHUB per email e WhatsApp (facoltativo).</span>
                   </div>
+                  <p style={{ fontSize: 13, lineHeight: 1.5, margin: "8px 0 0", opacity: 0.8 }}>{NOTA_SONDAGGIO}</p>
                   {showErrors && !stepValid[4] && <p className="v-error">Compila tutti i campi obbligatori con dati validi e accetta la privacy per inviare.</p>}
                 </>
               )}

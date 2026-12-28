@@ -1,3 +1,4 @@
+import { NOTA_MODULO } from "../lib/testiPrivacy.js";
 import { useEffect, useState } from "react";
 import TelefonoInternazionale from "./TelefonoInternazionale";
 import { Helmet } from "react-helmet-async";
@@ -560,7 +561,7 @@ export default function QuartiereLandingPage({
                   <input type="checkbox" checked={form.marketing} onChange={(e) => setForm((f) => ({ ...f, marketing: e.target.checked }))} style={{ marginTop: 2, accentColor: "#C9A84C" }} />
                   <span>Voglio ricevere novità e proposte di FCpuntoHUB per email e WhatsApp (facoltativo).</span>
                 </label>
-                <p className="q-privacy">Inviando il modulo ci chiedi di ricontattarti: usiamo i tuoi dati solo per questa richiesta. <a href="/privacy">Privacy Policy</a></p>
+                <p className="q-privacy">{NOTA_MODULO} <a href="/privacy">Privacy Policy</a></p>
                 <Trappola />
                 <button className="q-btn-submit" onClick={handleSubmit} disabled={status==="sending"}>
                   {status==="sending" ? "⏳ Invio in corso..." : "→ Richiedi Valutazione Gratuita"}

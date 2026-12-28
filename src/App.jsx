@@ -1,3 +1,4 @@
+import { NOTA_SONDAGGIO, PRIVACY_MODULI } from "./lib/testiPrivacy.js";
 import React, { useState, useEffect } from "react";
 import TelefonoInternazionale from "./components/TelefonoInternazionale";
 import ContactForms from "./components/ContactForms";
@@ -1794,8 +1795,9 @@ export function CominciaQuiPage({ colors }) {
                     <input className="input-field" placeholder="Email *" type="email" value={data.email} onChange={e => setData({...data, email: e.target.value})} />
                     <label style={{ display: "flex", gap: 10, fontSize: 12, color: "rgba(10,31,61,0.7)", marginTop: 4 }}>
                       <input type="checkbox" checked={data.privacy} onChange={e => setData({...data, privacy: e.target.checked})} />
-                      <span>Acconsento al trattamento dei dati ai sensi del GDPR per essere ricontattato</span>
+                      <span>Acconsento al trattamento dei dati ai sensi del GDPR per essere ricontattato. <a href="/privacy" target="_blank" rel="noopener" style={{ color: "inherit", textDecoration: "underline" }}>Privacy Policy</a></span>
                     </label>
+                    <p style={{ fontSize: 12, lineHeight: 1.5, margin: 0, color: "rgba(10,31,61,0.7)" }}>{NOTA_SONDAGGIO}</p>
                     <label style={{ display: "flex", gap: 10, fontSize: 12, color: "rgba(10,31,61,0.7)" }}>
                       <input type="checkbox" checked={data.marketing} onChange={e => setData({...data, marketing: e.target.checked})} />
                       <span>Voglio ricevere novità e proposte di FCpuntoHUB per email e WhatsApp (facoltativo).</span>
@@ -2141,6 +2143,7 @@ export function ContactPage({ navigate, colors }) {
                     <input type="checkbox" checked={form.privacy} onChange={e => setForm({ ...form, privacy: e.target.checked })} />
                     <span>Acconsento al trattamento dei miei dati personali ai sensi del GDPR per ricevere una risposta alla richiesta inviata e per le finalità indicate nella <span onClick={() => navigate("privacy")} style={{ color: "#b68a39", textDecoration: "underline", cursor: "pointer" }}>privacy policy</span>.</span>
                   </label>
+                  <p style={{ fontSize: 12, lineHeight: 1.5, margin: 0, color: "rgba(10,31,61,0.7)" }}>{NOTA_SONDAGGIO}</p>
                   <label style={{ display: "flex", gap: 10, fontSize: 12, color: "rgba(10,31,61,0.7)" }}>
                     <input type="checkbox" checked={form.marketing} onChange={e => setForm({ ...form, marketing: e.target.checked })} />
                     <span>Acconsento all'utilizzo dei miei dati per finalità di marketing e al caricamento delle liste contatti su Meta/Facebook per campagne personalizzate.</span>
@@ -2281,7 +2284,17 @@ function PrivacyPage({ colors }) {
         </div>
       </section>
 
-      <section style={{ padding: "80px 32px 120px", background: CREAM, color: NAVY }}>
+      <section style={{ padding: "80px 32px 0", background: CREAM, color: NAVY }}>
+        <div style={{ maxWidth: 820, margin: "0 auto", fontSize: "1.05rem", lineHeight: 1.7 }}>
+          <h2 className="serif" style={{ fontSize: "2rem", fontWeight: 700, marginBottom: 24 }}>Moduli, sondaggi e HUB 24</h2>
+          {PRIVACY_MODULI.map(([titolo, testo]) => (
+            <p key={titolo} style={{ marginBottom: 20 }}><strong>{titolo}.</strong> {testo}</p>
+          ))}
+          <p>Titolare, recapiti e diritti sono nell'informativa completa qui sotto, che vale insieme a questo testo.</p>
+        </div>
+      </section>
+
+      <section style={{ padding: "40px 32px 120px", background: CREAM, color: NAVY }}>
         <div style={{ maxWidth: 980, margin: "0 auto" }}>
           <a href="https://www.iubenda.com/privacy-policy/40741385" className="iubenda-white iubenda-noiframe iubenda-embed" title="Privacy Policy">Privacy Policy</a>
         </div>
@@ -2487,7 +2500,7 @@ export function Footer({ navigate, colors }) {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 20, fontSize: 12, color: "rgba(245,239,228,0.5)" }}>
           <div>© 2026 FC Punto Hub Srl — Via Pietro Mascagni, 35 · 80128 Napoli — P.IVA IT01924140096 — Tutti i diritti riservati</div>
           <div style={{ display: "flex", gap: 24 }}>
-            <a href="https://www.iubenda.com/privacy-policy/40741385" target="_blank" rel="noopener noreferrer" style={{ color: "rgba(245,239,228,0.5)", textDecoration: "none", cursor: "pointer" }}>Privacy Policy</a>
+            <NavLink to="privacy" navigate={navigate} style={{ color: "rgba(245,239,228,0.5)" }}>Privacy Policy</NavLink>
             <a href="https://www.iubenda.com/privacy-policy/40741385/cookie-policy" target="_blank" rel="noopener noreferrer" style={{ color: "rgba(245,239,228,0.5)", textDecoration: "none", cursor: "pointer" }}>Cookie Policy</a>
             <NavLink to="note-legali" navigate={navigate} style={{ color: "rgba(245,239,228,0.5)" }}>Note legali</NavLink>
           </div>

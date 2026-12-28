@@ -1,3 +1,4 @@
+import { NOTA_MODULO } from "../lib/testiPrivacy.js";
 import { useState } from 'react';
 import { HelmetProvider, Helmet } from 'react-helmet-async';
 import TelefonoInternazionale from "../components/TelefonoInternazionale";
@@ -205,7 +206,7 @@ export default function VendiCasaVomeroPage({ navigate, colors }) {
               <input type="checkbox" name="marketing" style={{ marginTop: 3 }} />
               <span>Voglio ricevere novità e proposte di FCpuntoHUB per email e WhatsApp (facoltativo).</span>
             </label>
-            <p style={{ fontSize: 13, lineHeight: 1.5, margin: 0, opacity: 0.8 }}>Inviando il modulo ci chiedi di ricontattarti: usiamo i tuoi dati solo per questa richiesta. <a href="/privacy">Privacy Policy</a></p>
+            <p style={{ fontSize: 13, lineHeight: 1.5, margin: 0, opacity: 0.8 }}>{NOTA_MODULO} <a href="/privacy">Privacy Policy</a></p>
             <Trappola />
             {stato === 'errore' && (
               <p style={{ fontSize: 14, color: '#C94C4C', margin: 0 }}>

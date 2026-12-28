@@ -1,3 +1,4 @@
+import { NOTA_SONDAGGIO } from "./lib/testiPrivacy.js";
 import React, { useState, useEffect } from 'react';
 import TelefonoInternazionale from "./components/TelefonoInternazionale";
 import { Helmet } from 'react-helmet-async';
@@ -781,6 +782,8 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
                   Voglio ricevere novità e proposte di FCpuntoHUB per email e WhatsApp (facoltativo).
                 </label>
               </div>
+
+              <p style={{ fontSize: 13, color: '#5a6a7a', lineHeight: 1.55, margin: '12px 0 0' }}>{NOTA_SONDAGGIO}</p>
 
               {formStatus === 'error' && (
                 <div style={{

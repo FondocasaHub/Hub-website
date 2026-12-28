@@ -1,5 +1,5 @@
 -- Risposte sui social e lead per l'Area Agenti (richiesta di Nicola, 29/12/2026).
--- Nasce SPENTO: finché social_config.risposte_attive e lead_attivi sono false non risponde e non crea lead.
+-- Nasce SPENTO: finché social_config.risposte_attive e lead_attivi sono false non risponde e non crea lead. Applicato il 29/12/2026.
 -- Il lead segue la stessa strada dei moduli del sito: webhook Make → assegna_lead → email all'agente.
 create table if not exists public.social_config (
   id boolean primary key default true check (id),

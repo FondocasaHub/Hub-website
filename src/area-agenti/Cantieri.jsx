@@ -245,38 +245,122 @@ export function SchedaCantiere({ id, profilo, vai }) {
   );
 }
 
-function Unita({ d, admin, puo, ricarica, setErrore }) {
-  const [testo, setTesto] = useState("");
-  const aggiungi = async (e) => {
+/* ============ Unità, divise per palazzina ============ */
+const PIANI = ["Piano terra", "Piano rialzato", "Primo piano", "Secondo piano", "Terzo piano", "Quarto piano", "Quinto piano", "Sesto piano", "Settimo piano", "Attico"];
+const LATI = [["", "—"], ["sx", "Sinistra"], ["dx", "Destra"], ["centro", "Centro"]];
+const APPARTAMENTO = { sigla: "", tipologia: "", piano: "", lato: "", compreso: "", prezzo: "" };
+const euro = (v) => (v == null ? "Da definire" : `${Number(v).toLocaleString("it-IT", { useGrouping: "always" })} €`);
+// Accetta 215000, 215.000, 215000,00 e 215.000,00 €. Vuoto = da definire (null); scritto male = NaN.
+export function leggiPrezzo(t) {
+  const p = t.replace(/[€\s]/g, "");
+  if (!p) return null;
+  return /^(\d+|\d{1,3}(\.\d{3})+)(,\d{1,2})?$/.test(p) ? Number(p.replace(/\./g, "").replace(",", ".")) : NaN;
+}
+// La riga nuova parte dalla precedente: sigla successiva, poi dall'altro lato o al piano sopra. Il prezzo si scrive sempre.
+export function prossimo(r) {
+  const n = r.sigla.match(/^(.*?)(\d+)$/);
+  const i = PIANI.indexOf(r.piano);
+  const sale = r.lato === "dx" && i >= 0 && i < PIANI.length - 2;
+  return { ...r, sigla: n ? n[1] + (Number(n[2]) + 1) : "", piano: sale ? PIANI[i + 1] : r.piano, lato: r.lato === "sx" ? "dx" : r.lato === "dx" ? "sx" : r.lato, prezzo: "" };
+}
+
+function NuoviAppartamenti({ d, palazzina, onFatto, onAnnulla }) {
+  const nuova = palazzina === undefined;
+  const [nomePalazzina, setNomePalazzina] = useState("");
+  const [righe, setRighe] = useState([APPARTAMENTO]);
+  const [errore, setErrore] = useState("");
+  const [salvo, setSalvo] = useState(false);
+  const cambia = (i, k, v) => setRighe(righe.map((r, j) => (j === i ? { ...r, [k]: v } : r)));
+
+  const salva = async (e) => {
     e.preventDefault();
-    const righe = testo.split("\n").map((r) => r.trim()).filter(Boolean).map((r) => r.split(";").map((x) => x.trim()));
+    const dove = nuova ? nomePalazzina.trim() : palazzina;
+    if (nuova && d.unita.some((u) => (u.palazzina || "").toLowerCase() === dove.toLowerCase())) { setErrore(`«${dove}» c'è già: usa «Aggiungi appartamenti» nel suo riquadro.`); return; }
     const partenza = Math.max(0, ...d.unita.map((u) => u.ordine));
+    const viste = new Set(d.unita.map((u) => u.sigla.toLowerCase()));
     const nuove = [];
-    for (const [i, [sigla, tipologia, piano, prezzo]] of righe.entries()) {
-      const n = prezzo ? Number(prezzo.replace(/[€\s.]/g, "").replace(",", ".")) : null;
-      if (!sigla || !tipologia || (prezzo && !(n > 0))) { setErrore(`Riga ${i + 1}: servono sigla, tipologia, piano e un prezzo valido, separati da punto e virgola.`); return; }
-      nuove.push({ cantiere_id: d.cantiere.id, sigla, tipologia, piano: piano || null, prezzo: n, ordine: partenza + i + 1 });
+    for (const [i, r] of righe.entries()) {
+      const sigla = r.sigla.trim(), prezzo = leggiPrezzo(r.prezzo);
+      if (viste.has(sigla.toLowerCase())) { setErrore(`Appartamento ${i + 1}: la sigla «${sigla}» è già usata in questo cantiere.`); return; }
+      if (prezzo !== null && !(prezzo > 0)) { setErrore(`Appartamento ${sigla}: il prezzo non è valido. Scrivilo così: 215.000`); return; }
+      viste.add(sigla.toLowerCase());
+      nuove.push({ cantiere_id: d.cantiere.id, palazzina: dove || null, sigla, tipologia: r.tipologia.trim(), piano: [r.piano, r.lato].filter(Boolean).join(" ") || null, compreso: r.compreso.trim() || null, prezzo, ordine: partenza + i + 1 });
     }
+    setSalvo(true);
     const { error } = await supabase.from("cantiere_unita").insert(nuove);
-    setErrore(error ? spiega(error) : "");
-    if (!error) { setTesto(""); ricarica(); }
+    setSalvo(false);
+    if (error) { setErrore(spiega(error)); return; }
+    onFatto();
+  };
+
+  return (
+    <form className={nuova ? "aa-card" : "aa-app-form"} onSubmit={salva}>
+      {nuova && <>
+        <h2 className="aa-h2">Nuova palazzina</h2>
+        <label className="aa-campo"><span>Nome della palazzina</span><input required autoFocus value={nomePalazzina} onChange={(e) => setNomePalazzina(e.target.value)} placeholder="Palazzina Capri" /></label>
+      </>}
+      <datalist id="aa-tipologie">{["Monolocale", "Bilocale", "Trilocale", "Quadrilocale", "Attico con terrazzo", "Villa", "Box", "Locale commerciale"].map((t) => <option key={t} value={t} />)}</datalist>
+      <datalist id="aa-compreso">{["Box e posto auto", "Box", "Posto auto", "Cantina"].map((t) => <option key={t} value={t} />)}</datalist>
+      {righe.map((r, i) => (
+        <fieldset className="aa-app" key={i}>
+          <legend>Appartamento {i + 1}</legend>
+          {righe.length > 1 && <button type="button" className="aa-link aa-link-rosso aa-app-togli" onClick={() => setRighe(righe.filter((_, j) => j !== i))}>Togli</button>}
+          <div className="aa-griglia-campi">
+            <label className="aa-campo"><span>Sigla</span><input required pattern=".*\S.*" value={r.sigla} onChange={(e) => cambia(i, "sigla", e.target.value)} placeholder="A1" /></label>
+            <label className="aa-campo"><span>Tipologia</span><input required pattern=".*\S.*" list="aa-tipologie" value={r.tipologia} onChange={(e) => cambia(i, "tipologia", e.target.value)} placeholder="Trilocale" /></label>
+            <label className="aa-campo"><span>Piano</span><select required value={r.piano} onChange={(e) => cambia(i, "piano", e.target.value)}><option value="">Scegli</option><Scelte voci={PIANI} /></select></label>
+            <label className="aa-campo"><span>Lato</span><select value={r.lato} onChange={(e) => cambia(i, "lato", e.target.value)}>{LATI.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></label>
+            <label className="aa-campo"><span>Compreso nel prezzo</span><input list="aa-compreso" value={r.compreso} onChange={(e) => cambia(i, "compreso", e.target.value)} placeholder="Box e posto auto" /></label>
+            <label className="aa-campo"><span>Prezzo approvato (€)</span><input inputMode="decimal" value={r.prezzo} onChange={(e) => cambia(i, "prezzo", e.target.value)} placeholder="215.000" /></label>
+          </div>
+        </fieldset>
+      ))}
+      <button type="button" className="aa-btn" onClick={() => setRighe([...righe, prossimo(righe.at(-1))])}>+ Altro appartamento</button>
+      {errore && <p className="aa-errore" role="alert" style={{ marginTop: 12 }}>{errore}</p>}
+      <div className="aa-azioni" style={{ marginTop: 16 }}>
+        <button className="aa-btn aa-btn-pieno" disabled={salvo}>{salvo ? "Salvataggio…" : nuova ? "Salva la palazzina" : "Salva gli appartamenti"}</button>
+        <button type="button" className="aa-btn" onClick={onAnnulla}>Annulla</button>
+      </div>
+    </form>
+  );
+}
+
+function Unita({ d, admin, puo, ricarica, setErrore }) {
+  const [aperto, setAperto] = useState(null); // null, "nuova" oppure { palazzina }
+  const palazzine = [...new Set(d.unita.map((u) => u.palazzina || ""))];
+  const chiudi = () => setAperto(null);
+  const fatto = async () => { chiudi(); setErrore(""); await ricarica(); };
+  const rinomina = async (p) => {
+    const nuovo = window.prompt("Nome della palazzina", p)?.trim();
+    if (!nuovo || nuovo === p) return;
+    if (palazzine.some((x) => x !== p && x.toLowerCase() === nuovo.toLowerCase())) { setErrore(`«${nuovo}» c'è già.`); return; }
+    const q = supabase.from("cantiere_unita").update({ palazzina: nuovo }).eq("cantiere_id", d.cantiere.id);
+    const { error } = await (p ? q.eq("palazzina", p) : q.is("palazzina", null));
+    setErrore(error ? spiega(error) : ""); ricarica();
   };
   return (
     <>
-      <section className="aa-card"><h2 className="aa-h2">Unità</h2>
-        <p className="aa-nota">Lo stato segue le proposte: riservata con una proposta in corso, venduta con il preliminare firmato. Prezzo e stato li cambia a mano solo lo store manager.</p>
-        <Tabella tabella="cantiere_unita" righe={d.unita} puo={puo} ricarica={ricarica} setErrore={setErrore} elimina={admin && !d.proposte.length} colonne={[
-          { k: "sigla", nome: "Sigla" }, { k: "tipologia", nome: "Tipologia" }, { k: "piano", nome: "Piano" },
-          { k: "prezzo", nome: "Prezzo di listino (€)", tipo: "number", solo: () => admin, mostra: (v) => (v == null ? "Da definire" : `${Number(v).toLocaleString("it-IT", { useGrouping: "always" })} €`) },
-          { k: "stato", nome: "Stato", scelte: STATI_UNITA, solo: () => admin, mostra: maiuscola }]} />
-      </section>
-      {admin && (
-        <form className="aa-card" onSubmit={aggiungi}><h2 className="aa-h2">Aggiungi unità</h2>
-          <label className="aa-campo"><span>Una per riga: sigla; tipologia; piano; prezzo approvato</span>
-            <textarea rows={4} required value={testo} onChange={(e) => setTesto(e.target.value)} placeholder={"A1; Bilocale; Piano terra; 198000\nA2; Trilocale; Primo piano; 246000"} /></label>
-          <button className="aa-btn aa-btn-pieno" style={{ marginTop: 12 }}>Aggiungi</button>
-        </form>
-      )}
+      <p className="aa-nota">Lo stato segue le proposte: riservata con una proposta in corso, venduta con il preliminare firmato. Prezzo e stato li cambia a mano solo lo store manager.</p>
+      {!palazzine.length && aperto !== "nuova" && <section className="aa-card"><p>Non ci sono ancora appartamenti.{admin && " Parti dalla prima palazzina."}</p></section>}
+      {palazzine.map((p) => {
+        const righe = d.unita.filter((u) => (u.palazzina || "") === p);
+        return (
+          <section className="aa-card" key={p}>
+            <h2 className="aa-h2">{p || "Unità"}</h2>
+            <p className="aa-nota">{righe.length === 1 ? "1 unità" : `${righe.length} unità`} · {righe.filter((u) => u.stato === "disponibile").length} disponibili{admin && <> · <button className="aa-link" onClick={() => rinomina(p)}>{p ? "Rinomina" : "Dai un nome alla palazzina"}</button></>}</p>
+            <Tabella tabella="cantiere_unita" righe={righe} puo={puo} ricarica={ricarica} setErrore={setErrore} elimina={admin && !d.proposte.length} colonne={[
+              { k: "sigla", nome: "Sigla" }, { k: "tipologia", nome: "Tipologia" }, { k: "piano", nome: "Piano" }, { k: "compreso", nome: "Compreso" },
+              { k: "prezzo", nome: "Prezzo di listino (€)", tipo: "number", solo: () => admin, mostra: euro },
+              { k: "stato", nome: "Stato", scelte: STATI_UNITA, solo: () => admin, mostra: maiuscola }]} />
+            {admin && (aperto?.palazzina === p
+              ? <NuoviAppartamenti d={d} palazzina={p} onFatto={fatto} onAnnulla={chiudi} />
+              : <button className="aa-btn" onClick={() => setAperto({ palazzina: p })}>+ Aggiungi appartamenti</button>)}
+          </section>
+        );
+      })}
+      {admin && (aperto === "nuova"
+        ? <NuoviAppartamenti d={d} onFatto={fatto} onAnnulla={chiudi} />
+        : <button className="aa-btn aa-btn-pieno" onClick={() => setAperto("nuova")}>+ Aggiungi palazzina</button>)}
     </>
   );
 }
@@ -299,7 +383,7 @@ function Proposte({ d, puo, ricarica, setErrore }) {
         <form className="aa-card" onSubmit={aggiungi}><h2 className="aa-h2">Registra una proposta</h2>
           <p className="aa-nota">Mai il nome dell'acquirente: resta in Vendilo e nella proposta scritta.</p>
           <div className="aa-griglia-campi">
-            <label className="aa-campo"><span>Unità</span><select required value={f.unita_id} onChange={(e) => setF({ ...f, unita_id: e.target.value })}><option value="">Scegli</option>{libere.map((u) => <option key={u.id} value={u.id}>{u.sigla} · {u.tipologia}</option>)}</select></label>
+            <label className="aa-campo"><span>Unità</span><select required value={f.unita_id} onChange={(e) => setF({ ...f, unita_id: e.target.value })}><option value="">Scegli</option>{libere.map((u) => <option key={u.id} value={u.id}>{[u.sigla, u.tipologia, u.palazzina].filter(Boolean).join(" · ")}</option>)}</select></label>
             <label className="aa-campo"><span>Mutuo</span><select value={f.mutuo} onChange={(e) => setF({ ...f, mutuo: e.target.value })}><Scelte voci={MUTUO} /></select></label>
             <label className="aa-campo"><span>Ricevuta il</span><input type="date" required value={f.ricevuta_il} onChange={(e) => setF({ ...f, ricevuta_il: e.target.value })} /></label>
           </div>

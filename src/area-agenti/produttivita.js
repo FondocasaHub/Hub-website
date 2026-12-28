@@ -1,5 +1,6 @@
 // Calcolatore di produttività personale: dagli obiettivi annui ai numeri di ogni giorno.
-// Usato dalla pagina "La mia giornata" e da /api/assistente (Chirone). Nessuna dipendenza.
+// Usato dalla pagina "La mia giornata" e da /api/assistente (Chirone). Nessuna dipendenza da React.
+import { tipoRoutine } from "./routine.js";
 
 export const OBIETTIVI_PREDEFINITI = {
   obiettivo_annuo: 30000,
@@ -15,6 +16,10 @@ export const OBIETTIVI_PREDEFINITI = {
 // Minimo dell'Hub per i listing agent (organigramma 9/10/2026): 50 contatti al giorno.
 export const MINIMO_CONTATTI_HUB = 50;
 
+// Buyer Agent: obiettivo fisso di 50 contatti al giorno (deciso da Nicola il 28/12/2026), non dipende dal calcolatore.
+// Stesso valore in supabase/functions/riepilogo-giornata.
+export const CONTATTI_BUYER = 50;
+
 export const LISTE_PIANO = [
   ["obiettivi", "Obiettivi della giornata"],
   ["team", "Attività con il team"],
@@ -27,8 +32,8 @@ export const LISTE_PIANO = [
 
 const n = (v, riserva) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : riserva);
 
-// Restituisce gli obiettivi annui, mensili, settimanali e giornalieri.
-export function calcolaObiettivi(o = {}) {
+// Restituisce gli obiettivi annui, mensili, settimanali e giornalieri. Con il profilo di una Buyer i contatti sono fissi.
+export function calcolaObiettivi(o = {}, profilo = null) {
   const p = { ...OBIETTIVI_PREDEFINITI, ...Object.fromEntries(Object.entries(o).filter(([, v]) => v !== null && v !== undefined)) };
   const obiettivo = Math.max(0, Number(p.obiettivo_annuo) || 0);
   const giorniAnno = n(p.giorni_mese, 22) * n(p.mesi_anno, 11);
@@ -38,18 +43,19 @@ export function calcolaObiettivi(o = {}) {
   const contatti = appuntamenti * n(p.contatti_per_appuntamento, 80);
   const perGiorno = (x) => x / giorniAnno;
   const contattiGiorno = Math.ceil(perGiorno(contatti));
+  const obiettivoContatti = tipoRoutine(profilo) === "buyer" ? CONTATTI_BUYER : Math.max(contattiGiorno, MINIMO_CONTATTI_HUB);
   return {
     giorniAnno,
     anno: { fatturato: obiettivo, vendite, incarichi, appuntamenti, contatti },
     mese: { fatturato: obiettivo / n(p.mesi_anno, 11), vendite: vendite / n(p.mesi_anno, 11), incarichi: incarichi / n(p.mesi_anno, 11) },
     settimana: {
       appuntamenti: (appuntamenti / giorniAnno) * 5,
-      contatti: Math.max(contattiGiorno, MINIMO_CONTATTI_HUB) * 5,
+      contatti: obiettivoContatti * 5,
     },
     giorno: {
       fatturato: perGiorno(obiettivo),
       fatturatoOra: perGiorno(obiettivo) / n(p.ore_giorno, 8),
-      contatti: Math.max(contattiGiorno, MINIMO_CONTATTI_HUB),
+      contatti: obiettivoContatti,
       contattiCalcolati: contattiGiorno,
       appuntamenti: perGiorno(appuntamenti),
     },

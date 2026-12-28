@@ -3,9 +3,10 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "./supabase";
 import {
-  OBIETTIVI_PREDEFINITI, LISTE_PIANO, MINIMO_CONTATTI_HUB,
+  OBIETTIVI_PREDEFINITI, LISTE_PIANO, MINIMO_CONTATTI_HUB, CONTATTI_BUYER,
   calcolaObiettivi, totali, euro, uno, oggiRoma, lunedi, piuGiorni,
 } from "./produttivita";
+import { tipoRoutine } from "./routine.js";
 import { PercorsoOggi, PercorsiTeam } from "./Percorso.jsx";
 import { CompitiAssegnati, CancelloTeam, RoutineGiorno } from "./Cancello.jsx";
 import RubricaHub24 from "./RubricaHub24.jsx";
@@ -74,8 +75,11 @@ export default function MiaGiornata({ profilo }) {
       if (!o) setModObiettivi(true);
       caricaStorico();
       if (isManager) {
-        const { data: t } = await supabase.rpc("produttivita_team", { p_dal: lunedi(oggi) });
-        setTeam(t || []);
+        // cancello_team aggiunge livello e ruoli extra: servono per l'obiettivo fisso delle Buyer.
+        const [{ data: t }, { data: ruoli }] = await Promise.all([
+          supabase.rpc("produttivita_team", { p_dal: lunedi(oggi) }), supabase.rpc("cancello_team"),
+        ]);
+        setTeam((t || []).map((x) => ({ ...x, profilo: (ruoli || []).find((r) => r.id === x.user_id) || null })));
       }
     })();
   }, [profilo.id, isManager, oggi, caricaStorico]);
@@ -108,7 +112,7 @@ export default function MiaGiornata({ profilo }) {
   };
   const numero = (k, delta) => modifica({ [k]: Math.max(0, (Number(giorno[k]) || 0) + delta) });
 
-  const calcolo = useMemo(() => calcolaObiettivi(obiettivi || {}), [obiettivi]);
+  const calcolo = useMemo(() => calcolaObiettivi(obiettivi || {}, profilo), [obiettivi, profilo]);
   const settimana = useMemo(() => totali(storico.filter((g) => g.data >= lunedi(oggi) && g.data <= oggi)), [storico, oggi]);
   const mese = useMemo(() => totali(storico.filter((g) => g.data >= inizioMese && g.data <= oggi)), [storico, oggi, inizioMese]);
   const giorniSett = giorniLavorati(lunedi(oggi), oggi);
@@ -243,7 +247,9 @@ export default function MiaGiornata({ profilo }) {
           <div><strong>{uno(calcolo.mese.incarichi)}</strong><span>incarichi al mese</span></div>
           <div><strong>{uno(calcolo.anno.vendite)}</strong><span>vendite all'anno</span></div>
         </div>
-        {calcolo.giorno.contattiCalcolati < MINIMO_CONTATTI_HUB && (
+        {tipoRoutine(profilo) === "buyer" ? (
+          <p className="aa-nota">Per le Buyer l'obiettivo è fisso: {CONTATTI_BUYER} contatti al giorno.</p>
+        ) : calcolo.giorno.contattiCalcolati < MINIMO_CONTATTI_HUB && (
           <p className="aa-nota">Il calcolo darebbe {calcolo.giorno.contattiCalcolati} contatti al giorno: vale il minimo dell'Hub di {MINIMO_CONTATTI_HUB}.</p>
         )}
         {modObiettivi && (
@@ -283,7 +289,7 @@ export default function MiaGiornata({ profilo }) {
                 <thead><tr><th>Collaboratore</th><th>Giorni compilati</th><th>Contatti</th><th>Obiettivo</th><th>Appuntamenti</th><th>Incarichi</th><th>Proposte</th><th>Ore</th></tr></thead>
                 <tbody>
                   {team.map((t) => {
-                    const ob = calcolaObiettivi(t.obiettivo_annuo ? t : {}).giorno.contatti * giorniSett;
+                    const ob = calcolaObiettivi(t.obiettivo_annuo ? t : {}, t.profilo).giorno.contatti * giorniSett;
                     return (
                       <tr key={t.user_id}>
                         <td>{t.nome || "—"}{profilo.ruolo === "admin" && t.team ? <small> · {t.team}</small> : null}</td>

@@ -61,7 +61,7 @@ const CHIUSURA = {
 const CONTATTI = {
   agente: "Fai i contatti del tuo obiettivo giornaliero (proprietari, privati, case ferme, referral) e segnali nel diario",
   senior: "Fai i contatti del tuo obiettivo giornaliero e almeno 1 tentativo di appuntamento di acquisizione",
-  buyer: "Contatta 20 richieste che rispondono e segnale nel diario",
+  buyer: "Fai 50 contatti e segnali nel diario",
   credito: "20 chiamate alle richieste di acquisto con mutuo + 10 contatti personali + 10 professionisti",
 };
 

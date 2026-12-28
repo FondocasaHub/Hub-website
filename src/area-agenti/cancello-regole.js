@@ -48,14 +48,14 @@ export function venerdi(iso) {
   return piuGiorni(iso, g === 6 ? 6 : g === 0 ? 5 : 5 - g);
 }
 
-// Obiettivo contatti di una data: percorso (rampa), credito 40 (20 + 10 + 10), altrimenti il calcolatore.
+// Obiettivo contatti di una data: percorso (rampa), credito 40 (20 + 10 + 10), buyer 50, altrimenti il calcolatore.
 export function obiettivoContatti(profilo, percorso, obiettivi, data) {
   if (percorso) {
     const { lav, cal } = giorniPercorso(percorso.data_inizio, data);
     if (lav >= 1 && cal <= 90) return contattiAttesi(percorso.tipo, lav);
   }
   if (profilo.ruolo === "credito") return 40;
-  return calcolaObiettivi(obiettivi || {}).giorno.contatti;
+  return calcolaObiettivi(obiettivi || {}, profilo).giorno.contatti;
 }
 
 // Stato del cancello di un collaboratore a partire dai dati già letti.

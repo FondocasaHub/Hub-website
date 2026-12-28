@@ -946,3 +946,29 @@ button.ot-cerchio:disabled { cursor: wait; opacity: .7; }
 .aa-app-togli { position: absolute; top: -22px; right: 12px; background: #fff; padding: 0 6px; }
 .aa-app-form { border-top: 1px solid var(--linea); padding-top: 4px; }
 .aa-tabella-edit select[aria-label="Piano"], .aa-tabella-edit select[aria-label="Tipologia"] { min-width: 172px; }
+
+/* ---------- Presidi ---------- */
+.pr-azioni { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.pr-richiesta { border-color: var(--gold); border-width: 2px; }
+.pr-form { margin: 16px 0 0; max-width: 520px; }
+.pr-inviata { margin: 12px 0 0; }
+.pr-sab { color: #8A6526; font-weight: 600; white-space: nowrap; }
+.pr-persone td:nth-child(2) { min-width: 300px; }
+.pr-mese { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.pr-testa { font-size: 13px; font-weight: 600; color: var(--tenue); }
+.pr-giorno { border: 1px solid var(--linea); border-radius: 8px; padding: 8px 10px; min-height: 76px; line-height: 1.25; background: #fff; }
+.pr-giorno b { display: block; font-size: 17px; }
+.pr-giorno i { display: none; font-style: normal; color: var(--tenue); }
+.pr-giorno small { display: block; font-size: 13px; opacity: 0.8; }
+.pr-chiuso { background: none; border-style: dashed; color: var(--tenue); }
+.pr-mio { background: var(--navy); color: var(--cream); font-weight: 600; }
+.pr-mio i { color: inherit; }
+.pr-oggi { outline: 2px solid var(--gold); outline-offset: 1px; }
+.pr-passato { opacity: 0.55; }
+@media (max-width: 760px) {
+  .pr-mese { grid-template-columns: 1fr; }
+  .pr-testa, .pr-vuoto { display: none; }
+  .pr-giorno { min-height: 44px; display: flex; gap: 12px; align-items: center; }
+  .pr-giorno b { width: 26px; }
+  .pr-giorno i { display: inline; width: 34px; }
+}

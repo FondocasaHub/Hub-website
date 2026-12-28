@@ -1,4 +1,4 @@
--- Promemoria giornalieri dei questionari trimestrali (28/12/2026). DA ESEGUIRE solo con l'ok di Nicola.
+-- Promemoria giornalieri dei questionari trimestrali (28/12/2026). Eseguito il 28/12/2026 con l'ok di Nicola.
 create table if not exists public.promemoria_questionari (
   giorno date not null,
   profilo uuid not null references public.profiles(id) on delete cascade,

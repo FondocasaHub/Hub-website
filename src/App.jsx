@@ -1,4 +1,4 @@
-import { NOTA_SONDAGGIO } from "./lib/testiPrivacy.js";
+import { NOTA_SONDAGGIO, PRIVACY_MODULI } from "./lib/testiPrivacy.js";
 import React, { useState, useEffect } from "react";
 import TelefonoInternazionale from "./components/TelefonoInternazionale";
 import ContactForms from "./components/ContactForms";
@@ -2284,7 +2284,17 @@ function PrivacyPage({ colors }) {
         </div>
       </section>
 
-      <section style={{ padding: "80px 32px 120px", background: CREAM, color: NAVY }}>
+      <section style={{ padding: "80px 32px 0", background: CREAM, color: NAVY }}>
+        <div style={{ maxWidth: 820, margin: "0 auto", fontSize: "1.05rem", lineHeight: 1.7 }}>
+          <h2 className="serif" style={{ fontSize: "2rem", fontWeight: 700, marginBottom: 24 }}>Moduli, sondaggi e HUB 24</h2>
+          {PRIVACY_MODULI.map(([titolo, testo]) => (
+            <p key={titolo} style={{ marginBottom: 20 }}><strong>{titolo}.</strong> {testo}</p>
+          ))}
+          <p>Titolare, recapiti e diritti sono nell'informativa completa qui sotto, che vale insieme a questo testo.</p>
+        </div>
+      </section>
+
+      <section style={{ padding: "40px 32px 120px", background: CREAM, color: NAVY }}>
         <div style={{ maxWidth: 980, margin: "0 auto" }}>
           <a href="https://www.iubenda.com/privacy-policy/40741385" className="iubenda-white iubenda-noiframe iubenda-embed" title="Privacy Policy">Privacy Policy</a>
         </div>
@@ -2490,7 +2500,7 @@ export function Footer({ navigate, colors }) {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 20, fontSize: 12, color: "rgba(245,239,228,0.5)" }}>
           <div>© 2026 FC Punto Hub Srl — Via Pietro Mascagni, 35 · 80128 Napoli — P.IVA IT01924140096 — Tutti i diritti riservati</div>
           <div style={{ display: "flex", gap: 24 }}>
-            <a href="https://www.iubenda.com/privacy-policy/40741385" target="_blank" rel="noopener noreferrer" style={{ color: "rgba(245,239,228,0.5)", textDecoration: "none", cursor: "pointer" }}>Privacy Policy</a>
+            <NavLink to="privacy" navigate={navigate} style={{ color: "rgba(245,239,228,0.5)" }}>Privacy Policy</NavLink>
             <a href="https://www.iubenda.com/privacy-policy/40741385/cookie-policy" target="_blank" rel="noopener noreferrer" style={{ color: "rgba(245,239,228,0.5)", textDecoration: "none", cursor: "pointer" }}>Cookie Policy</a>
             <NavLink to="note-legali" navigate={navigate} style={{ color: "rgba(245,239,228,0.5)" }}>Note legali</NavLink>
           </div>

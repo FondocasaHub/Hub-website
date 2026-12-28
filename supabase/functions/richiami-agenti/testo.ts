@@ -1,5 +1,5 @@
 // Testi dei richiami di Roberto (29/12/2026). Funzioni pure: si provano con Node.
-export type Voce = { id: number; user_id: string; nome: string; email: string; team: string | null; ruolo: string; tipo: string; testo: string; scadenza: string; ritardo: number; livello: number; da_mandare: boolean };
+export type Voce = { id: number; user_id: string; nome: string; email: string; team: string | null; ruolo: string; tipo: string; testo: string; scadenza: string; ritardo: number; livello: number; avvisi: number; da_mandare: boolean };
 
 export const aRoma = (d: Date) => {
   const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" })
@@ -33,23 +33,28 @@ const COME: Record<string, string> = {
 export function emailAgente(voci: Voce[], oggi: string, prova = "") {
   const nome = esc(voci[0].nome.trim().split(/\s+/)[0]), livello = Math.max(...voci.map((v) => v.livello));
   const scaduti = voci.filter((v) => v.livello > 1), oggiStesso = voci.filter((v) => v.livello === 1 && v.scadenza <= oggi), dopo = voci.filter((v) => v.livello === 1 && v.scadenza > oggi);
+  // Dal secondo sollecito (già avvisato e termine arrivato o passato) il tono diventa duro: Nicola, 29/12/2026.
+  const ripetuti = voci.filter((v) => v.avvisi > 0 && v.scadenza <= oggi), duro = ripetuti.length > 0, volta = Math.max(0, ...ripetuti.map((v) => v.avvisi)) + 1;
   const gruppo = (titolo: string, l: Voce[], colore: string) => !l.length ? "" :
     `<p style="margin:18px 0 6px;font-weight:bold;color:${colore}">${titolo}</p><ul style="margin:0;padding-left:20px">${l.map((v) =>
       `<li style="margin:0 0 6px">${esc(v.testo)}${v.livello > 1 ? ` <strong style="color:${ROSSO}">(in ritardo di ${giorni(v.ritardo)})</strong>` : v.scadenza > oggi ? ` <strong>(entro ${breve(v.scadenza)})</strong>` : ""}</li>`).join("")}</ul>`;
   const aiuti = Object.keys(COME).filter((t) => voci.some((v) => v.tipo === t)).map((t) => `<li style="margin:0 0 6px">${COME[t]}</li>`).join("");
-  const oggetto = scaduti.length ? `Termine superato: ${cose(scaduti.length)} da sistemare oggi`
+  const oggetto = duro ? `${volta === 2 ? "Secondo sollecito" : `Sollecito n. ${volta}`}: ${cose(ripetuti.length)} da sistemare oggi, senza altri rinvii`
+    : scaduti.length ? `Termine superato: ${cose(scaduti.length)} da sistemare oggi`
     : oggiStesso.length ? `Da sistemare entro le 22:00 di oggi: ${cose(oggiStesso.length)}` : `Da completare in Vendilo: ${cose(dopo.length)}`;
   const capo = voci[0].ruolo === "manager" ? "lo Store Manager" : "il tuo Team Manager";
   const nota = livello === 3 ? `Il termine è passato da almeno 3 giorni lavorativi: ne sono informati ${capo}${voci[0].ruolo === "manager" ? "" : ", lo Store Manager"} e lo store.`
     : livello === 2 ? `Il termine è passato: ne è informato ${capo}.` : "Se il termine passa, viene informato " + capo + ".";
   const bottone = (url: string, t: string) => `<a href="${url}" style="display:inline-block;background:${NAVY};color:#FCFDFD;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:bold;margin:0 8px 8px 0">${t}</a>`;
   const area = voci.some((v) => ["diario", "compito", "followup"].includes(v.tipo)), crm = voci.some((v) => COME[v.tipo]);
-  return { oggetto, html: cornice("Dati da sistemare", `Ciao ${nome},<br><br>dal controllo di stamattina risultano dati mancanti a tuo nome. Vanno sistemati entro i termini indicati: da questi dati dipendono i tuoi numeri e quelli dello store.
-${gruppo("Termine superato: sistemali subito", scaduti, ROSSO)}${gruppo("Entro le 22:00 di oggi", oggiStesso, NAVY)}${gruppo("Con scadenza", dopo, "#8A6D1F")}
+  return { oggetto, html: cornice(duro ? (volta === 2 ? "Secondo sollecito" : `Sollecito n. ${volta}`) : "Dati da sistemare", `${duro
+    ? `${nome},<br><br><strong>ti ho già avvisato e i dati qui sotto non risultano ancora sistemati. Così non va bene.</strong> Aggiornare «La mia giornata» e Vendilo fa parte del lavoro di ogni giorno: un dato mancante falsa i tuoi numeri e quelli di tutto lo store.<br><br><strong>Sistema tutto entro le 22:00 di oggi.</strong> Non ci sono altri rinvii.`
+    : `Ciao ${nome},<br><br>dal controllo di stamattina risultano dati mancanti a tuo nome. Vanno sistemati entro i termini indicati: da questi dati dipendono i tuoi numeri e quelli dello store.`}
+${gruppo("Termine superato: sistemali subito", scaduti, ROSSO)}${gruppo("Entro le 22:00 di oggi", oggiStesso, duro ? ROSSO : NAVY)}${gruppo("Con scadenza", dopo, "#8A6D1F")}
 ${aiuti ? `<p style="margin:18px 0 6px;font-weight:bold">Come si fa</p><ul style="margin:0;padding-left:20px">${aiuti}</ul>` : ""}
 <p style="margin:18px 0">${area ? bottone(GIORNATA, "Apri La mia giornata") : ""}${crm ? bottone(VENDILO, "Apri Vendilo") : ""}</p>
 <p style="margin:0 0 14px;padding:10px 12px;border-left:3px solid ${livello > 1 ? ROSSO : ORO};background:#F5EFE4">${nota}</p>
-Non devi rispondere: quando il dato è a posto, il richiamo si chiude al controllo successivo. Se hai già sistemato, o se un dato qui sopra è sbagliato, dillo al tuo Team Manager.<br><br>
+Non devi rispondere: quando il dato è a posto, il richiamo si chiude al controllo successivo. ${duro ? "Se un dato qui sopra è sbagliato, o se qualcosa ti impedisce di sistemarlo, dillo oggi stesso" : "Se hai già sistemato, o se un dato qui sopra è sbagliato, dillo"} ${voci[0].ruolo === "manager" ? "allo Store Manager" : "al tuo Team Manager"}.<br><br>
 <strong>Roberto</strong><br><span style="color:#5B6577;font-size:13px">assistente digitale di HUB, per conto di Nicola Nigido</span>`, prova) };
 }
 

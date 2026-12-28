@@ -113,15 +113,16 @@ end $$;
 
 -- Elenco del giorno. Dati di Vendilo solo se riletti oggi. Chi oggi è assente non riceve nulla.
 -- ritardo = giorni lavorativi oltre la scadenza. Livello: 1 avviso, 2 scaduto (Team Manager), 3 scaduto da 3 giorni (anche store).
+drop function if exists public.richiami_elenco(date);
 create or replace function public.richiami_elenco(oggi date)
-returns table (id bigint, user_id uuid, nome text, email text, team text, ruolo text, tipo text, testo text, scadenza date, ritardo int, livello int, da_mandare boolean)
+returns table (id bigint, user_id uuid, nome text, email text, team text, ruolo text, tipo text, testo text, scadenza date, ritardo int, livello int, avvisi int, da_mandare boolean)
 language sql stable security definer set search_path = '' as $$
   with q as (select r.*, p.nome, p.email, p.team, p.ruolo::text ruolo, public.richiami_giorni(r.user_id, r.scadenza, oggi) rit
     from public.richiami r join public.profiles p on p.id = r.user_id
     where r.chiuso_il is null and r.visto_il = oggi and p.attivo and p.email ilike '%@fondocasa.it'
       and not exists (select 1 from public.giornata_presenze a where a.user_id = r.user_id and a.data = oggi and a.assenza is not null))
   select q.id, q.user_id, q.nome, q.email, q.team, q.ruolo, q.tipo, q.testo, q.scadenza, q.rit,
-    case when q.rit = 0 then 1 when q.rit < 3 then 2 else 3 end,
+    case when q.rit = 0 then 1 when q.rit < 3 then 2 else 3 end, q.avvisi,
     -- si scrive se c'è qualcosa di nuovo, in scadenza oggi o scaduto
     bool_or(q.avvisi = 0 or q.scadenza <= oggi) over (partition by q.user_id)
   from q order by q.nome, q.scadenza, q.tipo, q.id $$;

@@ -1,8 +1,13 @@
 // Edge Function "riepilogo-giornata"
 // Ogni sera (lun-ven, 22:00 ora di Roma; fino al 30/11/2026 alle 21) manda a ogni collaboratore il riepilogo dei contatti del giorno
-// presi da "La mia giornata" (produttivita_giorno): al collaboratore, al suo manager di riferimento e,
-// per conoscenza, a info@fondocasahub.com. Chi non ha compilato riceve un sollecito, sempre con il manager in copia.
-// Manager di riferimento: il Team Manager attivo del team; se manca (o se il collaboratore è lui) lo Store Manager.
+// presi da "La mia giornata" (produttivita_giorno). Chi non ha compilato riceve un sollecito.
+// Dal 21/12/2026 (deciso da Nicola) non parte nei giorni di festa: festivi nazionali, San Gennaro (19/9, patrono di Napoli),
+// vigilia di Natale (24/12) e San Silvestro (31/12). Nei conti della settimana e del mese i giorni di festa non contano come lavorativi.
+// Dal 21/12/2026 (deciso da Nicola, per mandare meno email ai manager): niente più copie per ogni collaboratore.
+//   - il collaboratore riceve solo il suo riepilogo;
+//   - il Team Manager riceve UNA email: il suo riepilogo più la tabella del suo team;
+//   - lo Store Manager riceve UNA email con la tabella di tutto lo store, divisa per team;
+//   - niente copia a info@fondocasahub.com.
 //
 // Chiamate:
 //   { "azione": "invia" }             dal cron (supabase/area-agenti-riepilogo-giornata.sql): parte solo se a Roma
@@ -10,6 +15,7 @@
 //                                     e solare) manda una sola volta.
 //   { "azione": "prova", "data": "AAAA-MM-GG" }   manda tutte le email del giorno SOLO a info@fondocasahub.com,
 //                                     con i destinatari veri scritti in cima: serve a controllare prima di attivare.
+//   { "azione": "prova", "data": "AAAA-MM-GG", "soloManager": true }   come sopra, ma solo le email dei manager.
 // Invio a blocchi di LOTTO email per esecuzione: con troppe email in una volta la funzione supera il tempo
 // di CPU (29/11/2026, come hub24-newsletter l'8/11). Ogni blocco segna i destinatari in riepilogo_giornata_invii
 // e avvia il successivo; un nuovo tentativo manda solo a chi manca, quindi niente doppioni.
@@ -27,6 +33,7 @@ const LOTTO = 2;
 // Stessi valori di src/area-agenti/produttivita.js (calcolatore di "La mia giornata").
 const MINIMO_CONTATTI_HUB = 50;
 const CONTATTI_BUYER = 50; // Buyer Agent: obiettivo fisso (deciso da Nicola il 28/12/2026)
+// deno-lint-ignore no-explicit-any
 const eBuyer = (p: any) => p.livello === "buyer" || (p.ruoli_extra ?? []).includes("buyer");
 const PREDEFINITI = { obiettivo_annuo: 30000, provvigione_media: 3000, incarichi_per_vendita: 2, appuntamenti_per_incarico: 5, contatti_per_appuntamento: 80, giorni_mese: 22, mesi_anno: 11 };
 const n = (v: unknown, riserva: number) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : riserva);
@@ -58,9 +65,21 @@ function adessoRoma() {
 const giornoSettimana = (iso: string) => new Date(`${iso}T12:00:00Z`).getUTCDay(); // 0 domenica … 6 sabato
 const piuGiorni = (iso: string, g: number) => new Date(Date.parse(`${iso}T12:00:00Z`) + g * 86400000).toISOString().slice(0, 10);
 const lunedi = (iso: string) => piuGiorni(iso, -((giornoSettimana(iso) + 6) % 7));
+
+// Giorni di festa (21/12/2026): festivi nazionali, Pasquetta, San Gennaro, vigilia di Natale e San Silvestro.
+const FESTE_FISSE = ["01-01", "01-06", "04-25", "05-01", "06-02", "08-15", "09-19", "11-01", "12-08", "12-24", "12-25", "12-26", "12-31"];
+function pasqua(anno: number) { // algoritmo di Gauss (calendario gregoriano)
+  const a = anno % 19, b = Math.floor(anno / 100), c = anno % 100, d = Math.floor(b / 4), e = b % 4;
+  const f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const mese = Math.floor((h + l - 7 * m + 114) / 31), giorno = ((h + l - 7 * m + 114) % 31) + 1;
+  return `${anno}-${String(mese).padStart(2, "0")}-${String(giorno).padStart(2, "0")}`;
+}
+const festivo = (iso: string) => FESTE_FISSE.includes(iso.slice(5)) || iso === piuGiorni(pasqua(Number(iso.slice(0, 4))), 1);
+
 function feriali(dal: string, al: string) {
   let c = 0;
-  for (let d = dal; d <= al; d = piuGiorni(d, 1)) if (giornoSettimana(d) >= 1 && giornoSettimana(d) <= 5) c++;
+  for (let d = dal; d <= al; d = piuGiorni(d, 1)) if (giornoSettimana(d) >= 1 && giornoSettimana(d) <= 5 && !festivo(d)) c++;
   return c;
 }
 const dataLunga = (iso: string) =>
@@ -132,13 +151,48 @@ const corpoMime = (html: string) => {
 };
 
 const colore = (fatto: number, obiettivo: number) => (fatto >= obiettivo ? "#2E7D4F" : fatto >= obiettivo * 0.7 ? "#B08A2E" : "#B3261E");
+const percento = (fatto: number, obiettivo: number) => (obiettivo > 0 ? Math.round((fatto / obiettivo) * 100) + "%" : "—");
 const riga = (etichetta: string, fatto: number, obiettivo: number, nota = "") =>
   `<tr><td style="padding:8px 10px;border-bottom:1px solid #E6DFD2">${etichetta}${nota ? `<br><span style="color:#5B6577;font-size:12px">${nota}</span>` : ""}</td>` +
   `<td style="padding:8px 10px;border-bottom:1px solid #E6DFD2;text-align:right;font-weight:bold;color:${colore(fatto, obiettivo)}">${intero(fatto)}</td>` +
   `<td style="padding:8px 10px;border-bottom:1px solid #E6DFD2;text-align:right">${intero(obiettivo)}</td>` +
-  `<td style="padding:8px 10px;border-bottom:1px solid #E6DFD2;text-align:right;color:${colore(fatto, obiettivo)}">${obiettivo > 0 ? Math.round((fatto / obiettivo) * 100) + "%" : "—"}</td></tr>`;
+  `<td style="padding:8px 10px;border-bottom:1px solid #E6DFD2;text-align:right;color:${colore(fatto, obiettivo)}">${percento(fatto, obiettivo)}</td></tr>`;
 
-function email(p: { nome: string; data: string; compilato: boolean; oggi: number; obiettivoGiorno: number; settimana: number; giorniSettimana: number; mese: number; giorniMese: number; avvisoProva?: string }) {
+type Numeri = { nome: string; team: string; compilato: boolean; oggi: number; obiettivoGiorno: number; settimana: number; mese: number };
+
+// Tabella di squadra per i manager: una riga per collaboratore, divisa per team.
+function tabellaSquadra(righe: Numeri[], giorniSettimana: number, giorniMese: number) {
+  const cella = (fatto: number, obiettivo: number) =>
+    `<td style="padding:7px 8px;border-bottom:1px solid #E6DFD2;text-align:right;color:${colore(fatto, obiettivo)};font-weight:bold">${intero(fatto)}<span style="color:#5B6577;font-weight:normal"> / ${intero(obiettivo)}</span></td>`;
+  const teams = [...new Set(righe.map((r) => r.team))].sort();
+  return teams.map((team) => {
+    const delTeam = righe.filter((r) => r.team === team).sort((a, b) => a.nome.localeCompare(b.nome));
+    const mancanti = delTeam.filter((r) => !r.compilato).length;
+    const corpo = delTeam.map((r) =>
+      `<tr><td style="padding:7px 8px;border-bottom:1px solid #E6DFD2">${esc(r.nome)}${r.compilato ? "" : `<br><span style="color:#B3261E;font-size:12px;font-weight:bold">giornata non compilata</span>`}</td>` +
+      cella(r.oggi, r.obiettivoGiorno) + cella(r.settimana, r.obiettivoGiorno * giorniSettimana) + cella(r.mese, r.obiettivoGiorno * giorniMese) + `</tr>`).join("\n");
+    return `<p style="margin:14px 0 6px;font-weight:bold;color:#0A1628">${esc(team)} · ${delTeam.length - mancanti} su ${delTeam.length} hanno compilato</p>
+<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #E6DFD2;font-size:13px">
+<tr style="background:#0A1628;color:#FCFDFD"><th align="left" style="padding:7px 8px">Collaboratore</th><th align="right" style="padding:7px 8px">Oggi</th><th align="right" style="padding:7px 8px">Settimana</th><th align="right" style="padding:7px 8px">Mese</th></tr>
+${corpo}</table>`;
+  }).join("\n");
+}
+
+function cornice(titolo: string, avvisoProva: string | undefined, contenuto: string) {
+  return `<div style="font-family:Arial,Helvetica,sans-serif;color:#14213D;background:#F5EFE4;padding:24px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#FFFDF9;border-radius:10px;overflow:hidden">
+<tr><td align="center" style="background:#0A1628;padding:22px 20px 6px"><img src="https://www.fondocasahub.com/images/email/logo-hub-bianco-email.png" width="96" alt="FondoCasa Hub" style="display:block;width:96px;height:auto;border:0"></td></tr>
+<tr><td align="center" style="background:#0A1628;padding:8px 20px 18px;color:#FCFDFD;font-size:17px;font-weight:bold">${titolo}</td></tr>
+${avvisoProva ? `<tr><td style="padding:12px 20px;background:#FFF4D6;font-size:13px">${avvisoProva}</td></tr>` : ""}
+${contenuto}
+<tr><td align="center" style="background:#0A1628;padding:18px 20px 10px"><img src="https://www.fondocasahub.com/images/email/piedino-email.png" width="440" alt="Fondocasa · wunit.it · Henia" style="display:block;width:100%;max-width:440px;height:auto;border:0"></td></tr>
+<tr><td align="center" style="background:#0A1628;padding:4px 20px 16px;font-size:11px;color:#C9CED8">FC Punto Hub Srl · Via Pietro Mascagni 35, Napoli · Email automatica dall'Area Agenti.</td></tr>
+</table></div>`;
+}
+
+const LEGENDA = `Verde: obiettivo raggiunto · giallo: oltre il 70% · rosso: sotto il 70%.`;
+
+function emailPersonale(p: Numeri & { data: string; giorniSettimana: number; giorniMese: number; squadra?: string; avvisoProva?: string }) {
   const { nome, data, compilato, oggi, obiettivoGiorno, settimana, giorniSettimana, mese, giorniMese } = p;
   const intro = compilato
     ? `Ecco il riepilogo dei contatti di <strong>${esc(dataLunga(data))}</strong>, dal tuo diario "La mia giornata".`
@@ -149,17 +203,21 @@ ${riga("Oggi", oggi, obiettivoGiorno, obiettivoGiorno > MINIMO_CONTATTI_HUB ? `o
 ${riga("Settimana (da lunedì)", settimana, obiettivoGiorno * giorniSettimana, `${giorniSettimana} ${giorniSettimana === 1 ? "giorno lavorativo" : "giorni lavorativi"}`)}
 ${riga("Mese (dal 1°)", mese, obiettivoGiorno * giorniMese, `${giorniMese} giorni lavorativi`)}
 </table>`;
-  return `<div style="font-family:Arial,Helvetica,sans-serif;color:#14213D;background:#F5EFE4;padding:24px 12px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#FFFDF9;border-radius:10px;overflow:hidden">
-<tr><td align="center" style="background:#0A1628;padding:22px 20px 6px"><img src="https://www.fondocasahub.com/images/email/logo-hub-bianco-email.png" width="96" alt="FondoCasa Hub" style="display:block;width:96px;height:auto;border:0"></td></tr>
-<tr><td align="center" style="background:#0A1628;padding:8px 20px 18px;color:#FCFDFD;font-size:17px;font-weight:bold">Riepilogo della giornata <span style="color:#C9A84C;font-weight:normal">· ${esc(nome)}</span></td></tr>
-${p.avvisoProva ? `<tr><td style="padding:12px 20px;background:#FFF4D6;font-size:13px">${p.avvisoProva}</td></tr>` : ""}
-<tr><td style="padding:16px 20px;font-size:14px;line-height:1.5">${intro}</td></tr>
+  const squadra = p.squadra
+    ? `<tr><td style="padding:4px 20px 16px;font-size:14px"><p style="margin:6px 0 0;font-size:16px;font-weight:bold;color:#0A1628">Il tuo team oggi</p>${p.squadra}</td></tr>`
+    : "";
+  return cornice(`Riepilogo della giornata <span style="color:#C9A84C;font-weight:normal">· ${esc(nome)}</span>`, p.avvisoProva,
+    `<tr><td style="padding:16px 20px;font-size:14px;line-height:1.5">${intro}</td></tr>
 <tr><td style="padding:0 20px 16px">${tabella}</td></tr>
-<tr><td style="padding:0 20px 18px;font-size:13px;line-height:1.5;color:#5B6577">Verde: obiettivo raggiunto · giallo: oltre il 70% · rosso: sotto il 70%.<br><a href="${PAGINA}" style="color:#B08A2E;font-weight:bold">Apri "La mia giornata"</a> per aggiornare i dati (entro le 22:00 di ogni giorno).</td></tr>
-<tr><td align="center" style="background:#0A1628;padding:18px 20px 10px"><img src="https://www.fondocasahub.com/images/email/piedino-email.png" width="440" alt="Fondocasa · wunit.it · Henia" style="display:block;width:100%;max-width:440px;height:auto;border:0"></td></tr>
-<tr><td align="center" style="background:#0A1628;padding:4px 20px 16px;font-size:11px;color:#C9CED8">FC Punto Hub Srl · Via Pietro Mascagni 35, Napoli · Email automatica dall'Area Agenti.</td></tr>
-</table></div>`;
+${squadra}
+<tr><td style="padding:0 20px 18px;font-size:13px;line-height:1.5;color:#5B6577">${LEGENDA}<br><a href="${PAGINA}" style="color:#B08A2E;font-weight:bold">Apri "La mia giornata"</a> per aggiornare i dati (entro le 22:00 di ogni giorno).</td></tr>`);
+}
+
+function emailStore(p: { data: string; squadra: string; compilati: number; totale: number; avvisoProva?: string }) {
+  return cornice(`Riepilogo dello store <span style="color:#C9A84C;font-weight:normal">· ${esc(dataLunga(p.data))}</span>`, p.avvisoProva,
+    `<tr><td style="padding:16px 20px 4px;font-size:14px;line-height:1.5">Tutti i collaboratori in una sola email: <strong>${p.compilati} su ${p.totale}</strong> hanno compilato "La mia giornata". Contatti fatti / obiettivo.</td></tr>
+<tr><td style="padding:0 20px 16px">${p.squadra}</td></tr>
+<tr><td style="padding:0 20px 18px;font-size:13px;line-height:1.5;color:#5B6577">${LEGENDA}</td></tr>`);
 }
 
 Deno.serve(async (req) => {
@@ -174,6 +232,7 @@ Deno.serve(async (req) => {
     const orarioOk = data === adesso.data && (adesso.ora === ORA_INVIO || (body.continua && adesso.ora === ORA_INVIO + 1));
     if (!prova && (!orarioOk || giornoSettimana(data) === 0 || giornoSettimana(data) === 6))
       return risposta({ ok: true, saltato: `a Roma sono le ${adesso.ora} del ${adesso.data}` });
+    if (!prova && festivo(data)) return risposta({ ok: true, saltato: `giorno di festa: ${data}` });
 
     const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
     const { data: registro, error: errReg } = await db.from("riepilogo_giornata_invii").select("user_id").eq("data", data).eq("prova", prova);
@@ -181,18 +240,21 @@ Deno.serve(async (req) => {
     const giaInviati = new Set((registro ?? []).map((r) => r.user_id));
     const { data: profili, error } = await db.from("profiles").select("id, nome, email, ruolo, team, livello, ruoli_extra, attivo").eq("attivo", true);
     if (error) throw error;
-    const storeManager = (profili ?? []).find((p) => p.livello === "store_manager");
-    const managerDi = (p: any) => {
-      const tm = (profili ?? []).find((m) => m.ruolo === "manager" && m.team && m.team === p.team && m.id !== p.id);
-      return tm ?? (storeManager && storeManager.id !== p.id ? storeManager : null);
-    };
-    // Ricevono il riepilogo agenti e manager con un team; lo Store Manager no (la sua produzione è il jolly dello store).
+    // deno-lint-ignore no-explicit-any
+    const storeManager: any = (profili ?? []).find((p) => p.livello === "store_manager");
+    // deno-lint-ignore no-explicit-any
+    const eTeamManager = (p: any) => p.ruolo === "manager" && !!p.team;
+    // Ricevono il riepilogo agenti e manager con un team; lo Store Manager riceve solo la tabella dello store.
     const collaboratori = (profili ?? []).filter((p) => ["agente", "manager"].includes(p.ruolo) && p.team && p.livello !== "store_manager" && p.email);
-    const mancanti = collaboratori.filter((p) => !giaInviati.has(p.id));
+    // deno-lint-ignore no-explicit-any
+    let destinatari: any[] = [...collaboratori, ...(storeManager?.email ? [{ ...storeManager, store: true }] : [])];
+    if (prova && body.soloManager) destinatari = destinatari.filter((p) => p.store || eTeamManager(p));
+    const mancanti = destinatari.filter((p) => !giaInviati.has(p.id));
     if (!mancanti.length) return risposta({ ok: true, data, prova, inviate: 0, rimanenti: 0 });
     const blocco = mancanti.slice(0, LOTTO);
-    const ids = blocco.map((p) => p.id);
 
+    // Numeri di tutti i collaboratori: servono alle tabelle dei manager.
+    const ids = collaboratori.map((p) => p.id);
     const inizioMese = `${data.slice(0, 8)}01`;
     const dal = [inizioMese, lunedi(data)].sort()[0];
     const [{ data: giorni }, { data: obiettivi }] = await Promise.all([
@@ -200,6 +262,19 @@ Deno.serve(async (req) => {
       db.from("produttivita_obiettivi").select("*").in("user_id", ids),
     ]);
     const giorniSettimana = feriali(lunedi(data), data), giorniMese = feriali(inizioMese, data);
+    // deno-lint-ignore no-explicit-any
+    const numeri = (p: any): Numeri => {
+      const miei = (giorni ?? []).filter((g) => g.user_id === p.id);
+      const delGiorno = miei.find((g) => g.data === data);
+      const somma = (da: string) => miei.filter((g) => g.data >= da).reduce((s, g) => s + (g.contatti || 0), 0);
+      return {
+        nome: p.nome || p.email, team: p.team || "Senza team", compilato: !!delGiorno, oggi: delGiorno?.contatti ?? 0,
+        obiettivoGiorno: eBuyer(p) ? CONTATTI_BUYER : contattiObiettivo((obiettivi ?? []).find((o) => o.user_id === p.id) ?? null),
+        settimana: somma(lunedi(data)), mese: somma(inizioMese),
+      };
+    };
+    const tutti = collaboratori.map(numeri);
+    const dataBreve = data.split("-").reverse().join("/");
 
     const smtp = new SMTPClient({
       connection: {
@@ -210,36 +285,40 @@ Deno.serve(async (req) => {
     const esiti: unknown[] = [];
     let inviate = 0;
     for (const p of blocco) {
-      const miei = (giorni ?? []).filter((g) => g.user_id === p.id);
-      const delGiorno = miei.find((g) => g.data === data);
-      const somma = (da: string) => miei.filter((g) => g.data >= da).reduce((s, g) => s + (g.contatti || 0), 0);
-      const obiettivoGiorno = eBuyer(p) ? CONTATTI_BUYER : contattiObiettivo((obiettivi ?? []).find((o) => o.user_id === p.id) ?? null);
-      const manager = managerDi(p);
-      const to = [p.email, manager?.email].filter((x, i, a) => x && a.indexOf(x) === i) as string[];
-      const nome = p.nome || p.email;
-      const compilato = !!delGiorno;
-      const oggetto = compilato
-        ? `Riepilogo contatti ${data.split("-").reverse().join("/")} - ${nome}: ${delGiorno!.contatti} su ${obiettivoGiorno}`
-        : `Giornata non compilata ${data.split("-").reverse().join("/")} - ${nome}`;
-      const html = email({
-        nome, data, compilato, oggi: delGiorno?.contatti ?? 0, obiettivoGiorno,
-        settimana: somma(lunedi(data)), giorniSettimana, mese: somma(inizioMese), giorniMese,
-        avvisoProva: prova ? `<strong>PROVA</strong> – nell'invio vero questa email andrebbe a: ${esc(to.join(", "))}; per conoscenza a ${CONOSCENZA}.` : undefined,
-      });
+      const to = [p.email] as string[];
+      const avvisoProva = prova ? `<strong>PROVA</strong> – nell'invio vero questa email andrebbe a: ${esc(to.join(", "))}.` : undefined;
+      let oggetto: string, html: string, nome: string;
+      if (p.store) {
+        nome = p.nome || p.email;
+        const compilati = tutti.filter((r) => r.compilato).length;
+        oggetto = `Riepilogo dello store ${dataBreve}: ${compilati} su ${tutti.length} hanno compilato`;
+        html = emailStore({ data, squadra: tabellaSquadra(tutti, giorniSettimana, giorniMese), compilati, totale: tutti.length, avvisoProva });
+      } else {
+        const mio = numeri(p);
+        nome = mio.nome;
+        const squadra = eTeamManager(p)
+          ? tabellaSquadra(collaboratori.filter((c) => c.team === p.team && c.id !== p.id).map(numeri), giorniSettimana, giorniMese)
+          : undefined;
+        oggetto = mio.compilato
+          ? `Riepilogo contatti ${dataBreve} - ${nome}: ${mio.oggi} su ${mio.obiettivoGiorno}${squadra ? " (con il tuo team)" : ""}`
+          : `Giornata non compilata ${dataBreve} - ${nome}${squadra ? " (con il tuo team)" : ""}`;
+        html = emailPersonale({ ...mio, data, giorniSettimana, giorniMese, squadra, avvisoProva });
+      }
       try {
         await smtp.send({
-          from: MITTENTE, to: prova ? [CONOSCENZA] : to, cc: prova ? undefined : [CONOSCENZA],
-          replyTo: manager?.email ?? CONOSCENZA, subject: oggettoMime((prova ? "[PROVA] " : "") + oggetto), ...corpoMime(html),
+          from: MITTENTE, to: prova ? [CONOSCENZA] : to,
+          replyTo: storeManager?.email ?? CONOSCENZA, subject: oggettoMime((prova ? "[PROVA] " : "") + oggetto), ...corpoMime(html),
         });
         inviate++;
-        esiti.push({ nome, to, compilato, ok: true });
+        esiti.push({ nome, to, ok: true });
       } catch (e) {
         const errore = String((e as Error)?.message ?? e).slice(0, 300);
         console.error("riepilogo-giornata invio fallito:", nome, errore);
-        esiti.push({ nome, to, compilato, ok: false, errore });
+        esiti.push({ nome, to, ok: false, errore });
       }
       // Segnato anche se fallisce: un indirizzo che rimbalza non deve far girare la catena all'infinito.
       const { error: e2 } = await db.from("riepilogo_giornata_invii")
+        // deno-lint-ignore no-explicit-any
         .insert({ data, user_id: p.id, prova, esito: (esiti[esiti.length - 1] as any).ok ? "inviata" : "errore" });
       if (e2) console.error("riepilogo-giornata registro non aggiornato:", nome, e2.message);
     }
@@ -248,7 +327,7 @@ Deno.serve(async (req) => {
     // Blocco successivo: la funzione richiama se stessa in background, solo se questo blocco ha spedito qualcosa.
     if (rimanenti && inviate) {
       const url = `${Deno.env.get("SUPABASE_URL") ?? "https://iymxkvrgkhfaqcyxjsyz.supabase.co"}/functions/v1/riepilogo-giornata`;
-      const prossimo = fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ azione: body.azione, data, continua: true }) })
+      const prossimo = fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ azione: body.azione, data, continua: true, soloManager: body.soloManager }) })
         .catch((e) => console.error("riepilogo-giornata blocco successivo non avviato:", String(e)));
       // deno-lint-ignore no-explicit-any
       const rt = (globalThis as any).EdgeRuntime;

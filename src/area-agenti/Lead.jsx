@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { supabase } from "./supabase";
 import { RiepilogoPersonale } from "./LeadAssegnati.jsx";
+import LettereScaduti from "./LettereScaduti.jsx";
 import { FONTI_LEAD, fonteLead } from "./fonteLead.js";
 import { leggiTempiLead, tempoLead, inAttesaLotto, durataBreve, giornoChiuso, giornoRoma, CHIUSURE_NOTE } from "./oreAperte.js";
 
@@ -22,7 +23,7 @@ export const STATI_LEAD = [
 ];
 export const MOTIVI_KO = ["Non risponde", "Non interessato", "Già con altra agenzia", "Fuori zona", "Altro"];
 const CANALI = { listing: "Venditore", buyer: "Acquirente", mutuo: "Mutuo", privati: "Privato", scadenze: "Incarico in scadenza", costruttori: "Costruttori", lavora: "Candidatura", contatti: "Contatti", partner: "Partner WeUnit" };
-const FONTI = { zv60: "Zero Vincoli 60", "vendo-casa": "Vendo casa / Valutazione", "cerca-casa": "Cerca casa", mutuo: "Mutuo", costruttori: "Costruttori", "lavora-con-noi": "Lavora con noi", contatti: "Contatti", "partner-weunit": "Partner WeUnit" };
+const FONTI = { zv60: "Zero Vincoli 60", "vendo-casa": "Vendo casa / Valutazione", lettera: "Lettera al proprietario", "cerca-casa": "Cerca casa", mutuo: "Mutuo", costruttori: "Costruttori", "lavora-con-noi": "Lavora con noi", contatti: "Contatti", "partner-weunit": "Partner WeUnit" };
 
 const nomeStato = (s) => (STATI_LEAD.find(([k]) => k === s) || [s, s])[1];
 const oggi = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
@@ -163,6 +164,8 @@ export function ElencoLead({ profilo, vai }) {
           </button>
         ))}
       </div>
+
+      {(fonte === "scaduti" || filtro === "lotto") && lista && tempi && <LettereScaduti profilo={profilo} lotto={lista.filter(nelLotto)} agenti={agenti} vedeAltri={vedeAltri} />}
 
       <section className="aa-card">
         <div role="group" aria-label="Fonte del lead" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>

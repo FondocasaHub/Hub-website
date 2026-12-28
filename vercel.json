@@ -9,6 +9,11 @@
   },
   "redirects": [
     {
+      "source": "/lettera/:consulente",
+      "destination": "/comincia?utm_source=lettera&utm_campaign=incarichi-scadenza&utm_content=:consulente",
+      "permanent": false
+    },
+    {
       "source": "/development",
       "destination": "/costruttori",
       "permanent": true

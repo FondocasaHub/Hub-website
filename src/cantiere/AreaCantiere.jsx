@@ -88,18 +88,25 @@ function Vendite({ d }) {
       {!u ? <p className="hc-nota">Stiamo inserendo le unità del cantiere.</p> : (
         <>
           <p className="hc-nota">Tocca un'unità per vedere i dettagli. «Riservata» vuol dire che c'è una proposta in corso.</p>
-          <div className="hc-unita">
-            {d.unita.map((x) => (
-              <button key={x.sigla} className={`hc-${x.stato}`} aria-pressed={x === u} onClick={() => setSigla(x.sigla)}>
-                <b>{x.sigla}</b><span>{x.tipologia}, {x.stato}</span>
-              </button>
-            ))}
-          </div>
+          {[...new Set(d.unita.map((x) => x.palazzina || ""))].map((p) => (
+            <React.Fragment key={p}>
+              {p && <h3>{p}</h3>}
+              <div className="hc-unita">
+                {d.unita.filter((x) => (x.palazzina || "") === p).map((x) => (
+                  <button key={x.sigla} className={`hc-${x.stato}`} aria-pressed={x === u} onClick={() => setSigla(x.sigla)}>
+                    <b>{x.sigla}</b><span>{x.tipologia}, {x.stato}</span>
+                  </button>
+                ))}
+              </div>
+            </React.Fragment>
+          ))}
           <div className="hc-det" aria-live="polite">
             <b>Unità {u.sigla}</b>
             <dl>
+              {u.palazzina && <div><dt>Palazzina</dt><dd>{u.palazzina}</dd></div>}
               <div><dt>Tipologia</dt><dd>{u.tipologia}</dd></div>
               <div><dt>Piano</dt><dd>{u.piano || "Da indicare"}</dd></div>
+              {u.compreso && <div><dt>Compreso nel prezzo</dt><dd>{u.compreso}</dd></div>}
               <div><dt>Prezzo di listino</dt><dd>{euro(u.prezzo)}</dd></div>
               <div><dt>Stato</dt><dd>{maiuscola(u.stato)}</dd></div>
               <div><dt>Classe energetica di progetto</dt><dd>{d.cantiere.classe_energetica || "Da confermare"}</dd></div>

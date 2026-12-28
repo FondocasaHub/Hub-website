@@ -939,3 +939,10 @@ button.ot-cerchio:disabled { cursor: wait; opacity: .7; }
 .cn-brief ol, .cn-brief ul { padding-left: 20px; margin: 4px 0; }
 .cn-brief table td { padding: 2px 12px 2px 0; }
 @media (max-width: 760px) { .cn-brief-griglia { grid-template-columns: 1fr; } .cn-brief-barra { flex-wrap: wrap; } }
+
+/* Cantieri: inserimento degli appartamenti per palazzina */
+.aa-app { position: relative; margin: 16px 0; padding: 14px 16px 16px; border: 1px solid var(--linea); border-radius: 10px; min-width: 0; }
+.aa-app legend { padding: 0 6px; font-weight: 600; font-size: 14px; }
+.aa-app-togli { position: absolute; top: -22px; right: 12px; background: #fff; padding: 0 6px; }
+.aa-app-form { border-top: 1px solid var(--linea); padding-top: 4px; }
+.aa-tabella-edit select[aria-label="Piano"], .aa-tabella-edit select[aria-label="Tipologia"] { min-width: 172px; }

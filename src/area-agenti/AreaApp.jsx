@@ -29,6 +29,7 @@ import AppChirone from "./AppChirone.jsx";
 import { SchedaCopione } from "./Copioni.jsx";
 import FirmaEmail from "./FirmaEmail.jsx";
 import RichiesteRecensione from "./RichiesteRecensione.jsx";
+import Sondaggi from "./Sondaggi.jsx";
 import { useCancello, BriefingMattino, PaginaBloccata, AvvisoBlocco } from "./Cancello.jsx";
 import { PAGINE_APERTE } from "./cancello-regole.js";
 
@@ -162,6 +163,7 @@ export default function AreaApp() {
     case "presidi": contenuto = <Presidi profilo={profilo} />; break;
     case "conoscersi": contenuto = isAdmin ? <PaginaConoscersi profilo={profilo} /> : <NonAutorizzato vai={vai} />; break;
     case "richieste-recensione": contenuto = <RichiesteRecensione profilo={profilo} />; break;
+    case "sondaggi": contenuto = isManager ? <Sondaggi /> : <NonAutorizzato vai={vai} />; break;
     case "app": contenuto = <AppChirone profilo={profilo} vai={vai} />; break;
     case "copioni": contenuto = <Social key="copioni" vai={vai} iniziale="copioni" />; break;
     case "formazione": contenuto = <Social key="formazione" vai={vai} iniziale="formazione" />; break;

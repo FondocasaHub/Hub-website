@@ -361,6 +361,10 @@
       "destination": "/immobile/index.html"
     },
     {
+      "source": "/sondaggio",
+      "destination": "/sondaggio/index.html"
+    },
+    {
       "source": "/immobili",
       "destination": "/immobili/index.html"
     },
@@ -405,6 +409,23 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/sondaggio",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
         }
       ]
     },

@@ -98,6 +98,7 @@ export function Home({ profilo, vai, isManager, vedeUtility }) {
   riquadri.unshift({ id: "app", titolo: "App Chirone", testo: "Diario di oggi e Chiedi a Chirone dal telefono: installala sulla schermata Home", icona: "produttivita" });
   if (vedeUtility) riquadri.push({ id: "utility", titolo: "Utility", testo: "Moduli chiavi, assegni e proroghe in PDF; calcolo imposte, mutuo, provvigioni, superfici e usufrutto", icona: "utility" });
   if (isManager) riquadri.push({ id: "lead-assegnati", titolo: "Lead assegnati", testo: "Lead ricevuti da ogni agente per canale, quota attesa e scostamento, con esportazione CSV", icona: "manager" });
+  if (isManager) riquadri.push({ id: "sondaggi", titolo: "Sondaggi clienti", testo: "Customer Care: chi richiamare, risposte dei clienti ed esigenze nuove", icona: "manager" });
   if (isManager) riquadri.push({ id: "manager", titolo: "Area Manager", testo: "Obiettivi, riunione del lunedì, compensi", icona: "manager" });
   if (isManager) riquadri.push({ id: "inserimenti", titolo: "Manuale di inserimento", testo: "Compila online la scheda del nuovo collaboratore e inviala allo Store Manager", icona: "istruzioni" });
 

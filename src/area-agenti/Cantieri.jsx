@@ -150,7 +150,11 @@ function Cella({ valore, col, puo, salva }) {
     if (String(pulito ?? "") === String(valore ?? "")) return;
     if (!(await salva(pulito))) setV(valore ?? "");
   };
-  if (col.scelte) return <select aria-label={col.nome} value={v} onChange={(e) => { setV(e.target.value); manda(e.target.value); }}><Scelte voci={col.scelte} /></select>;
+  if (col.scelte) {
+    // Un valore vecchio fuori elenco resta visibile finché non se ne sceglie uno previsto.
+    const fuori = v !== "" && !col.scelte.includes(v);
+    return <select aria-label={col.nome} value={v} onChange={(e) => { setV(e.target.value); manda(e.target.value); }}>{(col.vuoto || v === "") && <option value="">{col.vuoto || "Scegli"}</option>}{fuori && <option value={v}>{v}</option>}<Scelte voci={col.scelte} /></select>;
+  }
   return <input aria-label={col.nome} type={col.tipo || "text"} min={col.tipo === "number" ? 1 : undefined} value={v} onChange={(e) => setV(e.target.value)} onBlur={() => manda(v)} />;
 }
 
@@ -247,7 +251,10 @@ export function SchedaCantiere({ id, profilo, vai }) {
 
 /* ============ Unità, divise per palazzina ============ */
 const PIANI = ["Piano terra", "Piano rialzato", "Primo piano", "Secondo piano", "Terzo piano", "Quarto piano", "Quinto piano", "Sesto piano", "Settimo piano", "Attico"];
-const LATI = [["", "—"], ["sx", "Sinistra"], ["dx", "Destra"], ["centro", "Centro"]];
+const LATI = [["", "Unico"], ["sx", "Sinistra"], ["dx", "Destra"], ["centro", "Centro"]];
+const PIANI_E_LATI = PIANI.flatMap((p) => LATI.map(([l]) => [p, l].filter(Boolean).join(" ")));
+const TIPOLOGIE = ["Monolocale", "Bilocale", "Trilocale", "Quadrilocale", "Cinque locali", "Attico", "Attico con terrazzo", "Villa", "Villetta a schiera", "Box", "Posto auto", "Locale commerciale", "Ufficio"];
+const COMPRESO = ["Box e posto auto", "Box", "Posto auto", "Cantina", "Box e cantina", "Posto auto e cantina", "Box, posto auto e cantina"];
 const APPARTAMENTO = { sigla: "", tipologia: "", piano: "", lato: "", compreso: "", prezzo: "" };
 const euro = (v) => (v == null ? "Da definire" : `${Number(v).toLocaleString("it-IT", { useGrouping: "always" })} €`);
 // Accetta 215000, 215.000, 215000,00 e 215.000,00 €. Vuoto = da definire (null); scritto male = NaN.
@@ -284,7 +291,7 @@ function NuoviAppartamenti({ d, palazzina, onFatto, onAnnulla }) {
       if (viste.has(sigla.toLowerCase())) { setErrore(`Appartamento ${i + 1}: la sigla «${sigla}» è già usata in questo cantiere.`); return; }
       if (prezzo !== null && !(prezzo > 0)) { setErrore(`Appartamento ${sigla}: il prezzo non è valido. Scrivilo così: 215.000`); return; }
       viste.add(sigla.toLowerCase());
-      nuove.push({ cantiere_id: d.cantiere.id, palazzina: dove || null, sigla, tipologia: r.tipologia.trim(), piano: [r.piano, r.lato].filter(Boolean).join(" ") || null, compreso: r.compreso.trim() || null, prezzo, ordine: partenza + i + 1 });
+      nuove.push({ cantiere_id: d.cantiere.id, palazzina: dove || null, sigla, tipologia: r.tipologia, piano: [r.piano, r.lato].filter(Boolean).join(" ") || null, compreso: r.compreso || null, prezzo, ordine: partenza + i + 1 });
     }
     setSalvo(true);
     const { error } = await supabase.from("cantiere_unita").insert(nuove);
@@ -299,18 +306,16 @@ function NuoviAppartamenti({ d, palazzina, onFatto, onAnnulla }) {
         <h2 className="aa-h2">Nuova palazzina</h2>
         <label className="aa-campo"><span>Nome della palazzina</span><input required autoFocus value={nomePalazzina} onChange={(e) => setNomePalazzina(e.target.value)} placeholder="Palazzina Capri" /></label>
       </>}
-      <datalist id="aa-tipologie">{["Monolocale", "Bilocale", "Trilocale", "Quadrilocale", "Attico con terrazzo", "Villa", "Box", "Locale commerciale"].map((t) => <option key={t} value={t} />)}</datalist>
-      <datalist id="aa-compreso">{["Box e posto auto", "Box", "Posto auto", "Cantina"].map((t) => <option key={t} value={t} />)}</datalist>
       {righe.map((r, i) => (
         <fieldset className="aa-app" key={i}>
           <legend>Appartamento {i + 1}</legend>
           {righe.length > 1 && <button type="button" className="aa-link aa-link-rosso aa-app-togli" onClick={() => setRighe(righe.filter((_, j) => j !== i))}>Togli</button>}
           <div className="aa-griglia-campi">
             <label className="aa-campo"><span>Sigla</span><input required pattern=".*\S.*" value={r.sigla} onChange={(e) => cambia(i, "sigla", e.target.value)} placeholder="A1" /></label>
-            <label className="aa-campo"><span>Tipologia</span><input required pattern=".*\S.*" list="aa-tipologie" value={r.tipologia} onChange={(e) => cambia(i, "tipologia", e.target.value)} placeholder="Trilocale" /></label>
+            <label className="aa-campo"><span>Tipologia</span><select required value={r.tipologia} onChange={(e) => cambia(i, "tipologia", e.target.value)}><option value="">Scegli</option><Scelte voci={TIPOLOGIE} /></select></label>
             <label className="aa-campo"><span>Piano</span><select required value={r.piano} onChange={(e) => cambia(i, "piano", e.target.value)}><option value="">Scegli</option><Scelte voci={PIANI} /></select></label>
             <label className="aa-campo"><span>Lato</span><select value={r.lato} onChange={(e) => cambia(i, "lato", e.target.value)}>{LATI.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></label>
-            <label className="aa-campo"><span>Compreso nel prezzo</span><input list="aa-compreso" value={r.compreso} onChange={(e) => cambia(i, "compreso", e.target.value)} placeholder="Box e posto auto" /></label>
+            <label className="aa-campo"><span>Compreso nel prezzo</span><select value={r.compreso} onChange={(e) => cambia(i, "compreso", e.target.value)}><option value="">Niente</option><Scelte voci={COMPRESO} /></select></label>
             <label className="aa-campo"><span>Prezzo approvato (€)</span><input inputMode="decimal" value={r.prezzo} onChange={(e) => cambia(i, "prezzo", e.target.value)} placeholder="215.000" /></label>
           </div>
         </fieldset>
@@ -349,7 +354,7 @@ function Unita({ d, admin, puo, ricarica, setErrore }) {
             <h2 className="aa-h2">{p || "Unità"}</h2>
             <p className="aa-nota">{righe.length === 1 ? "1 unità" : `${righe.length} unità`} · {righe.filter((u) => u.stato === "disponibile").length} disponibili{admin && <> · <button className="aa-link" onClick={() => rinomina(p)}>{p ? "Rinomina" : "Dai un nome alla palazzina"}</button></>}</p>
             <Tabella tabella="cantiere_unita" righe={righe} puo={puo} ricarica={ricarica} setErrore={setErrore} elimina={admin && !d.proposte.length} colonne={[
-              { k: "sigla", nome: "Sigla" }, { k: "tipologia", nome: "Tipologia" }, { k: "piano", nome: "Piano" }, { k: "compreso", nome: "Compreso" },
+              { k: "sigla", nome: "Sigla" }, { k: "tipologia", nome: "Tipologia", scelte: TIPOLOGIE }, { k: "piano", nome: "Piano", scelte: PIANI_E_LATI }, { k: "compreso", nome: "Compreso", scelte: COMPRESO, vuoto: "Niente" },
               { k: "prezzo", nome: "Prezzo di listino (€)", tipo: "number", solo: () => admin, mostra: euro },
               { k: "stato", nome: "Stato", scelte: STATI_UNITA, solo: () => admin, mostra: maiuscola }]} />
             {admin && (aperto?.palazzina === p

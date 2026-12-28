@@ -945,3 +945,4 @@ button.ot-cerchio:disabled { cursor: wait; opacity: .7; }
 .aa-app legend { padding: 0 6px; font-weight: 600; font-size: 14px; }
 .aa-app-togli { position: absolute; top: -22px; right: 12px; background: #fff; padding: 0 6px; }
 .aa-app-form { border-top: 1px solid var(--linea); padding-top: 4px; }
+.aa-tabella-edit select[aria-label="Piano"], .aa-tabella-edit select[aria-label="Tipologia"] { min-width: 172px; }

@@ -15,13 +15,14 @@ export const inOrario = (d: Date) => {
 export function avviso(r: Riga) {
   const titolo = r.richiamare ? "Un cliente da richiamare" : "Un cliente ha una nuova esigenza";
   const cosa = r.richiamare
-    ? "Qualcosa non è andato bene, oppure ha chiesto di essere sentito. <strong>Va chiamato entro 24 ore lavorative.</strong> Dopo la telefonata scrivi com'è andata nella pagina."
+    ? "Qualcosa non è andato bene, oppure ha chiesto di essere sentito. <strong>Va chiamato entro 24 ore lavorative.</strong> Dopo la telefonata scrivi com'è andata nella pagina: finché non lo fai il caso resta aperto."
     : "Nel sondaggio ha indicato qualcosa di cui ha bisogno. Leggi la risposta e passala a chi deve chiamarlo.";
+  const chi = r.team_manager ? "<br><br>Se ne occupa il <strong>Team Manager</strong>. Lo Store Manager è in copia per conoscenza." : "";
   const html = `<div style="font-family:Arial,Helvetica,sans-serif;color:#0A1628;background:#F5EFE4;padding:24px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#FCFDFD;border-radius:10px;overflow:hidden">
 <tr><td align="center" style="background:#0A1628;padding:22px 20px 6px"><img src="https://www.fondocasahub.com/images/email/logo-hub-bianco-email.png" width="96" alt="FondoCasa Hub" style="display:block;width:96px;height:auto;border:0"></td></tr>
 <tr><td align="center" style="background:#0A1628;padding:8px 20px 18px;color:#FCFDFD;font-size:17px;font-weight:bold">${titolo}</td></tr>
-<tr><td style="padding:20px;font-size:15px;line-height:1.5"><strong>${esc(r.nome) || "Un cliente"}</strong> ha risposto al sondaggio ${QUANDO[r.momento] ?? ""}${r.consulente ? `, seguito da ${esc(r.consulente)}` : ""}.<br><br>${cosa}<br><br>
+<tr><td style="padding:20px;font-size:15px;line-height:1.5"><strong>${esc(r.nome) || "Un cliente"}</strong> ha risposto al sondaggio ${QUANDO[r.momento] ?? ""}${r.consulente ? `, seguito da ${esc(r.consulente)}` : ""}.<br><br>${cosa}${chi}<br><br>
 <a href="${PAGINA}" style="display:inline-block;background:#0A1628;color:#FCFDFD;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:bold">Apri Sondaggi clienti</a><br><br>
 <span style="font-size:13px;color:#5E5148">Email riservata ai responsabili: non inoltrarla al consulente.</span></td></tr>
 <tr><td align="center" style="background:#0A1628;padding:18px 20px 10px"><img src="https://www.fondocasahub.com/images/email/piedino-email.png" width="440" alt="Fondocasa · weunit.it · Henia" style="display:block;width:100%;max-width:440px;height:auto;border:0"></td></tr>

@@ -5,7 +5,7 @@
 // Va pubblicata con "Verify JWT" DISATTIVATO. Chiamata: { "azione": "controlla" }.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 import { avviso, inOrario, type Riga } from "./testo.ts";
-import { mandaEmail } from "../_shared/email.ts";
+import { invia } from "../_shared/email.ts";
 
 const risposta = (c: unknown, status = 200) =>
   new Response(JSON.stringify(c), { status, headers: { "Content-Type": "application/json" } });
@@ -20,15 +20,17 @@ Deno.serve(async (req) => {
     if (error) throw error;
     let inviati = 0;
     for (const r of (data ?? []) as Riga[]) {
-      const dest = [r.team_manager, r.store_manager].filter((x): x is string => !!x);
-      if (!dest.length) continue;
+      // Chiama il Team Manager; lo Store Manager è in copia per conoscenza. Senza Team Manager la riceve lo Store Manager.
+      const a = r.team_manager ?? r.store_manager;
+      if (!a) continue;
+      const cc = r.team_manager && r.store_manager && r.store_manager !== a ? r.store_manager : undefined;
       // Si segna prima di mandare: meglio un avviso in meno che lo stesso avviso ogni 15 minuti.
       const { data: preso, error: e } = await db.from("sondaggi").update({ avvisato_il: new Date().toISOString() }).eq("id", r.id).is("avvisato_il", null).select("id");
       if (e) throw e;
       if (!preso?.length) continue;
       const { oggetto, html } = avviso(r);
       try {
-        await mandaEmail(dest, oggetto, html, "FondoCasa Hub - Area Agenti <info@fondocasahub.com>");
+        await invia({ from: "FondoCasa Hub - Area Agenti <info@fondocasahub.com>", to: a, cc, subject: oggetto, html });
         inviati++;
       } catch (err) {
         await db.from("sondaggi").update({ avvisato_il: null }).eq("id", r.id);

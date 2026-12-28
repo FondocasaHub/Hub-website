@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { supabase } from "./supabase";
 import { RiepilogoPersonale } from "./LeadAssegnati.jsx";
 import LettereScaduti from "./LettereScaduti.jsx";
+import LetteraProprietario from "./LetteraProprietario.jsx";
 import { FONTI_LEAD, fonteLead } from "./fonteLead.js";
 import { leggiTempiLead, tempoLead, inAttesaLotto, durataBreve, giornoChiuso, giornoRoma, CHIUSURE_NOTE } from "./oreAperte.js";
 
@@ -15,6 +16,7 @@ import { leggiTempiLead, tempoLead, inAttesaLotto, durataBreve, giornoChiuso, gi
 export const STATI_LEAD = [
   ["nuovo", "Da chiamare"],
   ["chiamato", "Chiamato"],
+  ["lettera", "Lettera inviata"], // solo incarichi in scadenza
   ["appuntamento", "Appuntamento fissato"],
   ["valutazione", "Valutazione consegnata"],
   ["incarico", "Incarico"],
@@ -124,6 +126,7 @@ export function ElencoLead({ profilo, vai }) {
     return true;
   });
   const visibili = fonte ? senzaFonte.filter((l) => fonteLead(l) === fonte) : senzaFonte;
+  const conLettera = fonte === "scaduti" || filtro === "lotto";
   const conta = (f) => (lista || []).filter((l) => (!fonte || fonteLead(l) === fonte) && f(l)).length;
 
   return (
@@ -154,6 +157,7 @@ export function ElencoLead({ profilo, vai }) {
           ["Da fare oggi", conta(daFareOra), "dafare"],
           ["Lotto incarichi in scadenza", conta(nelLotto), "lotto"],
           ["Da chiamare", conta((l) => l.stato === "nuovo"), "nuovo"],
+          ...(conLettera ? [["Lettere inviate", conta((l) => l.stato === "lettera"), "lettera"]] : []),
           ["Follow up", conta((l) => l.stato === "follow_up"), "follow_up"],
           ["Appuntamenti", conta((l) => l.stato === "appuntamento"), "appuntamento"],
           ["Incarichi", conta((l) => l.stato === "incarico"), "incarico"],
@@ -201,7 +205,7 @@ export function ElencoLead({ profilo, vai }) {
         ) : (
           <div className="aa-scorri">
             <table className="aa-tabella aa-tabella-click">
-              <thead><tr><th>Arrivato</th><th>Cliente</th><th>Tipo</th><th>Zona</th><th>Stato</th>{vedeAltri && <th>Agente</th>}</tr></thead>
+              <thead><tr><th>Arrivato</th><th>Cliente</th><th>Tipo</th><th>Zona</th><th>Stato</th>{vedeAltri && <th>Agente</th>}{conLettera && <th>Lettera</th>}</tr></thead>
               <tbody>
                 {visibili.map((l) => (
                   <tr key={l.id} onClick={() => vai(`lead/${l.id}`)}>
@@ -211,6 +215,7 @@ export function ElencoLead({ profilo, vai }) {
                     <td>{l.cliente_zona || "—"}</td>
                     <td><Stato l={l} tempi={tempi} ora={ora} /></td>
                     {vedeAltri && <td>{l.user_id === profilo.id ? "Tu" : l.agente_nome}<br /><small className="aa-nota">{l.agente_team || ""}</small></td>}
+                    {conLettera && <td>{l.canale === "scadenze" && <button type="button" className="aa-btn" onClick={(e) => { e.stopPropagation(); letteraDaAprire = String(l.id); vai(`lead/${l.id}`); }}>Lettera</button>}</td>}
                   </tr>
                 ))}
               </tbody>
@@ -223,6 +228,8 @@ export function ElencoLead({ profilo, vai }) {
 }
 
 /* ---------------- Scheda ---------------- */
+// Id del lead aperto dal pulsante «Lettera» dell'elenco: la scheda si apre già su quella parte.
+let letteraDaAprire = null;
 const ETICHETTE = {
   obiettivo: "Obiettivo", tempi: "Tempistica", tempistiche: "Tempistiche", tipologia: "Tipologia", mq: "Metri quadri",
   piano: "Piano", ascensore: "Ascensore", stato: "Stato dell'immobile", budget: "Budget", budget_complessivo: "Budget complessivo",
@@ -295,6 +302,7 @@ export function SchedaLead({ id, profilo, vai }) {
   const [msg, setMsg] = useState({ testo: "", errore: false });
   const [salvando, setSalvando] = useState(false);
   const { tempi, ora } = useTempiLead();
+  const [inVista] = useState(() => { const si = letteraDaAprire === String(id); letteraDaAprire = null; return si; });
 
   const carica = async () => {
     const [{ data }, { data: ev }] = await Promise.all([
@@ -309,6 +317,12 @@ export function SchedaLead({ id, profilo, vai }) {
   if (l === undefined) return <p className="aa-nota">Caricamento…</p>;
   if (l === null) return <section className="aa-card"><p>Lead non trovato o non visibile per il tuo ruolo.</p><button className="aa-btn" onClick={() => vai("lead")}>Torna ai lead</button></section>;
 
+  const segnaInviata = async () => {
+    const { error } = await supabase.rpc("aggiorna_lead", { p_id: l.id, p_stato: "lettera", p_nota: null, p_follow_up: null, p_ko_motivo: null });
+    if (error) return setMsg({ testo: error.message, errore: true });
+    setMsg({ testo: "Esito «Lettera inviata» salvato.", errore: false });
+    carica();
+  };
   const salva = async () => {
     if (!nuovo.stato) return setMsg({ testo: "Scegli il nuovo stato.", errore: true });
     if (nuovo.stato === "follow_up" && !nuovo.follow_up) return setMsg({ testo: "Indica la data del richiamo.", errore: true });
@@ -369,7 +383,7 @@ export function SchedaLead({ id, profilo, vai }) {
           <h2 className="aa-h2">Aggiorna il lead</h2>
           <div className="aa-form">
             <div className="aa-radio" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>
-              {STATI_LEAD.filter(([k]) => k !== "nuovo").map(([k, n]) => (
+              {STATI_LEAD.filter(([k]) => k !== "nuovo" && (k !== "lettera" || l.canale === "scadenze")).map(([k, n]) => (
                 <button key={k} type="button" className={`aa-btn${nuovo.stato === k ? " aa-btn-pieno" : ""}`} onClick={() => setNuovo({ ...nuovo, stato: k })}>{n}</button>
               ))}
             </div>
@@ -393,6 +407,7 @@ export function SchedaLead({ id, profilo, vai }) {
             {msg.testo && <p className={msg.errore ? "aa-errore" : "aa-ok"}>{msg.testo}</p>}
           </div>
           {l.canale === "scadenze" && <FormProprietario key={l.id} l={l} salvato={carica} />}
+          {l.canale === "scadenze" && l.agente_nome && <LetteraProprietario key={`lettera-${l.id}`} l={l} profilo={profilo} inVista={inVista} salvato={carica} segnaInviata={segnaInviata} />}
         </section>
       </div>
 

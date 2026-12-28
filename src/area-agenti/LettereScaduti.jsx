@@ -11,6 +11,9 @@ const leggi = (k) => { try { return localStorage.getItem(k) || ""; } catch { ret
 const cellFirma = () => { try { return JSON.parse(localStorage.getItem("aa-firma-email") || "{}").cell || ""; } catch { return ""; } };
 const scrivi = (k, v) => { try { localStorage.setItem(k, v); } catch { /* resta solo per questa visita */ } };
 
+export const cellulareLettera = (id, mioId) => (id ? leggi(chiaveCell(id)) || (id === mioId ? cellFirma() : "") : "");
+export const salvaCellulareLettera = (id, v) => scrivi(chiaveCell(id), v);
+
 export default function LettereScaduti({ profilo, lotto, agenti, vedeAltri }) {
   const conLotto = agenti.filter(([id]) => lotto.some((l) => l.user_id === id));
   const [aperto, setAperto] = useState(false);
@@ -22,9 +25,13 @@ export default function LettereScaduti({ profilo, lotto, agenti, vedeAltri }) {
   const [modifiche, setModifiche] = useState({}); // id → { indirizzo, zona }
   const [esclusi, setEsclusi] = useState({});
   const [errore, setErrore] = useState("");
-  useEffect(() => { setCellulare(chi ? leggi(chiaveCell(chi)) || (chi === profilo.id ? cellFirma() : "") : ""); setErrore(""); }, [chi]);
+  useEffect(() => { setCellulare(cellulareLettera(chi, profilo.id)); setErrore(""); }, [chi]);
 
-  const righe = useMemo(() => lotto.filter((l) => l.user_id === chi).map((l) => ({ l, ...indirizzoAnnuncio(l), ...modifiche[l.id] }))
+  const righe = useMemo(() => lotto.filter((l) => l.user_id === chi).map((l) => {
+    // I dati salvati nella scheda dell'immobile (nome, indirizzo di invio…) valgono anche qui.
+    const s = l.dettagli?.lettera;
+    return { l, ...indirizzoAnnuncio(l), ...(s && { indirizzo: s.immobile, zona: s.zona, invio: s.invio, citta: s.citta, ...(s.fonte && { proprietario: s.proprietario, fonte: s.fonte }) }), ...modifiche[l.id] };
+  })
     .sort((a, b) => a.indirizzo.localeCompare(b.indirizzo, "it", { numeric: true })), [lotto, chi, modifiche]);
   if (!conLotto.length) return null;
 
@@ -33,8 +40,8 @@ export default function LettereScaduti({ profilo, lotto, agenti, vedeAltri }) {
   const cambia = (id, campo) => (e) => setModifiche({ ...modifiche, [id]: { ...modifiche[id], [campo]: e.target.value } });
   const stampa = (lettere) => {
     if (cellulare.replace(/\D/g, "").length < 9) return setErrore("Scrivi il cellulare che deve comparire nella lettera.");
-    scrivi(chiaveCell(chi), cellulare.trim());
-    setErrore(stampaLettere(lettere.map((r) => ({ indirizzo: r.indirizzo?.trim(), zona: r.zona?.trim(), nome, cellulare: cellulare.trim() })), lettere[0].indirizzo ? data : "")
+    salvaCellulareLettera(chi, cellulare.trim());
+    setErrore(stampaLettere(lettere.map((r) => ({ proprietario: r.proprietario, fonte: r.fonte, invio: r.invio, citta: r.citta, indirizzo: r.indirizzo?.trim(), zona: r.zona?.trim(), nome, cellulare: cellulare.trim() })), lettere[0].indirizzo ? data : "")
       ? "" : "Il browser ha bloccato la finestra di stampa: consenti i popup per questo sito.");
   };
 
@@ -76,7 +83,7 @@ export default function LettereScaduti({ profilo, lotto, agenti, vedeAltri }) {
           {errore && <p className="aa-errore" role="alert">{errore}</p>}
           <p className="aa-nota">
             Controlla via e civico prima di stampare. Se manca il civico, scrivilo accanto alla via e la lettera si aggiunge alla stampa.
-            Dopo la consegna apri la scheda dell'immobile e segna «Da effettuare follow up» con la nota «Lettera consegnata».
+            Dopo la consegna apri la scheda dell'immobile e segna l'esito «Lettera inviata». Per scrivere il nome del proprietario usa «Lettera» nell'elenco qui sotto.
           </p>
           <div className="aa-scorri">
             <table className="aa-tabella">

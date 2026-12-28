@@ -1,5 +1,5 @@
 -- Customer Care: A1 (14 giorni senza visite) è un invito a /cercacasa, non un sondaggio (Nicola, 28/12/2026).
--- DA ESEGUIRE con l'ok di Nicola. Cambia solo customer_care_prenota: per A1 niente sondaggio, niente limite dei 30 giorni.
+-- ESEGUITO il 28/12/2026 con l'ok di Nicola. Cambia solo customer_care_prenota: per A1 niente sondaggio, niente limite dei 30 giorni.
 -- Permessi invariati (create or replace li conserva).
 
 create or replace function public.customer_care_prenota(p_chiave text, p_momento text, p_contatto bigint, p_nome text, p_forma text,

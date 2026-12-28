@@ -82,9 +82,9 @@ function DiarioRapido({ profilo, oggi }) {
         supabase.from("produttivita_obiettivi").select("*").eq("user_id", profilo.id).maybeSingle(),
       ]);
       setGiorno(g ? { ...VUOTO, ...g, piano: g.piano || {} } : { ...VUOTO });
-      setObiettivo(calcolaObiettivi(o || { ...OBIETTIVI_PREDEFINITI }).giorno.contatti);
+      setObiettivo(calcolaObiettivi(o || { ...OBIETTIVI_PREDEFINITI }, profilo).giorno.contatti);
     })();
-  }, [profilo.id, oggi]);
+  }, [profilo, oggi]);
 
   const scrivi = useCallback(async (nuovo) => {
     const riga = {

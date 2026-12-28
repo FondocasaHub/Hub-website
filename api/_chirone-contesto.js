@@ -25,7 +25,7 @@ async function sezioneProduttivita(supabase, profilo, oggi) {
     supabase.from('produttivita_obiettivi').select('*').eq('user_id', profilo.id).maybeSingle(),
     supabase.from('produttivita_giorno').select('*').eq('user_id', profilo.id).gte('data', dal).order('data'),
   ]);
-  const calc = calcolaObiettivi(ob || {});
+  const calc = calcolaObiettivi(ob || {}, profilo);
   const g = calc.giorno;
   const righe = [];
   righe.push(ob
@@ -120,11 +120,13 @@ async function sezioneCancelloTeam(supabase, oggi) {
 }
 
 async function sezioneTeam(supabase, oggi) {
-  const { data: team } = await supabase.rpc('produttivita_team', { p_dal: lunedi(oggi) });
+  const [{ data: team }, { data: ruoli }] = await Promise.all([
+    supabase.rpc('produttivita_team', { p_dal: lunedi(oggi) }), supabase.rpc('cancello_team'),
+  ]);
   if (!team?.length) return ['Nessun dato del team.'];
   const gs = giorniLavorati(lunedi(oggi), oggi);
   return team.map((t) => {
-    const ob = calcolaObiettivi(t.obiettivo_annuo ? t : {}).giorno.contatti * gs;
+    const ob = calcolaObiettivi(t.obiettivo_annuo ? t : {}, (ruoli || []).find((r) => r.id === t.user_id)).giorno.contatti * gs;
     return `- ${t.nome || 'senza nome'} (${t.team || '—'}): ${t.giorni}/${gs} giorni compilati, ${t.contatti}/${ob} contatti, ${t.appuntamenti} appuntamenti, ${t.incarichi} incarichi, ${t.proposte} proposte, ${uno(t.ore)} ore`;
   });
 }

@@ -26,6 +26,8 @@ const LOTTO = 2;
 
 // Stessi valori di src/area-agenti/produttivita.js (calcolatore di "La mia giornata").
 const MINIMO_CONTATTI_HUB = 50;
+const CONTATTI_BUYER = 50; // Buyer Agent: obiettivo fisso (deciso da Nicola il 28/12/2026)
+const eBuyer = (p: any) => p.livello === "buyer" || (p.ruoli_extra ?? []).includes("buyer");
 const PREDEFINITI = { obiettivo_annuo: 30000, provvigione_media: 3000, incarichi_per_vendita: 2, appuntamenti_per_incarico: 5, contatti_per_appuntamento: 80, giorni_mese: 22, mesi_anno: 11 };
 const n = (v: unknown, riserva: number) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : riserva);
 function contattiObiettivo(o: Record<string, unknown> | null) {
@@ -177,7 +179,7 @@ Deno.serve(async (req) => {
     const { data: registro, error: errReg } = await db.from("riepilogo_giornata_invii").select("user_id").eq("data", data).eq("prova", prova);
     if (errReg) return risposta({ errore: `Registro non disponibile (eseguire supabase/area-agenti-riepilogo-giornata.sql): ${errReg.message}` }, 500);
     const giaInviati = new Set((registro ?? []).map((r) => r.user_id));
-    const { data: profili, error } = await db.from("profiles").select("id, nome, email, ruolo, team, livello, attivo").eq("attivo", true);
+    const { data: profili, error } = await db.from("profiles").select("id, nome, email, ruolo, team, livello, ruoli_extra, attivo").eq("attivo", true);
     if (error) throw error;
     const storeManager = (profili ?? []).find((p) => p.livello === "store_manager");
     const managerDi = (p: any) => {
@@ -211,7 +213,7 @@ Deno.serve(async (req) => {
       const miei = (giorni ?? []).filter((g) => g.user_id === p.id);
       const delGiorno = miei.find((g) => g.data === data);
       const somma = (da: string) => miei.filter((g) => g.data >= da).reduce((s, g) => s + (g.contatti || 0), 0);
-      const obiettivoGiorno = contattiObiettivo((obiettivi ?? []).find((o) => o.user_id === p.id) ?? null);
+      const obiettivoGiorno = eBuyer(p) ? CONTATTI_BUYER : contattiObiettivo((obiettivi ?? []).find((o) => o.user_id === p.id) ?? null);
       const manager = managerDi(p);
       const to = [p.email, manager?.email].filter((x, i, a) => x && a.indexOf(x) === i) as string[];
       const nome = p.nome || p.email;

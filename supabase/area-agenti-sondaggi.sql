@@ -1,6 +1,6 @@
 -- Customer Care — Sondaggi ai clienti e archivio delle risposte (richiesta di Nicola del 28/12/2026).
--- NON ANCORA ESEGUITO. Da eseguire dopo area-agenti-schema.sql e area-agenti-produttivita.sql (mio_ruolo, mio_team, sono_admin),
--- solo con l'ok di Nicola e dopo la conferma dell'avvocato su informativa e conservazione.
+-- Eseguito il 28/12/2026 con l'ok di Nicola. Richiede area-agenti-schema.sql e area-agenti-produttivita.sql (mio_ruolo, mio_team, sono_admin).
+-- L'invio ai clienti non è attivo.
 --
 -- Chi vede le risposte: Store Manager tutte; Team Manager quelle del suo team, mai quelle su di sé; gli agenti nessuna.
 -- Il cliente entra con un link personale: /sondaggio#<codice>. Nel database c'è solo l'impronta del codice.

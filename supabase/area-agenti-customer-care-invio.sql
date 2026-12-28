@@ -8,6 +8,7 @@
 create table public.customer_care_stato (
   id boolean primary key default true check (id),
   attivo boolean not null default false,
+  dal date not null default '2027-01-02',        -- nessun invio prima di questa data, anche da acceso
   aggiornato_il timestamptz not null default now()
 );
 insert into public.customer_care_stato default values;
@@ -36,6 +37,7 @@ create or replace function public.customer_care_blocco(p_contatto bigint) return
 language sql stable security definer set search_path = public as $$
   select case
     when not coalesce((select attivo from public.customer_care_stato), false) then 'spento'
+    when (now() at time zone 'Europe/Rome')::date < (select dal from public.customer_care_stato) then 'non ancora partito'
     when exists (select 1 from public.sondaggi where contatto_vendilo = p_contatto and motivi <> '{}' and gestito_il is null) then 'problema aperto'
     when exists (select 1 from public.customer_care_invii where contatto_vendilo = p_contatto
       and (greatest(creato_il, promemoria_il) at time zone 'Europe/Rome')::date = (now() at time zone 'Europe/Rome')::date) then 'ha già un messaggio oggi'

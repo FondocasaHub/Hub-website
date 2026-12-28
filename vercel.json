@@ -9,6 +9,16 @@
   },
   "redirects": [
     {
+      "source": "/development/:consulente",
+      "destination": "/costruttori?utm_source=brochure&utm_campaign=hub-development&utm_content=:consulente#consulenza",
+      "permanent": false
+    },
+    {
+      "source": "/lettera/:consulente",
+      "destination": "/comincia?utm_source=lettera&utm_campaign=incarichi-scadenza&utm_content=:consulente",
+      "permanent": false
+    },
+    {
       "source": "/development",
       "destination": "/costruttori",
       "permanent": true

@@ -1,3 +1,4 @@
+import { NOTA_MODULO } from "../lib/testiPrivacy.js";
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import TelefonoInternazionale from "../components/TelefonoInternazionale";
@@ -211,7 +212,7 @@ export default function ConsulenteMutuoNapoliPage({ navigate, colors }) {
               <input type="checkbox" name="marketing" style={{ marginTop: 3 }} />
               <span>Voglio ricevere novità e proposte di FCpuntoHUB per email e WhatsApp (facoltativo).</span>
             </label>
-            <p style={{ fontSize: 13, lineHeight: 1.5, margin: 0, opacity: 0.8 }}>Inviando il modulo ci chiedi di ricontattarti: usiamo i tuoi dati solo per questa richiesta. <a href="/privacy">Privacy Policy</a></p>
+            <p style={{ fontSize: 13, lineHeight: 1.5, margin: 0, opacity: 0.8 }}>{NOTA_MODULO} <a href="/privacy">Privacy Policy</a></p>
             <Trappola />
             {stato === 'errore' && (
               <p role="alert" style={{ margin: 0, fontSize: 15, lineHeight: 1.5, color: '#ffb4a8' }}>Invio non riuscito. Riprova tra poco oppure chiamaci allo <a href="tel:+3908118653202" style={{ color: GOLD }}>081 18653202</a>.</p>

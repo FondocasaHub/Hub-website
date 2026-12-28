@@ -5,6 +5,7 @@ import { BoxAccordo } from "./Accordi.jsx";
 import { quantiCopioniDaFare } from "./Copioni.jsx";
 import { quantiPromemoriaRecensione } from "./RichiesteRecensione.jsx";
 import { quantiLeadDaFare } from "./Lead.jsx";
+import BrochureDevelopment, { BROCHURE_GENERICA, haBrochure } from "./BrochureDevelopment.jsx";
 import { numeriMeseAgente } from "./LeadAssegnati.jsx";
 import { PIANO_INSERIMENTO, AGENDA, GIORNI, ROUTINE_LISTING, OBIETTIVI_LISTING } from "./contenuti";
 
@@ -214,11 +215,12 @@ function Sottocartella({ madre, sotto, vai }) {
   );
 }
 
-export function Cartella({ cartella, vai }) {
+export function Cartella({ cartella, vai, profilo }) {
   const [file, setFile] = useState(null);
   const [cerca, setCerca] = useState("");
   useEffect(() => { elencaFile(cartella.id).then(setFile); }, [cartella.id]);
   const sotto = SOTTOCARTELLE[cartella.id] || [];
+  const conBrochure = cartella.id === "06-marketing" && haBrochure(profilo);
 
   return (
     <section className="aa-card aa-cartella">
@@ -232,7 +234,8 @@ export function Cartella({ cartella, vai }) {
         )}
       </div>
       {sotto.map((s) => <Sottocartella key={s.id} madre={cartella.id} sotto={s} vai={vai} />)}
-      <ElencoFile percorso={cartella.id} file={file} cerca={cerca} />
+      {conBrochure && <BrochureDevelopment profilo={profilo} />}
+      <ElencoFile percorso={cartella.id} file={conBrochure && file ? file.filter((f) => f.name !== BROCHURE_GENERICA) : file} cerca={cerca} />
     </section>
   );
 }
@@ -267,7 +270,7 @@ const LinkInserimento = ({ vai }) => (
   </button>
 );
 
-export function Documenti({ vai, isManager }) {
+export function Documenti({ vai, isManager, profilo }) {
   const [cartelle, setCartelle] = useState(null);
   useEffect(() => {
     Promise.all(CARTELLE.map((c) =>
@@ -280,7 +283,7 @@ export function Documenti({ vai, isManager }) {
       <Intestazione occhiello="Archivio" titolo="Documenti" testo="Vedi solo le cartelle abilitate per il tuo ruolo. I link ai file scadono dopo 5 minuti: non inoltrarli." />
       {cartelle === null ? <p className="aa-nota">Caricamento…</p> : cartelle.map((c) => (
         <React.Fragment key={c.id}>
-          <Cartella cartella={c} vai={vai} />
+          <Cartella cartella={c} vai={vai} profilo={profilo} />
           {c.id === "02-agenti" && <LinkRevisionePrezzo vai={vai} />}
           {c.id === "02-agenti" && <LinkValutazione vai={vai} />}
           {c.id === "04-manager" && isManager && <LinkInserimento vai={vai} />}

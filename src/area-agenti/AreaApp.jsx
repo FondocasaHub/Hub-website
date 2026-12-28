@@ -144,7 +144,7 @@ export default function AreaApp() {
 
   let contenuto;
   switch (pagina) {
-    case "documenti": contenuto = <Documenti vai={vai} isManager={isManager} />; break;
+    case "documenti": contenuto = <Documenti vai={vai} isManager={isManager} profilo={profilo} />; break;
     case "comunicazioni": contenuto = <PaginaComunicazioni profilo={profilo} />; break;
     case "accordo": contenuto = <PaginaAccordo profilo={profilo} />; break;
     // Stesso indirizzo per tutti: SM e Amministrazione vedono la gestione, il collaboratore il suo accordo da firmare

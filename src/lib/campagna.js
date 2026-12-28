@@ -14,7 +14,8 @@ export function leggiCampagna(ricerca) {
   const nome = pulisci(q.get("utm_campaign"));
   // Lettere ai proprietari: il QR personale (/lettera/nome-cognome) porta il codice del consulente in utm_content;
   // assegna_lead lo legge e assegna il contatto a chi ha consegnato la lettera (Nicola, 27/12/2026).
-  const codice = fonte.toLowerCase() === "lettera" ? (/^[a-z]+(?:-[a-z]+)*$/.exec(pulisci(q.get("utm_content")).toLowerCase()) || [""])[0] : "";
+  // Lo stesso per la brochure HUB Development (/development/nome-cognome, 28/12/2026).
+  const codice = ["lettera", "brochure"].includes(fonte.toLowerCase()) ? (/^[a-z]+(?:-[a-z]+)*$/.exec(pulisci(q.get("utm_content")).toLowerCase()) || [""])[0] : "";
   return `Fonte: ${google ? "google" : fonte}${nome ? ` · Campagna: ${nome}` : ""}${codice ? ` · Consulente: ${codice}` : ""}`;
 }
 

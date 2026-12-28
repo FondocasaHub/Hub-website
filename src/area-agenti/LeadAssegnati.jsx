@@ -9,7 +9,7 @@ import { supabase } from "./supabase";
 
 const ETICHETTE_CANALI = { listing: "Vendo casa / ZV60", buyer: "Cerca casa", mutuo: "Mutuo", privati: "Privati dai portali", scadenze: "Incarichi in scadenza", costruttori: "Costruttori", lavora: "Candidatura", contatti: "Contatti", partner: "Partner WeUnit" };
 const ORDINE_CANALI = ["listing", "buyer", "mutuo"];
-const FONTI = { zv60: "Zero Vincoli 60", "vendo-casa": "Vendo casa / Valutazione", lettera: "Lettera al proprietario", "cerca-casa": "Cerca casa", mutuo: "Mutuo", costruttori: "Costruttori", "lavora-con-noi": "Lavora con noi", contatti: "Contatti", "partner-weunit": "Partner WeUnit" };
+const FONTI = { zv60: "Zero Vincoli 60", "vendo-casa": "Vendo casa / Valutazione", lettera: "Lettera al proprietario", "cerca-casa": "Cerca casa", mutuo: "Mutuo", costruttori: "Costruttori", "brochure-development": "Brochure HUB Development", "lavora-con-noi": "Lavora con noi", contatti: "Contatti", "partner-weunit": "Partner WeUnit" };
 const LIVELLI = { store_manager: "Store Manager", team_manager: "Team Manager", senior: "Senior", junior: "Junior", new: "New", buyer: "Buyer" };
 const TZ = "Europe/Rome";
 

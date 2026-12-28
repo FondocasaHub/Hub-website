@@ -6,6 +6,8 @@ import { quantiCopioniDaFare } from "./Copioni.jsx";
 import { quantiPromemoriaRecensione } from "./RichiesteRecensione.jsx";
 import { quantiLeadDaFare } from "./Lead.jsx";
 import { numeriMeseAgente } from "./LeadAssegnati.jsx";
+import { riepilogoPresidi } from "./Presidi.jsx";
+import { dataBreve } from "./cancello-regole.js";
 import { PIANO_INSERIMENTO, AGENDA, GIORNI, ROUTINE_LISTING, OBIETTIVI_LISTING } from "./contenuti";
 
 const NOMI_RUOLO = { admin: "Admin", manager: "Manager", agente: "Agente", credito: "Consulente del credito", staff: "Staff" };
@@ -53,6 +55,8 @@ export function Home({ profilo, vai, isManager, vedeUtility }) {
   useEffect(() => { quantiCopioniDaFare().then(setDaLeggere); }, []);
   const [promemoria, setPromemoria] = useState(0);
   useEffect(() => { quantiPromemoriaRecensione(profilo.id).then(setPromemoria); }, [profilo.id]);
+  const [presidi, setPresidi] = useState({});
+  useEffect(() => { riepilogoPresidi(profilo.id).then(setPresidi).catch(() => {}); }, [profilo.id]);
   const [leadDaFare, setLeadDaFare] = useState(0);
   const vedeLead = ["agente", "manager", "admin", "credito"].includes(profilo.ruolo);
   useEffect(() => { if (vedeLead) quantiLeadDaFare().then(setLeadDaFare); }, [vedeLead]);
@@ -80,7 +84,9 @@ export function Home({ profilo, vai, isManager, vedeUtility }) {
   riquadri.unshift({ id: "one-to-one", titolo: "One to One e presenze",
     testo: ["admin", "manager"].includes(profilo.ruolo) ? "One to One di fine mese, presenze a riunioni ed eventi, recensioni e rating agenti" : "Prenota il One to One, compila la verifica mensile e guarda il tuo rating",
     icona: "onetoone" });
-  if (profilo.ruolo === "admin") riquadri.splice(1, 0, { id: "conoscersi", titolo: "Conoscersi",
+  riquadri.unshift({ id: "presidi", titolo: "Presidi", testo: "Calendario dei turni in store e scambio con i colleghi", icona: "istruzioni",
+    numeri: presidi.prossimo && `Il tuo prossimo turno: ${dataBreve(presidi.prossimo)}` });
+  if (profilo.ruolo === "admin") riquadri.splice(2, 0, { id: "conoscersi", titolo: "Conoscersi",
     testo: "Riservato a te: il percorso di ogni collaboratore, famiglia e ricorrenze, diario delle One to One", icona: "onetoone" });
   if (["agente", "manager", "admin", "credito"].includes(profilo.ruolo)) {
     riquadri.unshift({ id: "lead", titolo: ["admin", "manager"].includes(profilo.ruolo) ? "Lead del team" : "I miei lead", testo: "Lead del sito assegnati in base al rating: chiamato, appuntamento, valutazione, incarico, follow up o KO", icona: "richieste",
@@ -107,7 +113,7 @@ export function Home({ profilo, vai, isManager, vedeUtility }) {
         {riquadri.map((r) => (
           <button key={r.id} className="aa-riquadro" onClick={() => vai(r.id === "social" && daLeggere > 0 ? "copioni" : r.id)}>
             <span className="aa-riquadro-icona"><Icona nome={r.icona} /></span>
-            <strong>{r.titolo}{r.id === "social" && daLeggere > 0 && <em className="cp-bollino">{daLeggere} da leggere</em>}{r.id === "richieste-recensione" && promemoria > 0 && <em className="cp-bollino">{promemoria} da ricordare</em>}{r.id === "lead" && leadDaFare > 0 && <em className="cp-bollino">{leadDaFare} da fare</em>}</strong>
+            <strong>{r.titolo}{r.id === "social" && daLeggere > 0 && <em className="cp-bollino">{daLeggere} da leggere</em>}{r.id === "richieste-recensione" && promemoria > 0 && <em className="cp-bollino">{promemoria} da ricordare</em>}{r.id === "lead" && leadDaFare > 0 && <em className="cp-bollino">{leadDaFare} da fare</em>}{r.id === "presidi" && presidi.daRispondere > 0 && <em className="cp-bollino">{presidi.daRispondere} da rispondere</em>}</strong>
             <span>{r.testo}</span>
             {r.numeri && <small className="aa-riquadro-numeri">{r.numeri}</small>}
           </button>
@@ -120,6 +126,7 @@ export function Home({ profilo, vai, isManager, vedeUtility }) {
       <BoxComunicazioni profilo={profilo} vai={vai} />
       <section className="aa-card">
         <h2 className="aa-h2">Oggi in agenda</h2>
+        {presidi.oggi && <p><strong>Presidio di oggi:</strong> {presidi.oggi}</p>}
         {agendaOggi.length === 0 ? (
           <p className="aa-nota">Nessun appuntamento fisso oggi.</p>
         ) : (

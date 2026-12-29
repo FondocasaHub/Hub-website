@@ -187,7 +187,7 @@ const styles = `
 `;
 
 const URL_PAGINA = `${SITE}/costruttori`;
-const TITOLO = "Commercializzazione cantieri a Napoli | FondoCasa Hub";
+const TITOLO = "Commercializzazione cantieri in tutta Italia | HUB Development";
 const DESCRIZIONE = "FondoCasa Hub Costruttori affianca imprese edili e sviluppatori in tutta Italia: analisi del progetto, marketing, vendita delle unità e supporto sul mutuo.";
 
 // Le condizioni economiche (percentuale, durata dell'esclusiva) non vanno pubblicate
@@ -339,13 +339,16 @@ export default function Costruttori() {
         <meta property="og:url" content={URL_PAGINA} />
         <meta property="og:title" content={TITOLO} />
         <meta property="og:description" content={DESCRIZIONE} />
-        <meta property="og:image" content={`${SITE}/og-image.jpg`} />
+        <meta property="og:image" content={`${SITE}/images/og-costruttori.jpg`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="HUB Development – commercializzazione cantieri in tutta Italia" />
         <meta property="og:locale" content="it_IT" />
         <meta property="og:site_name" content="FondoCasa Hub" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={TITOLO} />
         <meta name="twitter:description" content={DESCRIZIONE} />
-        <meta name="twitter:image" content={`${SITE}/og-image.jpg`} />
+        <meta name="twitter:image" content={`${SITE}/images/og-costruttori.jpg`} />
         <meta name="robots" content="index, follow" />
         {JSON_LD.map((x) => <script key={x["@type"]} type="application/ld+json">{JSON.stringify(x)}</script>)}
       </Helmet>

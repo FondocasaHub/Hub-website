@@ -89,9 +89,11 @@ const PAGE_META = {
     robots: 'noindex, follow'
   },
   'costruttori': {
-    title: 'Commercializzazione cantieri a Napoli | FondoCasa Hub',
+    title: 'Commercializzazione cantieri in tutta Italia | HUB Development',
     desc: 'FondoCasa Hub Costruttori affianca imprese edili e sviluppatori in tutta Italia: analisi del progetto, marketing, vendita delle unità e supporto sul mutuo.',
-    canonical: 'https://www.fondocasahub.com/costruttori'
+    canonical: 'https://www.fondocasahub.com/costruttori',
+    image: 'https://www.fondocasahub.com/images/og-costruttori.jpg',
+    imageAlt: 'HUB Development – commercializzazione cantieri in tutta Italia'
   },
   'zero-vincoli-60': {
     title: 'Zero Vincoli 60: Vendi Casa Senza Vincoli | FondoCasa Hub',

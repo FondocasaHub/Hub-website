@@ -68,7 +68,7 @@ export const SSR_PAGES = [
   { slug: 'comincia', contentOnly: true, expectTypes: ['RealEstateAgent'] },
   { slug: 'contatti', contentOnly: true, expectTypes: ['RealEstateAgent'] },
   { slug: 'lavora-con-noi', contentOnly: true, expectTypes: ['RealEstateAgent'] },
-  // Blog: l'elenco e i 18 articoli, ognuno col proprio BlogPosting
+  // Blog: l'elenco e i 19 articoli, ognuno col proprio BlogPosting
   { slug: 'blog', contentOnly: true, expectTypes: ['Blog'] },
   { slug: 'blog-come-vendere-casa-napoli-guida-completa', contentOnly: true, expectTypes: ['BlogPosting'] },
   { slug: 'blog-tasse-costi-vendita-casa-napoli-2026', contentOnly: true, expectTypes: ['BlogPosting'] },
@@ -89,6 +89,7 @@ export const SSR_PAGES = [
   { slug: 'blog-condono-pratiche-pendenti-silenzio-assenso-napoli', contentOnly: true, expectTypes: ['BlogPosting', 'FAQPage'] },
   { slug: 'blog-prezzo-reale-rogito-sanzioni-plusvalenza-napoli', contentOnly: true, expectTypes: ['BlogPosting', 'FAQPage'] },
   { slug: 'blog-bce-tassi-2-75-rata-mutuo-surroga-napoli', contentOnly: true, expectTypes: ['BlogPosting', 'FAQPage'] },
+  { slug: 'blog-bonus-casa-2027-cosa-cambia-napoli', contentOnly: true, expectTypes: ['BlogPosting', 'FAQPage'] },
 
 ];
 

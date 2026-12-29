@@ -208,6 +208,13 @@ const PAGE_META = {
     canonical: 'https://www.fondocasahub.com/blog/bce-tassi-2-75-rata-mutuo-surroga-napoli',
     image: 'https://www.fondocasahub.com/images/blog/bce-tassi-2-75-rata-mutuo-surroga-napoli.jpg',
     imageAlt: 'Copertina: BCE al 2,75%, quanto sale la rata del mutuo e quando conviene la surroga'
+  },
+  'blog-bonus-casa-2027-cosa-cambia-napoli': {
+    title: 'Bonus casa 2027: 50% sulla prima casa, cosa cambia a Napoli',
+    desc: 'Bonus casa 2027: 50% sulla prima casa e 36% sulle altre fino a 96.000 euro, bonus mobili senza elettrodomestici e più tempo per la prima casa a Napoli.',
+    canonical: 'https://www.fondocasahub.com/blog/bonus-casa-2027-cosa-cambia-napoli',
+    image: 'https://www.fondocasahub.com/images/blog/bonus-casa-2027-cosa-cambia-napoli.jpg',
+    imageAlt: 'Copertina: Bonus casa 2027, 50% sulla prima casa, cosa cambia a Napoli'
   }
 };
 

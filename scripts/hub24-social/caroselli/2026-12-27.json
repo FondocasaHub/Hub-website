@@ -1,0 +1,23 @@
+{
+  "numero": 10,
+  "slide": [
+    {"tipo": "gancio", "kicker": "HUB 24 · Numero 10",
+     "titolo": "Casa nel <b>2027</b>: <b>3&nbsp;numeri</b> da sapere dal 1°&nbsp;gennaio",
+     "sub": "Affitti, bonus e prezzi del Vomero: la Manovra è legge, ecco cosa cambia a&nbsp;Napoli."},
+    {"tipo": "dato", "etichetta": "Affitti · Manovra 2027", "numero": "10% → 5%",
+     "titolo": "La cedolare sul canone concordato si dimezza",
+     "testo": "Per i contratti firmati nel 2027; <b>1%</b> con inquilino under&nbsp;36. Su un canone di 800 € al mese l'imposta scende da 960 a <b>480 € l'anno</b> (96 € con under&nbsp;36).",
+     "nota": "Legge di Bilancio 2027, approvata in via definitiva dal Senato il 29/12/2026 (107 sì). Vale nei comuni ad alta tensione abitativa come Napoli. Fonti: idealista, Milano Finanza (29/12/2026). Esempio: calcolo HUB 24."},
+    {"tipo": "dato", "etichetta": "Bonus casa · Manovra 2027", "numero": "50%",
+     "titolo": "Di detrazione per i lavori sulla casa in cui vivi",
+     "testo": "Confermato anche nel 2027, fino a <b>96.000 €</b> di spesa, in 10 anni. Esempio: lavori da 40.000 € = <b>20.000 € di detrazione</b>, 2.000 € l'anno. Seconda casa: <b>36%</b>.",
+     "nota": "Legge di Bilancio 2027, approvata il 29/12/2026. Bonus mobili 50% fino a 5.000 €. Fonti: idealista, Milano Finanza (29/12/2026). Esempio: calcolo HUB 24, la detrazione spetta nei limiti dell'imposta dovuta."},
+    {"tipo": "dato", "etichetta": "Vomero · prezzi di vendita reali", "numero": "4.360 €/mq",
+     "titolo": "Il valore centrale delle case vendute davvero al Vomero",
+     "testo": "Su <b>40 compravendite</b> di appartamenti. All'Arenella <b>3.330 €/mq</b>. In tutta Napoli il prezzo medio richiesto negli annunci è <b>3.050 €/mq</b> (+1,1% in un anno).",
+     "nota": "Elaborazione FondoCasa Hub su dati euromq, vendite da gennaio 2025 a settembre 2026: valori indicativi, non una promessa di prezzo. Prezzi richiesti: Immobiliare.it, novembre 2026."},
+    {"tipo": "chiusura", "kicker": "Gratis · ogni domenica alle 8",
+     "titolo": "Ogni domenica i numeri della tua casa",
+     "sub": "Tassi, fisco, affitti e i prezzi di un quartiere in 5 minuti. Iscriviti a HUB 24."}
+  ]
+}

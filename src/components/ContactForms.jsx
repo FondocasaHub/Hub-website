@@ -5,19 +5,26 @@ import { Trappola, sembraBot } from "../utils/antispam";
 import { conCampagna } from "../lib/campagna.js";
 import { inviaModulo } from "../lib/inviaModulo.js";
 
-const NAVY = "#0A1F3D";
+const NAVY = "#0A1628";
 const NAVY_DEEP = "#061229";
-const GOLD = "#C19A5B";
-const GOLD_BRIGHT = "#D4B27A";
+const GOLD = "#C9A84C";
 const CREAM = "#F5EFE4";
 
 
 const CATEGORIE = [
-  { id: "vendi",  label: "Vendi casa",      icon: "🏠", modulo: "venditori" },
-  { id: "cerca",  label: "Cerca casa",       icon: "🔍", modulo: "acquirenti" },
-  { id: "mutuo",  label: "Mutuo & Credito",  icon: "💼", modulo: "mutuo" },
-  { id: "lavora", label: "Lavora con noi",   icon: "🤝", modulo: "lavora" },
+  { id: "vendi",  label: "Vendi casa",      icon: <><path d="M6 23 24 8l18 15" /><path d="M11 20v20h26V20" /><path d="M20 40V28h8v12" /></>, modulo: "venditori" },
+  { id: "cerca",  label: "Cerca casa",       icon: <><circle cx="21" cy="21" r="14" /><path d="m31 31 11 11" /><path d="m14 21 7-6 7 6" /><path d="M16.5 20v7h9v-7" /></>, modulo: "acquirenti" },
+  { id: "mutuo",  label: "Mutuo & Credito",  icon: <><path d="M6 18 24 7l18 11z" /><path d="M11 23v12M20 23v12M28 23v12M37 23v12" /><path d="M6 41h36" /></>, modulo: "mutuo" },
+  { id: "lavora", label: "Lavora con noi",   icon: <><circle cx="18" cy="16" r="7" /><path d="M5 40c0-8 5.5-13 13-13s13 5 13 13" /><path d="M37 14v12M31 20h12" /></>, modulo: "lavora" },
 ];
+
+function Icona({ children, size = 46, color = GOLD }) {
+  return (
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 48 48" fill="none" stroke={color} strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" style={{ flex: "none" }}>
+      {children}
+    </svg>
+  );
+}
 
 const EMPTY_FORM = { nome: "", email: "", telefono: "", note: "", budget: "", mq: "", indirizzo: "", privacy: false, marketing: false };
 
@@ -84,63 +91,38 @@ export default function ContactForms() {
     setForm((f) => ({ ...f, [field]: e.target.type === "checkbox" ? e.target.checked : e.target.value }));
 
   return (
-    <section style={{ background: NAVY, padding: "80px 32px" }}>
-      <div style={{ maxWidth: 900, margin: "0 auto" }}>
-        {/* Titolo sezione */}
-        <div style={{ textAlign: "center", marginBottom: 48 }}>
-          <span style={{
-            display: "inline-block", padding: "6px 14px",
-            background: "rgba(193,154,91,0.15)", color: GOLD,
-            border: "1px solid rgba(193,154,91,0.3)",
-            fontSize: 11, letterSpacing: 2, textTransform: "uppercase", fontWeight: 500,
-            marginBottom: 16,
-          }}>Come possiamo aiutarti?</span>
-          <h2 className="serif" style={{ color: CREAM, fontSize: "2.2rem", fontWeight: 700, margin: 0 }}>
-            Scegli il tuo percorso
-          </h2>
-        </div>
+    <section style={{ background: NAVY, color: "#FCFDFD" }}>
+      <div style={{ maxWidth: 1320, margin: "0 auto", padding: "clamp(56px, 6vw, 88px) clamp(20px, 4vw, 48px)" }}>
+        <p style={{ color: GOLD, fontWeight: 500, marginBottom: 8 }}>Come possiamo aiutarti?</p>
+        <h2 className="serif" style={{ marginBottom: 36 }}>Scegli il tuo percorso</h2>
 
-        {/* 4 pulsanti */}
+        {/* 4 pulsanti: aprono il modulo qui sotto */}
         <div style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-          gap: 16, marginBottom: 40,
+          display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
+          gap: 1, background: "rgba(201,168,76,.45)", border: "1px solid rgba(201,168,76,.45)",
         }}>
-          {CATEGORIE.map((c) => (
-            <button
-              key={c.id}
-              onClick={() => open(c.id)}
-              style={{
-                padding: "28px 16px",
-                background: active === c.id
-                  ? `linear-gradient(135deg, ${GOLD} 0%, ${GOLD_BRIGHT} 100%)`
-                  : "rgba(255,255,255,0.04)",
-                color: active === c.id ? NAVY_DEEP : CREAM,
-                border: `1px solid ${active === c.id ? GOLD : "rgba(193,154,91,0.25)"}`,
-                borderRadius: 6, cursor: "pointer",
-                fontSize: 15, fontWeight: 600, letterSpacing: 0.3,
-                fontFamily: "'Jost', sans-serif",
-                transition: "all 0.25s",
-                display: "flex", flexDirection: "column",
-                alignItems: "center", gap: 10,
-              }}
-              onMouseEnter={e => {
-                if (active !== c.id) {
-                  e.currentTarget.style.borderColor = GOLD;
-                  e.currentTarget.style.background = "rgba(193,154,91,0.1)";
-                }
-              }}
-              onMouseLeave={e => {
-                if (active !== c.id) {
-                  e.currentTarget.style.borderColor = "rgba(193,154,91,0.25)";
-                  e.currentTarget.style.background = "rgba(255,255,255,0.04)";
-                }
-              }}
-            >
-              <span style={{ fontSize: 28 }}>{c.icon}</span>
-              {c.label}
-            </button>
-          ))}
+          {CATEGORIE.map((c) => {
+            const attiva = active === c.id;
+            return (
+              <button
+                key={c.id}
+                type="button"
+                aria-expanded={attiva}
+                onClick={() => open(c.id)}
+                style={{
+                  padding: "clamp(24px, 2.6vw, 38px)", background: attiva ? GOLD : "#0E1D34", color: attiva ? NAVY : "#FCFDFD",
+                  border: 0, cursor: "pointer", textAlign: "left", fontFamily: "'Jost', sans-serif",
+                  fontSize: "clamp(19px, 1.8vw, 24px)", lineHeight: 1.2, fontWeight: 500,
+                  display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 26, transition: "background .2s, color .2s",
+                }}
+                onMouseEnter={e => { if (!attiva) e.currentTarget.style.background = "#16294A"; }}
+                onMouseLeave={e => { if (!attiva) e.currentTarget.style.background = "#0E1D34"; }}
+              >
+                <Icona color={attiva ? NAVY : GOLD}>{c.icon}</Icona>
+                {c.label}
+              </button>
+            );
+          })}
         </div>
 
         {/* Form modale inline */}
@@ -148,16 +130,16 @@ export default function ContactForms() {
           <div style={{
             background: "rgba(255,255,255,0.04)",
             border: `1px solid rgba(193,154,91,0.3)`,
-            borderRadius: 8, padding: "40px 36px",
+            padding: "clamp(24px, 4vw, 40px)", maxWidth: 900, margin: "40px auto 0",
             animation: "fadeUp 0.3s ease",
           }}>
             {!sent ? (
               <>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 28 }}>
-                  <h3 className="serif" style={{ color: CREAM, fontSize: "1.5rem", fontWeight: 700, margin: 0 }}>
-                    {categoria.icon} {categoria.label}
+                  <h3 className="serif" style={{ color: CREAM, fontSize: "1.5rem", fontWeight: 700, margin: 0, display: "flex", alignItems: "center", gap: 14 }}>
+                    <Icona size={32}>{categoria.icon}</Icona> {categoria.label}
                   </h3>
-                  <button onClick={close} style={{
+                  <button type="button" aria-label="Chiudi il modulo" onClick={close} style={{
                     background: "none", border: "none", color: GOLD,
                     fontSize: 24, cursor: "pointer", lineHeight: 1,
                   }}>×</button>
@@ -167,7 +149,7 @@ export default function ContactForms() {
                   {/* Campo nascosto categoria per Make.com */}
                   <input type="hidden" name="categoria" value={categoria.label} />
 
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: 16, marginBottom: 16 }}>
                     <input
                       className="input-field"
                       placeholder="Nome e Cognome *"

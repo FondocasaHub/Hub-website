@@ -1,7 +1,7 @@
 import { NOTA_SONDAGGIO, PRIVACY_MODULI } from "./lib/testiPrivacy.js";
 import React, { useState, useEffect } from "react";
 import TelefonoInternazionale from "./components/TelefonoInternazionale";
-import ContactForms from "./components/ContactForms";
+import Home from "./pages/Home";
 import GoogleReviews from "./components/GoogleReviews";
 import QRCode from "react-qr-code";
 import ZeroVincoli60Page from "./ZeroVincoli60Page";
@@ -37,7 +37,7 @@ import PartnerWeUnit from "./pages/PartnerWeUnit";
 import { Trappola, sembraBot } from "./utils/antispam";
 import { TEAM as TEAM_COMPOSIZIONE, TEAM_AREE, TITOLARE, TITOLARE_ID, ANNO_INIZIO_TITOLARE, RAGIONE_SOCIALE, NOME_PUBBLICO, DATA_COSTITUZIONE_TESTO, ORG_REF, SITE } from './config/azienda';
 import { PAGE_URLS, urlDiPagina } from './config/routes';
-import { ZONE as PREZZI_ZONE, fonte, NOTA_METODO } from './utils/prezziQuartieri';
+import { ZONE as PREZZI_ZONE, fonte } from './utils/prezziQuartieri';
 import NavLink from './components/NavLink';
 import AffittiVomeroNapoli from './pages/AffittiVomeroNapoli';
 import { conCampagna } from "./lib/campagna.js";
@@ -281,13 +281,16 @@ export default function App() {
       {/* NAVBAR — nascosta sulle landing standalone con navbar propria */}
       {!STANDALONE_PAGES.includes(page) && <nav style={{
         position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
-        background: scrolled || page !== "home" ? "rgba(10,31,61,0.96)" : "transparent",
+        background: page !== "home" ? "rgba(10,31,61,0.96)" : (scrolled || mobileMenu) ? "rgba(10,22,40,0.96)" : "transparent",
         backdropFilter: scrolled || page !== "home" ? "blur(12px)" : "none",
         transition: "all 0.4s",
         borderBottom: scrolled || page !== "home" ? `1px solid rgba(193,154,91,0.2)` : "none"
       }}>
         <div style={{ maxWidth: 1280, margin: "0 auto", padding: "16px 32px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <NavLink to="home" navigate={navigate} aria-label="FondoCasa Hub, torna alla home" style={{ display: "flex", alignItems: "center", gap: 14, cursor: "pointer" }}>
+            {page === "home" ? (
+              <img src="/images/logo-hub-bianco.png" alt="HUB FondoCasa: agenzia immobiliare, creditizia e assicurativa a Napoli" width="512" height="562" style={{ height: scrolled ? 56 : 92, width: "auto", transition: "height 0.3s" }} />
+            ) : (<>
             <div className="logo-container" style={{ width: 52, height: 52 }}>
               <img src={HUB_LOGO} alt="HUB FondoCasa: agenzia immobiliare, creditizia e assicurativa a Napoli" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
             </div>
@@ -296,9 +299,10 @@ export default function App() {
               <div className="serif" style={{ fontSize: 18, fontWeight: 600, lineHeight: 1, letterSpacing: 1 }}>HUB</div>
               <div style={{ fontSize: 9, letterSpacing: 1.8, color: "rgba(245,239,228,0.6)", textTransform: "uppercase", marginTop: 2 }}>Napoli</div>
             </div>
+            </>)}
           </NavLink>
 
-          <div className="hide-mobile" style={{ display: "flex", gap: 28, alignItems: "center", color: CREAM, fontSize: 14 }}>
+          <div className="hide-mobile nav-voci" style={{ display: "flex", gap: 28, alignItems: "center", color: CREAM, fontSize: 14 }}>
             {navItems.map(item => (
               item.highlight ? (
                 <NavLink
@@ -338,7 +342,9 @@ export default function App() {
           </div>
 
           <button
-            className="show-mobile"
+            className="show-mobile nav-menu"
+            aria-label="Menu"
+            aria-expanded={mobileMenu}
             style={{ display: "none", background: "transparent", border: "none", color: CREAM, fontSize: 24, cursor: "pointer" }}
             onClick={() => setMobileMenu(!mobileMenu)}
           >
@@ -678,6 +684,11 @@ function GlobalStyles({ NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM }) {
         color: ${CREAM};
       }
 
+      /* Barra del menu: sotto 1060px le voci non ci stanno su una riga */
+      @media (max-width: 1060px) {
+        .nav-voci { display: none !important; }
+        .nav-menu { display: block !important; }
+      }
       @media (max-width: 768px) {
         .h1-resp { font-size: 2.2rem !important; line-height: 1.15 !important; }
         .h2-resp { font-size: 1.8rem !important; }
@@ -689,79 +700,6 @@ function GlobalStyles({ NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM }) {
         .grid-team-mobile { grid-template-columns: repeat(2, 1fr) !important; }
       }
     `}</style>
-  );
-}
-
-// =====================================================
-// PROMO ZERO VINCOLI 60
-// =====================================================
-function PromoZeroVincoli() {
-  const NAVY_DEEP = "#06152A";
-  const NAVY = "#0A1F3D";
-  const GOLD = "#C19A5B";
-  const CREAM = "#F5EFE4";
-  return (
-    <section style={{
-      background: `linear-gradient(135deg, ${NAVY_DEEP} 0%, ${NAVY} 100%)`,
-      padding: "72px 32px",
-      borderTop: `2px solid ${GOLD}`,
-      borderBottom: `2px solid rgba(193,154,91,0.3)`,
-      position: "relative",
-      overflow: "hidden",
-    }}>
-      <div style={{
-        position: "absolute", inset: 0, opacity: 0.03,
-        backgroundImage: `repeating-linear-gradient(45deg, ${GOLD} 0, ${GOLD} 1px, transparent 1px, transparent 60px)`
-      }} />
-      <div style={{ maxWidth: 860, margin: "0 auto", textAlign: "center", position: "relative", zIndex: 1 }}>
-        <span style={{
-          display: "inline-block",
-          background: "rgba(193,154,91,0.12)",
-          border: `1px solid ${GOLD}`,
-          color: GOLD,
-          fontSize: 11,
-          letterSpacing: 2.5,
-          textTransform: "uppercase",
-          padding: "6px 20px",
-          borderRadius: 2,
-          marginBottom: 28,
-          fontWeight: 600,
-        }}>◆ Dal 3 dicembre 2026 · Primi 100 clienti ◆</span>
-
-        <h2 className="serif" style={{
-          fontSize: "3.2rem", fontWeight: 700, color: CREAM,
-          marginBottom: 20, lineHeight: 1.05, letterSpacing: "-0.5px",
-        }}>
-          Zero <em style={{ color: GOLD }}>Vincoli</em> 60
-        </h2>
-
-        <p style={{
-          fontSize: "1.15rem", color: "rgba(245,239,228,0.82)", lineHeight: 1.65,
-          maxWidth: 620, margin: "0 auto 40px", fontWeight: 300,
-        }}>
-          Affidaci la vendita della tua casa. Dopo 60 giorni decidi tu.<br />
-          <strong style={{ color: CREAM, fontWeight: 600 }}>Senza penali. Senza costi nascosti. Metodo e processo garantiti da capitolato.</strong>
-        </p>
-
-        <a
-          href="/zero-vincoli-60"
-          style={{
-            display: "inline-block",
-            background: GOLD,
-            color: NAVY_DEEP,
-            padding: "17px 44px",
-            borderRadius: 3,
-            fontSize: 13,
-            fontWeight: 700,
-            letterSpacing: 1.5,
-            textTransform: "uppercase",
-            textDecoration: "none",
-          }}
-        >
-          Scopri l'offerta →
-        </a>
-      </div>
-    </section>
   );
 }
 
@@ -784,356 +722,10 @@ function LogoMarchio({ marchio }) {
 // =====================================================
 // HOME
 // =====================================================
-export function HomePage({ navigate, colors }) {
-  const { NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM } = colors;
-
-  const numbers = [
-    // Dati da src/config/azienda.js: l'anno 1999 è dell'amministratore, non della società.
-    { value: String(ANNO_INIZIO_TITOLARE), label: "L'anno in cui il CEO e fondatore ha iniziato nel settore immobiliare e creditizio" },
-    { value: "3.500", label: "Famiglie assistite tra immobile, credito e assicurazione" },
-    { value: String(TEAM_COMPOSIZIONE.totale), label: "Professionisti e collaboratori in 5 aree di competenza" },
-    { value: "Napoli", label: "La nostra città, presidiata in ogni quartiere" }
-  ];
-
-  const services = [
-    { marchio: "fondocasa", title: "Immobiliare", desc: "Vendita e acquisto in esclusiva" },
-    { marchio: "weunit", title: "Creditizio", desc: "Mediazione mutui e credito" },
-    { marchio: "henia", title: "Assicurativo", desc: "Protezione del patrimonio" }
-  ];
-
-  return (
-    <>
-      {/* HERO */}
-      <section className="hero-grad" style={{ minHeight: "100vh", display: "flex", alignItems: "center", paddingTop: 100, paddingBottom: 60, position: "relative" }}>
-        <div style={{ position: "absolute", inset: 0, opacity: 0.04, backgroundImage: `repeating-linear-gradient(45deg, ${GOLD} 0, ${GOLD} 1px, transparent 1px, transparent 60px)` }} />
-
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 32px", position: "relative", zIndex: 2, width: "100%" }}>
-          <div style={{ maxWidth: 920 }}>
-            {/* Logo HUB */}
-            <div className="fade-up" style={{ animationDelay: "0.05s", marginBottom: 40 }}>
-              <img src="/logo-hub.png" alt="Logo HUB FondoCasa Napoli Vomero" width="120" height="120" style={{ filter: 'drop-shadow(0 8px 24px rgba(212, 175, 55, 0.25))' }} />
-            </div>
-
-            <div className="fade-up" style={{ animationDelay: "0.1s", opacity: 0 }}>
-              <span className="badge-gold">Hub Immobiliare · Creditizio · Assicurativo</span>
-            </div>
-
-            <h1 className="serif h1-resp fade-up" style={{
-              animationDelay: "0.3s",
-              fontSize: "4.4rem", fontWeight: 700, lineHeight: 1.05,
-              color: CREAM, marginTop: 32, marginBottom: 28,
-              letterSpacing: "-1px", opacity: 0
-            }}>
-              Tre servizi.<br/>
-              <span className="gold-text">Un solo punto di riferimento.</span>
-            </h1>
-
-            <p className="fade-up" style={{
-              animationDelay: "0.5s",
-              fontSize: "1.25rem", lineHeight: 1.6, color: "rgba(245,239,228,0.85)",
-              maxWidth: 760, marginBottom: 44, fontWeight: 300, opacity: 0
-            }}>
-              A Napoli, guidati da Nicola Nigido, nel settore dal 1999, riuniamo sotto lo stesso tetto vendita immobiliare, mediazione creditizia e consulenza assicurativa.
-              Grazie a strumenti digitali innovativi e a un metodo strutturato, oggi operiamo con efficacia in <strong>tutta la città</strong> —
-              dal Vomero al centro storico, da Chiaia al Vomero Alto, da Posillipo ai Camaldoli.
-            </p>
-
-            <div className="fade-up" style={{ animationDelay: "0.7s", display: "flex", gap: 16, flexWrap: "wrap", opacity: 0 }}>
-              <NavLink to="comincia" navigate={navigate} className="btn-gold" style={{ display: "inline-block", padding: "18px 36px", borderRadius: 3, border: "none", cursor: "pointer", fontSize: 14, letterSpacing: 1.5, textTransform: "uppercase", animation: "pulseGold 2.5s infinite" }}>
-                Comincia da qui →
-              </NavLink>
-              <NavLink to="metodo" navigate={navigate} className="btn-outline" style={{ display: "inline-block", padding: "18px 36px", borderRadius: 3, cursor: "pointer", fontSize: 14, letterSpacing: 1.5, textTransform: "uppercase" }}>
-                Scopri il metodo
-              </NavLink>
-              <NavLink to="contatti" navigate={navigate} className="btn-outline" style={{ display: "inline-block", padding: "18px 36px", borderRadius: 3, cursor: "pointer", fontSize: 14, letterSpacing: 1.5, textTransform: "uppercase" }}>
-                Contattaci
-              </NavLink>
-            </div>
-          </div>
-
-          <div className="fade-up" style={{ animationDelay: "0.9s", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 20, marginTop: 80, opacity: 0 }}>
-            {numbers.map((n, i) => (
-              <div key={i} className="number-card">
-                <div className="serif gold-text" style={{ fontSize: "2.4rem", fontWeight: 700, lineHeight: 1 }}>
-                  {n.value} {n.suffix && <span style={{ fontSize: "1rem", fontWeight: 400 }}>{n.suffix}</span>}
-                </div>
-                <div style={{ color: "rgba(245,239,228,0.7)", fontSize: 13, marginTop: 8, lineHeight: 1.4 }}>{n.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* PROMO ZERO VINCOLI 60 */}
-      <PromoZeroVincoli />
-
-      {/* CONTACT FORMS */}
-      <ContactForms />
-
-      {/* I TRE BRAND */}
-      <section style={{ padding: "120px 32px", background: CREAM }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto" }}>
-          <div style={{ textAlign: "center", maxWidth: 800, margin: "0 auto 70px" }}>
-            <span className="badge-gold" style={{ background: "rgba(10,31,61,0.05)", color: NAVY, borderColor: "rgba(193,154,91,0.4)" }}>I tre pilastri di servizio</span>
-            <h2 className="serif h2-resp" style={{ fontSize: "3rem", fontWeight: 700, marginTop: 24, marginBottom: 24, lineHeight: 1.1, letterSpacing: "-0.5px" }}>
-              Tre brand. <em style={{ color: GOLD }}>Un'unica regia.</em>
-            </h2>
-            <div className="gold-line" style={{ width: 80, margin: "0 auto 24px" }} />
-            <p style={{ fontSize: "1.15rem", lineHeight: 1.7, color: "rgba(10,31,61,0.75)" }}>
-              Tre marchi consolidati che collaborano sotto il tetto di HUB per offrirti un servizio integrato:
-              <strong> Fondocasa</strong> per l'immobiliare, <strong>WeUnit</strong> per il credito, <strong>Henia</strong> per l'assicurativo.
-            </p>
-          </div>
-
-          <div className="grid-3-mobile" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 28 }}>
-            {services.map((s, i) => (
-              <div key={i} className="pillar-card" style={{ padding: 44, background: "white", borderRadius: 6, textAlign: "center" }}>
-                <LogoMarchio marchio={s.marchio} />
-                <h3 className="serif" style={{ fontSize: "1.8rem", fontWeight: 700, marginBottom: 16, color: NAVY }}>{s.title}</h3>
-                <p style={{ color: "rgba(10,31,61,0.7)", lineHeight: 1.6, fontSize: 15 }}>{s.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* PERCORSO DI SCELTA */}
-      <section style={{ padding: "120px 32px", background: NAVY, color: CREAM }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-          <div style={{ textAlign: "center", marginBottom: 70 }}>
-            <span className="badge-gold">Da dove vuoi cominciare?</span>
-            <h2 className="serif h2-resp" style={{ fontSize: "3rem", fontWeight: 700, marginTop: 24, lineHeight: 1.1, color: CREAM }}>
-              Scegli il tuo <span className="gold-text">percorso</span>.
-            </h2>
-          </div>
-
-          <div className="grid-2-mobile" style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 24 }}>
-            {[
-              { title: "Vuoi vendere il tuo immobile?", desc: "Scopri il metodo dei 7 Pilastri e richiedi una valutazione gratuita.", cta: "Comincia →", href: urlDiPagina("comincia"), action: () => navigate("comincia") },
-              { title: "Quanto vale casa tua?", desc: "5 semplici domande e ricevi una stima reale, basata su vendite comparabili della tua zona, entro 24 ore lavorative.", cta: "Valuta il tuo immobile →", href: "/valuta-il-tuo-immobile", action: () => navigate("valuta-il-tuo-immobile") },
-              { title: "Cerchi casa a Napoli?", desc: "Comincia da qui e ti facciamo trovare l'immobile giusto, con il mutuo già pronto.", cta: "Comincia →", href: urlDiPagina("comincia"), action: () => navigate("comincia") },
-              { title: "Vuoi conoscerci meglio?", desc: "Scopri chi siamo, il nostro team e perché 3.500 famiglie ci hanno scelto.", cta: "Chi siamo →", href: urlDiPagina("chi-siamo"), action: () => navigate("chi-siamo") },
-              { title: "Vuoi lavorare con noi?", desc: "Ti formiamo, ti diamo gli strumenti, ti accompagniamo. Scopri la carriera in HUB.", cta: "Carriera →", href: urlDiPagina("carriera"), action: () => navigate("carriera") },
-              { title: "Sei un costruttore?", desc: "Una divisione dedicata alla commercializzazione del tuo cantiere in tutta Italia, dall'analisi del progetto alla vendita delle unità.", cta: "Scopri il servizio →", href: urlDiPagina("costruttori"), action: () => navigate("costruttori"), gold: true }
-            ].map((c, i) => {
-              const Tag = c.href ? "a" : "div";
-              return (
-                <Tag
-                  key={i}
-                  href={c.href}
-                  onClick={c.href ? (e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); c.action(); } : c.action}
-                  style={{
-                    padding: 40, background: "rgba(255,255,255,0.04)",
-                    border: c.gold ? `1px solid ${GOLD}` : "1px solid rgba(193,154,91,0.2)", borderRadius: 6, cursor: "pointer",
-                    background: c.gold ? "rgba(201,168,76,0.07)" : "rgba(255,255,255,0.04)",
-                    transition: "all 0.3s", textDecoration: "none", display: "block", color: "inherit",
-                  }}
-                  onMouseEnter={e => { e.currentTarget.style.borderColor = GOLD; e.currentTarget.style.transform = "translateY(-4px)"; }}
-                  onMouseLeave={e => { e.currentTarget.style.borderColor = c.gold ? GOLD : "rgba(193,154,91,0.2)"; e.currentTarget.style.transform = "translateY(0)"; }}
-                >
-                  <h3 className="serif" style={{ fontSize: "1.5rem", fontWeight: 600, marginBottom: 12, color: CREAM }}>{c.title}</h3>
-                  <p style={{ color: "rgba(245,239,228,0.75)", lineHeight: 1.6, marginBottom: 20, fontSize: 15 }}>{c.desc}</p>
-                  <span style={{ color: GOLD, fontWeight: 600, fontSize: 14, letterSpacing: 1, textTransform: "uppercase" }}>{c.cta}</span>
-                </Tag>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* RECENSIONI GOOGLE — ultime 5, voto medio e totale sempre aggiornati */}
-      <GoogleReviews colors={colors} fallback={TESTIMONIALS} />
-
-      {/* DOVE OPERIAMO — link interni verso le landing di quartiere, per SEO locale */}
-      <section style={{ padding: "80px 32px", background: NAVY_DEEP, color: CREAM }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto" }}>
-          <div style={{ textAlign: "center", marginBottom: 48 }}>
-            <div style={{ fontSize: 12, letterSpacing: 3, color: GOLD, textTransform: "uppercase", fontWeight: 600, marginBottom: 12 }}>Dove operiamo</div>
-            <h2 style={{ fontSize: "clamp(1.8rem,3.5vw,2.6rem)", fontWeight: 700, lineHeight: 1.2 }}>
-              Agenzia immobiliare a Napoli:<br />
-              <span style={{ color: GOLD }}>ogni quartiere, una competenza</span>
-            </h2>
-          </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: 20 }}>
-            {[
-              { slug: "vomero", nome: "Vomero", desc: "Il quartiere residenziale più richiesto di Napoli. HUB ha sede qui, in Via Pietro Mascagni 35.", prezzo: true },
-              { slug: "arenella", nome: "Arenella", desc: "La collina a ridosso del Vomero: stessa qualità della vita, prezzi più accessibili.", prezzo: true },
-              { slug: "chiaia", nome: "Chiaia", desc: "Il quartiere più elegante di Napoli, tra Riviera e Via dei Mille.", prezzo: true },
-              { slug: "mergellina", nome: "Mergellina", desc: "Il lungomare tra Chiaia e Posillipo, porticciolo e funicolare per il Vomero.", prezzo: true },
-              { slug: "posillipo", nome: "Posillipo", desc: "Il segmento premium di Napoli: ville con vista mare e appartamenti esclusivi.", prezzo: true },
-              { slug: "fuorigrotta", nome: "Fuorigrotta", desc: "Napoli Ovest: Mostra d'Oltremare, stadio e Città della Scienza, ben collegata.", prezzo: true },
-              { slug: "colli-aminei", nome: "Colli Aminei", desc: "Zona residenziale a nord, vicino ai grandi ospedali e alla Metro Linea 1.", prezzo: true },
-              { slug: "centro-storico", nome: "Centro Storico", desc: "Patrimonio UNESCO: Decumani, San Domenico Maggiore e via Duomo. Valori diversi da strada a strada.", prezzo: true },
-              { slug: "soccavo", nome: "Soccavo", desc: "Napoli ovest, intorno a via Epomeo, ben collegata dalla Circumflegrea.", prezzo: true },
-              { slug: "bagnoli", nome: "Bagnoli", desc: "Il quartiere costiero in trasformazione, tra ex area Italsider, Città della Scienza e lungomare.", prezzo: true },
-              { slug: "san-carlo-all-arena", nome: "San Carlo all'Arena", desc: "A nord del centro storico, tra piazza Carlo III, via Foria e Capodimonte: stazione Museo della Linea 1 a pochi passi.", prezzo: true },
-            ].map(q => {
-              const pageKey = `agenzia-immobiliare-${q.slug}-napoli`;
-              const venduto = q.prezzo ? (PREZZI_ZONE[q.slug] || [])[0] : null;
-              return (
-                <a
-                  key={q.slug}
-                  href={`/agenzia-immobiliare-${q.slug}-napoli`}
-                  onClick={(e) => { e.preventDefault(); navigate(pageKey); }}
-                  style={{ padding: 28, background: "rgba(255,255,255,0.04)", border: "1px solid rgba(193,154,91,0.2)", borderRadius: 4, cursor: "pointer", transition: "all 0.25s", textDecoration: "none", color: "inherit", display: "block" }}
-                  onMouseEnter={e => { e.currentTarget.style.borderColor = GOLD; e.currentTarget.style.background = "rgba(193,154,91,0.08)"; }}
-                  onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(193,154,91,0.2)"; e.currentTarget.style.background = "rgba(255,255,255,0.04)"; }}
-                >
-                  <h3 style={{ fontSize: "1.1rem", fontWeight: 700, color: GOLD, marginBottom: 8 }}>{`Agenzia immobiliare a ${q.nome} →`}</h3>
-                  <p style={{ fontSize: 13, lineHeight: 1.6, opacity: 0.75, marginBottom: venduto ? 12 : 0 }}>{q.desc}</p>
-                  {venduto && <div style={{ fontSize: 12, letterSpacing: 1, color: GOLD, fontWeight: 600 }}>{`Venduto vicino a ${venduto.strada}: ${venduto.fascia}`}</div>}
-                  {venduto && <div style={{ fontSize: 11, lineHeight: 1.5, opacity: 0.6, marginTop: 6 }}>{`${venduto.atti} atti. ${fonte(venduto.rilevato)}.`}</div>}
-                </a>
-              );
-            })}
-          </div>
-          <p style={{ fontSize: 12, lineHeight: 1.6, opacity: 0.6, marginTop: 28, maxWidth: 900 }}>{`Prezzi di vendita di appartamenti, non di annunci. ${NOTA_METODO}`}</p>
-        </div>
-      </section>
-
-      {/* BANNER COSTRUTTORI */}
-      <section style={{ padding: "80px 32px", background: NAVY }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto", display: "flex", flexWrap: "wrap", alignItems: "center", gap: 48, justifyContent: "space-between" }}>
-          <div style={{ flex: "1 1 420px" }}>
-            <div style={{ fontSize: 11, letterSpacing: 3, color: GOLD, textTransform: "uppercase", fontWeight: 600, marginBottom: 16 }}>FondoCasa Hub Costruttori</div>
-            <h2 className="serif" style={{ fontSize: "clamp(1.7rem,3.2vw,2.5rem)", fontWeight: 700, color: "#F8F8F8", lineHeight: 1.2, marginBottom: 20, textTransform: "uppercase" }}>
-              Hai un cantiere da <span style={{ color: GOLD }}>commercializzare?</span>
-            </h2>
-            <p style={{ fontSize: 17, color: "#F8F8F8", lineHeight: 1.6, marginBottom: 16, maxWidth: 520 }}>
-              Il tuo progetto immobiliare merita una strategia di vendita dedicata.
-            </p>
-            <p style={{ fontSize: 15, color: "rgba(248,248,248,0.75)", lineHeight: 1.7, marginBottom: 32, maxWidth: 520 }}>
-              FondoCasa Hub affianca imprese edili e costruttori nella commercializzazione di nuove iniziative immobiliari.
-            </p>
-            <NavLink
-              to="costruttori"
-              navigate={navigate}
-              style={{ display: "inline-block", background: GOLD, color: NAVY, border: "none", padding: "16px 36px", borderRadius: 3, fontSize: 13, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", cursor: "pointer", transition: "background 0.2s" }}
-              onMouseEnter={e => e.currentTarget.style.background = "#E2C97E"}
-              onMouseLeave={e => e.currentTarget.style.background = GOLD}
-            >
-              Presenta il tuo progetto
-            </NavLink>
-          </div>
-          <div style={{ flex: "1 1 340px", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(201,168,76,0.2)", borderRadius: 4, padding: "32px 32px 24px" }}>
-            <p style={{ fontSize: 15, fontWeight: 600, color: GOLD, marginBottom: 12 }}>Mettiamo a disposizione:</p>
-            <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
-              {[
-                "Analisi commerciale e posizionamento del progetto.",
-                "Strategie di marketing e promozione.",
-                "Produzione fotografica e video professionali.",
-                "Campagne pubblicitarie mirate.",
-                "Ricerca e gestione dei potenziali acquirenti.",
-                "Consulenza creditizia per i clienti interessati all'acquisto.",
-              ].map((v, i) => (
-                <li key={v} style={{ fontSize: 15, lineHeight: 1.5, color: "rgba(248,248,248,0.85)", padding: "12px 0", borderTop: i ? "1px solid rgba(201,168,76,0.15)" : "none" }}>{v}</li>
-              ))}
-            </ul>
-            <p style={{ fontSize: 15, lineHeight: 1.6, color: "#F8F8F8", borderTop: "1px solid rgba(201,168,76,0.35)", paddingTop: 18, marginTop: 8 }}>
-              Costruiamo insieme il percorso commerciale del tuo prossimo progetto.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ SEO */}
-      <FAQSection colors={{ NAVY, GOLD, CREAM }} />
-
-      {/* HUB 24: iscrizione al settimanale gratuito */}
-      <Hub24Section />
-    </>
-  );
+// Grafica e sezioni in src/pages/Home.jsx
+export function HomePage({ navigate }) {
+  return <Home navigate={navigate} faqs={FAQS} />;
 }
-
-// === HUB 24: invito all'iscrizione al settimanale gratuito (home) ===
-// Mostra l'ultimo numero letto da /hub24/index.json (dopo il caricamento, così il prerender resta statico)
-// e porta alla pagina di iscrizione /hub24 (doppio opt-in gestito dalla funzione hub24-newsletter).
-function Hub24Section() {
-  const NAVY = "#0A1628";
-  const GOLD = "#C9A84C";
-  const PAPER = "#F5E1CF";
-  const [ultimo, setUltimo] = useState(null);
-  useEffect(() => {
-    let vivo = true;
-    fetch("/hub24/index.json", { cache: "no-cache" })
-      .then((r) => (r.ok ? r.json() : []))
-      .then((l) => { if (vivo && Array.isArray(l) && l.length) setUltimo([...l].sort((a, b) => (a.data < b.data ? 1 : -1))[0]); })
-      .catch(() => {});
-    return () => { vivo = false; };
-  }, []);
-  const dataIt = (iso) => {
-    try { return new Date(iso + "T12:00:00Z").toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" }); } catch { return iso; }
-  };
-  const punti = ["Tassi e mutui della settimana", "Mercato di Napoli e del Vomero", "Fisco su affitti brevi e lunghi", "Le novità dello store"];
-  return (
-    <section id="hub24" aria-label="HUB 24, il settimanale gratuito" style={{ padding: "90px 24px", background: NAVY, color: "#FCFDFD" }}>
-      <div style={{ maxWidth: 1120, margin: "0 auto", display: "flex", flexWrap: "wrap", gap: 56, alignItems: "center" }}>
-        <div style={{ flex: "1 1 340px", minWidth: 0 }}>
-          <div style={{ fontSize: 11, letterSpacing: 3, color: GOLD, textTransform: "uppercase", marginBottom: 16, fontWeight: 600 }}>
-            Gratis · ogni domenica alle 8
-          </div>
-          <h2 className="serif" style={{ fontSize: "clamp(30px, 4vw, 42px)", fontWeight: 700, lineHeight: 1.15, margin: "0 0 18px" }}>
-            HUB <span style={{ color: GOLD }}>24</span>, il settimanale dell'Hub nella tua email
-          </h2>
-          <p style={{ fontSize: 17, lineHeight: 1.65, color: "rgba(252,253,253,0.8)", margin: "0 0 24px", maxWidth: 520 }}>
-            Casa, mutui, affitti e mercato immobiliare di Napoli spiegati in modo chiaro, con i dati verificati della settimana. Per chi vende, compra o affitta.
-          </p>
-          <ul style={{ listStyle: "none", padding: 0, margin: "0 0 32px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "10px 24px" }}>
-            {punti.map((t) => (
-              <li key={t} style={{ position: "relative", paddingLeft: 20, fontSize: 15, color: "rgba(252,253,253,0.9)" }}>
-                <span aria-hidden="true" style={{ position: "absolute", left: 0, top: 8, width: 8, height: 8, background: GOLD }} />
-                {t}
-              </li>
-            ))}
-          </ul>
-          <a
-            href="/hub24"
-            style={{ display: "inline-block", background: GOLD, color: NAVY, padding: "16px 34px", borderRadius: 3, fontSize: 13, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", textDecoration: "none" }}
-            onMouseEnter={(e) => { e.currentTarget.style.background = "#E2C97E"; }}
-            onMouseLeave={(e) => { e.currentTarget.style.background = GOLD; }}
-          >
-            Ricevilo gratis →
-          </a>
-          <p style={{ marginTop: 14, fontSize: 12, color: "rgba(252,253,253,0.55)" }}>
-            Iscrizione in un minuto su fondocasahub.com/hub24 · ti disiscrivi quando vuoi.
-          </p>
-        </div>
-
-        <a
-          href={ultimo ? `/hub24/${ultimo.file}` : "/hub24"}
-          aria-label={ultimo ? `Leggi HUB 24 numero ${ultimo.numero}` : "Scopri HUB 24"}
-          style={{ flex: "1 1 320px", maxWidth: 460, minWidth: 0, textDecoration: "none", color: "#1B1714", background: PAPER, boxShadow: "0 24px 60px rgba(0,0,0,0.45)", transform: "rotate(-1.5deg)", display: "block" }}
-        >
-          <div style={{ background: NAVY, color: PAPER, textAlign: "center", padding: "18px 16px 12px", margin: 10 }}>
-            <div style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontSize: "clamp(40px, 6vw, 58px)", lineHeight: 1 }}>
-              HUB <span style={{ color: GOLD }}>24</span>
-            </div>
-            <div style={{ fontFamily: "Georgia, serif", fontStyle: "italic", fontSize: 12, opacity: 0.85, marginTop: 6 }}>
-              Il settimanale immobiliare, creditizio e assicurativo dell'Hub
-            </div>
-          </div>
-          <div style={{ padding: "4px 22px 24px" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 11, letterSpacing: 1, textTransform: "uppercase", color: "#4A3F37", borderBottom: "3px double #1B1714", paddingBottom: 6, marginBottom: 14 }}>
-              <span>{ultimo ? `Numero ${ultimo.numero}` : "Ogni domenica"}</span>
-              <span>{ultimo ? dataIt(ultimo.data) : "Napoli Vomero"}</span>
-            </div>
-            <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: 1.2, textTransform: "uppercase", color: "#9C2F1C", marginBottom: 6 }}>Prima pagina</div>
-            <div style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontWeight: 700, fontSize: 22, lineHeight: 1.2, marginBottom: 10 }}>
-              {ultimo ? ultimo.titolo : "Le notizie su casa, credito e Napoli che contano davvero"}
-            </div>
-            {ultimo?.sommario && (
-              <div style={{ fontFamily: "Georgia, serif", fontSize: 14, lineHeight: 1.5, color: "#4A3F37" }}>{ultimo.sommario}</div>
-            )}
-            <div style={{ marginTop: 14, fontSize: 12, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", color: NAVY }}>
-              {ultimo ? "Leggi l'ultimo numero →" : "Scopri HUB 24 →"}
-            </div>
-          </div>
-        </a>
-      </div>
-    </section>
-  );
-}
-
 
 const FAQS = [
   {
@@ -1197,67 +789,6 @@ const FAQS = [
     a: "Sì, HUB offre valutazioni immobiliari gratuite e senza impegno per immobili a Napoli. La valutazione viene effettuata da un consulente specializzato che analizza: i prezzi di mercato della zona, le vendite recenti comparabili, le caratteristiche specifiche dell'immobile (piano, esposizione, condizioni, classe energetica) e la domanda attuale per quella tipologia. Per richiedere una valutazione gratuita, compila il form sul sito o scrivici su WhatsApp."
   }
 ];
-
-function FAQSection({ colors }) {
-  const { NAVY, GOLD, CREAM } = colors;
-  const [open, setOpen] = useState(null);
-
-  return (
-    <section style={{ padding: "100px 32px", background: NAVY }} itemScope itemType="https://schema.org/FAQPage">
-      <div style={{ maxWidth: 860, margin: "0 auto" }}>
-        <div style={{ textAlign: "center", marginBottom: 64 }}>
-          <span className="badge-gold">Domande frequenti</span>
-          <h2 className="serif" style={{ fontSize: "2.6rem", fontWeight: 700, color: CREAM, marginTop: 24, lineHeight: 1.1 }}>
-            Tutto quello che vuoi sapere su <em style={{ color: GOLD }}>HUB e il mercato immobiliare</em> a Napoli
-          </h2>
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-          {FAQS.map((faq, i) => (
-            <div key={i} itemScope itemProp="mainEntity" itemType="https://schema.org/Question"
-              style={{ borderBottom: "1px solid rgba(193,154,91,0.15)" }}>
-              <button
-                onClick={() => setOpen(open === i ? null : i)}
-                style={{
-                  width: "100%", textAlign: "left", background: "transparent", border: "none",
-                  padding: "24px 0", cursor: "pointer", display: "flex", justifyContent: "space-between",
-                  alignItems: "center", gap: 16
-                }}
-              >
-                <span itemProp="name" style={{ fontSize: "1.05rem", fontWeight: 600, color: CREAM, lineHeight: 1.4 }}>
-                  {faq.q}
-                </span>
-                <span style={{ color: GOLD, fontSize: 22, flexShrink: 0, transition: "transform 0.3s",
-                  transform: open === i ? "rotate(45deg)" : "rotate(0deg)" }}>+</span>
-              </button>
-              {open === i && (
-                <div itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
-                  <p itemProp="text" style={{
-                    color: "rgba(245,239,228,0.8)", fontSize: 15, lineHeight: 1.8,
-                    paddingBottom: 28, margin: 0
-                  }}>
-                    {faq.a}
-                  </p>
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-
-        <div style={{ textAlign: "center", marginTop: 56 }}>
-          <p style={{ color: "rgba(245,239,228,0.6)", fontSize: 14, marginBottom: 20 }}>
-            Non hai trovato risposta? Scrivici direttamente.
-          </p>
-          <a href="https://wa.me/393924579047" target="_blank" rel="noopener noreferrer"
-            style={{ display: "inline-block", background: "#25D366", color: "white", padding: "14px 32px",
-              borderRadius: 3, textDecoration: "none", fontWeight: 600, fontSize: 14, letterSpacing: 1 }}>
-            Scrivici su WhatsApp →
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 // =====================================================
 // CHI SIAMO

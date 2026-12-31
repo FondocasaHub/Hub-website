@@ -705,7 +705,7 @@ function GlobalStyles({ NAVY, NAVY_DEEP, GOLD, GOLD_BRIGHT, CREAM }) {
 
 // Loghi dei tre marchi (sfondo trasparente), usati in home e in Chi siamo
 const LOGHI_MARCHI = {
-  fondocasa: { src: "/images/marchi/fondocasa.webp", alt: "Fondocasa consulenti immobiliari", w: 333, h: 75, largo: 210 },
+  fondocasa: { src: "/images/marchi/fondocasa-trasparente.webp", alt: "Fondocasa consulenti immobiliari", w: 333, h: 75, largo: 210 },
   weunit: { src: "/images/marchi/weunit.webp", alt: "WeUnit", w: 600, h: 122, largo: 200 },
   henia: { src: "/images/marchi/henia.webp", alt: "Henia Insurance Broker", w: 569, h: 166, largo: 175 }
 };

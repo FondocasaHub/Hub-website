@@ -952,6 +952,10 @@ button.ot-cerchio:disabled { cursor: wait; opacity: .7; }
 .pr-richiesta { border-color: var(--gold); border-width: 2px; }
 .pr-form { margin: 16px 0 0; max-width: 520px; }
 .pr-inviata { margin: 12px 0 0; }
+.pr-chiamata .aa-form { margin-bottom: 0; }
+.pr-spunte { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pr-spunte legend { padding: 0 0 6px; font-size: 14px; font-weight: 500; color: var(--tenue); }
+.aa-form .pr-spunte label { display: flex; align-items: center; gap: 8px; color: var(--testo); }
 .pr-sab { color: #8A6526; font-weight: 600; white-space: nowrap; }
 .pr-persone td:nth-child(2) { min-width: 300px; }
 .pr-mese { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }

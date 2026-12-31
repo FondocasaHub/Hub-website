@@ -24,8 +24,8 @@ export const STATI_LEAD = [
   ["ko", "KO"],
 ];
 export const MOTIVI_KO = ["Non risponde", "Non interessato", "Già con altra agenzia", "Fuori zona", "Altro"];
-const CANALI = { listing: "Venditore", buyer: "Acquirente", mutuo: "Mutuo", privati: "Privato", scadenze: "Incarico in scadenza", costruttori: "Costruttori", lavora: "Candidatura", contatti: "Contatti", partner: "Partner WeUnit" };
-const FONTI = { zv60: "Zero Vincoli 60", "vendo-casa": "Vendo casa / Valutazione", lettera: "Lettera al proprietario", "cerca-casa": "Cerca casa", mutuo: "Mutuo", costruttori: "Costruttori", "brochure-development": "Brochure HUB Development", "lavora-con-noi": "Lavora con noi", contatti: "Contatti", "partner-weunit": "Partner WeUnit" };
+const CANALI = { listing: "Venditore", buyer: "Acquirente", mutuo: "Mutuo", privati: "Privato", scadenze: "Incarico in scadenza", costruttori: "Costruttori", lavora: "Candidatura", contatti: "Contatti", partner: "Partner WeUnit", "presidio-vendita": "Venditore" };
+const FONTI = { zv60: "Zero Vincoli 60", "vendo-casa": "Vendo casa / Valutazione", lettera: "Lettera al proprietario", "cerca-casa": "Cerca casa", mutuo: "Mutuo", costruttori: "Costruttori", "brochure-development": "Brochure HUB Development", "lavora-con-noi": "Lavora con noi", contatti: "Contatti", "partner-weunit": "Partner WeUnit", presidio: "Chiamata in presidio" };
 
 const nomeStato = (s) => (STATI_LEAD.find(([k]) => k === s) || [s, s])[1];
 const oggi = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
@@ -237,7 +237,7 @@ const ETICHETTE = {
   indirizzo_immobile: "Indirizzo immobile", indirizzo: "Indirizzo", categoria: "Modulo", pagina: "Pagina",
 };
 const NASCOSTI = new Set(["nome", "nome_solo", "cognome", "email", "telefono", "phone", "zona", "quartiere", "zone", "messaggio", "note",
-  "marketing_consent", "consenso_marketing", "privacy", "fonte", "origine"]);
+  "marketing_consent", "chiamata_id", "consenso_marketing", "privacy", "fonte", "origine"]);
 
 // Gli indirizzi web nel testo (es. il link all'annuncio degli incarichi in scadenza) diventano cliccabili e si aprono in una nuova scheda.
 const URL_WEB = /(https?:\/\/[^\s]+?)(?=[.,;)]?(?:\s|$))/g;

@@ -20,7 +20,7 @@ const ORE = 12;
 const CONOSCENZA = "info@fondocasahub.com";
 const STORE = "na.vomero@fondocasa.it";
 const PAGINA = "https://www.fondocasahub.com/area-agenti/lead";
-const CANALI: Record<string, string> = { listing: "Venditore", buyer: "Acquirente", mutuo: "Mutuo", privati: "Privato", scadenze: "Incarico in scadenza", costruttori: "Costruttori", lavora: "Candidatura", contatti: "Contatti", partner: "Partner WeUnit" };
+const CANALI: Record<string, string> = { listing: "Venditore", buyer: "Acquirente", mutuo: "Mutuo", privati: "Privato", scadenze: "Incarico in scadenza", costruttori: "Costruttori", lavora: "Candidatura", contatti: "Contatti", partner: "Partner WeUnit", "presidio-vendita": "Venditore" };
 
 const risposta = (corpo: unknown, status = 200) =>
   new Response(JSON.stringify(corpo), { status, headers: { "Content-Type": "application/json" } });

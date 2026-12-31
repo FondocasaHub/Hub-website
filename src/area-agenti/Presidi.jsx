@@ -5,6 +5,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { supabase } from "./supabase";
 import { oggiRoma, piuGiorni } from "./produttivita";
 import { dataBreve } from "./cancello-regole.js";
+import ChiamatePresidio from "./ChiamatePresidio.jsx";
 
 const GIORNI = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
 const colonna = (iso) => (new Date(`${iso}T12:00:00Z`).getUTCDay() + 6) % 7; // 0 lunedì ... 6 domenica
@@ -87,6 +88,8 @@ export default function Presidi({ profilo }) {
       </div>
       <div role="status">{esito && <p className="aa-info">{esito}</p>}</div>
       {errore && <p className="aa-errore" role="alert">{errore}</p>}
+
+      <ChiamatePresidio />
 
       {daRispondere.map((s) => (
         <section key={s.id} className="aa-card pr-richiesta">

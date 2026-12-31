@@ -155,7 +155,7 @@ function ZeroVincoli() {
 
 function TreBrand() {
   const marchi = [
-    { src: "/images/marchi/fondocasa.webp", alt: "Fondocasa consulenti immobiliari", w: 333, h: 75, largo: 190, t: "Immobiliare", d: "Vendita e acquisto in esclusiva" },
+    { src: "/images/marchi/fondocasa-trasparente.webp", alt: "Fondocasa consulenti immobiliari", w: 333, h: 75, largo: 190, t: "Immobiliare", d: "Vendita e acquisto in esclusiva" },
     { src: "/images/marchi/weunit.webp", alt: "WeUnit", w: 600, h: 122, largo: 176, t: "Creditizio", d: "Mediazione mutui e credito" },
     { src: "/images/marchi/henia.webp", alt: "Henia Insurance Broker", w: 569, h: 166, largo: 160, t: "Assicurativo", d: "Protezione del patrimonio" },
   ];

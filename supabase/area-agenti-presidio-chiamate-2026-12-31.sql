@@ -1,10 +1,11 @@
 -- Area Agenti — Chiamate del presidio (chieste da Nicola il 30 e 31/12/2026).
 -- Chi è di turno registra chi telefona per gli annunci di tutto lo store. Da una chiamata nascono da 1 a 3 lead:
---   acquisto: alla buyer dell'immobile (o del team), in copia listing agent e Team Manager;
---   vendita:  se il cliente chiama per un nostro immobile, al listing agent di quell'immobile, in copia il Team Manager;
+--   acquisto: alla buyer dell'immobile (o del team), in copia il listing agent;
+--   vendita:  se il cliente chiama per un nostro immobile, al listing agent di quell'immobile;
 --             se chiama solo per vendere, a chi è di presidio;
 --   mutuo:    ad Angela Chiocca (destinatario fisso del canale mutuo); se il listing agent dell'immobile è anche
 --             consulente del credito (oggi Vincenzo Di Pinto), il lead resta a lui.
+-- Ogni email va in copia al Team Manager di riferimento e allo Store Manager.
 -- I lead di vendita del presidio hanno un canale proprio, «presidio-vendita»: non passano mai a un collega in automatico
 -- (il canale listing dopo 12 ore riassegna), ma dopo 12 ore senza stato parte il sollecito come per le buyer.
 -- Si scrive solo dalle funzioni qui sotto. Email: Edge Function "notifica-chiamata".
@@ -198,6 +199,7 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 -- Email ancora da mandare per una chiamata: una per lead, con destinatari (a) e copia (cc).
+-- In copia, sempre: Store Manager e Team Manager di riferimento (team dell'immobile; senza immobile, team di chi è di presidio).
 -- Chi ha registrato la chiamata non riceve l'avviso di un lead assegnato a sé stesso.
 create or replace function public.presidio_chiamata_da_notificare(p_id bigint) returns jsonb
 language sql stable security definer set search_path = public as $$
@@ -208,10 +210,11 @@ language sql stable security definer set search_path = public as $$
     'invii', coalesce((select jsonb_agg(jsonb_build_object('tipo', e.key, 'lead_id', x.id, 'assegnato', p.nome,
         'a', case when x.user_id = c.autore then '[]'::jsonb else to_jsonb(array_remove(array[public.presidio_email_di(x.user_id)], null)) end,
         'cc', coalesce((select jsonb_agg(distinct public.presidio_email_di(q.id)) from public.profiles q
-               where c.acquista and e.key in ('acquisto', 'vendita') and q.id <> x.user_id and public.lead_partecipante_valido(q)
-                 and (q.id = c.listing_id
-                   or (q.livello in ('team_manager', 'store_manager')
-                       and q.team = coalesce(i.team, (select team from public.profiles where id = c.listing_id))))), '[]'::jsonb)) order by e.key)
+               where q.id <> x.user_id and public.lead_partecipante_valido(q)
+                 and ((q.id = c.listing_id and e.key in ('acquisto', 'vendita'))
+                   or q.livello = 'store_manager'
+                   or (q.livello = 'team_manager' and q.team = coalesce(i.team,
+                        (select team from public.profiles where id = coalesce(c.listing_id, c.presidio_id)))))), '[]'::jsonb)) order by e.key)
       from jsonb_each_text(c.lead) e join public.lead_assegnazioni x on x.id = e.value::bigint join public.profiles p on p.id = x.user_id
       where not e.key = any (c.email_inviate)), '[]'::jsonb))
   from public.presidio_chiamate c left join public.immobili i on i.id = c.immobile_id

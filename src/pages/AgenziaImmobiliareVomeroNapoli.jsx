@@ -28,6 +28,24 @@ const OG_IMAGE = `${SITE}/images/og/quartiere-vomero.jpg`;
 const PHONE = "+3908118653202";
 const PHONE_DISPLAY = "081 18653202";
 
+const PLACE_ID = "ChIJ9QSKiKcJOxMRO3--jorfbQw";
+const URL_MAPPA = `https://www.google.com/maps/place/?q=place_id:${PLACE_ID}`;
+const URL_RECENSIONI = `https://search.google.com/local/reviews?placeid=${PLACE_ID}`;
+
+// Stessi orari di openingHoursSpecification in index.html: se cambiano, vanno aggiornati in entrambi.
+const ORARI = [
+  ["Da lunedì a venerdì", "9:00–19:00"],
+  ["Sabato", "9:30–13:00"],
+];
+
+const CONFRONTO = [
+  ["Su quali vendite si basa la valutazione?", "Chiedi strade, periodo e fonte. I prezzi degli annunci non sono prezzi di vendita."],
+  ["Chi controlla i documenti, e quando?", "Le difformità catastali e urbanistiche è meglio trovarle prima della trattativa."],
+  ["Quali attività sono comprese?", "Foto, video, portali, visite: fatti dare l'elenco."],
+  ["In quali tempi vengono svolte?", "Noi realizziamo due diligence e piano marketing entro 15 giorni dalla firma dell'incarico. È un impegno sulle attività, non sui tempi di vendita."],
+  ["Come puoi recedere?", "Leggi durata, condizioni e penali prima di firmare."],
+];
+
 const PASSI = [
   ["Confronto iniziale", "Ci racconti perché vendi, con quali tempi e che cosa ti preoccupa. Puoi farlo in agenzia o per telefono."],
   ["Analisi dell'immobile", "Vediamo la casa: piano, affaccio, stato, distribuzione, ascensore, pertinenze e condominio."],
@@ -65,10 +83,6 @@ const AREE = [
 ];
 
 const FAQ = [
-  {
-    q: "Come scegliere un'agenzia immobiliare al Vomero?",
-    a: "Chiedi su quali vendite si basa la valutazione, chi controlla i documenti urbanistici e catastali, quali attività sono comprese nell'incarico e in quali tempi vengono svolte. Fatti mettere tutto per iscritto prima di firmare. Un'agenzia con sede nel quartiere ti permette anche di incontrare di persona chi seguirà la vendita.",
-  },
   {
     q: "Come si vende un appartamento al Vomero?",
     a: "Si parte da un confronto e da una valutazione, poi si verificano i documenti, si prepara la presentazione dell'immobile e si gestiscono richieste, visite e trattativa fino al rogito. Con FondoCasa Hub la due diligence dei documenti e il piano marketing vengono realizzati entro 15 giorni dalla firma dell'incarico. I tempi di vendita dipendono invece dal mercato, dal prezzo e dall'immobile, e non possono essere garantiti.",
@@ -184,6 +198,9 @@ const stili = `
   .v-dati { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
   .v-dati li { border-top: 2px solid #C9A84C; padding-top: 16px; font-size: 0.96rem; line-height: 1.55; color: rgba(248,248,248,0.82); }
   .v-dati strong { display: block; color: #F8F8F8; font-size: 1.2rem; margin-bottom: 4px; }
+  .v-sotto { font-size: 1.2rem; line-height: 1.5; color: #E2C97E; margin-bottom: 22px; }
+  .v-sede { padding-top: 56px; padding-bottom: 56px; }
+  .v-dati-3 { grid-template-columns: repeat(3, 1fr); }
   .v-passi { list-style: none; counter-reset: passo; padding: 0; margin: 36px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 40px; }
   .v-passi li { counter-increment: passo; }
   .v-passi li::before { content: counter(passo); display: block; font-family: 'Playfair Display', serif; font-size: 1.7rem; color: #C9A84C; margin-bottom: 6px; }
@@ -224,7 +241,7 @@ const stili = `
     .v-riquadro { padding: 26px 20px; }
   }
   @media (max-width: 600px) {
-    .v-passi, .v-griglia, .v-griglia-2 { grid-template-columns: 1fr; }
+    .v-passi, .v-griglia, .v-griglia-2, .v-dati-3 { grid-template-columns: 1fr; }
     .v-btns .v-btn { width: 100%; text-align: center; }
     .v-tab th, .v-tab td { padding: 11px 6px; font-size: 0.92rem; }
   }
@@ -277,7 +294,8 @@ export default function AgenziaImmobiliareVomeroNapoli() {
               <nav className="v-percorso" aria-label="Percorso">
                 <a href="/">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">Agenzia immobiliare al Vomero</span>
               </nav>
-              <h1>Agenzia immobiliare al Vomero: vendere e acquistare casa con FondoCasa Hub</h1>
+              <h1>Agenzia immobiliare al Vomero, Napoli</h1>
+              <p className="v-sotto">Vendere e acquistare casa con FondoCasa Hub, in Via Pietro Mascagni 35</p>
               <p className="v-testo">
                 FondoCasa Hub è un'agenzia immobiliare con sede al Vomero, in Via Pietro Mascagni 35. Aiuta i proprietari a vendere casa, con verifica dei documenti e un piano marketing completo, e chi cerca casa ad acquistarla.
               </p>
@@ -290,6 +308,17 @@ export default function AgenziaImmobiliareVomeroNapoli() {
               </div>
             </div>
             <img src="/images/agenzia-vomero-ingresso-760.webp" width="760" height="807" fetchPriority="high" alt="Ingresso e vetrina dell'agenzia FondoCasa Hub in Via Pietro Mascagni 35 al Vomero, Napoli" />
+          </div>
+        </section>
+
+        <section className="v-sez v-sez-chiara v-sede" id="sede">
+          <div className="v-in">
+            <h2>La nostra agenzia al Vomero</h2>
+            <ul className="v-dati v-dati-3">
+              <li><strong>Indirizzo</strong>FondoCasa Hub<br />Via Pietro Mascagni 35, 80128 Napoli<br /><a href={URL_MAPPA} target="_blank" rel="noopener noreferrer">Apri in Google Maps</a></li>
+              <li><strong>Orari</strong>{ORARI.map(([g, o]) => <span key={g} style={{ display: "block" }}>{`${g}: ${o}`}</span>)}</li>
+              <li><strong>Telefono</strong><a href={`tel:${PHONE}`}>{PHONE_DISPLAY}</a><br /><a href={URL_RECENSIONI} target="_blank" rel="noopener noreferrer">Leggi le recensioni su Google</a></li>
+            </ul>
           </div>
         </section>
 
@@ -411,6 +440,8 @@ export default function AgenziaImmobiliareVomeroNapoli() {
               <a href="/agenzia-immobiliare-fuorigrotta-napoli">Fuorigrotta</a>
               <a href="/agenzia-immobiliare-soccavo-napoli">Soccavo</a>
               <a href="/agenzia-immobiliare-centro-storico-napoli">Centro Storico</a>
+              <a href="/agenzia-immobiliare-bagnoli-napoli">Bagnoli</a>
+              <a href="/agenzia-immobiliare-san-carlo-all-arena-napoli">San Carlo all'Arena</a>
             </div>
           </div>
         </section>
@@ -431,6 +462,18 @@ export default function AgenziaImmobiliareVomeroNapoli() {
         </section>
 
         <GoogleReviews colors={COLORS} dark fallback={TESTIMONIALS} titolo={<>Le parole dei <span style={{ color: COLORS.GOLD }}>nostri clienti</span></>} />
+
+        <section className="v-sez v-sez-chiara" id="confronto">
+          <div className="v-in">
+            <h2>Agenzie immobiliari al Vomero: come confrontarle</h2>
+            <p className="v-testo">
+              Al Vomero lavorano molte agenzie. Prima di firmare un incarico, fai a tutte le stesse cinque domande e chiedi risposte scritte.
+            </p>
+            <ol className="v-passi" style={{ marginBottom: 0 }}>
+              {CONFRONTO.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}
+            </ol>
+          </div>
+        </section>
 
         <section className="v-sez" id="domande">
           <div className="v-in">

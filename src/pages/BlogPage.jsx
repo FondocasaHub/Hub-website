@@ -1379,7 +1379,7 @@ export const ARTICLES = [
       <p>Con un reddito netto di 2.000€/mese, una rata sostenibile si aggira sui 600-700€. Questo corrisponde a un mutuo di circa 130.000-150.000€ a 25 anni ai tassi attuali.</p>
 
       <h3>WeUnit: il mediatore creditizio di HUB</h3>
-      <p>WeUnit confronta le offerte di oltre 30 banche per trovare il mutuo più adatto alla tua situazione. La consulenza è gratuita e la pratica viene seguita fino all'erogazione.</p>
+      <p>WeUnit confronta le offerte di oltre 20 banche per trovare il mutuo più adatto alla tua situazione. La consulenza è gratuita e la pratica viene seguita fino all'erogazione.</p>
     `
   },
   {

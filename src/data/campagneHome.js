@@ -50,11 +50,11 @@ export const CAMPAGNE_HOME = [
     dal: "2027-03-01T00:00:00+01:00",
     al: "2027-04-01T00:00:00+02:00",
     img: "/images/campagne/2027/03-zero-vincoli-60.jpg",
-    alt: "Vendi casa senza vincoli. Zero Vincoli 60: se dopo 60 giorni dalla pubblicazione dell'annuncio non sei soddisfatto del servizio, esci senza penali. Primi 100 clienti, solo immobili idonei. Incarico in esclusiva di 6 mesi, condizioni sul sito.",
+    alt: "Vendi casa senza vincoli. Zero Vincoli 60: se dopo 60 giorni dalla pubblicazione dell'annuncio non sei soddisfatto del servizio, esci senza penali. 100 nuovi posti per il 2027, solo immobili idonei. Incarico in esclusiva di 6 mesi, condizioni sul sito.",
     telefono: {
       img: "/images/campagne/2027/03-zero-vincoli-60-mini.jpg",
       titolo: "Vendi casa senza vincoli",
-      testo: "Non sei soddisfatto dopo 60 giorni di annuncio? Esci senza penali. Primi 100 clienti, immobili idonei.",
+      testo: "Non sei soddisfatto dopo 60 giorni di annuncio? Esci senza penali. 100 nuovi posti per il 2027, immobili idonei.",
     },
     azione: { testo: "Scopri come", link: "/zero-vincoli-60" },
   },

@@ -142,7 +142,7 @@ function ZeroVincoli() {
       <div className="dentro">
         <h2>Zero Vincoli 60</h2>
         <div style={{ flex: "1 1 400px" }}>
-          <p style={{ marginBottom: 14, fontSize: 16, fontWeight: 600 }}>Dal 3 dicembre 2026, primi 100 clienti</p>
+          <p style={{ marginBottom: 14, fontSize: 16, fontWeight: 600 }}>100 nuovi posti per il 2027</p>
           <p style={{ fontSize: 21, lineHeight: 1.45 }}>
             Affidaci la vendita della tua casa. Dopo 60 giorni decidi tu. <strong style={{ fontWeight: 600 }}>Senza penali. Senza costi nascosti. Metodo e processo garantiti da capitolato.</strong>
           </p>

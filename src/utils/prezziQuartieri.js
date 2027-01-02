@@ -5,8 +5,10 @@
 // La fascia è la metà centrale delle vendite: va dalla mediana dei €/mq della metà più bassa a quella della metà più alta.
 // Valori riportati come restituiti da euromq, senza arrotondamenti e senza la rivalutazione stimata.
 // Chiaia e Mergellina sono riprese da prezziChiaia.js (stesso metodo, rilevazione del 18/12/2026).
+// Posillipo è ripreso da prezziPosillipo.js (rilevazione del 2/1/2027, entro 300 o 700 metri, valori arrotondati alla decina).
 // Sotto i 5 atti il dato va presentato come indicativo: oggi nessuna area è sotto quella soglia.
 import { PREZZI as PREZZI_CHIAIA, RILEVATO_IL as RILEVATO_CHIAIA } from "./prezziChiaia";
+import { PREZZI as PREZZI_POSILLIPO, RILEVATO_IL as RILEVATO_POSILLIPO } from "./prezziPosillipo";
 import { PREZZI as PREZZI_BAGNOLI, RILEVATO_IL as RILEVATO_BAGNOLI } from "./prezziBagnoli";
 import { PREZZI as PREZZI_SAN_CARLO_ALL_ARENA, RILEVATO_IL as RILEVATO_SAN_CARLO_ALL_ARENA } from "./prezziSanCarloAllArena";
 
@@ -15,6 +17,11 @@ export const RILEVATO_IL = "2026-12-20";
 const chiaia = (strada) => {
   const riga = PREZZI_CHIAIA.find((r) => r[0] === strada);
   return { strada, atti: riga[1], fascia: riga[2], rilevato: RILEVATO_CHIAIA };
+};
+
+const posillipo = (strada) => {
+  const riga = PREZZI_POSILLIPO.find((r) => r[0] === strada);
+  return { strada, atti: riga[1], fascia: riga[2], rilevato: RILEVATO_POSILLIPO };
 };
 
 const bagnoli = (strada) => {
@@ -38,10 +45,7 @@ export const ZONE = {
   ],
   chiaia: [chiaia("Via dei Mille"), chiaia("Piazza dei Martiri")],
   mergellina: [chiaia("Via Mergellina")],
-  posillipo: [
-    { strada: "Via Posillipo", indirizzo: "Via Posillipo 100", atti: 6, fascia: "3.130 – 4.770 €/mq", rilevato: RILEVATO_IL },
-    { strada: "Via Alessandro Manzoni", indirizzo: "Via Alessandro Manzoni 100", atti: 6, fascia: "3.264 – 4.854 €/mq", rilevato: RILEVATO_IL },
-  ],
+  posillipo: [posillipo("Via Posillipo"), posillipo("Via Orazio"), posillipo("Marechiaro")],
   fuorigrotta: [
     { strada: "Viale Augusto", indirizzo: "Viale Augusto 50", atti: 30, fascia: "2.115 – 3.011 €/mq", rilevato: RILEVATO_IL },
     { strada: "Piazzale Tecchio", indirizzo: "Piazzale Vincenzo Tecchio 1", atti: 13, fascia: "2.788 – 3.107 €/mq", rilevato: RILEVATO_IL },
@@ -74,4 +78,4 @@ export const fonte = (rilevato = RILEVATO_IL) =>
 export const riga = (r) => `${r.strada}: ${r.fascia} (${r.atti} atti)`;
 
 export const NOTA_METODO =
-  "Le fasce sono la metà centrale delle compravendite di appartamenti nell'area intorno alla strada indicata (entro 250 metri; per Chiaia e Mergellina entro 200-250 metri): vanno dal valore centrale della metà più bassa a quello della metà più alta ed escludono i casi estremi. Gli atti non dicono lo stato delle case: la parte bassa riguarda in genere case da ristrutturare, quella alta case ristrutturate o ai piani alti. Non sono quotazioni OMI né prezzi di annunci e non sono vendite concluse da FondoCasa Hub. Sono valori indicativi: non sostituiscono la valutazione del singolo immobile e non sono una promessa di prezzo.";
+  "Le fasce sono la metà centrale delle compravendite di appartamenti nell'area intorno alla strada indicata (entro 250 metri; per Chiaia e Mergellina entro 200-250 metri, per Posillipo entro 300-700 metri): vanno dal valore centrale della metà più bassa a quello della metà più alta ed escludono i casi estremi. Gli atti non dicono lo stato delle case: la parte bassa riguarda in genere case da ristrutturare, quella alta case ristrutturate o ai piani alti. Non sono quotazioni OMI né prezzi di annunci e non sono vendite concluse da FondoCasa Hub. Sono valori indicativi: non sostituiscono la valutazione del singolo immobile e non sono una promessa di prezzo.";

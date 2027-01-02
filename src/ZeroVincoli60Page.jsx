@@ -318,7 +318,7 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
             letterSpacing: '0.1em',
             marginBottom: 40,
           }}>
-            ◆ Online only · 100 nuovi posti per il 2027 ◆
+            Online only · 100 nuovi posti per il 2027
           </div>
 
           {/* H1 */}

@@ -1,4 +1,5 @@
 import React from "react";
+import { PREZZI, NOTA_PREZZI } from "../utils/prezziPosillipo";
 
 const PHONE = "+3908118653202";
 const PHONE_DISPLAY = "081 18653202";
@@ -66,8 +67,8 @@ export default function PosillpoPage({ navigate, colors }) {
         </h2>
         <p style={{ fontSize: 16, lineHeight: 1.9, marginBottom: 20 }}>
           <strong>Posillipo</strong> rappresenta il segmento premium del mercato immobiliare napoletano.
-          Le proprietà con vista sul Golfo di Napoli e sul Vesuvio raggiungono valori tra <strong>5.000 e 12.000 €/mq</strong>
-          per gli immobili di pregio, con punte significative per le ville storiche e le ville al mare.
+          Nelle vendite di appartamenti degli ultimi 24 mesi la metà centrale va da circa <strong>3.000 a 5.200 €/mq</strong>.
+          Le ville e le case con affaccio diretto sul mare possono superare questa fascia e si valutano caso per caso.
         </p>
         <p style={{ fontSize: 16, lineHeight: 1.9, marginBottom: 20 }}>
           HUB opera in questo segmento esclusivo con discrezione, competenza e una rete di acquirenti qualificati.
@@ -82,11 +83,10 @@ export default function PosillpoPage({ navigate, colors }) {
         <h2 style={{ fontSize: "1.6rem", fontWeight: 700, color: NAVY, marginBottom: 20 }}>
           Prezzi case Posillipo Napoli
         </h2>
-        <ul style={{ fontSize: 16, lineHeight: 2, paddingLeft: 24, marginBottom: 40 }}>
-          <li><strong>Ville panoramiche / Capo Posillipo:</strong> 7.000 – 12.000 €/mq</li>
-          <li><strong>Appartamenti con vista mare:</strong> 5.000 – 8.000 €/mq</li>
-          <li><strong>Mergellina / Bassa Posillipo:</strong> 3.500 – 5.500 €/mq</li>
+        <ul style={{ fontSize: 16, lineHeight: 2, paddingLeft: 24, marginBottom: 12 }}>
+          {PREZZI.map(([zona, vendite, fascia]) => <li key={zona}><strong>{zona}:</strong> {fascia} ({vendite} vendite)</li>)}
         </ul>
+        <p style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 40 }}>{NOTA_PREZZI}</p>
 
         <h2 style={{ fontSize: "1.6rem", fontWeight: 700, color: NAVY, marginBottom: 20 }}>
           Domande frequenti – Immobiliare Posillipo

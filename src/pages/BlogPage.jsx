@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { ORG_AUTORE, AUTORE_PERSONA } from '../config/azienda';
 import NavLink from '../components/NavLink';
-import { ZONE as PZ, fonte as fonteEmq, riga as rigaEmq, NOTA_METODO as NOTA_EMQ, RILEVATO_IL as RILEVATO_EMQ, dataEstesa as dataEmq } from '../utils/prezziQuartieri';
+import { ZONE as PZ, fonte as fonteEmq, riga as rigaEmq, NOTA_METODO as NOTA_EMQ, dataEstesa as dataEmq } from '../utils/prezziQuartieri';
 
 // Meta della pagina elenco /blog (uguali a PAGE_META['blog'] in scripts/postbuild.js)
 const BLOG_META = {
@@ -1217,7 +1217,7 @@ export const ARTICLES = [
     title: "Prezzi delle case a Napoli: andamento del mercato immobiliare 2026",
     excerpt: "Analisi aggiornata dei prezzi al metro quadro per quartiere a Napoli nel 2026. Vomero, Chiaia, Posillipo, Centro Storico: dove conviene comprare e cosa aspettarsi.",
     date: "2026-05-19",
-    dateModified: RILEVATO_EMQ,
+    dateModified: PZ.posillipo[0].rilevato,
     category: "Mercato Immobiliare",
     readTime: "7 min",
     content: `
@@ -1237,7 +1237,7 @@ export const ARTICLES = [
         <li><strong>Colli Aminei:</strong> ${PZ["colli-aminei"].map(rigaEmq).join("; ")}</li>
         <li><strong>Soccavo:</strong> ${PZ.soccavo.map(rigaEmq).join("; ")}</li>
       </ul>
-      <p><small>${fonteEmq()} (Chiaia e Mergellina: rilevazione del ${dataEmq(PZ.chiaia[0].rilevato)}). ${NOTA_EMQ}</small></p>
+      <p><small>${fonteEmq()} (Chiaia e Mergellina: rilevazione del ${dataEmq(PZ.chiaia[0].rilevato)}; Posillipo: rilevazione del ${dataEmq(PZ.posillipo[0].rilevato)}). ${NOTA_EMQ}</small></p>
 
       <h3>Tendenze 2026: cosa sta succedendo</h3>
       <p>Il mercato napoletano nel 2026 mostra alcune tendenze chiare:</p>
@@ -1389,7 +1389,7 @@ export const ARTICLES = [
     title: "Migliori quartieri dove abitare a Napoli nel 2026",
     excerpt: "Vomero, Posillipo, Chiaia, Centro Storico: confronto tra i quartieri di Napoli per qualità della vita, prezzi e servizi. Guida completa di HUB.",
     date: "2025-04-28",
-    dateModified: RILEVATO_EMQ,
+    dateModified: PZ.posillipo[0].rilevato,
     category: "Mercato Immobiliare",
     readTime: "10 min",
     content: `
@@ -1400,7 +1400,7 @@ export const ARTICLES = [
       <p>Il Vomero è il quartiere residenziale per eccellenza di Napoli: alto sul mare, con aria fresca, ottimi collegamenti (funicolare e metro) e una vasta offerta di negozi e ristoranti. Sul venduto: ${PZ.vomero.map(rigaEmq).join("; ")} (${fonteEmq()}).</p>
 
       <h3>Posillipo: lusso e vista mare</h3>
-      <p>Il quartiere più esclusivo di Napoli. Case con vista sul Golfo, ville panoramiche e residenze di pregio. Sul venduto degli appartamenti: ${PZ.posillipo.map(rigaEmq).join("; ")} (${fonteEmq()}). Le ville si valutano caso per caso.</p>
+      <p>Il quartiere più esclusivo di Napoli. Case con vista sul Golfo, ville panoramiche e residenze di pregio. Sul venduto degli appartamenti: ${PZ.posillipo.map(rigaEmq).join("; ")} (${fonteEmq(PZ.posillipo[0].rilevato)}). Le ville si valutano caso per caso.</p>
 
       <h3>Chiaia: eleganza e vivibilità</h3>
       <p>Chiaia è il quartiere più elegante di Napoli, con la Riviera e i negozi di lusso. Molto richiesto da giovani professionisti e famiglie. Sul venduto: ${PZ.chiaia.map(rigaEmq).join("; ")} (${fonteEmq(PZ.chiaia[0].rilevato)}).</p>

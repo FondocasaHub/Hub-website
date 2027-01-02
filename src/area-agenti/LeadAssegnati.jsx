@@ -7,7 +7,7 @@ import { supabase } from "./supabase";
 // il manager solo il proprio team. Qui non si ripetono quei controlli.
 // chiave_lead e i dati del cliente non vengono mai letti.
 
-const ETICHETTE_CANALI = { listing: "Vendo casa / ZV60", buyer: "Cerca casa", mutuo: "Mutuo", privati: "Privati dai portali", scadenze: "Incarichi in scadenza", costruttori: "Costruttori", lavora: "Candidatura", contatti: "Contatti", partner: "Partner WeUnit", "presidio-vendita": "Vendita dal presidio" };
+const ETICHETTE_CANALI = { listing: "Vendo casa / ZV60", buyer: "Cerca casa", mutuo: "Mutuo", privati: "Privati dai portali", scadenze: "Incarichi in scadenza", costruttori: "Costruttori", lavora: "Candidatura", contatti: "Contatti", partner: "Partner WeUnit", "presidio-vendita": "Vendita dal presidio", portali: "Richieste portali", "portali-mutuo": "Mutuo dai portali", "portali-vendita": "Vendita dai portali" };
 const ORDINE_CANALI = ["listing", "buyer", "mutuo"];
 const FONTI = { zv60: "Zero Vincoli 60", "vendo-casa": "Vendo casa / Valutazione", lettera: "Lettera al proprietario", "cerca-casa": "Cerca casa", mutuo: "Mutuo", costruttori: "Costruttori", "brochure-development": "Brochure HUB Development", "lavora-con-noi": "Lavora con noi", contatti: "Contatti", "partner-weunit": "Partner WeUnit", presidio: "Chiamata in presidio" };
 const LIVELLI = { store_manager: "Store Manager", team_manager: "Team Manager", senior: "Senior", junior: "Junior", new: "New", buyer: "Buyer" };
@@ -439,6 +439,6 @@ export async function numeriMeseAgente(userId) {
     .select("canale").eq("user_id", userId)
     .gte("creato_il", mezzanotteRoma(dal)).lt("creato_il", mezzanotteRoma(al));
   if (error || !data) return null;
-  const perCanale = ORDINE_CANALI.map((c) => [nomeCanale(c), data.filter((r) => r.canale === c).length]).filter(([, n]) => n > 0);
+  const perCanale = [...ORDINE_CANALI, "portali", "portali-mutuo", "portali-vendita"].map((c) => [nomeCanale(c), data.filter((r) => r.canale === c).length]).filter(([, n]) => n > 0);
   return { totale: data.length, perCanale };
 }

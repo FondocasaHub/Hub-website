@@ -24,8 +24,8 @@ export const STATI_LEAD = [
   ["ko", "KO"],
 ];
 export const MOTIVI_KO = ["Non risponde", "Non interessato", "Già con altra agenzia", "Fuori zona", "Altro"];
-const CANALI = { listing: "Venditore", buyer: "Acquirente", mutuo: "Mutuo", privati: "Privato", scadenze: "Incarico in scadenza", costruttori: "Costruttori", lavora: "Candidatura", contatti: "Contatti", partner: "Partner WeUnit", "presidio-vendita": "Venditore" };
-const FONTI = { zv60: "Zero Vincoli 60", "vendo-casa": "Vendo casa / Valutazione", lettera: "Lettera al proprietario", "cerca-casa": "Cerca casa", mutuo: "Mutuo", costruttori: "Costruttori", "brochure-development": "Brochure HUB Development", "lavora-con-noi": "Lavora con noi", contatti: "Contatti", "partner-weunit": "Partner WeUnit", presidio: "Chiamata in presidio" };
+const CANALI = { listing: "Venditore", buyer: "Acquirente", mutuo: "Mutuo", privati: "Privato", scadenze: "Incarico in scadenza", costruttori: "Costruttori", lavora: "Candidatura", contatti: "Contatti", partner: "Partner WeUnit", "presidio-vendita": "Venditore", portali: "Acquirente", "portali-mutuo": "Mutuo", "portali-vendita": "Venditore" };
+const FONTI = { zv60: "Zero Vincoli 60", "vendo-casa": "Vendo casa / Valutazione", lettera: "Lettera al proprietario", "cerca-casa": "Cerca casa", mutuo: "Mutuo", costruttori: "Costruttori", "brochure-development": "Brochure HUB Development", "lavora-con-noi": "Lavora con noi", contatti: "Contatti", "partner-weunit": "Partner WeUnit", presidio: "Chiamata in presidio", "immobiliare.it": "Immobiliare.it", idealista: "Idealista" };
 
 const nomeStato = (s) => (STATI_LEAD.find(([k]) => k === s) || [s, s])[1];
 const oggi = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
@@ -49,15 +49,19 @@ async function leggiLead() {
   }
 }
 
+// tutti = lead da fare; portali = solo le richieste da Immobiliare.it e Idealista (casella della Home)
 export async function quantiLeadDaFare() {
   try {
     const [lista, tempi] = await Promise.all([leggiLead(), leggiTempiLead()]);
-    return lista.filter((l) => daFare(l) && !inAttesaLotto(l, tempi)).length;
-  } catch { return 0; }
+    const fare = lista.filter((l) => daFare(l) && !inAttesaLotto(l, tempi));
+    return { tutti: fare.length, portali: fare.filter((l) => fonteLead(l) === "portali").length };
+  } catch { return { tutti: 0, portali: 0 }; }
 }
 
 // Fonte scelta: resta quando si apre una scheda e si torna all'elenco.
 let ultimaFonte = "";
+// Dalla casella «Richieste portali» della Home: apre l'elenco già filtrato.
+export const apriFonte = (f) => { ultimaFonte = f; };
 
 // Tempi dei lead (giorni di chiusura, regole dei canali, inizio del conteggio) e ora corrente,
 // aggiornata ogni minuto perché il conto alla rovescia resti giusto a pagina aperta.
@@ -133,10 +137,12 @@ export function ElencoLead({ profilo, vai }) {
     <>
       <button className="aa-link" onClick={() => vai("")}>← Home</button>
       <div className="aa-intestazione">
-        <p className="aa-occhiello">Lead dal sito</p>
-        <h1 className="aa-titolo">{vedeAltri ? "Lead del team" : "I miei lead"}</h1>
+        <p className="aa-occhiello">{fonte === "portali" ? "Immobiliare.it e Idealista" : "Lead dal sito"}</p>
+        <h1 className="aa-titolo">{fonte === "portali" ? "Richieste portali" : vedeAltri ? "Lead del team" : "I miei lead"}</h1>
         <p className="aa-sottotitolo">
-          I lead del sito assegnati in automatico in base al rating. Chiama il cliente appena arriva il lead
+          {fonte === "portali"
+            ? "Acquirenti alla Buyer del team dell'immobile, mutui alla consulenza del credito, case da vendere al titolare dell'incarico."
+            : "I lead del sito assegnati in automatico in base al rating."} Chiama il cliente appena arriva il lead
           e segna ogni passo: chiamato, appuntamento, valutazione consegnata, incarico, follow up o KO.
           Le ore per segnare lo stato si contano solo nei giorni di apertura dello store (domeniche e festivi esclusi).
           {vedeAltri && " Vedi i lead del tuo team" + (profilo.ruolo === "admin" ? " e di tutto lo store." : ".")}
@@ -235,6 +241,7 @@ const ETICHETTE = {
   piano: "Piano", ascensore: "Ascensore", stato: "Stato dell'immobile", budget: "Budget", budget_complessivo: "Budget complessivo",
   finalita: "Finalità", modalita_acquisto: "Modalità di acquisto", mutuo: "Mutuo", acquisto_vincolato_vendita: "Vincolato a una vendita",
   indirizzo_immobile: "Indirizzo immobile", indirizzo: "Indirizzo", categoria: "Modulo", pagina: "Pagina",
+  riferimento: "Riferimento annuncio", immobile: "Immobile richiesto", prezzo: "Prezzo", titolare: "Titolare dell'incarico", risposta: "Risposta del cliente",
 };
 const NASCOSTI = new Set(["nome", "nome_solo", "cognome", "email", "telefono", "phone", "zona", "quartiere", "zone", "messaggio", "note",
   "marketing_consent", "chiamata_id", "consenso_marketing", "privacy", "fonte", "origine"]);

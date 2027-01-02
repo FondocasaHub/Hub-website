@@ -70,7 +70,7 @@ export default function AgenziaImmobiliareColliAmineiNapoli() {
         },
         {
           q: "Quanto tempo serve per vendere casa ai Colli Aminei?",
-          a: "Dipende soprattutto dal prezzo di partenza, dalla documentazione e dal marketing dell'immobile. Con Zero Vincoli 60, riservata ai primi 100 clienti a partire dal 3 dicembre 2026 e agli immobili idonei valutati dal nostro team vendita, pubblichiamo l'annuncio entro 15 giorni dalla firma e dopo 60 giorni dalla pubblicazione puoi recedere dall'incarico senza penali se non sei soddisfatto del servizio o se non abbiamo svolto le attività previste. Non è una garanzia di vendita in 60 giorni. La vicinanza alla metro tende a facilitare la vendita rispetto a zone meno servite.",
+          a: "Dipende soprattutto dal prezzo di partenza, dalla documentazione e dal marketing dell'immobile. Con Zero Vincoli 60, riservata ai primi 100 clienti che aderiscono nel 2027 e agli immobili idonei valutati dal nostro team vendita, pubblichiamo l'annuncio entro 15 giorni dalla firma e dopo 60 giorni dalla pubblicazione puoi recedere dall'incarico senza penali se non sei soddisfatto del servizio o se non abbiamo svolto le attività previste. Non è una garanzia di vendita in 60 giorni. La vicinanza alla metro tende a facilitare la vendita rispetto a zone meno servite.",
         },
         {
           q: "Perché i Colli Aminei sono richiesti da chi lavora in ambito sanitario?",

@@ -9,7 +9,7 @@ import { conCampagna } from "./lib/campagna.js";
 import { inviaModulo } from "./lib/inviaModulo.js";
 
 const FAQ_ZV60 = [
-  { q: "Chi può aderire a Zero Vincoli 60?", a: "La promozione è riservata ai primi 100 clienti che aderiscono a partire dal 3 dicembre 2026, se l'immobile è idoneo. L'idoneità la valuta il nostro team vendita, prima della firma, in base a quattro elementi: prezzo, condizioni manutentive, esposizione e zona. Le condizioni restano le stesse: 60 giorni per giudicare il nostro lavoro e recesso senza penali se non sei soddisfatto o se non abbiamo svolto le attività previste dal contratto." },
+  { q: "Chi può aderire a Zero Vincoli 60?", a: "Per il 2027 ci sono 100 nuovi posti: la promozione è riservata ai primi 100 clienti che aderiscono nel 2027, se l'immobile è idoneo. L'idoneità la valuta il nostro team vendita, prima della firma, in base a quattro elementi: prezzo, condizioni manutentive, esposizione e zona. Le condizioni restano le stesse: 60 giorni per giudicare il nostro lavoro e recesso senza penali se non sei soddisfatto o se non abbiamo svolto le attività previste dal contratto." },
   { q: "Cos'è Zero Vincoli 60?", a: "È un mandato in esclusiva di 6 mesi con una clausola di uscita anticipata. Pubblichiamo l'annuncio entro 15 giorni dalla firma. Nei 60 giorni dalla pubblicazione seguiamo un piano di attività definito nel contratto: se al termine non sei soddisfatto del servizio, o se non abbiamo svolto tutte le attività previste, puoi recedere senza penali e senza costi." },
   { q: "Zero Vincoli 60 garantisce la vendita in 60 giorni?", a: "No, e non lo promettiamo. Nessuna agenzia seria può garantire una vendita entro una data: dipende dal mercato, dal prezzo e dall'immobile. Quello che garantiamo per iscritto è diverso e verificabile: l'applicazione completa del nostro metodo e del nostro processo, come da capitolato. Se non lo rispettiamo, o se il servizio non è all'altezza, dopo 60 giorni dalla pubblicazione dell'annuncio puoi recedere senza penali." },
   { q: "Cosa comprende il piano di attività dei primi 60 giorni?", a: "Verifica documentale dell'immobile prima della pubblicazione, valutazione basata sulle vendite reali della zona, servizio fotografico professionale, annuncio pubblicato sui principali portali e piano di promozione dedicato. Sono le attività che, se non svolte, ti danno diritto a recedere." },
@@ -62,7 +62,7 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
         "url": "https://www.fondocasahub.com/zero-vincoli-60",
         "provider": ORG_REF,
         "areaServed": [{ "@type": "City", "name": "Napoli" }, { "@type": "Place", "name": "Vomero" }, { "@type": "Place", "name": "Chiaia" }, { "@type": "Place", "name": "Posillipo" }],
-        "offers": { "@type": "Offer", "description": "Promozione riservata ai primi 100 clienti a partire dal 3 dicembre 2026, previa verifica dell'idoneità dell'immobile", "validFrom": "2026-12-03", "areaServed": "Napoli" }
+        "offers": { "@type": "Offer", "description": "Promozione riservata ai primi 100 clienti che aderiscono nel 2027, previa verifica dell'idoneità dell'immobile", "validFrom": "2027-01-01", "areaServed": "Napoli" }
       },
       {
         "@context": "https://schema.org",
@@ -71,7 +71,7 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
         "url": "https://www.fondocasahub.com/zero-vincoli-60",
         "inLanguage": "it-IT",
         "isPartOf": { "@id": WEBSITE_ID },
-        "dateModified": "2026-12-03"
+        "dateModified": "2027-01-02"
       },
       {
         "@context": "https://schema.org",
@@ -195,9 +195,9 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
     <div style={{ fontFamily: "'Jost', sans-serif", color: NAVY, overflowX: 'hidden' }}>
       <Helmet>
         <title>Zero Vincoli 60: Vendi Casa Senza Vincoli | FondoCasa Hub</title>
-        <meta name="description" content="Vendi casa a Napoli con Zero Vincoli 60: metodo e processo garantiti da capitolato e recesso senza penali dopo 60 giorni. Promo per i primi 100 clienti." />
+        <meta name="description" content="Vendi casa a Napoli con Zero Vincoli 60: metodo e processo garantiti da capitolato e recesso senza penali dopo 60 giorni. 100 nuovi posti per il 2027." />
         <meta property="og:title" content="Zero Vincoli 60: Vendi Casa Senza Vincoli | FondoCasa Hub" />
-        <meta property="og:description" content="Vendi casa a Napoli con Zero Vincoli 60: metodo e processo garantiti da capitolato e recesso senza penali dopo 60 giorni. Promo per i primi 100 clienti." />
+        <meta property="og:description" content="Vendi casa a Napoli con Zero Vincoli 60: metodo e processo garantiti da capitolato e recesso senza penali dopo 60 giorni. 100 nuovi posti per il 2027." />
         <meta property="og:url" content="https://www.fondocasahub.com/zero-vincoli-60" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="it_IT" />
@@ -208,7 +208,7 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:image" content="https://www.fondocasahub.com/images/og-zero-vincoli-60.jpg" />
         <meta name="twitter:title" content="Zero Vincoli 60: Vendi Casa Senza Vincoli | FondoCasa Hub" />
-        <meta name="twitter:description" content="Vendi casa a Napoli con Zero Vincoli 60: metodo e processo garantiti da capitolato e recesso senza penali dopo 60 giorni. Promo per i primi 100 clienti." />
+        <meta name="twitter:description" content="Vendi casa a Napoli con Zero Vincoli 60: metodo e processo garantiti da capitolato e recesso senza penali dopo 60 giorni. 100 nuovi posti per il 2027." />
       </Helmet>
 
       {/* ── MINI NAV ── */}
@@ -318,7 +318,7 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
             letterSpacing: '0.1em',
             marginBottom: 40,
           }}>
-            ◆ Online only · Dal 3 dicembre 2026 · Primi 100 clienti ◆
+            Online only · 100 nuovi posti per il 2027
           </div>
 
           {/* H1 */}
@@ -1000,7 +1000,7 @@ export default function ZeroVincoli60Page({ navigate, colors }) {
             letterSpacing: '0.12em',
             marginBottom: 24,
           }}>
-            ZERO VINCOLI 60 · DAL 3 DICEMBRE 2026 · PRIMI 100 CLIENTI
+            ZERO VINCOLI 60 · 100 NUOVI POSTI PER IL 2027
           </div>
           <h2 className="serif" style={{
             fontSize: 'clamp(32px, 5vw, 52px)',

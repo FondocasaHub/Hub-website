@@ -291,7 +291,7 @@ export default function AgenziaImmobiliareNapoli() {
               Vuoi approfondire? Leggi la guida ai <a href="/blog/documenti-vendita-immobile-napoli">documenti per la vendita</a>, quella su <a href="/blog/tasse-costi-vendita-casa-napoli-2026">tasse e costi</a> e come <a href="/blog/vendere-casa-senza-agenzia-napoli">valutare se vendere da solo o con un'agenzia</a>.
             </p>
             <p className="v-testo">
-              Con <a href="/zero-vincoli-60">Zero Vincoli 60</a>, riservata ai primi 100 clienti a partire dal 3 dicembre 2026 e agli immobili idonei, dopo 60 giorni dalla pubblicazione dell'annuncio puoi recedere dall'incarico senza penali se non sei soddisfatto del servizio o se non abbiamo svolto le attività previste. Non è una garanzia di vendita in 60 giorni.
+              Con <a href="/zero-vincoli-60">Zero Vincoli 60</a>, riservata ai primi 100 clienti che aderiscono nel 2027 e agli immobili idonei, dopo 60 giorni dalla pubblicazione dell'annuncio puoi recedere dall'incarico senza penali se non sei soddisfatto del servizio o se non abbiamo svolto le attività previste. Non è una garanzia di vendita in 60 giorni.
             </p>
           </div>
         </section>

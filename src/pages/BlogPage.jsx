@@ -540,15 +540,16 @@ export const ARTICLES = [
   },
   {
     slug: "zero-vincoli-60-prorogata-31-dicembre-2026",
-    metaTitle: "Zero Vincoli 60 per i primi 100 clienti | HUB Napoli",
-    metaDescription: "Vendi casa a Napoli senza restare vincolato: Zero Vincoli 60 è riservata ai primi 100 clienti. Recesso senza penali dopo 60 giorni.",
-    title: "Zero Vincoli 60 è riservata ai primi 100 clienti",
-    excerpt: "Vendi casa a Napoli senza restare vincolato: Zero Vincoli 60 è riservata ai primi 100 clienti. Recesso senza penali dopo 60 giorni.",
+    metaTitle: "Zero Vincoli 60: 100 nuovi posti per il 2027 | HUB Napoli",
+    metaDescription: "Vendi casa a Napoli senza restare vincolato: Zero Vincoli 60 ha 100 nuovi posti per il 2027. Recesso senza penali dopo 60 giorni.",
+    title: "Zero Vincoli 60 continua: 100 nuovi posti per il 2027",
+    excerpt: "Vendi casa a Napoli senza restare vincolato: Zero Vincoli 60 ha 100 nuovi posti per il 2027. Recesso senza penali dopo 60 giorni.",
     date: "2026-09-23",
+    dateModified: "2027-01-02",
     category: "Vendere Casa",
     readTime: "3 min",
     content: `
-      <p><strong>Aggiornamento di dicembre 2026:</strong> Zero Vincoli 60 non ha più la scadenza del 31 dicembre 2026 annunciata a settembre. Ora è riservata ai primi 100 clienti che aderiscono a partire dal 3 dicembre 2026, se l'immobile ha le caratteristiche richieste.</p>
+      <p><strong>Aggiornamento di gennaio 2027:</strong> Zero Vincoli 60 continua anche nel 2027, con 100 nuovi posti. È riservata ai primi 100 clienti che aderiscono nel 2027, se l'immobile ha le caratteristiche richieste.</p>
 
       <h2>Perché l'abbiamo creata</h2>
       <p>Il motivo principale per cui molti proprietari non firmano un incarico in esclusiva è la paura di restare bloccati per mesi con un'agenzia che non lavora davvero sull'immobile. <a href="/zero-vincoli-60">Zero Vincoli 60</a> nasce per togliere questo rischio: ti chiediamo l'esclusiva, ma ti diamo 60 giorni per giudicare il nostro lavoro.</p>
@@ -574,7 +575,7 @@ export const ARTICLES = [
       <p>L'accesso dipende dall'immobile: non tutti rientrano. Il nostro team vendita valuta prezzo, condizioni manutentive, esposizione e zona. Lo facciamo durante la <a href="/comincia">valutazione gratuita</a> e te lo diciamo subito, prima di qualsiasi firma. Lavoriamo in tutta Napoli, con sede in Via Pietro Mascagni 35 al Vomero; la fase iniziale si può gestire anche da remoto.</p>
 
       <h2>Come richiederla</h2>
-      <p>Compila la richiesta su <a href="/zero-vincoli-60">/zero-vincoli-60</a> oppure chiamaci allo <a href="tel:+3908118653202">081 18653202</a> o scrivici su WhatsApp al <a href="https://wa.me/393924579047">392 457 9047</a>. La promozione è riservata ai primi 100 clienti a partire dal 3 dicembre 2026, per gli immobili idonei.</p>
+      <p>Compila la richiesta su <a href="/zero-vincoli-60">/zero-vincoli-60</a> oppure chiamaci allo <a href="tel:+3908118653202">081 18653202</a> o scrivici su WhatsApp al <a href="https://wa.me/393924579047">392 457 9047</a>. La promozione è riservata ai primi 100 clienti che aderiscono nel 2027, per gli immobili idonei.</p>
     `
   },
   {
@@ -686,7 +687,7 @@ export const ARTICLES = [
 
       <h3>Zero Vincoli 60: se vuoi vendere senza restare vincolato</h3>
       <p>Se temi di restare bloccato per mesi con un'agenzia che non lavora davvero sull'immobile, abbiamo una soluzione specifica:</p>
-      <p><a href="/zero-vincoli-60">Zero Vincoli 60</a> è riservata ai primi 100 clienti a partire dal 3 dicembre 2026 e agli immobili idonei. Non garantiamo la vendita in 60 giorni, ma garantiamo l'applicazione completa del nostro metodo e del nostro processo, come da capitolato. Se al termine dei 60 giorni dalla pubblicazione dell'annuncio non sei soddisfatto del servizio, o se non abbiamo svolto tutte le attività previste, recedi senza penali e senza costi. Come funziona? Lo spieghiamo di persona.</p>
+      <p><a href="/zero-vincoli-60">Zero Vincoli 60</a> è riservata ai primi 100 clienti che aderiscono nel 2027 e agli immobili idonei. Non garantiamo la vendita in 60 giorni, ma garantiamo l'applicazione completa del nostro metodo e del nostro processo, come da capitolato. Se al termine dei 60 giorni dalla pubblicazione dell'annuncio non sei soddisfatto del servizio, o se non abbiamo svolto tutte le attività previste, recedi senza penali e senza costi. Come funziona? Lo spieghiamo di persona.</p>
 
       <h3>Domande frequenti</h3>
       <p><strong>Quanto tempo ci vuole a vendere una casa a Napoli?</strong><br/>Dipende da prezzo, zona, condizioni dell'immobile e documenti. Un prezzo realistico e una documentazione completa aumentano le probabilità di vendere prima. Nessuna agenzia può garantire una data.</p>
@@ -1452,7 +1453,7 @@ export const ARTICLES = [
       </ul>
 
       <h3>Zero Vincoli 60 di HUB</h3>
-      <p><a href="/zero-vincoli-60">Zero Vincoli 60</a> è riservata ai primi 100 clienti a partire dal 3 dicembre 2026 e agli immobili idonei. Affidi l'incarico in esclusiva e, al termine dei 60 giorni dalla pubblicazione dell'annuncio, se non sei soddisfatto del servizio o se non abbiamo svolto tutte le attività previste dal contratto, puoi recedere senza penali e senza costi. Non è una garanzia di vendita in 60 giorni.</p>
+      <p><a href="/zero-vincoli-60">Zero Vincoli 60</a> è riservata ai primi 100 clienti che aderiscono nel 2027 e agli immobili idonei. Affidi l'incarico in esclusiva e, al termine dei 60 giorni dalla pubblicazione dell'annuncio, se non sei soddisfatto del servizio o se non abbiamo svolto tutte le attività previste dal contratto, puoi recedere senza penali e senza costi. Non è una garanzia di vendita in 60 giorni.</p>
 
       <h3>Conclusione</h3>
       <p>La vendita privata può sembrare conveniente sulla carta, ma i rischi e il tempo richiesto spesso superano il risparmio sulla provvigione. Con HUB hai la certezza di un metodo applicato per intero, come da capitolato, e la tranquillità di un servizio professionale.</p>

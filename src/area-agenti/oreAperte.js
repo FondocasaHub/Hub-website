@@ -36,6 +36,9 @@ export const CANALI_NOTI = {
   lavora: { modo: "alternato", ore: null, solo_giorni_aperti: true, sollecito: true },
   contatti: { modo: "fisso", ore: null, solo_giorni_aperti: true, sollecito: true },
   partner: { modo: "fisso", ore: null, solo_giorni_aperti: true, sollecito: true },
+  portali: { modo: "fisso", ore: null, solo_giorni_aperti: true, sollecito: true },
+  "portali-mutuo": { modo: "fisso", ore: null, solo_giorni_aperti: true, sollecito: true },
+  "portali-vendita": { modo: "fisso", ore: null, solo_giorni_aperti: true, sollecito: true },
   "presidio-vendita": { modo: "fisso", ore: null, solo_giorni_aperti: true, sollecito: true },
 };
 const ORE_PREDEFINITE = 12;

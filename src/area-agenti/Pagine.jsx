@@ -4,7 +4,7 @@ import { BoxComunicazioni } from "./Comunicazioni.jsx";
 import { BoxAccordo } from "./Accordi.jsx";
 import { quantiCopioniDaFare } from "./Copioni.jsx";
 import { quantiPromemoriaRecensione } from "./RichiesteRecensione.jsx";
-import { quantiLeadDaFare } from "./Lead.jsx";
+import { quantiLeadDaFare, apriFonte } from "./Lead.jsx";
 import BrochureDevelopment, { BROCHURE_GENERICA, haBrochure } from "./BrochureDevelopment.jsx";
 import { numeriMeseAgente } from "./LeadAssegnati.jsx";
 import { riepilogoPresidi } from "./Presidi.jsx";
@@ -58,7 +58,7 @@ export function Home({ profilo, vai, isManager, vedeUtility }) {
   useEffect(() => { quantiPromemoriaRecensione(profilo.id).then(setPromemoria); }, [profilo.id]);
   const [presidi, setPresidi] = useState({});
   useEffect(() => { riepilogoPresidi(profilo.id).then(setPresidi).catch(() => {}); }, [profilo.id]);
-  const [leadDaFare, setLeadDaFare] = useState(0);
+  const [{ tutti: leadDaFare, portali: portaliDaFare }, setLeadDaFare] = useState({ tutti: 0, portali: 0 });
   const vedeLead = ["agente", "manager", "admin", "credito"].includes(profilo.ruolo);
   useEffect(() => { if (vedeLead) quantiLeadDaFare().then(setLeadDaFare); }, [vedeLead]);
   // Solo per chi lavora i propri lead (non admin e manager): numeri del mese sulla card
@@ -93,6 +93,7 @@ export function Home({ profilo, vai, isManager, vedeUtility }) {
     riquadri.unshift({ id: "lead", titolo: ["admin", "manager"].includes(profilo.ruolo) ? "Lead del team" : "I miei lead", testo: "Lead del sito assegnati in base al rating: chiamato, appuntamento, valutazione, incarico, follow up o KO", icona: "richieste",
       numeri: mieiNumeri && (mieiNumeri.totale === 0 ? "Questo mese: nessun lead assegnato"
         : `Questo mese: ${mieiNumeri.totale} lead${mieiNumeri.perCanale.length ? " (" + mieiNumeri.perCanale.map(([n, k]) => `${k} ${n}`).join(" · ") + ")" : ""}`) });
+    riquadri.unshift({ id: "lead-portali", titolo: "Richieste portali", testo: "Clienti da Immobiliare.it e Idealista: chi compra, chi vende e chi cerca un mutuo", icona: "onetoone" });
     riquadri.unshift({ id: "giornata", titolo: "La mia giornata", testo: "Contatore contatti, piano del giorno e obiettivi personali di produttività", icona: "produttivita" });
   }
   riquadri.unshift({ id: "app", titolo: "App Chirone", testo: "Diario di oggi e Chiedi a Chirone dal telefono: installala sulla schermata Home", icona: "produttivita" });
@@ -113,9 +114,9 @@ export function Home({ profilo, vai, isManager, vedeUtility }) {
 
       <div className="aa-griglia">
         {riquadri.map((r) => (
-          <button key={r.id} className="aa-riquadro" onClick={() => vai(r.id === "social" && daLeggere > 0 ? "copioni" : r.id)}>
+          <button key={r.id} className="aa-riquadro" onClick={() => { if (r.id === "lead-portali") { apriFonte("portali"); return vai("lead"); } if (r.id === "lead") apriFonte(""); vai(r.id === "social" && daLeggere > 0 ? "copioni" : r.id); }}>
             <span className="aa-riquadro-icona"><Icona nome={r.icona} /></span>
-            <strong>{r.titolo}{r.id === "social" && daLeggere > 0 && <em className="cp-bollino">{daLeggere} da leggere</em>}{r.id === "richieste-recensione" && promemoria > 0 && <em className="cp-bollino">{promemoria} da ricordare</em>}{r.id === "lead" && leadDaFare > 0 && <em className="cp-bollino">{leadDaFare} da fare</em>}{r.id === "presidi" && presidi.daRispondere > 0 && <em className="cp-bollino">{presidi.daRispondere} da rispondere</em>}</strong>
+            <strong>{r.titolo}{r.id === "social" && daLeggere > 0 && <em className="cp-bollino">{daLeggere} da leggere</em>}{r.id === "richieste-recensione" && promemoria > 0 && <em className="cp-bollino">{promemoria} da ricordare</em>}{r.id === "lead" && leadDaFare > 0 && <em className="cp-bollino">{leadDaFare} da fare</em>}{r.id === "lead-portali" && portaliDaFare > 0 && <em className="cp-bollino">{portaliDaFare} da fare</em>}{r.id === "presidi" && presidi.daRispondere > 0 && <em className="cp-bollino">{presidi.daRispondere} da rispondere</em>}</strong>
             <span>{r.testo}</span>
             {r.numeri && <small className="aa-riquadro-numeri">{r.numeri}</small>}
           </button>
